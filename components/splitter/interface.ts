@@ -1,6 +1,6 @@
 import type { CSSProperties, PropType, ExtractPropTypes } from 'vue';
 import type { VueNode } from '../_util/type';
-import { anyType } from '../_util/type';
+import { anyType, someType } from '../_util/type';
 
 export type ShowCollapsibleIconMode = 'auto' | boolean;
 export type SplitterOrientation = 'horizontal' | 'vertical';
@@ -11,8 +11,8 @@ export type SplitterDraggerStyle =
   | { default?: CSSProperties; active?: CSSProperties };
 
 export interface SplitterCollapsibleIcon {
-  start?: VueNode;
-  end?: VueNode;
+  start?: VueNode | (() => VueNode);
+  end?: VueNode | (() => VueNode);
 }
 
 export interface SplitterCollapsibleConfig {
@@ -52,7 +52,7 @@ export interface SplitterProps {
   destroyOnHidden?: boolean;
   collapsible?: SplitterCollapsibleConfig;
   collapsibleIcon?: SplitterCollapsibleIcon;
-  draggerIcon?: VueNode;
+  draggerIcon?: VueNode | (() => VueNode);
   draggerClassName?: SplitterDraggerClassName;
   draggerStyle?: SplitterDraggerStyle;
   classNames?: SplitterClassNamesType;
@@ -95,23 +95,14 @@ export const splitterProps = () => ({
     type: Object as PropType<SplitterCollapsibleIcon>,
     default: undefined,
   },
-  draggerIcon: anyType<VueNode>(),
-  draggerClassName: {
-    type: [String, Object] as PropType<SplitterDraggerClassName>,
-    default: undefined,
-  },
+  draggerIcon: anyType<VueNode | (() => VueNode)>(),
+  draggerClassName: someType<SplitterDraggerClassName>([String, Object]),
   draggerStyle: {
     type: Object as PropType<SplitterDraggerStyle>,
     default: undefined,
   },
-  classNames: {
-    type: [Object, Function] as PropType<SplitterClassNamesType>,
-    default: undefined,
-  },
-  styles: {
-    type: [Object, Function] as PropType<SplitterStylesType>,
-    default: undefined,
-  },
+  classNames: someType<SplitterClassNamesType>([Object, Function]),
+  styles: someType<SplitterStylesType>([Object, Function]),
   onDraggerDoubleClick: Function as PropType<(index: number) => void>,
   onResizeStart: Function as PropType<(sizes: number[]) => void>,
   onResize: Function as PropType<(sizes: number[]) => void>,

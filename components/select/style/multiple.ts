@@ -6,22 +6,14 @@ import { resetIcon } from '../../style';
 
 const FIXED_ITEM_MARGIN = 2;
 
-function getSelectItemStyle(token: SelectToken) {
-  // 尺寸派生需要真实数值（cssVar 模式下 token 值为 var() 字符串）
-  const rawToken: any = (token as any)._realToken ?? token;
-  const selectItemDist =
-    (rawToken.controlHeight - rawToken.controlHeightSM) / 2 - rawToken.lineWidth;
-  const selectItemMargin = Math.ceil(selectItemDist / 2);
-  return [selectItemDist, selectItemMargin];
-}
-
 function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
   const { componentCls, iconCls } = token;
 
   const selectOverflowPrefixCls = `${componentCls}-selection-overflow`;
 
-  const selectItemHeight = token.controlHeightSM;
-  const [selectItemDist] = getSelectItemStyle(token);
+  const selectItemHeight = token.multipleSelectItemHeight;
+  const calcSelectItemDist = () =>
+    token.calc(token.controlHeight).sub(selectItemHeight).div(2).sub(token.lineWidth);
 
   const suffixCls = suffix ? `${componentCls}-${suffix}` : '';
 
@@ -55,7 +47,7 @@ function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
         flexWrap: 'wrap',
         alignItems: 'center',
         // Multiple is little different that horizontal is follow the vertical
-        padding: `${unit(token.calc(selectItemDist).sub(FIXED_ITEM_MARGIN).equal())} ${unit(
+        padding: `${unit(calcSelectItemDist().sub(FIXED_ITEM_MARGIN).equal())} ${unit(
           token.calc(FIXED_ITEM_MARGIN).mul(2).equal(),
         )}`,
         borderRadius: token.borderRadius,
@@ -65,7 +57,7 @@ function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
         },
 
         [`${componentCls}-disabled&`]: {
-          background: token.colorBgContainerDisabled,
+          background: token.multipleSelectorBgDisabled,
           cursor: 'not-allowed',
         },
 
@@ -102,8 +94,8 @@ function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
           .calc(selectItemHeight)
           .sub(token.calc(token.lineWidth).mul(2).equal())
           .equal(),
-        background: token.colorFillSecondary,
-        border: `${unit(token.lineWidth)} solid ${token.colorSplit}`,
+        background: token.multipleItemBg,
+        border: `${unit(token.lineWidth)} solid ${token.multipleItemBorderColor}`,
         borderRadius: token.borderRadiusSM,
         cursor: 'default',
         transition: `font-size ${token.motionDurationSlow}, line-height ${token.motionDurationSlow}, height ${token.motionDurationSlow}`,
@@ -113,8 +105,8 @@ function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
         paddingInlineEnd: token.calc(token.paddingXS).div(2).equal(),
 
         [`${componentCls}-disabled&`]: {
-          color: token.colorTextDisabled,
-          borderColor: token.colorBorder,
+          color: token.multipleItemColorDisabled,
+          borderColor: token.multipleItemBorderColorDisabled,
           cursor: 'not-allowed',
         },
 
@@ -158,7 +150,10 @@ function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
         display: 'inline-flex',
         position: 'relative',
         maxWidth: '100%',
-        marginInlineStart: token.calc(token.inputPaddingHorizontalBase).sub(selectItemDist).equal(),
+        marginInlineStart: token
+          .calc(token.inputPaddingHorizontalBase)
+          .sub(calcSelectItemDist())
+          .equal(),
 
         [`
           &-input,
@@ -204,11 +199,14 @@ export default function genMultipleStyle(token: SelectToken): CSSInterpolation {
 
   const smallToken = mergeToken<SelectToken>(token, {
     controlHeight: token.controlHeightSM,
-    controlHeightSM: token.controlHeightXS,
+    multipleSelectItemHeight: token.multipleItemHeightSM,
     borderRadius: token.borderRadiusSM,
     borderRadiusSM: token.borderRadiusXS,
   });
-  const [, smSelectItemMargin] = getSelectItemStyle(token);
+  const rawToken: any = (token as any)._realToken ?? token;
+  const smSelectItemDist =
+    (rawToken.controlHeightSM - rawToken.multipleItemHeightSM) / 2 - rawToken.lineWidth;
+  const smSelectItemMargin = Math.max(Math.ceil(smSelectItemDist / 2), 0);
 
   return [
     genSizeStyle(token),
@@ -240,7 +238,7 @@ export default function genMultipleStyle(token: SelectToken): CSSInterpolation {
       mergeToken<any>(token, {
         fontSize: token.fontSizeLG,
         controlHeight: token.controlHeightLG,
-        controlHeightSM: token.controlHeight,
+        multipleSelectItemHeight: token.multipleItemHeightLG,
         borderRadius: token.borderRadiusLG,
         borderRadiusSM: token.borderRadius,
       }),

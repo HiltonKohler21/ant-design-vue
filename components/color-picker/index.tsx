@@ -3,7 +3,7 @@ import type { CSSProperties, ExtractPropTypes, PropType } from 'vue';
 import classNames from '../_util/classNames';
 import { mergeClassNames, mergeStyles, resolveSemantic } from '../_util/hooks/useMergeSemantic';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
-import { withInstall } from '../_util/type';
+import { someType, withInstall } from '../_util/type';
 import Popover from '../popover';
 import { getStatusClassNames, getMergedStatus } from '../_util/statusUtils';
 import { FormItemInputContext } from '../form/FormItemContext';
@@ -46,23 +46,15 @@ export interface ColorPickerSemanticStyles {
 
 export type ColorPickerClassNamesType =
   | ColorPickerSemanticClassNames
-  | ((info: { props: ColorPickerProps }) => ColorPickerSemanticClassNames);
+  | ((info: { props: ColorPickerBaseProps }) => ColorPickerSemanticClassNames);
 
 export type ColorPickerStylesType =
   | ColorPickerSemanticStyles
-  | ((info: { props: ColorPickerProps }) => ColorPickerSemanticStyles);
+  | ((info: { props: ColorPickerBaseProps }) => ColorPickerSemanticStyles);
 
-export const colorPickerProps = () => ({
+const colorPickerBaseProps = () => ({
   prefixCls: String,
   rootClassName: String,
-  classNames: {
-    type: [Object, Function] as PropType<ColorPickerClassNamesType>,
-    default: undefined,
-  },
-  styles: {
-    type: [Object, Function] as PropType<ColorPickerStylesType>,
-    default: undefined,
-  },
   value: { type: [String, Object, Array] as PropType<any>, default: undefined },
   defaultValue: { type: [String, Object, Array] as PropType<any>, default: '#1677ff' },
   open: { type: Boolean, default: undefined },
@@ -110,6 +102,17 @@ export const colorPickerProps = () => ({
   /** @deprecated Please use `destroyOnHidden` instead */
   destroyTooltipOnHide: { type: Boolean, default: undefined },
   destroyOnHidden: { type: Boolean, default: undefined },
+});
+
+type ColorPickerBaseProps = Partial<ExtractPropTypes<ReturnType<typeof colorPickerBaseProps>>> & {
+  classNames?: any;
+  styles?: any;
+};
+
+export const colorPickerProps = () => ({
+  ...colorPickerBaseProps(),
+  classNames: someType<ColorPickerClassNamesType>([Object, Function]),
+  styles: someType<ColorPickerStylesType>([Object, Function]),
 });
 
 export type ColorPickerProps = Partial<ExtractPropTypes<ReturnType<typeof colorPickerProps>>>;

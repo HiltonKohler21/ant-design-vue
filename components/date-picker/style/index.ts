@@ -6,8 +6,10 @@ import {
   genActiveStyle,
   genBasicInputStyle,
   genHoverStyle,
+  initComponentToken as initInputComponentToken,
   initInputToken,
 } from '../../input/style';
+import type { MultipleSelectorToken } from '../../select/style';
 import {
   initSlideMotion,
   initMoveMotion,
@@ -23,32 +25,67 @@ import type { TokenWithCommonCls } from '../../theme/util/genComponentStyleHook'
 import { resetComponent, roundedArrow, textEllipsis } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 
-export interface ComponentToken {
+export interface PanelComponentToken extends MultipleSelectorToken {
   /**
-   * @desc 预设区域宽度
-   * @descEN Width of presets area
+   * @desc 单元格悬浮态背景色
+   * @descEN Background color of cell hover state
    */
-  presetsWidth: number;
+  cellHoverBg: string;
   /**
-   * @desc 预设区域最大宽度
-   * @descEN Max width of presets area
+   * @desc 选取范围内的单元格背景色
+   * @descEN Background color of cell in range
    */
-  presetsMaxWidth: number;
-  /**
-   * @desc 弹窗 z-index
-   * @descEN z-index of popup
-   */
-  zIndexPopup: number;
+  cellActiveWithRangeBg: string;
   /**
    * @desc 选取范围内的单元格悬浮态背景色
    * @descEN Background color of hovered cell in range
    */
-  cellHoverWithRangeBg?: string;
+  cellHoverWithRangeBg: string;
   /**
-   * @desc 选取范围内的单元格边框色
-   * @descEN Border color of cell in range
+   * @desc 单元格禁用态背景色
+   * @descEN Background color of disabled cell
    */
-  cellRangeBorderColor?: string;
+  cellBgDisabled: string;
+  /**
+   * @desc 选取范围时单元格边框色
+   * @descEN Border color of cell in range when picking
+   */
+  cellRangeBorderColor: string;
+  /**
+   * @desc 时间列宽度
+   * @descEN Width of time column
+   */
+  timeColumnWidth: number;
+  /**
+   * @desc 时间列高度
+   * @descEN Height of time column
+   */
+  timeColumnHeight: number;
+  /**
+   * @desc 时间单元格高度
+   * @descEN Height of time cell
+   */
+  timeCellHeight: number;
+  /**
+   * @desc 单元格高度
+   * @descEN Height of cell
+   */
+  cellHeight: number;
+  /**
+   * @desc 单元格宽度
+   * @descEN Width of cell
+   */
+  cellWidth: number;
+  /**
+   * @desc 单元格文本高度
+   * @descEN Height of cell text
+   */
+  textHeight: number;
+  /**
+   * @desc 十年/年/季/月/周单元格高度
+   * @descEN Height of decade/year/quarter/month/week cell
+   */
+  withoutTimeCellHeight: number;
   /**
    * @desc 时间选择列激活态背景色
    * @descEN Background color of active time column
@@ -61,23 +98,127 @@ export interface ComponentToken {
   cellWeekSelectedColor?: string;
 }
 
+export interface SharedDatePickerInputToken {
+  /**
+   * @desc 输入框横向内边距
+   * @descEN Horizontal padding of input
+   */
+  paddingInline: number;
+  /**
+   * @desc 小号输入框横向内边距
+   * @descEN Horizontal padding of small input
+   */
+  paddingInlineSM: number;
+  /**
+   * @desc 大号输入框横向内边距
+   * @descEN Horizontal padding of large input
+   */
+  paddingInlineLG: number;
+  /**
+   * @desc 输入框纵向内边距
+   * @descEN Vertical padding of input
+   */
+  paddingBlock: number;
+  /**
+   * @desc 小号输入框纵向内边距
+   * @descEN Vertical padding of small input
+   */
+  paddingBlockSM: number;
+  /**
+   * @desc 大号输入框纵向内边距
+   * @descEN Vertical padding of large input
+   */
+  paddingBlockLG: number;
+  /**
+   * @desc 悬浮态边框色
+   * @descEN Hover border color
+   */
+  hoverBorderColor: string;
+  /**
+   * @desc 激活态边框色
+   * @descEN Active border color
+   */
+  activeBorderColor: string;
+  /**
+   * @desc 激活态阴影
+   * @descEN Box-shadow when active
+   */
+  activeShadow: string;
+  /**
+   * @desc 错误状态时激活态阴影
+   * @descEN Box-shadow when active in error status
+   */
+  errorActiveShadow: string;
+  /**
+   * @desc 警告状态时激活态阴影
+   * @descEN Box-shadow when active in warning status
+   */
+  warningActiveShadow: string;
+  /**
+   * @desc 输入框悬浮态背景颜色
+   * @descEN Background color when input hovers
+   */
+  hoverBg: string;
+  /**
+   * @desc 输入框激活态背景颜色
+   * @descEN Background color when input is active
+   */
+  activeBg: string;
+  /**
+   * @desc 字体大小
+   * @descEN Font size
+   */
+  inputFontSize: number;
+  /**
+   * @desc 大号字体大小
+   * @descEN Font size of large
+   */
+  inputFontSizeLG: number;
+  /**
+   * @desc 小号字体大小
+   * @descEN Font size of small
+   */
+  inputFontSizeSM: number;
+}
+
+export interface ComponentToken extends SharedDatePickerInputToken, PanelComponentToken {
+  /**
+   * @desc 预设区域宽度
+   * @descEN Width of preset area
+   */
+  presetsWidth: number;
+  /**
+   * @desc 预设区域最大宽度
+   * @descEN Max width of preset area
+   */
+  presetsMaxWidth: number;
+  /**
+   * @desc 弹窗 z-index
+   * @descEN z-index of popup
+   */
+  zIndexPopup: number;
+}
+
 export type PickerPanelToken = {
   pickerCellCls: string;
   pickerCellInnerCls: string;
-  pickerTextHeight: number;
-  pickerPanelCellWidth: number;
-  pickerPanelCellHeight: number;
+  pickerTextHeight: number | string;
+  pickerPanelCellWidth: number | string;
+  pickerPanelCellHeight: number | string;
+  pickerCellHoverBg: string;
+  pickerCellActiveWithRangeBg: string;
+  pickerCellBgDisabled: string;
   pickerDateHoverRangeBorderColor: string;
   pickerBasicCellHoverWithRangeColor: string;
   pickerWeekCellSelectedColor: string;
   pickerTimePanelColumnActiveBg: string;
-  pickerPanelWithoutTimeCellHeight: number;
-  pickerYearMonthCellWidth: number;
-  pickerTimePanelColumnHeight: number;
-  pickerTimePanelColumnWidth: number;
-  pickerTimePanelCellHeight: number;
-  pickerCellPaddingVertical: number;
-  pickerQuarterPanelContentHeight: number;
+  pickerPanelWithoutTimeCellHeight: number | string;
+  pickerYearMonthCellWidth: number | string;
+  pickerTimePanelColumnHeight: number | string;
+  pickerTimePanelColumnWidth: number | string;
+  pickerTimePanelCellHeight: number | string;
+  pickerCellPaddingVertical: number | string;
+  pickerQuarterPanelContentHeight: number | string;
   pickerCellBorderGap: number;
   pickerControlIconSize: number;
   pickerControlIconBorderWidth: number;
@@ -85,30 +226,16 @@ export type PickerPanelToken = {
 
 type PickerToken = InputToken<FullToken<'DatePicker'>> & PickerPanelToken;
 
-type SharedPickerToken = Omit<PickerToken, 'zIndexPopup' | 'presetsWidth' | 'presetsMaxWidth'>;
+type SharedPickerToken = InputToken<TokenWithCommonCls<GlobalToken>> &
+  PickerPanelToken &
+  Partial<ComponentToken>;
 
-const genPikerPadding = (
-  token: PickerToken,
-  inputHeight: number,
-  fontSize: number,
-  paddingHorizontal: number,
-): CSSObject => {
-  const rawForPadding: any = (token as any)._realToken ?? token;
-
-  // cssVar 模式下 inputHeight / fontSize / lineHeight 可能是 var() 字符串，
-  // 取整与 Math.max 需要真实数值，这里统一转成数字。
-  const numInputHeight = Number(inputHeight);
-  const numFontSize = Number(fontSize);
-  const numLineHeight = Number(rawForPadding.lineHeight);
-
-  const fontHeight = Math.floor(numFontSize * numLineHeight) + 2;
-  const paddingTop = Math.max((numInputHeight - fontHeight) / 2, 0);
-  const paddingBottom = Math.max(numInputHeight - fontHeight - paddingTop, 0);
-
-  return {
-    padding: `${unit(paddingTop)} ${unit(paddingHorizontal)} ${unit(paddingBottom)}`,
-  };
-};
+const genPickerPadding = (
+  paddingBlock: number | string,
+  paddingInline: number | string,
+): CSSObject => ({
+  padding: `${unit(paddingBlock)} ${unit(paddingInline)}`,
+});
 
 const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
   const {
@@ -119,19 +246,18 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
     motionDurationSlow,
     borderRadiusSM,
     motionDurationMid,
-    controlItemBgHover,
+    pickerCellHoverBg,
     lineWidth,
     lineType,
     colorPrimary,
-    controlItemBgActive,
+    pickerCellActiveWithRangeBg,
     colorTextLightSolid,
-    controlHeightSM,
     pickerDateHoverRangeBorderColor,
     pickerCellBorderGap,
     pickerBasicCellHoverWithRangeColor,
     pickerPanelCellWidth,
     colorTextDisabled,
-    colorBgContainerDisabled,
+    pickerCellBgDisabled,
   } = token;
 
   return {
@@ -164,7 +290,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
     &:hover:not(${pickerCellCls}-selected):not(${pickerCellCls}-range-start):not(${pickerCellCls}-range-end):not(${pickerCellCls}-range-hover-start):not(${pickerCellCls}-range-hover-end)`]:
       {
         [pickerCellInnerCls]: {
-          background: controlItemBgHover,
+          background: pickerCellHoverBg,
         },
       },
 
@@ -188,7 +314,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
       position: 'relative',
 
       '&::before': {
-        background: controlItemBgActive,
+        background: pickerCellActiveWithRangeBg,
       },
     },
 
@@ -204,7 +330,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
     [`&-in-view${pickerCellCls}-range-start:not(${pickerCellCls}-range-start-single),
       &-in-view${pickerCellCls}-range-end:not(${pickerCellCls}-range-end-single)`]: {
       '&::before': {
-        background: controlItemBgActive,
+        background: pickerCellActiveWithRangeBg,
       },
     },
 
@@ -228,7 +354,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
         position: 'absolute',
         top: '50%',
         zIndex: 0,
-        height: controlHeightSM,
+        height: pickerPanelCellHeight,
         borderTop: `${unit(lineWidth)} dashed ${pickerDateHoverRangeBorderColor}`,
         borderBottom: `${unit(lineWidth)} dashed ${pickerDateHoverRangeBorderColor}`,
         transform: 'translateY(-50%)',
@@ -288,7 +414,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
       &-in-view${pickerCellCls}-start${pickerCellCls}-range-hover-edge-start${pickerCellCls}-range-hover-edge-start-near-range::after,
       &-in-view${pickerCellCls}-range-hover-edge-start:not(${pickerCellCls}-range-hover-edge-start-near-range)::after,
       &-in-view${pickerCellCls}-range-hover-start::after`]: {
-      insetInlineStart: (pickerPanelCellWidth - pickerPanelCellHeight) / 2,
+      insetInlineStart: token.calc(pickerPanelCellWidth).sub(pickerPanelCellHeight).div(2).equal(),
       borderInlineStart: `${unit(lineWidth)} dashed ${pickerDateHoverRangeBorderColor}`,
       borderStartStartRadius: lineWidth,
       borderEndStartRadius: lineWidth,
@@ -300,7 +426,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
       &-in-view${pickerCellCls}-end${pickerCellCls}-range-hover-edge-end${pickerCellCls}-range-hover-edge-end-near-range::after,
       &-in-view${pickerCellCls}-range-hover-edge-end:not(${pickerCellCls}-range-hover-edge-end-near-range)::after,
       &-in-view${pickerCellCls}-range-hover-end::after`]: {
-      insetInlineEnd: (pickerPanelCellWidth - pickerPanelCellHeight) / 2,
+      insetInlineEnd: token.calc(pickerPanelCellWidth).sub(pickerPanelCellHeight).div(2).equal(),
       borderInlineEnd: `${unit(lineWidth)} dashed ${pickerDateHoverRangeBorderColor}`,
       borderStartEndRadius: lineWidth,
       borderEndEndRadius: lineWidth,
@@ -316,7 +442,7 @@ const genPickerCellInnerStyle = (token: SharedPickerToken): CSSObject => {
       },
 
       '&::before': {
-        background: colorBgContainerDisabled,
+        background: pickerCellBgDisabled,
       },
     },
     [`&-disabled${pickerCellCls}-today ${pickerCellInnerCls}::before`]: {
@@ -364,7 +490,7 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
     borderRadiusSM,
     colorTextLightSolid,
     borderRadius,
-    controlItemBgHover,
+    pickerCellHoverBg,
     pickerTimePanelColumnHeight,
     pickerTimePanelColumnWidth,
     pickerTimePanelCellHeight,
@@ -372,19 +498,17 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
     marginXXS,
   } = token;
 
-  // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
-  const rawPickerToken: any = (token as any)._realToken ?? token;
+  const calcPickerPanelWidth = () =>
+    token.calc(pickerPanelCellWidth).mul(7).add(token.calc(paddingSM).mul(2)).add(4);
 
-  // 这些派生 token 不在 _realToken 中，直接从基础真实 token 现算
-  const panelCellWidth = rawPickerToken.controlHeightSM * 1.5;
-  const yearMonthCellWidth = rawPickerToken.controlHeightLG * 1.5;
+  const pickerPanelWidth = calcPickerPanelWidth().equal();
 
-  const pickerPanelWidth = panelCellWidth * 7 + rawPickerToken.paddingSM * 2 + 4;
-
-  const hoverCellFixedDistance =
-    (pickerPanelWidth - rawPickerToken.paddingXS * 2) / 3 -
-    yearMonthCellWidth -
-    rawPickerToken.paddingSM;
+  const hoverCellFixedDistance = calcPickerPanelWidth()
+    .sub(token.calc(paddingXS).mul(2))
+    .div(3)
+    .sub(pickerYearMonthCellWidth)
+    .sub(paddingSM)
+    .equal();
 
   return {
     [componentCls]: {
@@ -588,14 +712,24 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
       [`&-date-panel
         ${componentCls}-cell-in-view${componentCls}-cell-in-range${componentCls}-cell-range-hover-start
         ${pickerCellInnerCls}::after`]: {
-        insetInlineEnd: -(pickerPanelCellWidth - pickerPanelCellHeight) / 2,
+        insetInlineEnd: token
+          .calc(pickerPanelCellWidth)
+          .sub(pickerPanelCellHeight)
+          .div(2)
+          .mul(-1)
+          .equal(),
         insetInlineStart: 0,
       },
 
       [`&-date-panel ${componentCls}-cell-in-view${componentCls}-cell-in-range${componentCls}-cell-range-hover-end ${pickerCellInnerCls}::after`]:
         {
           insetInlineEnd: 0,
-          insetInlineStart: -(pickerPanelCellWidth - pickerPanelCellHeight) / 2,
+          insetInlineStart: token
+            .calc(pickerPanelCellWidth)
+            .sub(pickerPanelCellHeight)
+            .div(2)
+            .mul(-1)
+            .equal(),
         },
 
       // Hover with range start & end
@@ -608,7 +742,7 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
         &-quarter-panel,
         &-month-panel`]: {
         [`${componentCls}-content`]: {
-          height: pickerPanelWithoutTimeCellHeight * 4,
+          height: token.calc(pickerPanelWithoutTimeCellHeight).mul(4).equal(),
         },
 
         [pickerCellInnerCls]: {
@@ -763,7 +897,7 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
           },
 
           '&:hover td': {
-            background: controlItemBgHover,
+            background: pickerCellHoverBg,
           },
 
           [`&-selected td,
@@ -851,7 +985,7 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
 
           '&::after': {
             display: 'block',
-            height: pickerTimePanelColumnHeight - pickerTimePanelCellHeight,
+            height: token.calc(pickerTimePanelColumnHeight).sub(pickerTimePanelCellHeight).equal(),
             content: '""',
           },
 
@@ -883,7 +1017,11 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
                 margin: 0,
                 paddingBlock: 0,
                 paddingInlineEnd: 0,
-                paddingInlineStart: (pickerTimePanelColumnWidth - pickerTimePanelCellHeight) / 2,
+                paddingInlineStart: token
+                  .calc(pickerTimePanelColumnWidth)
+                  .sub(pickerTimePanelCellHeight)
+                  .div(2)
+                  .equal(),
                 color: colorText,
                 lineHeight: `${unit(pickerTimePanelCellHeight)}`,
                 borderRadius: borderRadiusSM,
@@ -891,7 +1029,7 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
                 transition: `background ${motionDurationMid}`,
 
                 '&:hover': {
-                  background: controlItemBgHover,
+                  background: pickerCellHoverBg,
                 },
               },
 
@@ -914,10 +1052,11 @@ export const genPanelStyle = (token: SharedPickerToken): CSSObject => {
       },
       // https://github.com/ant-design/ant-design/issues/39227
       [`&-datetime-panel ${componentCls}-time-panel-column:after`]: {
-        height:
-          pickerTimePanelColumnHeight -
-          pickerTimePanelCellHeight +
-          ((token as any)._realToken?.paddingXXS ?? Number(paddingXXS)) * 2,
+        height: token
+          .calc(pickerTimePanelColumnHeight)
+          .sub(pickerTimePanelCellHeight)
+          .add(token.calc(paddingXXS).mul(2))
+          .equal(),
       },
     },
   };
@@ -947,6 +1086,9 @@ const genPickerStatusStyle: GenerateStyle<PickerToken> = token => {
               inputBorderActiveColor: colorError,
               inputBorderHoverColor: colorError,
               controlOutline: colorErrorOutline,
+              activeShadow:
+                token.errorActiveShadow ??
+                `0 0 0 ${unit(token.controlOutlineWidth)} ${colorErrorOutline}`,
             }),
           ),
         },
@@ -968,6 +1110,9 @@ const genPickerStatusStyle: GenerateStyle<PickerToken> = token => {
               inputBorderActiveColor: colorWarning,
               inputBorderHoverColor: colorWarning,
               controlOutline: colorWarningOutline,
+              activeShadow:
+                token.warningActiveShadow ??
+                `0 0 0 ${unit(token.controlOutlineWidth)} ${colorWarningOutline}`,
             }),
           ),
         },
@@ -1022,7 +1167,7 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
     boxShadowSecondary,
     borderRadiusSM,
     colorSplit,
-    controlItemBgHover,
+    cellHoverBg,
     presetsWidth,
     presetsMaxWidth,
   } = token;
@@ -1031,12 +1176,7 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
     {
       [componentCls]: {
         ...resetComponent(token),
-        ...genPikerPadding(
-          token,
-          rawPicker.controlHeight,
-          rawPicker.fontSize,
-          rawPicker.paddingSM - rawPicker.lineWidth,
-        ),
+        ...genPickerPadding(token.paddingBlock, token.paddingInline),
         position: 'relative',
         display: 'inline-flex',
         alignItems: 'center',
@@ -1083,8 +1223,13 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
 
           [`&${componentCls}-focused`]: {
             background: colorBgContainer,
-            borderColor: colorPrimary,
+            borderColor: token.activeBorderColor,
             boxShadow: 'none',
+          },
+
+          [`&${componentCls}-multiple ${componentCls}-selection-item`]: {
+            background: colorBgContainer,
+            borderColor: colorSplit,
           },
 
           [`&${componentCls}-disabled`]: {
@@ -1135,11 +1280,11 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
           borderRadius: 0,
 
           '&:hover': {
-            borderColor: `transparent transparent ${token.colorPrimaryHover} transparent`,
+            borderColor: `transparent transparent ${token.hoverBorderColor} transparent`,
           },
 
           [`&${componentCls}-focused`]: {
-            borderColor: `transparent transparent ${colorPrimary} transparent`,
+            borderColor: `transparent transparent ${token.activeBorderColor} transparent`,
             boxShadow: 'none',
           },
         },
@@ -1147,29 +1292,43 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
         // ======================= Multiple =======================
         [`&${componentCls}-multiple`]: {
           width: '100%',
-          minHeight: rawPicker.controlHeight,
+          minHeight: token.controlHeight,
           paddingBlock: Math.max(rawPicker.paddingXXS - rawPicker.lineWidth - 2, 0),
           paddingInlineStart: Math.max(rawPicker.paddingXXS - rawPicker.lineWidth, 0),
-          paddingInlineEnd: rawPicker.paddingSM - rawPicker.lineWidth,
+          paddingInlineEnd: token.paddingInline,
           cursor: 'text',
 
-          [`&${componentCls}-large`]: {
-            minHeight: rawPicker.controlHeightLG,
+          [`&${componentCls}-disabled`]: {
+            background: token.multipleSelectorBgDisabled,
+
             [`${componentCls}-selection-item`]: {
-              height: rawPicker.controlHeightLG - 8,
-              lineHeight: `${unit(rawPicker.controlHeightLG - 8 - rawPicker.lineWidth * 2)}`,
-              fontSize: fontSizeLG,
+              color: token.multipleItemColorDisabled,
+              borderColor: token.multipleItemBorderColorDisabled,
+              cursor: 'not-allowed',
+            },
+          },
+
+          [`&${componentCls}-large`]: {
+            minHeight: token.controlHeightLG,
+            [`${componentCls}-selection-item`]: {
+              height: token.multipleItemHeightLG,
+              lineHeight: token
+                .calc(token.multipleItemHeightLG)
+                .sub(token.calc(lineWidth).mul(2))
+                .equal(),
+              fontSize: token.inputFontSizeLG ?? fontSizeLG,
             },
           },
 
           [`&${componentCls}-small`]: {
-            minHeight: rawPicker.controlHeightSM,
-            paddingInlineEnd: rawPicker.paddingXS - rawPicker.lineWidth,
+            minHeight: token.controlHeightSM,
+            paddingInlineEnd: token.paddingInlineSM,
             [`${componentCls}-selection-item`]: {
-              height: Math.max(rawPicker.controlHeightSM - 8, 16),
-              lineHeight: `${unit(
-                Math.max(rawPicker.controlHeightSM - 8 - rawPicker.lineWidth * 2, 14),
-              )}`,
+              height: token.multipleItemHeightSM,
+              lineHeight: token
+                .calc(token.multipleItemHeightSM)
+                .sub(token.calc(lineWidth).mul(2))
+                .equal(),
             },
           },
 
@@ -1204,14 +1363,17 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
             flex: 'none',
             boxSizing: 'border-box',
             maxWidth: '100%',
-            height: rawPicker.controlHeight - 8,
-            lineHeight: `${unit(rawPicker.controlHeight - 8 - rawPicker.lineWidth * 2)}`,
+            height: token.multipleItemHeight,
+            lineHeight: token
+              .calc(token.multipleItemHeight)
+              .sub(token.calc(lineWidth).mul(2))
+              .equal(),
             marginBlock: 2,
             marginInlineEnd: 4,
             paddingInlineStart: paddingXS,
             paddingInlineEnd: token.calc(paddingXS).div(2).equal(),
-            background: token.colorFillSecondary,
-            border: `${unit(lineWidth)} ${lineType} transparent`,
+            background: token.multipleItemBg,
+            border: `${unit(lineWidth)} ${lineType} ${token.multipleItemBorderColor}`,
             borderRadius: borderRadiusSM,
             cursor: 'default',
             transition: `font-size ${motionDurationSlow}, line-height ${motionDurationSlow}, height ${motionDurationSlow}`,
@@ -1261,7 +1423,7 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
           },
 
           [`${componentCls}-clear`]: {
-            insetInlineEnd: rawPicker.paddingSM - rawPicker.lineWidth,
+            insetInlineEnd: token.paddingInline,
           },
 
           '&:hover': {
@@ -1314,25 +1476,19 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
 
         // Size
         '&-large': {
-          ...genPikerPadding(
-            token,
-            rawPicker.controlHeightLG,
-            rawPicker.fontSizeLG,
-            rawPicker.paddingSM - rawPicker.lineWidth,
-          ),
+          ...genPickerPadding(token.paddingBlockLG, token.paddingInlineLG),
 
           [`${componentCls}-input > input`]: {
-            fontSize: fontSizeLG,
+            fontSize: token.inputFontSizeLG ?? fontSizeLG,
           },
         },
 
         '&-small': {
-          ...genPikerPadding(
-            token,
-            rawPicker.controlHeightSM,
-            rawPicker.fontSize,
-            rawPicker.paddingXS - rawPicker.lineWidth,
-          ),
+          ...genPickerPadding(token.paddingBlockSM, token.paddingInlineSM),
+
+          [`${componentCls}-input > input`]: {
+            fontSize: token.inputFontSizeSM ?? fontSize,
+          },
         },
 
         [`${componentCls}-prefix`]: {
@@ -1636,7 +1792,7 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
                   },
 
                   '&:hover': {
-                    background: controlItemBgHover,
+                    background: cellHoverBg,
                   },
                 },
               },
@@ -1722,9 +1878,12 @@ export const initPickerPanelToken = (
   return {
     pickerCellCls: `${componentCls}-cell`,
     pickerCellInnerCls: `${componentCls}-cell-inner`,
-    pickerTextHeight: raw.controlHeightLG,
-    pickerPanelCellWidth: raw.controlHeightSM * 1.5,
-    pickerPanelCellHeight: raw.controlHeightSM,
+    pickerTextHeight: token.textHeight ?? token.controlHeightLG,
+    pickerPanelCellWidth: token.cellWidth ?? token.calc(token.controlHeightSM).mul(1.5).equal(),
+    pickerPanelCellHeight: token.cellHeight ?? token.controlHeightSM,
+    pickerCellHoverBg: token.cellHoverBg ?? token.controlItemBgHover,
+    pickerCellActiveWithRangeBg: token.cellActiveWithRangeBg ?? token.controlItemBgActive,
+    pickerCellBgDisabled: token.cellBgDisabled ?? token.colorBgContainerDisabled,
     pickerDateHoverRangeBorderColor:
       token.cellRangeBorderColor ?? new TinyColor(raw.colorPrimary).lighten(20).toHexString(),
     pickerBasicCellHoverWithRangeColor:
@@ -1735,16 +1894,79 @@ export const initPickerPanelToken = (
     pickerTimePanelColumnActiveBg:
       token.timeColumnActiveBg ??
       new TinyColor(raw.controlItemBgActive).setAlpha(0.2).toRgbString(),
-    pickerPanelWithoutTimeCellHeight: raw.controlHeightLG * 1.65,
-    pickerYearMonthCellWidth: raw.controlHeightLG * 1.5,
-    pickerTimePanelColumnHeight: pickerTimePanelCellHeight * 8,
-    pickerTimePanelColumnWidth: raw.controlHeightLG * 1.4,
-    pickerTimePanelCellHeight,
-    pickerQuarterPanelContentHeight: raw.controlHeightLG * 1.4,
-    pickerCellPaddingVertical: raw.paddingXXS,
+    pickerPanelWithoutTimeCellHeight:
+      token.withoutTimeCellHeight ?? token.calc(token.controlHeightLG).mul(1.65).equal(),
+    pickerYearMonthCellWidth: token.calc(token.controlHeightLG).mul(1.5).equal(),
+    pickerTimePanelColumnHeight: token.timeColumnHeight ?? pickerTimePanelCellHeight * 8,
+    pickerTimePanelColumnWidth:
+      token.timeColumnWidth ?? token.calc(token.controlHeightLG).mul(1.4).equal(),
+    pickerTimePanelCellHeight: token.timeCellHeight ?? pickerTimePanelCellHeight,
+    pickerQuarterPanelContentHeight: token.calc(token.controlHeightLG).mul(1.4).equal(),
+    pickerCellPaddingVertical: token.paddingXXS,
     pickerCellBorderGap: 2, // Magic for gap between cells
     pickerControlIconSize: 7,
     pickerControlIconBorderWidth: 1.5,
+  };
+};
+
+export const initPanelComponentToken = (token: GlobalToken): PanelComponentToken => {
+  const {
+    colorBgContainerDisabled,
+    controlHeight,
+    controlHeightSM,
+    controlHeightLG,
+    paddingXXS,
+    lineWidth,
+  } = token;
+
+  // Item height default use `controlHeight - 2 * paddingXXS`,
+  // but some case `paddingXXS=0`. Let's fallback it.
+  const dblPaddingXXS = paddingXXS * 2;
+  const dblLineWidth = lineWidth * 2;
+  const multipleItemHeight = Math.min(controlHeight - dblPaddingXXS, controlHeight - dblLineWidth);
+  const multipleItemHeightSM = Math.min(
+    controlHeightSM - dblPaddingXXS,
+    controlHeightSM - dblLineWidth,
+  );
+  const multipleItemHeightLG = Math.min(
+    controlHeightLG - dblPaddingXXS,
+    controlHeightLG - dblLineWidth,
+  );
+
+  return {
+    cellHoverBg: token.controlItemBgHover,
+    cellActiveWithRangeBg: token.controlItemBgActive,
+    cellHoverWithRangeBg: new TinyColor(token.colorPrimary).lighten(35).toHexString(),
+    cellBgDisabled: colorBgContainerDisabled,
+    cellRangeBorderColor: new TinyColor(token.colorPrimary).lighten(20).toHexString(),
+    timeColumnWidth: controlHeightLG * 1.4,
+    timeColumnHeight: 28 * 8,
+    timeCellHeight: 28,
+    cellWidth: controlHeightSM * 1.5,
+    cellHeight: controlHeightSM,
+    textHeight: controlHeightLG,
+    withoutTimeCellHeight: controlHeightLG * 1.65,
+    multipleItemBg: token.colorFillSecondary,
+    multipleItemBorderColor: 'transparent',
+    multipleItemHeight,
+    multipleItemHeightSM,
+    multipleItemHeightLG,
+    multipleSelectorBgDisabled: colorBgContainerDisabled,
+    multipleItemColorDisabled: token.colorTextDisabled,
+    multipleItemBorderColorDisabled: 'transparent',
+    timeColumnActiveBg: new TinyColor(token.controlItemBgActive).setAlpha(0.2).toRgbString(),
+    cellWeekSelectedColor: new TinyColor(token.colorTextLightSolid).setAlpha(0.5).toRgbString(),
+  };
+};
+
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const { addonBg: _addonBg, ...sharedInputToken } = initInputComponentToken(token);
+  return {
+    ...sharedInputToken,
+    ...initPanelComponentToken(token),
+    presetsWidth: 120,
+    presetsMaxWidth: 200,
+    zIndexPopup: token.zIndexPopupBase + 50,
   };
 };
 
@@ -1752,8 +1974,22 @@ export const initPickerPanelToken = (
 export default genComponentStyleHook(
   'DatePicker',
   token => {
+    const baseInputToken = initInputToken<FullToken<'DatePicker'>>(token);
     const pickerToken = mergeToken<PickerToken>(
-      initInputToken<FullToken<'DatePicker'>>(token),
+      baseInputToken,
+      {
+        inputPaddingVertical: token.paddingBlock ?? baseInputToken.inputPaddingVertical,
+        inputPaddingVerticalLG: token.paddingBlockLG ?? baseInputToken.inputPaddingVerticalLG,
+        inputPaddingVerticalSM: token.paddingBlockSM ?? baseInputToken.inputPaddingVerticalSM,
+        inputPaddingHorizontal: token.paddingInline ?? baseInputToken.inputPaddingHorizontal,
+        inputPaddingHorizontalLG: token.paddingInlineLG ?? baseInputToken.inputPaddingHorizontalLG,
+        inputPaddingHorizontalSM: token.paddingInlineSM ?? baseInputToken.inputPaddingHorizontalSM,
+        inputBorderHoverColor: token.hoverBorderColor,
+        inputBorderActiveColor: token.activeBorderColor,
+        inputFontSize: token.inputFontSize ?? token.fontSize,
+        inputFontSizeLG: token.inputFontSizeLG ?? token.fontSizeLG,
+        inputFontSizeSM: token.inputFontSizeSM ?? token.fontSize,
+      },
       initPickerPanelToken(token),
     );
 
@@ -1768,13 +2004,5 @@ export default genComponentStyleHook(
       }),
     ];
   },
-  token => ({
-    presetsWidth: 120,
-    presetsMaxWidth: 200,
-    zIndexPopup: token.zIndexPopupBase + 50,
-    cellHoverWithRangeBg: new TinyColor(token.colorPrimary).lighten(35).toHexString(),
-    cellRangeBorderColor: new TinyColor(token.colorPrimary).lighten(20).toHexString(),
-    timeColumnActiveBg: new TinyColor(token.controlItemBgActive).setAlpha(0.2).toRgbString(),
-    cellWeekSelectedColor: new TinyColor(token.colorTextLightSolid).setAlpha(0.5).toRgbString(),
-  }),
+  prepareComponentToken,
 );

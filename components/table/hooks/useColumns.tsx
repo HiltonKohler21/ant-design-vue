@@ -39,7 +39,7 @@ function fillSlots<RecordType>(columns: ColumnsType<RecordType>, contextSlots: R
             column,
           },
           () => [(typeof origTitle === 'function' ? origTitle(renderProps) : origTitle) as any],
-        );
+        ) as any;
     }
     if ('children' in cloneColumn && Array.isArray(cloneColumn.children)) {
       cloneColumn.children = fillSlots(cloneColumn.children, contextSlots);

@@ -144,7 +144,7 @@ export default defineComponent({
         <li {...restAttrs} class={mergedRootClass} style={mergedRootStyle}>
           <div class={mergedWrapperClass} style={mergedWrapperStyle}>
             <div class={mergedIconClass} style={mergedIconStyle}>
-              {hasDot ? dot : null}
+              {hasDot ? <span class={`${pre}-item-head-custom-content`}>{dot}</span> : null}
             </div>
             <div class={mergedSectionClass} style={mergedSectionStyle}>
               <div class={mergedHeaderClass} style={mergedHeaderStyle}>

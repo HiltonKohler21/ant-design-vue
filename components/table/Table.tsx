@@ -1,4 +1,4 @@
-import RcTable from '../vc-table';
+import RcTable, { EXPAND_COLUMN } from '../vc-table';
 import type { TableProps as RcTableProps } from '../vc-table/Table';
 import { INTERNAL_HOOKS } from '../vc-table/Table';
 import { getCellFixedInfo } from '../vc-table/utils/fixUtil';
@@ -47,6 +47,7 @@ import type { FilterState } from './hooks/useFilter';
 import useFilter, { getFilterData } from './hooks/useFilter';
 import useTitleColumns from './hooks/useTitleColumns';
 import renderExpandIcon from './ExpandIcon';
+import scrollIntoView from 'scroll-into-view-if-needed';
 import scrollTo from '../_util/scrollTo';
 import useReducedMotion from '../_util/hooks/useReducedMotion';
 import defaultLocale from '../locale/en_US';
@@ -73,7 +74,6 @@ import type {
   RenderExpandIconProps,
   FixedType as RcFixedType,
 } from '../vc-table/interface';
-import { EXPAND_COLUMN } from '../vc-table';
 import useBreakpoint from '../_util/hooks/useBreakpoint';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
 import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
@@ -1301,7 +1301,7 @@ const InternalTable = defineComponent({
         rootRef.value?.querySelector<HTMLElement>(`.${prefixCls.value}-content`);
       if (!bodyEl) return;
       if (typeof config.top === 'number') {
-        if (typeof bodyEl.scrollTo === 'function') {
+        if (!shouldReduceMotion.value && typeof bodyEl.scrollTo === 'function') {
           bodyEl.scrollTo({ top: config.top });
         } else {
           bodyEl.scrollTop = config.top;
@@ -1318,13 +1318,26 @@ const InternalTable = defineComponent({
       if (targetEl) {
         if (typeof config.offset === 'number') {
           const top = targetEl.offsetTop + config.offset;
-          if (typeof bodyEl.scrollTo === 'function') {
+          if (!shouldReduceMotion.value && typeof bodyEl.scrollTo === 'function') {
             bodyEl.scrollTo({ top });
           } else {
             bodyEl.scrollTop = top;
           }
-        } else if (typeof targetEl.scrollIntoView === 'function') {
-          targetEl.scrollIntoView({ block: config.align || 'nearest' });
+        } else {
+          scrollIntoView(targetEl, {
+            scrollMode: 'if-needed',
+            block: config.align || 'nearest',
+            inline: 'nearest',
+            boundary: bodyEl || rootRef.value,
+            behavior: shouldReduceMotion.value
+              ? actions => {
+                  actions.forEach(({ el, top, left }) => {
+                    el.scrollTop = top;
+                    el.scrollLeft = left;
+                  });
+                }
+              : 'auto',
+          });
         }
       }
     };

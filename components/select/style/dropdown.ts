@@ -1,4 +1,3 @@
-import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { SelectToken } from '.';
 import {
@@ -13,27 +12,17 @@ import type { GenerateStyle } from '../../theme/internal';
 import { resetComponent, textEllipsis } from '../../style';
 
 const genItemStyle: GenerateStyle<SelectToken, CSSObject> = token => {
-  const { controlPaddingHorizontal } = token;
+  const { optionHeight, optionFontSize, optionLineHeight, optionPadding } = token;
 
   return {
     position: 'relative',
     display: 'block',
-    minHeight: token.controlHeight,
-    padding: `${unit(
-      token
-        .calc(
-          token
-            .calc(token.controlHeight)
-            .sub(token.calc(token.fontSize).mul(token.lineHeight).equal())
-            .equal(),
-        )
-        .div(2)
-        .equal(),
-    )} ${unit(controlPaddingHorizontal)}`,
+    minHeight: optionHeight,
+    padding: optionPadding,
     color: token.colorText,
     fontWeight: 'normal',
-    fontSize: token.fontSize,
-    lineHeight: token.lineHeight,
+    fontSize: optionFontSize,
+    lineHeight: optionLineHeight,
     boxSizing: 'border-box',
   };
 };
@@ -130,13 +119,13 @@ const genSingleStyle: GenerateStyle<SelectToken> = token => {
             },
 
             [`&-active:not(${selectItemCls}-option-disabled)`]: {
-              backgroundColor: token.controlItemBgHover,
+              backgroundColor: token.optionActiveBg,
             },
 
             [`&-selected:not(${selectItemCls}-option-disabled)`]: {
-              color: token.colorText,
-              fontWeight: token.fontWeightStrong,
-              backgroundColor: token.controlItemBgActive,
+              color: token.optionSelectedColor,
+              fontWeight: token.optionSelectedFontWeight,
+              backgroundColor: token.optionSelectedBg,
 
               [`${selectItemCls}-option-state`]: {
                 color: token.colorPrimary,

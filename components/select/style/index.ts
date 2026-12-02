@@ -1,6 +1,8 @@
+import type { CSSProperties } from 'vue';
 import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import genDropdownStyle from './dropdown';
 import genMultipleStyle from './multiple';
@@ -9,17 +11,137 @@ import { resetComponent, resetIcon, textEllipsis } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 import { genSelectVariantsStyle } from './variants';
 
-export interface ComponentToken {
+export interface MultipleSelectorToken {
+  /**
+   * @desc 多选标签背景色
+   * @descEN Background color of multiple tag
+   */
+  multipleItemBg: string;
+  /**
+   * @desc 多选标签边框色
+   * @descEN Border color of multiple tag
+   */
+  multipleItemBorderColor: string;
+  /**
+   * @desc 多选标签高度
+   * @descEN Height of multiple tag
+   */
+  multipleItemHeight: number;
+  /**
+   * @desc 小号多选标签高度
+   * @descEN Height of multiple tag with small size
+   */
+  multipleItemHeightSM: number;
+  /**
+   * @desc 大号多选标签高度
+   * @descEN Height of multiple tag with large size
+   */
+  multipleItemHeightLG: number;
+  /**
+   * @desc 多选框禁用背景
+   * @descEN Background color of multiple selector when disabled
+   */
+  multipleSelectorBgDisabled: string;
+  /**
+   * @desc 多选标签禁用文本颜色
+   * @descEN Text color of multiple tag when disabled
+   */
+  multipleItemColorDisabled: string;
+  /**
+   * @desc 多选标签禁用边框色
+   * @descEN Border color of multiple tag when disabled
+   */
+  multipleItemBorderColorDisabled: string;
+}
+
+export interface ComponentToken extends MultipleSelectorToken {
   /**
    * @desc 下拉菜单 z-index
    * @descEN z-index of dropdown
    */
   zIndexPopup: number;
+  /**
+   * @desc 选项选中时文本颜色
+   * @descEN Text color when option is selected
+   */
+  optionSelectedColor: string;
+  /**
+   * @desc 选项选中时文本字重
+   * @descEN Font weight when option is selected
+   */
+  optionSelectedFontWeight: CSSProperties['fontWeight'];
+  /**
+   * @desc 选项选中时背景色
+   * @descEN Background color when option is selected
+   */
+  optionSelectedBg: string;
+  /**
+   * @desc 选项激活态时背景色
+   * @descEN Background color when option is active
+   */
+  optionActiveBg: string;
+  /**
+   * @desc 选项内间距
+   * @descEN Padding of option
+   */
+  optionPadding: CSSProperties['padding'];
+  /**
+   * @desc 选项字体大小
+   * @descEN Font size of option
+   */
+  optionFontSize: number;
+  /**
+   * @desc 选项行高
+   * @descEN Line height of option
+   */
+  optionLineHeight: CSSProperties['lineHeight'];
+  /**
+   * @desc 选项高度
+   * @descEN Height of option
+   */
+  optionHeight: number;
+  /**
+   * @desc 选框背景色
+   * @descEN Background color of selector
+   */
+  selectorBg: string;
+  /**
+   * @desc 清空按钮背景色
+   * @descEN Background color of clear button
+   */
+  clearBg: string;
+  /**
+   * @desc 单选大号回填项高度
+   * @descEN Height of single selected item with large size
+   */
+  singleItemHeightLG: number;
+  /**
+   * @desc 箭头的行末内边距
+   * @descEN Inline end padding of arrow
+   */
+  showArrowPaddingInlineEnd: number;
+  /**
+   * @desc 悬浮态边框色
+   * @descEN Hover border color
+   */
+  hoverBorderColor: string;
+  /**
+   * @desc 激活态边框色
+   * @descEN Active border color
+   */
+  activeBorderColor: string;
+  /**
+   * @desc 激活态 outline 颜色
+   * @descEN Active outline color
+   */
+  activeOutlineColor: string;
 }
 
 export interface SelectToken extends FullToken<'Select'> {
   rootPrefixCls: string;
   inputPaddingHorizontalBase: number | string;
+  multipleSelectItemHeight: number | string;
+  selectHeight: number | string;
 }
 
 // ============================= Selector =============================
@@ -28,7 +150,7 @@ const genSelectorStyle: GenerateStyle<SelectToken, CSSObject> = token => {
 
   return {
     position: 'relative',
-    backgroundColor: token.colorBgContainer,
+    backgroundColor: token.selectorBg,
     border: `${unit(token.lineWidth)} ${token.lineType} ${token.colorBorder}`,
     transition: `all ${token.motionDurationMid} ${token.motionEaseInOut}`,
 
@@ -51,7 +173,7 @@ const genSelectorStyle: GenerateStyle<SelectToken, CSSObject> = token => {
       cursor: 'not-allowed',
 
       [`${componentCls}-multiple&`]: {
-        background: token.colorBgContainerDisabled,
+        background: token.multipleSelectorBgDisabled,
       },
 
       input: {
@@ -68,14 +190,15 @@ const genStatusStyle = (
     componentCls: string;
     antCls: string;
     borderHoverColor: string;
+    borderActiveColor?: string;
     outlineColor: string;
     controlOutlineWidth: number;
     controlLineWidth: number | string;
     lineWidth: number | string;
   },
-  overwriteDefaultBorder: boolean = false,
+  overwriteDefaultBorder = false,
 ): CSSObject => {
-  const { componentCls, borderHoverColor, outlineColor, antCls } = token;
+  const { componentCls, borderHoverColor, borderActiveColor, outlineColor, antCls } = token;
 
   const overwriteStyle: CSSObject = overwriteDefaultBorder
     ? {
@@ -92,7 +215,7 @@ const genStatusStyle = (
           ...overwriteStyle,
 
           [`${componentCls}-focused& ${componentCls}-selector`]: {
-            borderColor: borderHoverColor,
+            borderColor: borderActiveColor ?? borderHoverColor,
             boxShadow: `0 0 0 ${unit(token.controlOutlineWidth)} ${outlineColor}`,
             borderInlineEndWidth: `${unit(token.lineWidth)} !important`,
             outline: 0,
@@ -228,7 +351,7 @@ const genBaseStyle: GenerateStyle<SelectToken> = token => {
         lineHeight: 1,
         textAlign: 'center',
         textTransform: 'none',
-        background: token.colorBgContainer,
+        background: token.clearBg,
         cursor: 'pointer',
         opacity: 0,
         transition: `color ${token.motionDurationMid} ease, opacity ${token.motionDurationSlow} ease`,
@@ -313,14 +436,16 @@ const genSelectStyle: GenerateStyle<SelectToken> = token => {
     genStatusStyle(
       componentCls,
       mergeToken<any>(token, {
-        borderHoverColor: token.colorPrimaryHover,
-        outlineColor: token.controlOutline,
+        borderHoverColor: token.hoverBorderColor,
+        borderActiveColor: token.activeBorderColor,
+        outlineColor: token.activeOutlineColor,
       }),
     ),
     genStatusStyle(
       `${componentCls}-status-error`,
       mergeToken<any>(token, {
         borderHoverColor: token.colorErrorHover,
+        borderActiveColor: token.colorError,
         outlineColor: token.colorErrorOutline,
       }),
       true,
@@ -329,6 +454,7 @@ const genSelectStyle: GenerateStyle<SelectToken> = token => {
       `${componentCls}-status-warning`,
       mergeToken<any>(token, {
         borderHoverColor: token.colorWarningHover,
+        borderActiveColor: token.colorWarning,
         outlineColor: token.colorWarningOutline,
       }),
       true,
@@ -347,18 +473,91 @@ const genSelectStyle: GenerateStyle<SelectToken> = token => {
   ];
 };
 
+// ============================== Tokens ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const {
+    fontSize,
+    lineHeight,
+    lineWidth,
+    controlHeight,
+    controlHeightSM,
+    controlHeightLG,
+    paddingXXS,
+    controlPaddingHorizontal,
+    zIndexPopupBase,
+    colorText,
+    fontWeightStrong,
+    controlItemBgActive,
+    controlItemBgHover,
+    colorBgContainer,
+    colorFillSecondary,
+    colorBgContainerDisabled,
+    colorTextDisabled,
+    colorPrimaryHover,
+    colorPrimary,
+    controlOutline,
+  } = token;
+
+  // Item height default use `controlHeight - 2 * paddingXXS`,
+  // but some case `paddingXXS=0`. Let's fallback it.
+  const dblPaddingXXS = paddingXXS * 2;
+  const dblLineWidth = lineWidth * 2;
+  const multipleItemHeight = Math.min(controlHeight - dblPaddingXXS, controlHeight - dblLineWidth);
+  const multipleItemHeightSM = Math.min(
+    controlHeightSM - dblPaddingXXS,
+    controlHeightSM - dblLineWidth,
+  );
+  const multipleItemHeightLG = Math.min(
+    controlHeightLG - dblPaddingXXS,
+    controlHeightLG - dblLineWidth,
+  );
+
+  return {
+    zIndexPopup: zIndexPopupBase + 50,
+    optionSelectedColor: colorText,
+    optionSelectedFontWeight: fontWeightStrong,
+    optionSelectedBg: controlItemBgActive,
+    optionActiveBg: controlItemBgHover,
+    optionPadding: `${(controlHeight - fontSize * lineHeight) / 2}px ${controlPaddingHorizontal}px`,
+    optionFontSize: fontSize,
+    optionLineHeight: lineHeight,
+    optionHeight: controlHeight,
+    selectorBg: colorBgContainer,
+    clearBg: colorBgContainer,
+    singleItemHeightLG: controlHeightLG,
+    multipleItemBg: colorFillSecondary,
+    multipleItemBorderColor: 'transparent',
+    multipleItemHeight,
+    multipleItemHeightSM,
+    multipleItemHeightLG,
+    multipleSelectorBgDisabled: colorBgContainerDisabled,
+    multipleItemColorDisabled: colorTextDisabled,
+    multipleItemBorderColorDisabled: 'transparent',
+    showArrowPaddingInlineEnd: Math.ceil(fontSize * 1.25),
+    hoverBorderColor: colorPrimaryHover,
+    activeBorderColor: colorPrimary,
+    activeOutlineColor: controlOutline,
+  };
+};
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Select',
   (token, { rootPrefixCls }) => {
     const selectToken: SelectToken = mergeToken<SelectToken>(token, {
       rootPrefixCls,
-      inputPaddingHorizontalBase: token.calc(token.paddingSM).sub(1).equal(),
+      inputPaddingHorizontalBase: token.calc(token.paddingSM).sub(token.lineWidth).equal(),
+      multipleSelectItemHeight: token.multipleItemHeight,
+      selectHeight: token.controlHeight,
     });
 
     return [genSelectStyle(selectToken)];
   },
-  token => ({
-    zIndexPopup: token.zIndexPopupBase + 50,
-  }),
+  prepareComponentToken,
+  {
+    unitless: {
+      optionLineHeight: true,
+      optionSelectedFontWeight: true,
+    },
+  },
 );

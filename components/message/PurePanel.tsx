@@ -94,7 +94,7 @@ export const PureContent = defineComponent<PureContentProps>({
 });
 
 export interface PurePanelProps
-  extends Omit<NoticeProps, 'prefixCls' | 'eventKey'>,
+  extends Omit<NoticeProps, 'prefixCls' | 'eventKey' | 'noticeKey'>,
     Omit<PureContentProps, 'prefixCls' | 'classNames' | 'styles'> {
   prefixCls?: string;
   content?: VueNode | (() => VueNode);

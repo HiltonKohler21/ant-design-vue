@@ -80,34 +80,37 @@ export const genOutlinedVariantStyle = (token: SelectToken): CSSObject => {
   const { componentCls } = token;
   return {
     ...genSelectorBase(token, {
-      background: token.colorBgContainer,
+      background: token.selectorBg,
       borderColor: token.colorBorder,
     }),
     ...genInteractive(token, {
-      hover: { borderColor: token.colorPrimaryHover },
+      hover: { borderColor: token.hoverBorderColor },
       focus: {
-        borderColor: token.colorPrimary,
-        boxShadow: `0 0 0 ${unit(token.controlOutlineWidth)} ${token.controlOutline}`,
+        borderColor: token.activeBorderColor,
+        boxShadow: `0 0 0 ${unit(token.controlOutlineWidth)} ${token.activeOutlineColor}`,
         outline: 0,
       },
     }),
     ...genStatusVariant(token, 'error', {
-      background: token.colorBgContainer,
+      background: token.selectorBg,
       borderColor: token.colorError,
-      hoverBackground: token.colorBgContainer,
+      hoverBackground: token.selectorBg,
       activeBorderColor: token.colorError,
       color: token.colorError,
     }),
     ...genStatusVariant(token, 'warning', {
-      background: token.colorBgContainer,
+      background: token.selectorBg,
       borderColor: token.colorWarning,
-      hoverBackground: token.colorBgContainer,
+      hoverBackground: token.selectorBg,
       activeBorderColor: token.colorWarning,
       color: token.colorWarning,
     }),
     [`&${componentCls}-disabled ${componentCls}-selector`]: {
       backgroundColor: token.colorBgContainerDisabled,
       color: token.colorTextDisabled,
+    },
+    [`&${componentCls}-multiple&${componentCls}-disabled ${componentCls}-selector`]: {
+      backgroundColor: token.multipleSelectorBgDisabled,
     },
   };
 };
@@ -123,7 +126,7 @@ export const genFilledVariantStyle = (token: SelectToken): CSSObject => {
       hover: { backgroundColor: token.colorFillSecondary },
       focus: {
         backgroundColor: token.colorBgContainer,
-        borderColor: token.colorPrimary,
+        borderColor: token.activeBorderColor,
         outline: 0,
       },
     }),
@@ -141,10 +144,20 @@ export const genFilledVariantStyle = (token: SelectToken): CSSObject => {
       activeBorderColor: token.colorWarning,
       color: token.colorWarning,
     }),
+    [`&${componentCls}-multiple ${componentCls}-selection-item`]: {
+      background: token.colorBgContainer,
+      borderColor: token.colorSplit,
+    },
+    [`&${componentCls}-multiple&${componentCls}-disabled ${componentCls}-selection-item`]: {
+      borderColor: token.multipleItemBorderColorDisabled,
+    },
     [`&${componentCls}-disabled ${componentCls}-selector`]: {
       backgroundColor: token.colorBgContainerDisabled,
       borderColor: token.colorBorder,
       color: token.colorTextDisabled,
+    },
+    [`&${componentCls}-multiple&${componentCls}-disabled ${componentCls}-selector`]: {
+      backgroundColor: token.multipleSelectorBgDisabled,
     },
   };
 };
@@ -165,7 +178,7 @@ export const genBorderlessVariantStyle = (token: SelectToken): CSSObject => {
 export const genUnderlinedVariantStyle = (token: SelectToken): CSSObject => {
   return {
     ...genSelectorBase(token, {
-      background: token.colorBgContainer,
+      background: token.selectorBg,
       borderColor: `transparent transparent ${token.colorBorder} transparent`,
       borderWidth: `${unit(token.lineWidth)} 0`,
       borderStyle: `${token.lineType} none`,
@@ -173,24 +186,24 @@ export const genUnderlinedVariantStyle = (token: SelectToken): CSSObject => {
     }),
     ...genInteractive(token, {
       hover: {
-        borderColor: `transparent transparent ${token.colorPrimaryHover} transparent`,
+        borderColor: `transparent transparent ${token.hoverBorderColor} transparent`,
       },
       focus: {
-        borderColor: `transparent transparent ${token.colorPrimary} transparent`,
+        borderColor: `transparent transparent ${token.activeBorderColor} transparent`,
         outline: 0,
       },
     }),
     ...genStatusVariant(token, 'error', {
-      background: token.colorBgContainer,
+      background: token.selectorBg,
       borderColor: `transparent transparent ${token.colorError} transparent`,
-      hoverBackground: token.colorBgContainer,
+      hoverBackground: token.selectorBg,
       activeBorderColor: token.colorError,
       color: token.colorError,
     }),
     ...genStatusVariant(token, 'warning', {
-      background: token.colorBgContainer,
+      background: token.selectorBg,
       borderColor: `transparent transparent ${token.colorWarning} transparent`,
-      hoverBackground: token.colorBgContainer,
+      hoverBackground: token.selectorBg,
       activeBorderColor: token.colorWarning,
       color: token.colorWarning,
     }),

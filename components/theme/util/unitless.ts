@@ -50,5 +50,6 @@ export const preserve: Record<string, boolean> = {
   screenXXXL: true,
   screenXXXLMin: true,
   wireframe: true,
+  focusOutline: true,
   motion: true,
 };

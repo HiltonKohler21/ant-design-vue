@@ -178,6 +178,20 @@ export interface AliasToken extends MapToken {
    * @descEN Outline shadow color of input controls in the error state.
    */
   colorErrorOutline: string;
+  /**
+   * @nameZH 错误状态下前后缀颜色
+   * @nameEN Error affix color
+   * @desc 控制表单控件前后缀在错误状态下的颜色。
+   * @descEN Control the color of form control prefix/suffix in error state.
+   */
+  colorErrorAffix: string;
+  /**
+   * @nameZH 警告状态下前后缀颜色
+   * @nameEN Warning affix color
+   * @desc 控制表单控件前后缀在警告状态下的颜色。
+   * @descEN Control the color of form control prefix/suffix in warning state.
+   */
+  colorWarningAffix: string;
 
   // Font
   /**
@@ -239,6 +253,13 @@ export interface AliasToken extends MapToken {
    * @descEN Background color of control items when both active and disabled.
    */
   controlItemBgActiveDisabled: string; // Note. It also is a color
+  /**
+   * @nameZH 聚焦态线条宽度
+   * @nameEN Focus Line Width
+   * @desc 控制组件处于聚焦态时的描边线条宽度
+   * @descEN Control the outline line width when the component is in the focus state.
+   */
+  lineWidthFocus: number;
 
   // Padding
   /**

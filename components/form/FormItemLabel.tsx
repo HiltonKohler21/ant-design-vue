@@ -7,14 +7,14 @@ import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
 import defaultLocale from '../locale/en_US';
 import classNames from '../_util/classNames';
 import type { VueNode } from '../_util/type';
-import type { FunctionalComponent, HTMLAttributes } from 'vue';
+import type { Component, FunctionalComponent, HTMLAttributes } from 'vue';
 import { h, isVNode } from 'vue';
 import Tooltip from '../tooltip';
 import type { TooltipProps } from '../tooltip';
 import QuestionCircleOutlined from '@ant-design/icons-vue/QuestionCircleOutlined';
 
 export type FormTooltipProps = TooltipProps & {
-  icon?: VueNode;
+  icon?: VueNode | Component;
 };
 
 export type FormItemTooltipType = FormTooltipProps | VueNode;
@@ -68,7 +68,7 @@ const FormItemLabel: FunctionalComponent<FormItemLabelProps> = (props, { slots, 
     },
   );
 
-  let labelChildren: VueNode = label;
+  let labelChildren: VueNode | VueNode[] = label;
   // Keep label is original where there should have no colon
   const computedColon = colon === true || (contextColon?.value !== false && colon !== false);
   const haveColon = computedColon && !isVertical;
@@ -100,7 +100,7 @@ const FormItemLabel: FunctionalComponent<FormItemLabelProps> = (props, { slots, 
         ) {
           iconNode = h(icon as any);
         } else {
-          iconNode = icon;
+          iconNode = icon as VueNode;
         }
       } else {
         iconNode = <QuestionCircleOutlined />;
@@ -131,7 +131,7 @@ const FormItemLabel: FunctionalComponent<FormItemLabelProps> = (props, { slots, 
   const hideRequiredMark = requiredMark === false;
 
   if (isRenderMark) {
-    labelChildren = requiredMark(labelChildren, { required: !!required });
+    labelChildren = requiredMark(labelChildren as VueNode, { required: !!required });
   } else if (isOptionalMark && !required) {
     labelChildren = (
       <>

@@ -127,16 +127,23 @@ const genTimelineStyle: GenerateStyle<TimelineToken, CSSObject> = token => {
           fontSize: token.fontSize,
           lineHeight: 1,
           textAlign: 'center',
+          overflow: 'visible',
 
-          '& > *': {
+          [`${itemCls}-head-custom-content`]: {
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flex: 'none',
+            paddingBlock: 2,
+            paddingInline: 1,
             backgroundColor: token.colorBgContainer,
-            borderRadius: '50%',
+            lineHeight: 1,
           },
         },
 
         '&-pending': {
           [`${itemCls}-head`]: {
-            fontSize: token.fontSizeSM,
+            fontSize: token.fontSize,
             backgroundColor: 'transparent',
           },
         },
@@ -328,15 +335,24 @@ const genTimelineStyle: GenerateStyle<TimelineToken, CSSObject> = token => {
             rowGap: token.paddingXS,
             width: '100%',
             minWidth: 0,
+            boxSizing: 'border-box',
           },
 
           [`${itemCls}-head`]: {
             marginBlockStart: 0,
           },
 
+          [`${itemCls}-head-custom`]: {
+            [`${itemCls}-head-custom-content`]: {
+              paddingBlock: 1,
+              paddingInline: 2,
+            },
+          },
+
           [`${itemCls}-section`]: {
             flex: 'none',
             alignSelf: 'stretch',
+            boxSizing: 'border-box',
             paddingInline: token.paddingXXS,
             textAlign: 'center',
           },
@@ -349,11 +365,22 @@ const genTimelineStyle: GenerateStyle<TimelineToken, CSSObject> = token => {
           [`${itemCls}-title, ${itemCls}-content`]: {
             textAlign: 'center',
             maxWidth: '100%',
+            wordBreak: 'normal',
+            overflowWrap: 'break-word',
           },
         },
 
-        // Horizontal Same-Side End (mode="end" / "right")
+        // Horizontal Same-Side (mode="start" / "end")
         [`&:not(${componentCls}-layout-alternate)`]: {
+          [`${itemCls}-title`]: {
+            color: token.colorText,
+            marginBlockEnd: token.marginXXS,
+          },
+
+          [`${itemCls}-header:not(:empty) + ${itemCls}-content`]: {
+            color: token.colorTextSecondary,
+          },
+
           [`> ${itemCls}-placement-end`]: {
             justifyContent: 'flex-end',
 
@@ -414,6 +441,10 @@ const genTimelineStyle: GenerateStyle<TimelineToken, CSSObject> = token => {
               alignSelf: 'start',
               justifySelf: 'center',
               width: '100%',
+            },
+
+            [`${itemCls}-title, ${itemCls}-content`]: {
+              overflowWrap: 'normal',
             },
 
             [`&${itemCls}-placement-end`]: {

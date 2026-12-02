@@ -61,6 +61,14 @@ export interface ColorNeutralMapToken {
    */
   colorBorderSecondary: string;
 
+  /**
+   * @nameZH 禁用态边框颜色
+   * @nameEN Disabled Border Color
+   * @desc 控制元素在禁用状态下的边框颜色。
+   * @descEN Control the border color of elements in the disabled state.
+   */
+  colorBorderDisabled: string;
+
   // ----------   Fill   ---------- //
 
   /**
@@ -128,6 +136,38 @@ export interface ColorNeutralMapToken {
    * @descEN Background color used to draw strong user attention, currently used as the background color of Tooltip.
    */
   colorBgSpotlight: string;
+
+  /**
+   * @nameZH 毛玻璃容器背景色
+   * @nameEN Frosted Glass Background Color
+   * @desc 控制毛玻璃容器的背景色，通常为透明色。
+   * @descEN Control the background color of frosted glass containers, usually transparent.
+   */
+  colorBgBlur: string;
+
+  /**
+   * @nameZH 实心背景色
+   * @nameEN Solid Background Color
+   * @desc 实心的背景颜色，常用于默认实心按钮或实心标签的背景色。
+   * @descEN Solid background color, commonly used for default solid buttons or solid tags.
+   */
+  colorBgSolid: string;
+
+  /**
+   * @nameZH 实心背景激活态颜色
+   * @nameEN Solid Background Active Color
+   * @desc 实心的背景颜色激活态，常用于默认实心按钮的 active 效果。
+   * @descEN Active state of solid background color, commonly used for default solid button active state.
+   */
+  colorBgSolidActive: string;
+
+  /**
+   * @nameZH 实心背景悬浮态颜色
+   * @nameEN Solid Background Hover Color
+   * @desc 实心的背景颜色悬浮态，常用于默认实心按钮的 hover 效果。
+   * @descEN Hover state of solid background color, commonly used for default solid button hover state.
+   */
+  colorBgSolidHover: string;
 }
 
 /**
@@ -477,6 +517,22 @@ interface ColorErrorMapToken {
    * @descEN Hover state of the light background color of error color.
    */
   colorErrorBgHover: string; // 2
+
+  /**
+   * @nameZH 错误色的浅色填充背景色悬浮态
+   * @nameEN Hover State of Filled Error Background
+   * @desc 错误色的浅色填充背景色悬浮态，目前主要用于危险填充按钮的 hover 效果。
+   * @descEN Hover state of filled error background color, mainly used for danger filled buttons.
+   */
+  colorErrorBgFilledHover: string;
+
+  /**
+   * @nameZH 错误色的浅色背景色激活态
+   * @nameEN Active State of Light Error Background
+   * @desc 错误色的浅色背景色激活态
+   * @descEN Active state of the light background color of error color.
+   */
+  colorErrorBgActive: string; // 3
 
   /**
    * @nameZH 错误色的描边色

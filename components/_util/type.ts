@@ -88,7 +88,12 @@ export function stringType<T extends string = string>(defaultVal?: T) {
 }
 
 export function someType<T>(types?: any[], defaultVal?: T) {
-  return types ? { type: types as PropType<T>, default: defaultVal as T } : anyType<T>(defaultVal);
+  return types
+    ? ({ type: types as PropType<T>, default: defaultVal } as {
+        type: PropType<T>;
+        default: () => T;
+      })
+    : anyType<T>(defaultVal);
 }
 
 export type CustomSlotsType<T> = SlotsType<T>;

@@ -1,12 +1,13 @@
 import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
-import type { InputToken } from '../../input/style';
+import type { ComponentToken as InputComponentToken, InputToken } from '../../input/style';
 import {
   genActiveStyle,
   genBasicInputStyle,
   genDisabledStyle,
   genPlaceholderStyle,
   genStatusStyle,
+  initComponentToken as initInputComponentToken,
   initInputToken,
 } from '../../input/style';
 import {
@@ -16,10 +17,11 @@ import {
   genUnderlinedStyle,
 } from '../../input/style/variants';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
-import { genComponentStyleHook } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
+import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent, textEllipsis } from '../../style';
 
-export interface ComponentToken {
+export interface ComponentToken extends InputComponentToken {
   /**
    * @desc 弹层 z-index
    * @descEN z-index of popup
@@ -29,12 +31,12 @@ export interface ComponentToken {
    * @desc 弹层高度
    * @descEN Height of dropdown
    */
-  dropdownHeight: number;
+  dropdownHeight: number | string;
   /**
    * @desc 菜单项最小宽度
    * @descEN Minimum width of menu item
    */
-  controlItemWidth: number;
+  controlItemWidth: number | string;
 }
 
 type MentionsToken = InputToken<FullToken<'Mentions'>>;
@@ -102,7 +104,7 @@ const genMentionsStyle: GenerateStyle<MentionsToken> = token => {
       // ================= Size =================
       '&-lg': {
         padding: 0,
-        fontSize: fontSizeLG,
+        fontSize: token.inputFontSizeLG ?? fontSizeLG,
         lineHeight: lineHeightLG,
         borderRadius: borderRadiusLG,
 
@@ -114,7 +116,7 @@ const genMentionsStyle: GenerateStyle<MentionsToken> = token => {
 
       '&-sm': {
         padding: 0,
-        fontSize,
+        fontSize: token.inputFontSizeSM ?? fontSize,
         borderRadius: borderRadiusSM,
 
         [`> textarea, ${componentCls}-measure`]: {
@@ -354,16 +356,33 @@ const genMentionsVariantStyle = (token: MentionsToken): CSSObject[] => {
   ];
 };
 
+// ============================== Tokens ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  ...initInputComponentToken(token),
+  dropdownHeight: 250,
+  controlItemWidth: 100,
+  zIndexPopup: token.zIndexPopupBase + 50,
+});
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Mentions',
   token => {
-    const mentionsToken = initInputToken<FullToken<'Mentions'>>(token);
+    const baseToken = initInputToken<FullToken<'Mentions'>>(token);
+    const mentionsToken = mergeToken<MentionsToken>(baseToken, {
+      inputPaddingVertical: token.paddingBlock ?? baseToken.inputPaddingVertical,
+      inputPaddingVerticalLG: token.paddingBlockLG ?? baseToken.inputPaddingVerticalLG,
+      inputPaddingVerticalSM: token.paddingBlockSM ?? baseToken.inputPaddingVerticalSM,
+      inputPaddingHorizontal: token.paddingInline ?? baseToken.inputPaddingHorizontal,
+      inputPaddingHorizontalLG: token.paddingInlineLG ?? baseToken.inputPaddingHorizontalLG,
+      inputPaddingHorizontalSM: token.paddingInlineSM ?? baseToken.inputPaddingHorizontalSM,
+      inputBorderHoverColor: token.hoverBorderColor,
+      inputBorderActiveColor: token.activeBorderColor,
+      inputFontSize: token.inputFontSize ?? token.fontSize,
+      inputFontSizeLG: token.inputFontSizeLG ?? token.fontSizeLG,
+      inputFontSizeSM: token.inputFontSizeSM ?? token.fontSize,
+    });
     return [genMentionsStyle(mentionsToken), ...genMentionsVariantStyle(mentionsToken)];
   },
-  token => ({
-    dropdownHeight: 250,
-    controlItemWidth: 100,
-    zIndexPopup: token.zIndexPopupBase + 50,
-  }),
+  prepareComponentToken,
 );

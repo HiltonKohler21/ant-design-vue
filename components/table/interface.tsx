@@ -18,7 +18,7 @@ import type { Breakpoint } from '../_util/responsiveObserve';
 import type { INTERNAL_SELECTION_ITEM } from './hooks/useSelection';
 import type { VueNode } from '../_util/type';
 import { tuple } from '../_util/type';
-import type { CSSProperties, VNodeArrayChildren } from 'vue';
+import type { CSSProperties } from 'vue';
 
 export type FixedType = RcFixedType | 'start' | 'end';
 
@@ -162,7 +162,7 @@ export interface ColumnTitleProps<RecordType> {
   filters?: Record<string, FilterValue>;
 }
 
-type ColumnTitleNode = VueNode | VNodeArrayChildren;
+type ColumnTitleNode = VueNode;
 export type ColumnTitle<RecordType> =
   | ColumnTitleNode
   | ((props: ColumnTitleProps<RecordType>) => ColumnTitleNode);

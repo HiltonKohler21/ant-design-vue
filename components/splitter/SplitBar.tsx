@@ -47,7 +47,7 @@ const splitBarProps = () => ({
     type: [Boolean, String] as PropType<ShowCollapsibleIconMode>,
     default: 'auto',
   },
-  draggerIcon: anyType<VueNode>(),
+  draggerIcon: anyType<VueNode | (() => VueNode)>(),
   collapsibleIcon: {
     type: Object as PropType<SplitterCollapsibleIcon>,
     default: undefined,
@@ -248,7 +248,7 @@ export default defineComponent({
       const startCustomize = props.collapsibleIcon?.start !== undefined;
       const endCustomize = props.collapsibleIcon?.end !== undefined;
 
-      const renderIconNode = (node: VueNode) =>
+      const renderIconNode = (node: VueNode | (() => VueNode)) =>
         typeof node === 'function' ? (node as any)() : node;
       const renderedDraggerIcon = hasDraggerIcon ? renderIconNode(props.draggerIcon) : null;
       const renderedStartIcon = startCustomize ? (

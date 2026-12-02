@@ -74,6 +74,14 @@ export interface SeedToken extends PresetColorType {
   fontFamily: string;
 
   /**
+   * @nameZH 代码字体
+   * @nameEN Code Font Family
+   * @desc 代码字体，用于 Typography 内的 code、pre 和 kbd 类型的元素
+   * @descEN Monospace font family for code, pre, and kbd elements in Typography.
+   */
+  fontFamilyCode: string;
+
+  /**
    * @nameZH 默认字号
    * @nameEN Default Font Size
    * @desc 设计系统中使用最广泛的字体大小，文本梯度也将基于该字号进行派生。
@@ -283,4 +291,22 @@ export interface SeedToken extends PresetColorType {
    * @default false
    */
   wireframe: boolean;
+
+  /**
+   * @nameZH 聚焦外轮廓
+   * @nameEN Focus Outline
+   * @desc 用于配置组件在聚焦时是否显示可见外轮廓
+   * @descEN Used to configure whether components show a visible outline when focused
+   * @default true
+   */
+  focusOutline: boolean;
+
+  /**
+   * @nameZH 动画风格
+   * @nameEN Motion Style
+   * @desc 用于配置动画效果，为 `false` 时则关闭动画
+   * @descEN Used to configure the motion effect. When set to `false`, animations are disabled.
+   * @default true
+   */
+  motion: boolean;
 }

@@ -1,4 +1,4 @@
-import type { CSSProperties, ExtractPropTypes, HTMLAttributes, PropType, App } from 'vue';
+import type { CSSProperties, ExtractPropTypes, HTMLAttributes, App } from 'vue';
 import { watch, defineComponent, shallowRef, computed } from 'vue';
 import classNames from '../_util/classNames';
 import UpOutlined from '@ant-design/icons-vue/UpOutlined';
@@ -25,7 +25,7 @@ import PropTypes from '../_util/vue-types';
 import isValidValue from '../_util/isValidValue';
 import type { InputStatus } from '../_util/statusUtils';
 import { getStatusClassNames, getMergedStatus } from '../_util/statusUtils';
-import { booleanType, functionType, stringType } from '../_util/type';
+import { booleanType, functionType, someType, stringType } from '../_util/type';
 import type { CustomSlotsType, VueNode } from '../_util/type';
 import type { InputFocusOptions } from '../vc-input/utils/commonUtils';
 import {
@@ -116,14 +116,8 @@ export const inputNumberProps = () => ({
   rootClassName: String,
   variant: stringType<Variant>(),
   mode: stringType<InputNumberMode>('input'),
-  controls: {
-    type: [Boolean, Object] as PropType<boolean | InputNumberControlsConfig>,
-    default: true,
-  },
-  allowClear: {
-    type: [Boolean, Object] as PropType<boolean | InputNumberAllowClearConfig>,
-    default: undefined,
-  },
+  controls: someType<boolean | InputNumberControlsConfig>([Boolean, Object], true),
+  allowClear: someType<boolean | InputNumberAllowClearConfig>([Boolean, Object]),
   onClear: functionType<() => void>(),
   placeholder: String,
   name: String,
@@ -137,15 +131,9 @@ export const inputNumberProps = () => ({
   valueModifiers: Object,
   status: stringType<InputStatus>(),
   /** 语义化 classNames（支持对象与函数式）：root / prefix / suffix / input / actions / action / clear */
-  classNames: {
-    type: [Object, Function] as PropType<InputNumberClassNamesType>,
-    default: undefined,
-  },
+  classNames: someType<InputNumberClassNamesType>([Object, Function]),
   /** 语义化 styles（支持对象与函数式）：root / prefix / suffix / input / actions / action / clear */
-  styles: {
-    type: [Object, Function] as PropType<InputNumberStylesType>,
-    default: undefined,
-  },
+  styles: someType<InputNumberStylesType>([Object, Function]),
 });
 
 export type InputNumberProps = Partial<ExtractPropTypes<ReturnType<typeof inputNumberProps>>>;

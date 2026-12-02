@@ -58,7 +58,7 @@ import { useProviderDisabled } from '../config-provider/DisabledContext';
 export type RequiredMark =
   | boolean
   | 'optional'
-  | ((labelNode: VueNode, info: { required: boolean }) => VueNode);
+  | ((labelNode: VueNode, info: { required: boolean }) => VueNode | VueNode[]);
 export type FormLayout = 'horizontal' | 'inline' | 'vertical';
 export type FormItemLayout = 'horizontal' | 'vertical';
 export type { ScrollFocusOptions };

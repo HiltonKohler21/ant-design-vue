@@ -10,7 +10,7 @@ export { default as AutoComplete, AutoCompleteOptGroup, AutoCompleteOption } fro
 export type { AlertProps } from './alert';
 export { default as Alert } from './alert';
 
-export type { AvatarProps } from './avatar';
+export type { AvatarProps, AvatarGroupProps, AvatarSize } from './avatar';
 export { default as Avatar, AvatarGroup } from './avatar';
 
 export type { BadgeProps } from './badge';
@@ -76,6 +76,7 @@ export { default as Empty } from './empty';
 export type {
   FloatButtonProps,
   FloatButtonGroupProps,
+  FloatButtonGroupPlacement,
   BackTopProps as FloatButtonBackTopProps,
 } from './float-button/interface';
 export {
@@ -90,7 +91,7 @@ export { default as BackTop } from './back-top';
 export type { SplitterProps, PanelProps as SplitterPanelProps } from './splitter';
 export { default as Splitter } from './splitter';
 
-export type { colorPickerProps as ColorPickerProps } from './color-picker';
+export type { ColorPickerProps } from './color-picker';
 export { default as ColorPicker } from './color-picker';
 
 // ========================== antd v6 新增组件 ==========================
@@ -148,7 +149,7 @@ export type {
 } from './menu';
 export { default as Menu, MenuDivider, MenuItem, MenuItemGroup, SubMenu } from './menu';
 
-export type { MentionsProps } from './mentions';
+export type { MentionsProps, MentionsOptionProps } from './mentions';
 export { default as Mentions, MentionsOption } from './mentions';
 
 export type { ModalProps, ModalFuncProps } from './modal';
@@ -224,7 +225,10 @@ export { default as Switch } from './switch';
 
 export type {
   TableProps,
+  TableRef,
   TablePaginationConfig,
+  TablePaginationPlacement,
+  ExpandableConfig,
   ColumnGroupType as TableColumnGroupType,
   ColumnType as TableColumnType,
   ColumnProps as TableColumnProps,
@@ -257,7 +261,7 @@ export { default as Tag, CheckableTag } from './tag';
 export type { TimePickerProps, TimeRangePickerProps } from './time-picker';
 export { default as TimePicker, TimeRangePicker } from './time-picker';
 
-export type { TimelineProps, TimelineItemProps } from './timeline';
+export type { TimelineProps, TimelineItemProps, TimelineItemType } from './timeline';
 export { default as Timeline, TimelineItem } from './timeline';
 
 export type { TooltipProps } from './tooltip';

@@ -1,5 +1,5 @@
 import { defineComponent, shallowRef, computed, ref, watch, getCurrentInstance } from 'vue';
-import type { CSSProperties, ExtractPropTypes, FunctionalComponent, PropType } from 'vue';
+import type { CSSProperties, ExtractPropTypes, FunctionalComponent } from 'vue';
 import classNames from '../../_util/classNames';
 import { useMergeSemantic } from '../../_util/hooks/useMergeSemantic';
 import type { SemanticClassNames, SemanticStyles } from '../../_util/hooks/useMergeSemantic';
@@ -21,10 +21,10 @@ export type SegmentedSemanticClassNames = SemanticClassNames<SegmentedSemanticNa
 export type SegmentedSemanticStyles = SemanticStyles<SegmentedSemanticName>;
 export type SegmentedClassNamesType =
   | SegmentedSemanticClassNames
-  | ((info: { props: SegmentedProps }) => SegmentedSemanticClassNames);
+  | ((info: { props: SegmentedBaseProps }) => SegmentedSemanticClassNames);
 export type SegmentedStylesType =
   | SegmentedSemanticStyles
-  | ((info: { props: SegmentedProps }) => SegmentedSemanticStyles);
+  | ((info: { props: SegmentedBaseProps }) => SegmentedSemanticStyles);
 
 export interface SegmentedBaseOption {
   value: string | number;
@@ -35,7 +35,7 @@ export interface SegmentedBaseOption {
    */
   title?: string;
   className?: string;
-  icon?: VueNode;
+  icon?: VueNode | ((option: SegmentedBaseOption) => VueNode);
   tooltip?: string | TooltipProps;
 }
 export interface SegmentedOption extends SegmentedBaseOption {
@@ -55,35 +55,38 @@ function normalizeOptions(options: (SegmentedOption | string | number)[]) {
     };
   });
 }
+const segmentedBaseProps = () => ({
+  prefixCls: String,
+  rootClassName: String,
+  options: arrayType<(SegmentedOption | string | number)[]>(),
+  block: booleanType(),
+  disabled: booleanType(),
+  size: stringType<segmentedSize>(),
+  shape: stringType<'default' | 'round'>(),
+  /** 方向（antd 6.x 推荐，优先级高于 vertical） */
+  orientation: stringType<SegmentedOrientation>(),
+  vertical: booleanType(),
+  /** Segmented 下所有 input[type="radio"] 的 name 属性 */
+  name: String,
+  defaultValue: someType<SegmentedValue>([String, Number]),
+  value: someType<SegmentedValue>([String, Number]),
+  motionName: String,
+  onChange: functionType<(val: SegmentedValue) => void>(),
+  'onUpdate:value': functionType<(val: SegmentedValue) => void>(),
+});
+
+type SegmentedBaseProps = Partial<ExtractPropTypes<ReturnType<typeof segmentedBaseProps>>> & {
+  classNames?: any;
+  styles?: any;
+};
+
 export const segmentedProps = () => {
   return {
-    prefixCls: String,
-    rootClassName: String,
-    options: arrayType<(SegmentedOption | string | number)[]>(),
-    block: booleanType(),
-    disabled: booleanType(),
-    size: stringType<segmentedSize>(),
-    shape: stringType<'default' | 'round'>(),
-    /** 方向（antd 6.x 推荐，优先级高于 vertical） */
-    orientation: stringType<SegmentedOrientation>(),
-    vertical: booleanType(),
-    /** Segmented 下所有 input[type="radio"] 的 name 属性 */
-    name: String,
+    ...segmentedBaseProps(),
     /** 语义化 classNames（antd 6.x 支持对象或函数）：root / icon / label / item */
-    classNames: {
-      type: [Object, Function] as PropType<SegmentedClassNamesType>,
-      default: undefined,
-    },
+    classNames: someType<SegmentedClassNamesType>([Object, Function]),
     /** 语义化 styles（antd 6.x 支持对象或函数）：root / icon / label / item */
-    styles: {
-      type: [Object, Function] as PropType<SegmentedStylesType>,
-      default: undefined,
-    },
-    defaultValue: someType<SegmentedValue>([String, Number]),
-    value: someType<SegmentedValue>([String, Number]),
-    motionName: String,
-    onChange: functionType<(val: SegmentedValue) => void>(),
-    'onUpdate:value': functionType<(val: SegmentedValue) => void>(),
+    styles: someType<SegmentedStylesType>([Object, Function]),
   };
 };
 export type SegmentedProps = Partial<ExtractPropTypes<ReturnType<typeof segmentedProps>>>;

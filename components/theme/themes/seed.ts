@@ -34,6 +34,7 @@ const seedToken: SeedToken = {
   fontFamily: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
 'Noto Color Emoji'`,
+  fontFamilyCode: `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace`,
   fontSize: 14,
 
   // Line
@@ -72,5 +73,11 @@ const seedToken: SeedToken = {
 
   // Wireframe
   wireframe: false,
+
+  // Focus Outline
+  focusOutline: true,
+
+  // Motion
+  motion: true,
 };
 export default seedToken;

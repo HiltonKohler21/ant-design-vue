@@ -637,4 +637,7 @@ export default defineComponent({
       );
     };
   },
+  methods: {} as {
+    scrollTo: ScrollTo;
+  },
 });

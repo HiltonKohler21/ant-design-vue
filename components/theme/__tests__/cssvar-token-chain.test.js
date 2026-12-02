@@ -295,4 +295,126 @@ describe('cssVar 组件 token 变量链路', () => {
     expect(darkSliderDisabledHandle.toLowerCase()).not.toBe('#bfbfbf');
     wrapper.unmount();
   });
+
+  it('antd@6.7.2 全局 token（fontFamilyCode / motion / colorBgSolid* / colorBgBlur / colorBorderDisabled / colorErrorBg* / lineWidthFocus）派生与 CSS 变量输出正确', async () => {
+    document.head.innerHTML = '';
+    document.body.innerHTML = '';
+
+    let capturedToken;
+    let capturedRealToken;
+    const Probe = {
+      setup() {
+        const [, token, , realToken] = useToken();
+        return () => {
+          capturedToken = token.value;
+          capturedRealToken = realToken.value;
+          return <Button>probe</Button>;
+        };
+      },
+    };
+
+    const wrapper = mount(ConfigProvider, {
+      props: { theme: { cssVar: true, hashed: true } },
+      slots: { default: () => <Probe /> },
+      attachTo: 'body',
+    });
+    await nextTick();
+    await new Promise(r => setTimeout(r, 80));
+
+    // SeedToken defaults (light)
+    expect(capturedRealToken.fontFamilyCode).toBe(
+      `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace`,
+    );
+    expect(capturedRealToken.motion).toBe(true);
+    expect(capturedToken.motion).toBe(true);
+    expect(capturedRealToken.focusOutline).toBe(true);
+    expect(capturedToken.focusOutline).toBe(true);
+
+    // ColorMapToken derivations (light)
+    expect(capturedRealToken.colorBgSolid).toBe('rgb(0, 0, 0)');
+    expect(capturedRealToken.colorBgSolidHover).toBe('rgba(0, 0, 0, 0.75)');
+    expect(capturedRealToken.colorBgSolidActive).toBe('rgba(0, 0, 0, 0.95)');
+    expect(capturedRealToken.colorBgBlur).toBe('transparent');
+    expect(capturedRealToken.colorBorderDisabled).toBe('#d9d9d9');
+    expect(capturedRealToken.colorErrorBgFilledHover).toBe('#ffdfdc');
+    expect(capturedRealToken.colorErrorBgActive).toBe('#ffccc7');
+
+    // AliasToken derivations (default lineWidth = 1 -> lineWidthFocus = 3; affix colors mirror semantic error/warning)
+    expect(capturedRealToken.lineWidthFocus).toBe(3);
+    expect(capturedRealToken.colorErrorAffix).toBe(capturedRealToken.colorError);
+    expect(capturedRealToken.colorWarningAffix).toBe(capturedRealToken.colorWarning);
+
+    // CSS var output check (valid units, no bogus px on colors/fonts/boolean)
+    const lightCss = collectCss();
+    expect(lightCss).not.toContain('--ant-motion:');
+    expect(lightCss).not.toContain('--ant-focus-outline:');
+    expect(effectiveVar('--ant-color-error-affix')).toBe(capturedRealToken.colorError);
+    expect(effectiveVar('--ant-color-warning-affix')).toBe(capturedRealToken.colorWarning);
+    expect(effectiveVar('--ant-font-family-code')).toBe(
+      `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace`,
+    );
+    expect(effectiveVar('--ant-color-bg-solid')).toBe('rgb(0, 0, 0)');
+    expect(effectiveVar('--ant-color-bg-solid-hover')).toBe('rgba(0, 0, 0, 0.75)');
+    expect(effectiveVar('--ant-color-bg-solid-active')).toBe('rgba(0, 0, 0, 0.95)');
+    expect(effectiveVar('--ant-color-bg-blur')).toBe('transparent');
+    expect(effectiveVar('--ant-color-border-disabled')).toBe('#d9d9d9');
+    expect(effectiveVar('--ant-color-error-bg-filled-hover')).toBe('#ffdfdc');
+    expect(effectiveVar('--ant-color-error-bg-active')).toBe('#ffccc7');
+    expect(effectiveVar('--ant-line-width-focus')).toBe('3px');
+
+    // Switch to Dark algorithm + motion: false + custom lineWidth
+    await wrapper.setProps({
+      theme: {
+        cssVar: true,
+        hashed: true,
+        algorithm: darkAlgorithm,
+        token: { motion: false, lineWidth: 2 },
+      },
+    });
+    await nextTick();
+    await new Promise(r => setTimeout(r, 100));
+
+    expect(capturedRealToken.motion).toBe(false);
+    expect(capturedToken.motion).toBe(false);
+    expect(capturedRealToken.motionDurationFast).toBe('0s');
+    expect(capturedRealToken.motionDurationMid).toBe('0s');
+    expect(capturedRealToken.motionDurationSlow).toBe('0s');
+    expect(effectiveVar('--ant-motion-duration-fast')).toBe('0s');
+    expect(effectiveVar('--ant-motion-duration-mid')).toBe('0s');
+    expect(effectiveVar('--ant-motion-duration-slow')).toBe('0s');
+    expect(collectCss()).not.toContain('--ant-motion:');
+
+    expect(capturedRealToken.colorBgSolid).toBe('rgba(255, 255, 255, 0.95)');
+    expect(capturedRealToken.colorBgSolidHover).toBe('rgb(255, 255, 255)');
+    expect(capturedRealToken.colorBgSolidActive).toBe('rgba(255, 255, 255, 0.9)');
+    expect(capturedRealToken.colorBgBlur).toBe('rgba(255, 255, 255, 0.04)');
+    expect(capturedRealToken.colorBorderDisabled).toBe('#424242');
+    expect(capturedRealToken.colorErrorBgFilledHover).toBe('#441e1f');
+    expect(capturedRealToken.colorErrorBgActive).toBe('#5b2526');
+    expect(capturedRealToken.lineWidthFocus).toBe(6);
+
+    expect(effectiveVar('--ant-color-bg-solid')).toBe('rgba(255, 255, 255, 0.95)');
+    expect(effectiveVar('--ant-color-bg-solid-hover')).toBe('rgb(255, 255, 255)');
+    expect(effectiveVar('--ant-color-bg-solid-active')).toBe('rgba(255, 255, 255, 0.9)');
+    expect(effectiveVar('--ant-color-bg-blur')).toBe('rgba(255, 255, 255, 0.04)');
+    expect(effectiveVar('--ant-color-border-disabled')).toBe('#424242');
+    expect(effectiveVar('--ant-color-error-bg-filled-hover')).toBe('#441e1f');
+    expect(effectiveVar('--ant-color-error-bg-active')).toBe('#5b2526');
+    expect(effectiveVar('--ant-line-width-focus')).toBe('6px');
+
+    // focusOutline: false zeroes lineWidthFocus
+    await wrapper.setProps({
+      theme: {
+        cssVar: true,
+        hashed: true,
+        token: { focusOutline: false },
+      },
+    });
+    await nextTick();
+    await new Promise(r => setTimeout(r, 80));
+
+    expect(capturedRealToken.lineWidthFocus).toBe(0);
+    expect(effectiveVar('--ant-line-width-focus')).toBe('0px');
+    wrapper.unmount();
+  });
 });

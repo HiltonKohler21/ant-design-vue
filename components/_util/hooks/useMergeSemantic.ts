@@ -10,7 +10,7 @@ export type MaybeSemanticFn<T, Props = any> = T | ((info: { props: Props }) => T
 export type SemanticClassNamesType<
   Props = any,
   Name extends string = string,
-  Extra extends Record<string, any> = Record<string, never>,
+  Extra extends Record<string, any> = Record<never, never>,
 > =
   | (SemanticClassNames<Name> & Partial<Extra>)
   | ((info: { props: Props }) => SemanticClassNames<Name> & Partial<Extra>);
@@ -18,7 +18,7 @@ export type SemanticClassNamesType<
 export type SemanticStylesType<
   Props = any,
   Name extends string = string,
-  Extra extends Record<string, any> = Record<string, never>,
+  Extra extends Record<string, any> = Record<never, never>,
 > =
   | (SemanticStyles<Name> & Partial<Extra>)
   | ((info: { props: Props }) => SemanticStyles<Name> & Partial<Extra>);

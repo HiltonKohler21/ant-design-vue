@@ -12,7 +12,7 @@ function genSizeStyle(token: SelectToken, suffix?: string): CSSObject {
     .sub(token.calc(token.lineWidth).mul(2).equal())
     .equal();
 
-  const selectionItemPadding = token.calc(token.fontSize).mul(1.25).equal();
+  const selectionItemPadding = token.showArrowPaddingInlineEnd;
 
   const suffixCls = suffix ? `${componentCls}-${suffix}` : '';
 
@@ -192,7 +192,7 @@ export default function genSingleStyle(token: SelectToken): CSSInterpolation {
     // Shared
     genSizeStyle(
       mergeToken<any>(token, {
-        controlHeight: token.controlHeightLG,
+        controlHeight: token.singleItemHeightLG,
         fontSize: token.fontSizeLG,
         borderRadius: token.borderRadiusLG,
       }),

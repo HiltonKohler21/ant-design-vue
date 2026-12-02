@@ -118,6 +118,11 @@ export interface ComponentToken {
    */
   borderColorDisabled: string;
   /**
+   * @desc 默认按钮禁用态边框色
+   * @descEN Border color of default button when disabled
+   */
+  defaultBorderColorDisabled?: string;
+  /**
    * @desc 默认按钮禁用态背景色
    * @descEN Background color of default button when disabled
    */
@@ -168,6 +173,21 @@ export interface ComponentToken {
    */
   contentFontSizeSM: number;
   /**
+   * @desc 按钮内容字体行高
+   * @descEN Line height of button content
+   */
+  contentLineHeight: number;
+  /**
+   * @desc 大号按钮内容字体行高
+   * @descEN Line height of large button content
+   */
+  contentLineHeightLG: number;
+  /**
+   * @desc 小号按钮内容字体行高
+   * @descEN Line height of small button content
+   */
+  contentLineHeightSM: number;
+  /**
    * @desc 按钮横向内间距
    * @descEN Horizontal padding of button
    */
@@ -182,6 +202,21 @@ export interface ComponentToken {
    * @descEN Horizontal padding of small button
    */
   paddingInlineSM: number;
+  /**
+   * @desc 按钮纵向内间距
+   * @descEN Vertical padding of button
+   */
+  paddingBlock: number | string;
+  /**
+   * @desc 大号按钮纵向内间距
+   * @descEN Vertical padding of large button
+   */
+  paddingBlockLG: number | string;
+  /**
+   * @desc 小号按钮纵向内间距
+   * @descEN Vertical padding of small button
+   */
+  paddingBlockSM: number | string;
   /**
    * @desc 只有图标的按钮图标尺寸
    * @descEN Icon size of button which only contains icon
@@ -223,6 +258,7 @@ export interface ButtonToken extends FullToken<'Button'> {
   // FIXME: should be removed
   colorOutlineDefault: string;
   buttonPaddingHorizontal: number;
+  buttonPaddingVertical: number | string;
   buttonIconOnlyFontSize: number | string;
 }
 
@@ -1045,17 +1081,12 @@ const genSizeButtonStyle = (token: ButtonToken, sizePrefixCls = ''): CSSInterpol
     controlHeight,
     fontSize,
     lineHeight,
-    lineWidth,
     borderRadius,
     buttonPaddingHorizontal,
+    buttonPaddingVertical,
   } = token;
 
-  // cssVar 模式下 token 值是 var() 字符串，算术必须走 calc 链
-  const paddingVertical = token
-    .calc(token.calc(controlHeight).sub(token.calc(fontSize).mul(lineHeight).equal()).equal())
-    .div(2)
-    .sub(lineWidth)
-    .equal();
+  const paddingVertical = buttonPaddingVertical;
   const paddingHorizontal = buttonPaddingHorizontal;
 
   const iconOnlyCls = `${componentCls}-icon-only`;
@@ -1065,6 +1096,7 @@ const genSizeButtonStyle = (token: ButtonToken, sizePrefixCls = ''): CSSInterpol
     {
       [`${componentCls}${sizePrefixCls}`]: {
         fontSize,
+        lineHeight,
         height: controlHeight,
         padding: `${unit(paddingVertical)} ${unit(paddingHorizontal)}`,
         borderRadius,
@@ -1114,7 +1146,9 @@ const genSizeBaseButtonStyle: GenerateStyle<ButtonToken> = token =>
   genSizeButtonStyle(
     mergeToken<ButtonToken>(token, {
       fontSize: token.contentFontSize,
+      lineHeight: token.contentLineHeight,
       buttonPaddingHorizontal: token.paddingInline,
+      buttonPaddingVertical: token.paddingBlock,
       buttonIconOnlyFontSize: token.onlyIconSize,
     }),
   );
@@ -1123,8 +1157,10 @@ const genSizeSmallButtonStyle: GenerateStyle<ButtonToken> = token => {
   const smallToken = mergeToken<ButtonToken>(token, {
     controlHeight: token.controlHeightSM,
     fontSize: token.contentFontSizeSM,
+    lineHeight: token.contentLineHeightSM,
     padding: token.paddingXS,
     buttonPaddingHorizontal: token.paddingInlineSM,
+    buttonPaddingVertical: token.paddingBlockSM,
     buttonIconOnlyFontSize: token.onlyIconSizeSM,
     borderRadius: token.borderRadiusSM,
   });
@@ -1136,7 +1172,9 @@ const genSizeLargeButtonStyle: GenerateStyle<ButtonToken> = token => {
   const largeToken = mergeToken<ButtonToken>(token, {
     controlHeight: token.controlHeightLG,
     fontSize: token.contentFontSizeLG,
+    lineHeight: token.contentLineHeightLG,
     buttonPaddingHorizontal: token.paddingInlineLG,
+    buttonPaddingVertical: token.paddingBlockLG,
     buttonIconOnlyFontSize: token.onlyIconSizeLG,
     borderRadius: token.borderRadiusLG,
   });
@@ -1155,14 +1193,17 @@ const genBlockButtonStyle: GenerateStyle<ButtonToken> = token => {
   };
 };
 
+const getLineHeight = (fontSize: number) => (fontSize + 8) / fontSize;
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Button',
   token => {
-    const { controlTmpOutline, paddingInline, onlyIconSize } = token;
+    const { controlTmpOutline, paddingInline, paddingBlock, onlyIconSize } = token;
     const buttonToken = mergeToken<ButtonToken>(token, {
       colorOutlineDefault: controlTmpOutline,
       buttonPaddingHorizontal: paddingInline,
+      buttonPaddingVertical: paddingBlock,
       buttonIconOnlyFontSize: onlyIconSize,
     });
 
@@ -1220,6 +1261,12 @@ export default genComponentStyleHook(
       btnOverride.colorBorderDisabled ?? (token as any).colorBorderDisabled ?? colorBorder;
     const colorBgTextHover = btnOverride.colorBgTextHover ?? token.colorBgTextHover;
     const marginXS = btnOverride.marginXS ?? token.marginXS;
+    const contentFontSize = btnOverride.contentFontSize ?? token.fontSize;
+    const contentFontSizeSM = btnOverride.contentFontSizeSM ?? token.fontSize;
+    const contentFontSizeLG = btnOverride.contentFontSizeLG ?? token.fontSizeLG;
+    const contentLineHeight = btnOverride.contentLineHeight ?? getLineHeight(contentFontSize);
+    const contentLineHeightSM = btnOverride.contentLineHeightSM ?? getLineHeight(contentFontSizeSM);
+    const contentLineHeightLG = btnOverride.contentLineHeightLG ?? getLineHeight(contentFontSizeLG);
     return {
       solidBg,
       solidBgHover,
@@ -1235,6 +1282,7 @@ export default genComponentStyleHook(
       defaultColor: colorText,
       defaultBg: colorBgContainer,
       defaultBorderColor: colorBorder,
+      defaultBorderColorDisabled: colorBorder,
       defaultHoverBg: colorBgContainer,
       defaultHoverColor: colorPrimaryHover,
       defaultHoverBorderColor: colorPrimaryHover,
@@ -1249,12 +1297,27 @@ export default genComponentStyleHook(
       textTextColor: colorText,
       textTextHoverColor: colorText,
       textTextActiveColor: colorText,
-      contentFontSize: token.fontSize,
-      contentFontSizeLG: token.fontSizeLG,
-      contentFontSizeSM: token.fontSize,
+      contentFontSize,
+      contentFontSizeLG,
+      contentFontSizeSM,
+      contentLineHeight,
+      contentLineHeightLG,
+      contentLineHeightSM,
       paddingInline: token.paddingContentHorizontal - token.lineWidth,
       paddingInlineLG: token.paddingContentHorizontal - token.lineWidth,
       paddingInlineSM: 8 - token.lineWidth,
+      paddingBlock: Math.max(
+        (token.controlHeight - contentFontSize * contentLineHeight) / 2 - token.lineWidth,
+        0,
+      ),
+      paddingBlockLG: Math.max(
+        (token.controlHeightLG - contentFontSizeLG * contentLineHeightLG) / 2 - token.lineWidth,
+        0,
+      ),
+      paddingBlockSM: Math.max(
+        (token.controlHeightSM - contentFontSizeSM * contentLineHeightSM) / 2 - token.lineWidth,
+        0,
+      ),
       onlyIconSize: 'inherit',
       onlyIconSizeLG: 'inherit',
       onlyIconSizeSM: 'inherit',
@@ -1267,6 +1330,9 @@ export default genComponentStyleHook(
   {
     unitless: {
       fontWeight: true,
+      contentLineHeight: true,
+      contentLineHeightLG: true,
+      contentLineHeightSM: true,
     },
   },
 );

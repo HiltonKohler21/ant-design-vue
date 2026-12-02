@@ -302,4 +302,23 @@ describe('Timeline', () => {
     expect(head.attributes('style')).toContain('border-color: lightblue');
     wrapper.unmount();
   });
+
+  it('wraps custom icon and pending dots in .ant-timeline-item-head-custom-content without clipping children', () => {
+    const wrapper = mount(TimeLine, {
+      props: {
+        items: [
+          { content: 'Regular' },
+          { icon: <span class="badge-icon">NEW</span>, content: 'Custom' },
+          { loading: true, content: 'Loading...' },
+        ],
+      },
+    });
+    const items = wrapper.findAll('.ant-timeline-item');
+    expect(items[0].find('.ant-timeline-item-head-custom-content').exists()).toBe(false);
+    expect(items[1].find('.ant-timeline-item-head-custom-content .badge-icon').exists()).toBe(true);
+    expect(items[2].find('.ant-timeline-item-head-custom-content .anticon-loading').exists()).toBe(
+      true,
+    );
+    wrapper.unmount();
+  });
 });

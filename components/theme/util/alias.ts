@@ -32,6 +32,14 @@ export default function formatToken(derivativeToken: RawMergedToken): AliasToken
   const screenXXL = 1600;
   const screenXXXL = 2000;
 
+  // Motion
+  if (mergedToken.motion === false) {
+    const fastDuration = '0s';
+    mergedToken.motionDurationFast = fastDuration;
+    mergedToken.motionDurationMid = fastDuration;
+    mergedToken.motionDurationSlow = fastDuration;
+  }
+
   // Generate alias token
   const aliasToken: AliasToken = {
     ...mergedToken,
@@ -66,9 +74,14 @@ export default function formatToken(derivativeToken: RawMergedToken): AliasToken
 
     colorErrorOutline: getAlphaColor(mergedToken.colorErrorBg, mergedToken.colorBgContainer),
     colorWarningOutline: getAlphaColor(mergedToken.colorWarningBg, mergedToken.colorBgContainer),
+    colorErrorAffix: mergedToken.colorError,
+    colorWarningAffix: mergedToken.colorWarning,
 
     // Font
     fontSizeIcon: mergedToken.fontSizeSM,
+
+    // Line
+    lineWidthFocus: mergedToken.focusOutline === false ? 0 : mergedToken.lineWidth * 3,
 
     // Control
     lineWidth: mergedToken.lineWidth,
