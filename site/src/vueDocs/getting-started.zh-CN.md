@@ -4,7 +4,7 @@ Ant Design Vue 致力于提供给程序员**愉悦**的开发体验。
 
 > 在开始之前，推荐先了解 [Vue 3](https://cn.vuejs.org/) 和 [现代 JavaScript（ES2015+）](https://babeljs.io/docs/learn)，并确保已安装 [Node.js](https://nodejs.org/) v18 或以上版本。
 >
-> 如果你正从 `4.2.6` 升级，请查看 [从 4.2.6 升级到 4.3.0 指南](/docs/vue/migration-v43-cn)。
+> 如果你正从 `4.2.6` 升级，请查看 [从 4.2.6 升级到 4.3.x 指南](/docs/vue/migration-v43-cn)。
 
 ## 1. 创建项目
 
@@ -23,7 +23,7 @@ npm create rsbuild@latest
 ## 2. 安装依赖
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.0 @ant-design/icons-vue
+npm install @hiltonkohler21/ant-design-vue@4.3.1 @ant-design/icons-vue
 ```
 
 > `4.x` 采用 CSS-in-JS 与原生 CSS Variables（4.3.0 默认开启），**不需要**引入 `antd.css`，也不再需要 `babel-plugin-import`。
@@ -63,7 +63,7 @@ import { App } from '@hiltonkohler21/ant-design-vue';
 
 const date = ref<Dayjs>();
 const { message } = App.useApp();
-const notify = () => message.success('欢迎使用 Ant Design Vue 4.3.0！');
+const notify = () => message.success('欢迎使用 Ant Design Vue 4.3.1！');
 </script>
 ```
 

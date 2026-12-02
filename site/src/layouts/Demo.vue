@@ -348,11 +348,13 @@ export default defineComponent({
       if (!apiBody || !apiBody.trim()) {
         return '';
       }
-      const normalizedBody = hasSemanticDom.value
-        ? apiBody
-            .replace(/id="semantic-dom"/gi, 'id="semantic-dom-api"')
-            .replace(/href="#semantic-dom"/gi, 'href="#semantic-dom-api"')
-        : apiBody;
+      const hasInlineSemanticHeading = /id="semantic-dom"/i.test(apiBody);
+      const normalizedBody =
+        hasSemanticDom.value && hasInlineSemanticHeading
+          ? apiBody
+              .replace(/id="semantic-dom"/gi, 'id="semantic-dom-api"')
+              .replace(/href="#semantic-dom"/gi, 'href="#semantic-dom-api"')
+          : apiBody;
       return `<h2 id="api"><span>API</span><a href="#api" class="anchor">#</a></h2>\n${normalizedBody}`;
     });
 

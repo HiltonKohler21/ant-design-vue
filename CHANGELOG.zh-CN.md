@@ -10,6 +10,29 @@
 
 ---
 
+## 4.3.1
+
+`2026-12-02`
+
+`全面对齐 antd@6.7.2 细节体验：600 项运行时组件 Token、TimePicker 语义化、视觉居中修复、221 个示例现代化与 75 组件 API 文档标准化`
+
+- 🌟 全量补齐组件 Design Token 与中英文元数据（对齐 `antd@6.7.2`）：
+  - 对齐 `Menu`、`Tabs`、`Modal`、`Slider`、`ColorPicker`、`Collapse`、`Popover`、`Skeleton`、`Cascader`、`InputNumber`、`Steps`、`Anchor`、`Space` / `Space.Addon`、`Tree`、`Empty`、`Notification`、`Result`、`Avatar`、`Calendar`、`Flex`、`Pagination`、`Transfer`、`Radio`、`Badge`、`Descriptions`、`Drawer`、`Dropdown`、`Form`、`QRCode`、`Upload` 等组件的 `ComponentToken` 与 `prepareComponentToken` 默认值，并将 `Space.Addon` 与 `TreeComponentToken` 注册至 `ComponentTokenMap`。
+  - 运行时组件 Token 扩展至 **600 项**（`token.json` 覆盖 72 个组件，0 缺失 / 0 `NaN`），`token-meta.json` 补全全部 **209 个全局 Token** 与 **66 个组件 / 632 项组件 Token** 的完整中英文 `@desc` / `@descEN` 说明。
+  - 修复 `scripts/collect-token-statistic.js` 采集顺序（wireframe 优先、default 后置），确保默认主题 Token 数值不被 wireframe 覆盖。
+- 🌟 `TimePicker` / `TimeRangePicker` 完整接入 `useComponentConfig('timePicker' / 'rangePicker')` 与 `useMergeSemantic`，支持静态对象与函数式 `classNames` / `styles` 语义化配置及 `ConfigProvider` 全局默认配置合并。
+- 🐞 修复 `Anchor` 点击锚点时触发外层页面跟随滚动的问题（统一通过 `preventDefault()` + `history.pushState`/`replaceState` 保留 `history.state`），并将水平模式 `scrollIntoView` 限定在 `anchorRef` 容器边界内。
+- 🐞 修复 `Tabs` 溢出下拉菜单滚动时带动外层页面跳动的问题，改为使用 `scroll-into-view-if-needed` 限定在 `popupEle` 弹层边界内滚动。
+- 💄 修复多处组件视觉居中与间距对齐问题：
+  - `Steps` 修复步骤圆圈编号垂直居中、面板式步骤条（Panel Steps）首项左侧内边距与 Outlined 激活态主色、导航/垂直/进度条步骤条样式与全部 19 项组件 Token。
+  - `Badge` 修复 `size="small"` 小尺寸徽标数字居中；`Pagination` 修复迷你/默认/大号分页页码数字垂直居中；`Table` 修复展开/折叠按钮 `+`/`-` 图标居中。
+- 📖 文档站与交互体验全面对齐 `ant.design`：
+  - `SemanticPreview`（`#semantic-dom`）新增复合组件 `<a-segmented>` 切换与 **13 个子组件交互舞台**（`Input.TextArea` / `Search` / `Password` / `OTP`、`Badge.Ribbon`、`Card.Meta`、`Checkbox.Group`、`Radio.Group`、`FloatButton.Group`、`Skeleton.Element`、`Steps.StepItem`、`Tag.CheckableTagGroup`、`Timeline.TimelineItem`），并修复文档页 `#semantic-dom` 锚点路由跳转守卫。
+  - 新增并注册 **17 个**缺失及调试示例（`Transfer` 大数据示例、`Layout` / `List` / `Typography` 语义化 `style-class.vue` 示例，以及 `QRCode`、`FloatButton`、`Tooltip`、`Spin`、`Popconfirm`、`Dropdown`、`Affix`、`BackTop`、`InputNumber`、`Listy`、`Masonry`、`Splitter`、`Tour` 的 `component-token.vue` 示例），移除 3 个孤立旧版 `Steps` 示例，全仓库保持 0 未注册示例。
+  - 原地现代化改造 **221 个**组件示例并优化暗黑模式适配（统一迁移 `<a-space orientation="vertical">`、`variant="borderless"`、`styles.*` / `classNames.*`、`dotPlacement`、`tabPlacement`、`FloatButton.content`、`Timeline` `items`/`loading` 等 v6 API），优化 `Anchor`（单列）与 `Image`（双列）展示布局。
+  - 标准化全部 **75 个组件 / 150 份**中英文 API 文档：100% 补齐 `通用属性参考` 链接、74 个非 `ConfigProvider` 组件主 API 表补齐 `[全局配置]` 列、61 个语义化组件补齐可点击 `[SemanticDOM](#semantic-dom)` 链接并移除 18 个组件重复的静态 Semantic DOM 章节；移除 `ColorPicker` / `Splitter` 过时的 `tag: 4.3.0` 侧边栏标记并同步 `demoRoutes.js`。
+  - 优化站点顶栏 Header：修复版本选择器中无效自跳转的 `3x`/`2x`/`1x` 选项，替换为当前版本、更新日志、升级指南与 GitHub Releases，并升级为 `:popup-match-select-width="false"`；移动端菜单 `Popover` 迁移至 `:class-names` 与 `:arrow`；移除无引用的遗留文件 `site/src/components/surelyVue.vue`。
+
 ## 4.3.0
 
 `2026-11-26`

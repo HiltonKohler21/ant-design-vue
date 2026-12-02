@@ -1,10 +1,24 @@
 <template>
-  <div v-if="config" class="semantic-preview-card">
+  <div v-if="activeVariant" class="semantic-preview-card">
+    <!-- Sub-component switcher bar for compound components -->
+    <div v-if="variantList.length > 1" class="semantic-variant-bar">
+      <div class="semantic-variant-scroll">
+        <a-segmented
+          :value="activeVariant.key"
+          :options="variantOptions"
+          size="middle"
+          @change="handleVariantChange"
+        />
+      </div>
+      <code class="semantic-variant-tag">&lt;{{ activeVariant.tagName }}&gt;</code>
+    </div>
+
     <div class="semantic-preview-main">
       <!-- Left interactive live stage -->
       <div ref="stageRef" class="semantic-preview-stage">
         <SemanticStage
-          :component="config.component"
+          :key="activeVariant.stageComponent"
+          :component="activeVariant.stageComponent"
           :active-semantic="activeSemantic"
           :is-zh-c-n="isZhCN"
         />
@@ -23,7 +37,7 @@
         <div class="semantic-panel-header">
           <span class="semantic-panel-title">
             {{ isZhCN ? '语义化槽位' : 'Semantic Slots' }}
-            <span class="semantic-panel-count">({{ config.semantics.length }})</span>
+            <span class="semantic-panel-count">({{ activeVariant.semantics.length }})</span>
           </span>
           <a-tooltip
             :title="
@@ -51,7 +65,7 @@
 
         <ul class="semantic-slot-list" @mouseleave="handleListLeave">
           <li
-            v-for="item in config.semantics"
+            v-for="item in activeVariant.semantics"
             :key="item.name"
             class="semantic-slot-item"
             :class="{
@@ -113,7 +127,7 @@
             {{ isZhCN ? '静态对象' : 'Static Object' }}
           </button>
           <button
-            v-if="config.functional"
+            v-if="activeVariant.functional"
             type="button"
             class="semantic-code-tab"
             :class="{ active: snippetMode === 'function' }"
@@ -186,7 +200,7 @@ function buildNestedSemanticObject(
   const topLines: string[] = [];
   const nestedGroups = new Map<string, string[]>();
 
-  slots.slice(0, 5).forEach(slot => {
+  slots.slice(0, 8).forEach(slot => {
     const val =
       kind === 'classNames'
         ? `'custom-${slot.name.replace(/\./g, '-')}'`
@@ -210,6 +224,18 @@ function buildNestedSemanticObject(
   return `{\n${topLines.join('\n')}\n}`;
 }
 
+interface ActiveSemanticVariant {
+  key: string;
+  label: string;
+  stageComponent: string;
+  tagName: string;
+  semantics: SemanticSlotItem[];
+  functional?: boolean;
+  snippetKind?: 'component' | 'items' | 'configProvider';
+  parentTagName?: string;
+  configProviderProp?: string;
+}
+
 export default defineComponent({
   name: 'SemanticPreview',
   components: {
@@ -230,6 +256,7 @@ export default defineComponent({
   },
   setup(props) {
     const stageRef = ref<HTMLElement | null>(null);
+    const activeVariantKey = ref('');
     const hoveredSemantic = ref('');
     const pinnedSemantic = ref('');
     const copiedKey = ref('');
@@ -255,11 +282,51 @@ export default defineComponent({
       return resolved ? SEMANTICS_DATA[resolved] : null;
     });
 
+    const variantList = computed<ActiveSemanticVariant[]>(() => {
+      const current = config.value;
+      if (!current) return [];
+      const mainVariant: ActiveSemanticVariant = {
+        key: current.component,
+        label: current.component,
+        stageComponent: current.component,
+        tagName: current.tagName,
+        semantics: current.semantics,
+        functional: current.functional,
+        snippetKind: 'component',
+      };
+      const subs: ActiveSemanticVariant[] = (current.subComponents || []).map(sub => ({
+        key: sub.key,
+        label: props.isZhCN && sub.labelZh ? sub.labelZh : sub.label,
+        stageComponent: sub.key,
+        tagName: sub.tagName,
+        semantics: sub.semantics,
+        functional: sub.functional,
+        snippetKind: sub.snippetKind ?? 'component',
+        parentTagName: sub.parentTagName,
+        configProviderProp: sub.configProviderProp,
+      }));
+      return [mainVariant, ...subs];
+    });
+
+    const variantOptions = computed(() =>
+      variantList.value.map(item => ({
+        label: item.label,
+        value: item.key,
+      })),
+    );
+
+    const activeVariant = computed<ActiveSemanticVariant | null>(() => {
+      if (!variantList.value.length) return null;
+      return (
+        variantList.value.find(item => item.key === activeVariantKey.value) || variantList.value[0]
+      );
+    });
+
     const activeSemantic = computed(() => hoveredSemantic.value || pinnedSemantic.value);
 
     const activeSlot = computed<SemanticSlotItem | undefined>(() => {
-      if (!config.value || !activeSemantic.value) return undefined;
-      return config.value.semantics.find(item => item.name === activeSemantic.value);
+      if (!activeVariant.value || !activeSemantic.value) return undefined;
+      return activeVariant.value.semantics.find(item => item.name === activeSemantic.value);
     });
 
     const highlightStyle = computed(() => ({
@@ -267,6 +334,25 @@ export default defineComponent({
       width: `${highlightRect.width}px`,
       height: `${highlightRect.height}px`,
     }));
+
+    const resetSelectionState = () => {
+      hoveredSemantic.value = '';
+      pinnedSemantic.value = '';
+      highlightRect.visible = false;
+      copiedKey.value = '';
+      snippetCopied.value = false;
+    };
+
+    const handleVariantChange = (val: string | number) => {
+      const nextKey = String(val);
+      if (nextKey === activeVariant.value?.key) return;
+      activeVariantKey.value = nextKey;
+      resetSelectionState();
+      const target = variantList.value.find(item => item.key === nextKey);
+      if (!target?.functional) {
+        snippetMode.value = 'object';
+      }
+    };
 
     const measureActiveSlot = () => {
       const stageEl = stageRef.value;
@@ -328,9 +414,8 @@ export default defineComponent({
     watch(
       () => props.component,
       () => {
-        hoveredSemantic.value = '';
-        pinnedSemantic.value = '';
-        highlightRect.visible = false;
+        activeVariantKey.value = '';
+        resetSelectionState();
         snippetMode.value = 'object';
       },
     );
@@ -360,12 +445,53 @@ export default defineComponent({
     };
 
     const usageSnippet = computed(() => {
-      if (!config.value) return '';
-      const { tagName, semantics } = config.value;
+      const current = activeVariant.value;
+      if (!current) return '';
+      const { tagName, semantics, snippetKind, parentTagName, configProviderProp } = current;
       const clsObj = buildNestedSemanticObject(semantics, 'classNames');
       const styObj = buildNestedSemanticObject(semantics, 'styles');
 
-      if (snippetMode.value === 'function' && config.value.functional) {
+      if (snippetKind === 'items') {
+        const hostTag = parentTagName || tagName;
+        const indentedCls = clsObj.replace(/\n/g, '\n    ');
+        const indentedSty = styObj.replace(/\n/g, '\n    ');
+        const sampleTitle = hostTag === 'a-timeline' ? '2026-01-01' : 'Step 1';
+        const sampleContent =
+          hostTag === 'a-timeline' ? 'Create a services site' : 'This is a content.';
+        return `<template>
+  <${hostTag} :items="items" />
+</template>
+
+<script setup lang="ts">
+const items = [
+  {
+    title: '${sampleTitle}',
+    content: '${sampleContent}',
+    classNames: ${indentedCls},
+    styles: ${indentedSty},
+  },
+];
+${SCRIPT_CLOSE}`;
+      }
+
+      if (snippetKind === 'configProvider') {
+        const cpProp = configProviderProp || 'card-meta';
+        return `<template>
+  <a-config-provider :${cpProp}="{ classNames: semanticClassNames, styles: semanticStyles }">
+    <a-card>
+      <${tagName} title="Card Meta Title" description="This is the description" />
+    </a-card>
+  </a-config-provider>
+</template>
+
+<script setup lang="ts">
+const semanticClassNames = ${clsObj};
+
+const semanticStyles = ${styObj};
+${SCRIPT_CLOSE}`;
+      }
+
+      if (snippetMode.value === 'function' && current.functional) {
         return `<template>
   <${tagName} :class-names="resolveClassNames" :styles="resolveStyles" />
 </template>
@@ -426,6 +552,9 @@ ${SCRIPT_CLOSE}`;
     return {
       stageRef,
       config,
+      variantList,
+      variantOptions,
+      activeVariant,
       activeSemantic,
       pinnedSemantic,
       copiedKey,
@@ -435,6 +564,7 @@ ${SCRIPT_CLOSE}`;
       highlightRect,
       highlightStyle,
       usageSnippet,
+      handleVariantChange,
       handleHover,
       handleListLeave,
       handleSelect,
@@ -452,6 +582,36 @@ ${SCRIPT_CLOSE}`;
   background: var(--component-background);
   overflow: hidden;
   margin-top: 12px;
+}
+
+.semantic-variant-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--site-border-color-split);
+  background: var(--color-fill-alter, rgba(0, 0, 0, 0.02));
+}
+
+.semantic-variant-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.semantic-variant-tag {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--code-family, monospace);
+  color: var(--site-text-color-secondary);
+  background: var(--site-markdown-code-bg, rgba(0, 0, 0, 0.04));
+  border: 1px solid var(--site-border-color-split);
+  white-space: nowrap;
 }
 
 .semantic-preview-main {
@@ -705,6 +865,12 @@ ${SCRIPT_CLOSE}`;
 }
 
 @media only screen and (max-width: 767.99px) {
+  .semantic-variant-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
   .semantic-preview-main {
     grid-template-columns: 1fr;
   }

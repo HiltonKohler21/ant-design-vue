@@ -4,7 +4,7 @@ Ant Design Vue is dedicated to providing a **pleasant** development experience f
 
 > Before getting started, make sure you are familiar with [Vue 3](https://vuejs.org/) and [modern JavaScript (ES2015+)](https://babeljs.io/docs/learn), and have [Node.js](https://nodejs.org/) v18+ installed.
 >
-> Upgrading from `4.2.6`? Read the [4.2.6 to 4.3.0 Migration Guide](/docs/vue/migration-v43).
+> Upgrading from `4.2.6`? Read the [4.2.6 to 4.3.x Migration Guide](/docs/vue/migration-v43).
 
 ## 1. Create a New Project
 
@@ -23,7 +23,7 @@ For full Vite configuration, automatic on-demand imports, and dev optimization t
 ## 2. Install Dependencies
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.0 @ant-design/icons-vue
+npm install @hiltonkohler21/ant-design-vue@4.3.1 @ant-design/icons-vue
 ```
 
 > `4.x` uses CSS-in-JS with native CSS Variables (enabled by default in 4.3.0). Do **not** import `antd.css`, and `babel-plugin-import` is no longer needed.
@@ -63,7 +63,7 @@ import { App } from '@hiltonkohler21/ant-design-vue';
 
 const date = ref<Dayjs>();
 const { message } = App.useApp();
-const notify = () => message.success('Welcome to Ant Design Vue 4.3.0!');
+const notify = () => message.success('Welcome to Ant Design Vue 4.3.1!');
 </script>
 ```
 

@@ -7,14 +7,13 @@
         class="version mobile-version-select"
         size="small"
         :value="antdVersion"
-        :dropdown-match-select-width="false"
-        :aria-label="isZhCN ? '切换版本' : 'Switch version'"
+        :popup-match-select-width="false"
+        :aria-label="isZhCN ? '版本与更新日志' : 'Version and changelog'"
         @change="handleVersionChange"
       >
-        <a-select-option :value="antdVersion">{{ antdVersion }}</a-select-option>
-        <a-select-option value="3x">3.x</a-select-option>
-        <a-select-option value="2x">2.x (Not Recommended)</a-select-option>
-        <a-select-option value="1x">1.x (For Vue 2)</a-select-option>
+        <a-select-option v-for="item in versionOptions" :key="item.value" :value="item.value">
+          {{ item.label }}
+        </a-select-option>
       </a-select>
       <ThemeSwitch />
     </div>
@@ -27,13 +26,13 @@
         class="version"
         size="small"
         :value="antdVersion"
-        :dropdown-match-select-width="false"
+        :popup-match-select-width="false"
+        :aria-label="isZhCN ? '版本与更新日志' : 'Version and changelog'"
         @change="handleVersionChange"
       >
-        <a-select-option :value="antdVersion">{{ antdVersion }}</a-select-option>
-        <a-select-option value="3x">3.x</a-select-option>
-        <a-select-option value="2x">2.x (Not Recommended)</a-select-option>
-        <a-select-option value="1x">1.x (For Vue 2)</a-select-option>
+        <a-select-option v-for="item in versionOptions" :key="item.value" :value="item.value">
+          {{ item.label }}
+        </a-select-option>
       </a-select>
 
       <a-tooltip :title="isZhCN ? 'Switch to English' : '切换至中文'" placement="bottom">
@@ -122,9 +121,38 @@ export default defineComponent({
       globalConfig?.changeDirection?.(next);
     };
 
+    const versionOptions = computed(() => [
+      { value: antdVersion.value, label: antdVersion.value },
+      { value: 'changelog', label: isZhCN.value ? '更新日志' : 'Change Log' },
+      {
+        value: 'migration-v43',
+        label: isZhCN.value ? '4.3.x 升级指南' : '4.3.x Migration Guide',
+      },
+      { value: 'releases', label: 'GitHub Releases' },
+    ]);
+
     const handleVersionChange = (v: string) => {
-      if (v && v !== antdVersion.value) {
-        window.location.href = 'https://hiltonkohler21.github.io/ant-design-vue/';
+      if (!v || v === antdVersion.value) return;
+      if (v === 'changelog') {
+        const target = getLocalizedPathname('/docs/vue/changelog', isZhCN.value);
+        if (target.path !== route.path) {
+          router.push(target);
+        }
+        return;
+      }
+      if (v === 'migration-v43') {
+        const target = getLocalizedPathname('/docs/vue/migration-v43', isZhCN.value);
+        if (target.path !== route.path) {
+          router.push(target);
+        }
+        return;
+      }
+      if (v === 'releases') {
+        window.open(
+          'https://github.com/HiltonKohler21/ant-design-vue/releases',
+          '_blank',
+          'noopener,noreferrer',
+        );
       }
     };
 
@@ -134,6 +162,7 @@ export default defineComponent({
       onLangChange,
       onDirectionChange,
       antdVersion,
+      versionOptions,
       handleVersionChange,
     };
   },

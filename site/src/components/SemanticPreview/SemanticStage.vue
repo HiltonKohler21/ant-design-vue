@@ -26,6 +26,7 @@
       :items="anchorItems"
       :get-current-anchor="getAnchorCurrent"
       class="sp-anchor-box"
+      @click="preventAnchorClick"
     />
 
     <!-- AutoComplete -->
@@ -44,6 +45,15 @@
     <a-badge v-else-if="component === 'Badge'" :count="12">
       <a-avatar shape="square" size="large">A</a-avatar>
     </a-badge>
+
+    <!-- Badge.Ribbon -->
+    <div v-else-if="component === 'Badge.Ribbon'" style="width: 100%; max-width: 280px">
+      <a-badge-ribbon :text="isZhCN ? '推荐' : 'Hippies'" color="volcano">
+        <a-card :title="isZhCN ? '缎带徽标卡片' : 'Pushes open the window'" size="small">
+          {{ isZhCN ? '缎带徽标语义化结构预览。' : 'Badge.Ribbon semantic DOM preview.' }}
+        </a-card>
+      </a-badge-ribbon>
+    </div>
 
     <!-- Breadcrumb -->
     <a-breadcrumb v-else-if="component === 'Breadcrumb'">
@@ -99,6 +109,22 @@
       </template>
     </a-card>
 
+    <!-- Card.Meta -->
+    <a-card v-else-if="component === 'Card.Meta'" style="width: 100%; max-width: 300px">
+      <a-card-meta
+        :title="isZhCN ? '卡片元信息标题' : 'Card Meta Title'"
+        :description="
+          isZhCN
+            ? '用于展示头像、标题与描述的语义化结构。'
+            : 'Semantic structure for avatar, title and description.'
+        "
+      >
+        <template #avatar>
+          <a-avatar style="background-color: #1677ff">A</a-avatar>
+        </template>
+      </a-card-meta>
+    </a-card>
+
     <!-- Cascader -->
     <div v-else-if="component === 'Cascader'" class="sp-popup-stage">
       <a-cascader
@@ -115,6 +141,13 @@
     <a-checkbox v-else-if="component === 'Checkbox'" v-model:checked="checkboxChecked">
       {{ isZhCN ? '复选框选项' : 'Checkbox' }}
     </a-checkbox>
+
+    <!-- Checkbox.Group -->
+    <a-checkbox-group
+      v-else-if="component === 'Checkbox.Group'"
+      v-model:value="checkboxGroupValue"
+      :options="checkboxGroupOptions"
+    />
 
     <!-- Collapse -->
     <a-collapse
@@ -248,6 +281,19 @@
       </template>
     </FloatButtonPurePanel>
 
+    <!-- FloatButton.Group (inline PurePanel menu mode, zero fixed positioning) -->
+    <div v-else-if="component === 'FloatButton.Group'" class="sp-float-button-group-stage">
+      <FloatButtonPurePanel
+        trigger="click"
+        :open="true"
+        shape="square"
+        type="primary"
+        placement="top"
+        :content="isZhCN ? '菜单' : 'MENU'"
+        :items="floatButtonGroupItems"
+      />
+    </div>
+
     <!-- Form -->
     <a-form
       v-else-if="component === 'Form'"
@@ -306,6 +352,57 @@
         <InfoCircleOutlined />
       </template>
     </a-input>
+
+    <!-- Input.TextArea -->
+    <div v-else-if="component === 'Input.TextArea'" class="sp-textarea-stage">
+      <a-textarea
+        v-model:value="textareaValue"
+        show-count
+        :maxlength="100"
+        :rows="3"
+        :class-names="textareaPreviewClassNames"
+        :placeholder="isZhCN ? '请输入多行内容' : 'Enter multi-line text'"
+      />
+    </div>
+
+    <!-- Input.Search -->
+    <a-input-search
+      v-else-if="component === 'Input.Search'"
+      v-model:value="searchValue"
+      show-count
+      :maxlength="30"
+      :placeholder="isZhCN ? '请输入搜索关键词' : 'Input search text'"
+      style="width: 100%; max-width: 320px"
+    >
+      <template #prefix>
+        <UserOutlined />
+      </template>
+      <template #suffix>
+        <InfoCircleOutlined />
+      </template>
+    </a-input-search>
+
+    <!-- Input.Password -->
+    <a-input-password
+      v-else-if="component === 'Input.Password'"
+      v-model:value="passwordValue"
+      show-count
+      :maxlength="20"
+      :placeholder="isZhCN ? '请输入密码' : 'Input password'"
+      style="width: 100%; max-width: 320px"
+    >
+      <template #prefix>
+        <LockOutlined />
+      </template>
+    </a-input-password>
+
+    <!-- Input.OTP -->
+    <InputOTP
+      v-else-if="component === 'Input.OTP'"
+      v-model:value="otpValue"
+      :length="4"
+      separator="-"
+    />
 
     <!-- InputNumber (inline PurePanel with handleVisible: true) -->
     <InputNumberPurePanel
@@ -523,6 +620,13 @@
       {{ isZhCN ? '单选框选项' : 'Radio' }}
     </a-radio>
 
+    <!-- Radio.Group -->
+    <a-radio-group
+      v-else-if="component === 'Radio.Group'"
+      v-model:value="radioGroupValue"
+      :options="radioGroupOptions"
+    />
+
     <!-- Result -->
     <a-result
       v-else-if="component === 'Result'"
@@ -566,6 +670,16 @@
       :paragraph="{ rows: 3 }"
       style="width: 100%"
     />
+
+    <!-- Skeleton.Element -->
+    <div v-else-if="component === 'Skeleton.Element'" class="sp-skeleton-element-stage">
+      <a-space size="middle" align="center" wrap>
+        <a-skeleton-button active class="sp-skeleton-element-item" />
+        <a-skeleton-avatar active class="sp-skeleton-element-item" />
+        <a-skeleton-input active class="sp-skeleton-element-item" />
+      </a-space>
+      <a-skeleton-image active class="sp-skeleton-element-item" />
+    </div>
 
     <!-- Slider -->
     <div v-else-if="component === 'Slider'" style="width: 100%; max-width: 300px; padding: 12px 0">
@@ -622,10 +736,24 @@
     </a-statistic>
 
     <!-- Steps -->
+    <a-flex v-else-if="component === 'Steps'" vertical gap="large" style="width: 100%">
+      <a-steps :current="1" title-placement="vertical" :items="stepsItems" style="width: 100%" />
+      <a-steps
+        :current="1"
+        type="panel"
+        size="small"
+        title-placement="horizontal"
+        :items="stepsItems"
+        style="width: 100%"
+      />
+    </a-flex>
+
+    <!-- Steps.Item -->
     <a-steps
-      v-else-if="component === 'Steps'"
+      v-else-if="component === 'Steps.Item'"
       :current="1"
-      size="small"
+      :responsive="false"
+      title-placement="vertical"
       :items="stepsItems"
       style="width: 100%"
     />
@@ -678,6 +806,14 @@
       Ant Design Vue
     </a-tag>
 
+    <!-- Tag.CheckableTagGroup -->
+    <CheckableTagGroup
+      v-else-if="component === 'Tag.CheckableTagGroup'"
+      v-model:value="checkableTagGroupValue"
+      multiple
+      :options="checkableTagGroupOptions"
+    />
+
     <!-- TimePicker (inline input + PurePanel, zero floating portal) -->
     <div v-else-if="component === 'TimePicker'" class="sp-inline-picker-stage">
       <a-time-picker
@@ -695,6 +831,13 @@
     <!-- Timeline -->
     <a-timeline
       v-else-if="component === 'Timeline'"
+      :items="timelineItems"
+      style="width: 100%; max-width: 340px"
+    />
+
+    <!-- Timeline.Item -->
+    <a-timeline
+      v-else-if="component === 'Timeline.Item'"
       :items="timelineItems"
       style="width: 100%; max-width: 340px"
     />
@@ -792,11 +935,13 @@ import {
   Drawer,
   Dropdown,
   FloatButton,
+  Input,
   InputNumber,
   Mentions,
   Modal,
   Popconfirm,
   Popover,
+  Tag,
   TimePicker,
   Tooltip,
   Tour,
@@ -812,6 +957,7 @@ import {
   EllipsisOutlined,
   HomeOutlined,
   InfoCircleOutlined,
+  LockOutlined,
   MailOutlined,
   MehOutlined,
   QuestionCircleOutlined,
@@ -824,6 +970,8 @@ import {
   UserOutlined,
 } from '@ant-design/icons-vue';
 
+const InputOTP = Input.OTP;
+const CheckableTagGroup = Tag.CheckableTagGroup;
 const DropdownPurePanel = (Dropdown as any)._InternalPanelDoNotUseOrYouWillBeFired;
 const MessagePurePanel = (message as any)._InternalPanelDoNotUseOrYouWillBeFired;
 const NotificationPurePanel = (notification as any)._InternalPanelDoNotUseOrYouWillBeFired;
@@ -895,6 +1043,7 @@ export default defineComponent({
   name: 'SemanticStage',
   components: {
     ArrowUpOutlined,
+    CheckableTagGroup,
     ColorPickerPurePanel,
     DatePickerPurePanel,
     DrawerPurePanel,
@@ -905,6 +1054,8 @@ export default defineComponent({
     HomeOutlined,
     InfoCircleOutlined,
     InputNumberPurePanel,
+    InputOTP,
+    LockOutlined,
     MentionsPurePanel,
     MessagePurePanel,
     ModalPurePanel,
@@ -939,6 +1090,11 @@ export default defineComponent({
   setup(props) {
     const popupHostRef = ref<HTMLElement | null>(null);
     const inputValue = ref('Ant Design Vue');
+    const textareaValue = ref('Ant Design Vue Semantic TextArea');
+    const textareaPreviewClassNames = { count: 'sp-textarea-count' };
+    const searchValue = ref('Ant Design Vue');
+    const passwordValue = ref('antdv2026');
+    const otpValue = ref('1234');
     const inputNumberValue = ref(100);
     const mentionsValue = ref('Hi, @');
     const selectValue = ref('vue');
@@ -950,7 +1106,11 @@ export default defineComponent({
     const segmentedValue = ref('list');
     const transferTargetKeys = ref<string[]>(['2']);
     const checkboxChecked = ref(true);
+    const checkboxGroupValue = ref<string[]>(['Apple']);
     const radioChecked = ref(true);
+    const radioGroupValue = ref('Apple');
+    const checkableTagGroupValue = ref<string[]>(['Vue']);
+    const checkableTagGroupOptions = ['React', 'Vue', 'Angular'];
     const switchChecked = ref(true);
     const tabsActiveKey = ref('1');
     const typoContent = ref(
@@ -958,8 +1118,50 @@ export default defineComponent({
     );
 
     const componentKey = computed(() =>
-      props.component.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(),
+      props.component
+        .replace(/\./g, '-')
+        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+        .toLowerCase(),
     );
+
+    const checkboxGroupOptions = computed(() =>
+      props.isZhCN
+        ? [
+            { label: '苹果', value: 'Apple' },
+            { label: '梨', value: 'Pear' },
+            { label: '橙子', value: 'Orange' },
+          ]
+        : [
+            { label: 'Apple', value: 'Apple' },
+            { label: 'Pear', value: 'Pear' },
+            { label: 'Orange', value: 'Orange' },
+          ],
+    );
+
+    const radioGroupOptions = computed(() =>
+      props.isZhCN
+        ? [
+            { label: '苹果', value: 'Apple' },
+            { label: '梨', value: 'Pear' },
+            { label: '橙子', value: 'Orange' },
+          ]
+        : [
+            { label: 'Apple', value: 'Apple' },
+            { label: 'Pear', value: 'Pear' },
+            { label: 'Orange', value: 'Orange' },
+          ],
+    );
+
+    const floatButtonGroupItems = computed(() => [
+      {
+        icon: h(QuestionCircleOutlined),
+        content: props.isZhCN ? '帮助' : 'HELP',
+      },
+      {
+        icon: h(EditOutlined),
+        content: props.isZhCN ? '反馈' : 'EDIT',
+      },
+    ]);
 
     const isPopupSlotActive = computed(
       () => props.activeSemantic === 'popup' || props.activeSemantic.startsWith('popup.'),
@@ -972,6 +1174,9 @@ export default defineComponent({
       document.body;
 
     const getAnchorCurrent = () => '#sp-anchor-api';
+    const preventAnchorClick = (e: Event) => {
+      e.preventDefault();
+    };
     const preventUpload = () => false;
 
     const anchorItems = computed(() => [
@@ -1159,19 +1364,19 @@ export default defineComponent({
 
     const stepsItems = computed(() => [
       {
-        title: props.isZhCN ? '已完成' : 'Finished',
+        title: props.isZhCN ? '步骤 1' : 'Step 1',
+        subTitle: '00:00',
+        content: props.isZhCN ? '步骤说明内容。' : 'This is a content.',
+      },
+      {
+        title: props.isZhCN ? '步骤 2' : 'Step 2',
         subTitle: '00:01',
-        description: props.isZhCN ? '步骤说明' : 'Description',
+        content: props.isZhCN ? '步骤说明内容。' : 'This is a content.',
       },
       {
-        title: props.isZhCN ? '进行中' : 'In Progress',
+        title: props.isZhCN ? '步骤 3' : 'Step 3',
         subTitle: '00:02',
-        description: props.isZhCN ? '步骤说明' : 'Description',
-      },
-      {
-        title: props.isZhCN ? '待处理' : 'Waiting',
-        subTitle: '00:03',
-        description: props.isZhCN ? '步骤说明' : 'Description',
+        content: props.isZhCN ? '步骤说明内容。' : 'This is a content.',
       },
     ]);
 
@@ -1290,10 +1495,16 @@ export default defineComponent({
       isPopupSlotActive,
       getPopupContainer,
       getAnchorCurrent,
+      preventAnchorClick,
       preventUpload,
       IMAGE_PLACEHOLDER,
       CARD_COVER_SVG,
       inputValue,
+      textareaValue,
+      textareaPreviewClassNames,
+      searchValue,
+      passwordValue,
+      otpValue,
       inputNumberValue,
       mentionsValue,
       selectValue,
@@ -1305,7 +1516,14 @@ export default defineComponent({
       segmentedValue,
       transferTargetKeys,
       checkboxChecked,
+      checkboxGroupValue,
+      checkboxGroupOptions,
       radioChecked,
+      radioGroupValue,
+      radioGroupOptions,
+      floatButtonGroupItems,
+      checkableTagGroupValue,
+      checkableTagGroupOptions,
       switchChecked,
       tabsActiveKey,
       typoContent,
@@ -1654,5 +1872,36 @@ export default defineComponent({
 .sp-typography-stage {
   width: 100%;
   max-width: 340px;
+}
+
+.sp-textarea-stage {
+  width: 100%;
+  max-width: 320px;
+
+  :deep(.ant-input-textarea) {
+    display: flow-root;
+  }
+}
+
+.sp-float-button-group-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 204px;
+  padding-top: 132px;
+  box-sizing: border-box;
+}
+
+.sp-skeleton-element-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.sp-skeleton-element-item {
+  padding: 4px;
+  border-radius: 6px;
 }
 </style>

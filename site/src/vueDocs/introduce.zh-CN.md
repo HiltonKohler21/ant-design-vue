@@ -27,7 +27,7 @@
 - `4.3.0` 默认开启原生 CSS Variables 并支持可选零运行时静态样式提取（`zeroRuntime`）。
 - 共享 [Ant Design](https://ant.design/docs/spec/introduce-cn) 设计体系与可视化主题编辑器。
 
-> 正在从 `4.2.6` 升级？请查阅 [从 4.2.6 升级到 4.3.0 指南](/docs/vue/migration-v43-cn)。
+> 正在从 `4.2.6` 升级？请查阅 [从 4.2.6 升级到 4.3.x 指南](/docs/vue/migration-v43-cn)。
 
 ## 支持环境
 
@@ -52,11 +52,11 @@
 **我们推荐使用包管理器进行开发**，不仅可在 Vite 等现代构建工具中轻松调试，也可享受 ES Module Tree Shaking 与完整 TypeScript 生态。
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.0
+npm install @hiltonkohler21/ant-design-vue@4.3.1
 # 或
-yarn add @hiltonkohler21/ant-design-vue@4.3.0
+yarn add @hiltonkohler21/ant-design-vue@4.3.1
 # 或
-pnpm add @hiltonkohler21/ant-design-vue@4.3.0
+pnpm add @hiltonkohler21/ant-design-vue@4.3.1
 ```
 
 如需在 Vite 项目中快速集成与自动按需引入，请参阅 [在 Vite 中使用](/docs/vue/use-with-vite-cn)。

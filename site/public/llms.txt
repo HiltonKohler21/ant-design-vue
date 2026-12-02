@@ -1,8 +1,8 @@
 # Ant Design Vue
 
-> Ant Design Vue (`@hiltonkohler21/ant-design-vue`) is an enterprise-class UI component library for Vue 3 (75 components + 6 new 4.3.0 subcomponents), implementing the Ant Design system with Vue 3 Composition API, Single File Components (`<script setup>`), TypeScript, CSS-in-JS dynamic theming with native CSS Variables enabled by default in 4.3.0+, 317+ Component Design Tokens, 72 `ConfigProvider` component configs, and functional Semantic DOM (`classNames`/`styles`).
+> Ant Design Vue (`@hiltonkohler21/ant-design-vue`) is an enterprise-class UI component library for Vue 3 (75 components + 6 new 4.3.x subcomponents), implementing the Ant Design system with Vue 3 Composition API, Single File Components (`<script setup>`), TypeScript, CSS-in-JS dynamic theming with native CSS Variables enabled by default in 4.3.0+, 600 runtime Component Design Tokens (632 documented across 66 components + 209 global tokens), 72 `ConfigProvider` component configs, and functional Semantic DOM (`classNames`/`styles`) across 61 components.
 
-Ant Design Vue 4.3.0 is built from the ground up for Vue 3. It uses CSS-in-JS dynamic styling with native `--ant-*` CSS Variables enabled by default (plus optional `zeroRuntime` static CSS extraction via `npm run static-style-extract`), offers complete TypeScript definitions, 317+ component-level Design Tokens, interactive Semantic DOM customization across 31 components, and supports modern frontend tooling (Vite, Rsbuild, Webpack).
+Ant Design Vue 4.3.1 is built from the ground up for Vue 3. It uses CSS-in-JS dynamic styling with native `--ant-*` CSS Variables enabled by default (plus optional `zeroRuntime` static CSS extraction via `npm run static-style-extract`), offers complete TypeScript definitions, 600 runtime component-level Design Tokens, interactive Semantic DOM customization across 61 components (plus 13 compound subcomponent stages), and supports modern frontend tooling (Vite, Rsbuild, Webpack).
 
 ## Critical Guidelines for LLMs & AI Coding Agents
 
@@ -41,7 +41,7 @@ When generating Vue 3 code using `@hiltonkohler21/ant-design-vue`, agents MUST f
    const { message, modal, notification } = App.useApp();
    </script>
    ```
-8. **Theme Customization, CSS Variables (`token` vs `realToken`) & 317+ Component Design Tokens**: Use `<a-config-provider :theme="{ token, components }">` and `theme.useToken()`. Under default `cssVar: true` in `4.3.0+`, `token.value.*` returns CSS variable strings (`var(--ant-*)`) that already include units — assign them directly to CSS properties without appending `px`, and destructure `realToken` from `theme.useToken()` whenever JS numeric math or Canvas/SVG/ECharts colors are required:
+8. **Theme Customization, CSS Variables (`token` vs `realToken`) & 600 Component Design Tokens**: Use `<a-config-provider :theme="{ token, components }">` and `theme.useToken()`. Under default `cssVar: true` in `4.3.0+`, `token.value.*` returns CSS variable strings (`var(--ant-*)`) that already include units — assign them directly to CSS properties without appending `px`, and destructure `realToken` from `theme.useToken()` whenever JS numeric math or Canvas/SVG/ECharts colors are required:
    ```vue
    <a-config-provider
      :theme="{
@@ -52,14 +52,14 @@ When generating Vue 3 code using `@hiltonkohler21/ant-design-vue`, agents MUST f
      <router-view />
    </a-config-provider>
    ```
-9. **Semantic DOM (`classNames` & `styles`)**: 31 components support structured `classNames` and `styles` props accepting either a static object or a dynamic function `({ props }) => ({ ... })`, replacing legacy `bodyStyle` / `headStyle` / `maskStyle` props. See [Common Props](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/common-props) and each component's `#semantic-dom` previewer.
+9. **Semantic DOM (`classNames` & `styles`)**: 61 components support structured `classNames` and `styles` props accepting either a static object or a dynamic function `({ props }) => ({ ... })`, replacing legacy `bodyStyle` / `headStyle` / `maskStyle` props. See [Common Props](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/common-props) and each component's `#semantic-dom` previewer.
 
 ## Documentation & Guides
 - [Quick Start](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/getting-started): Installation, Vite/Rsbuild integration, and baseline configuration.
 - [Use in Vite](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/use-with-vite): Vite setup, on-demand auto-import, CSS Variables, and TailwindCSS v4 `@layer` guidance.
-- [4.2.6 → 4.3.0 Migration Guide](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/migration-v43): Complete upgrade handbook covering default `cssVar: true` (`token` vs `realToken`), `zeroRuntime`, 6 new components, 6 new subcomponents, `List` → `Listy`, Semantic DOM, 72 `ConfigProvider` configs, 317+ component tokens, and backwards-compatible v6 API mappings.
-- [Common Props & Semantic DOM](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/common-props): Standardized `rootClassName`, static & functional `classNames`/`styles` across 31 semantic-enabled components, `variant`, `destroyOnHidden`, and 72 `ConfigProvider` component defaults.
-- [Customize Theme](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/customize-theme): Seed/Map/Alias tokens, 317+ Component Design Tokens, algorithms, and dynamic theme switching.
+- [4.2.6 → 4.3.x Migration Guide](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/migration-v43): Complete upgrade handbook covering default `cssVar: true` (`token` vs `realToken`), `zeroRuntime`, 6 new components, 6 new subcomponents, `List` → `Listy`, Semantic DOM, 72 `ConfigProvider` configs, 600 runtime component tokens, 4.3.1 polish, and backwards-compatible v6 API mappings.
+- [Common Props & Semantic DOM](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/common-props): Standardized `rootClassName`, static & functional `classNames`/`styles` across 61 semantic-enabled components, `variant`, `destroyOnHidden`, and 72 `ConfigProvider` component defaults.
+- [Customize Theme](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/customize-theme): Seed/Map/Alias tokens, 600 Component Design Tokens, algorithms, and dynamic theme switching.
 - [SSR & Static Style Extraction](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/ssr-extract-ssr): Server-side rendering with `extractStyle` + `extractCSSVarStyle`, Nuxt 3, and `zeroRuntime` static extraction.
 - [For AI Agents](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/for-agents): Authoritative instructions, rulesets, and prompts for Cursor, Claude Code, Copilot, and Antigravity.
 - [MCP Server](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/mcp): Model Context Protocol setup and tool reference.

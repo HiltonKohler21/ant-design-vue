@@ -1,6 +1,6 @@
 # 在 Vite 中使用
 
-[Vite](https://cn.vitejs.dev/) 是现代 Vue 3 应用的首选构建工具，具备毫秒级冷启动与极速热更新（HMR）。本文介绍如何在 Vite + Vue 3 + TypeScript 工程中接入 `@hiltonkohler21/ant-design-vue@4.3.0`，并配置自动按需引入、图标、主题及工程化优化。
+[Vite](https://cn.vitejs.dev/) 是现代 Vue 3 应用的首选构建工具，具备毫秒级冷启动与极速热更新（HMR）。本文介绍如何在 Vite + Vue 3 + TypeScript 工程中接入 `@hiltonkohler21/ant-design-vue@4.3.1`，并配置自动按需引入、图标、主题及工程化优化。
 
 ## 1. 创建 Vite 项目
 

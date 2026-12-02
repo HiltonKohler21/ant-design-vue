@@ -13,6 +13,27 @@ export interface SemanticSlotItem {
   isPopup?: boolean;
 }
 
+export interface SemanticSubComponentConfig {
+  /** Unique sub-component key passed to SemanticStage, e.g. 'Input.TextArea' */
+  key: string;
+  /** Display label in the switcher bar, e.g. 'Input.TextArea' */
+  label: string;
+  /** Optional Chinese display label (defaults to label) */
+  labelZh?: string;
+  /** Kebab-case tag name used in code snippet, e.g. 'a-textarea' */
+  tagName: string;
+  /** Semantic slots supported by this sub-component */
+  semantics: SemanticSlotItem[];
+  /** Whether functional `(info) => ({ ... })` is supported */
+  functional?: boolean;
+  /** Usage snippet pattern: standard component props, per-item `items` array, or ConfigProvider */
+  snippetKind?: 'component' | 'items' | 'configProvider';
+  /** Parent tag name when snippetKind === 'items', e.g. 'a-steps' or 'a-timeline' */
+  parentTagName?: string;
+  /** ConfigProvider prop name when snippetKind === 'configProvider', e.g. 'card-meta' */
+  configProviderProp?: string;
+}
+
 export interface ComponentSemanticConfig {
   /** Canonical component display name matching doc title */
   component: string;
@@ -22,6 +43,8 @@ export interface ComponentSemanticConfig {
   semantics: SemanticSlotItem[];
   /** Whether functional `(info) => ({ ... })` is supported */
   functional?: boolean;
+  /** Optional sub-components for compound component pages */
+  subComponents?: SemanticSubComponentConfig[];
 }
 
 export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
@@ -170,6 +193,39 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         descZh: '徽标计数或圆点指示器',
         descEn: 'Badge count or dot indicator element',
         version: '4.3.0',
+      },
+    ],
+    subComponents: [
+      {
+        key: 'Badge.Ribbon',
+        label: 'Badge.Ribbon',
+        tagName: 'a-badge-ribbon',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-ribbon-wrapper',
+            descZh: '缎带徽标外层包裹容器，设置相对定位与子元素容器样式',
+            descEn:
+              'Root wrapper element of Badge.Ribbon with relative positioning and child container styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'indicator',
+            selector: '.ant-ribbon',
+            descZh: '缎带本体指示器元素，设置绝对定位、背景色、高度、圆角与折角位置样式',
+            descEn:
+              'Ribbon indicator element with absolute positioning, background color, height, radius and placement styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'content',
+            selector: '.ant-ribbon-text',
+            descZh: '缎带内部文案内容元素，设置文字颜色与文本排版样式',
+            descEn: 'Ribbon inner text content element with text color and typography styles',
+            version: '4.3.0',
+          },
+        ],
       },
     ],
   },
@@ -346,6 +402,54 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         version: '4.3.0',
       },
     ],
+    subComponents: [
+      {
+        key: 'Card.Meta',
+        label: 'Card.Meta',
+        tagName: 'a-card-meta',
+        functional: false,
+        snippetKind: 'configProvider',
+        configProviderProp: 'card-meta',
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-card-meta',
+            descZh: '卡片元信息根容器元素，设置弹性布局与外边距样式',
+            descEn: 'Root element of Card.Meta with flex layout and margin styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'section',
+            selector: '.ant-card-meta-detail',
+            descZh: '标题与描述的包裹容器元素，控制右侧文本区域的溢出与排版布局',
+            descEn: 'Detail section container wrapping title and description with overflow layout',
+            version: '4.3.0',
+          },
+          {
+            name: 'avatar',
+            selector: '.ant-card-meta-avatar',
+            descZh: '左侧头像或图标容器元素，设置头像与文本区之间的间距样式',
+            descEn: 'Avatar or icon wrapper element with spacing styles relative to detail section',
+            version: '4.3.0',
+          },
+          {
+            name: 'title',
+            selector: '.ant-card-meta-title',
+            descZh: '元信息标题文字元素，设置字体粗细、颜色、单行省略与下间距样式',
+            descEn:
+              'Meta title text element with font weight, color, ellipsis and bottom margin styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'description',
+            selector: '.ant-card-meta-description',
+            descZh: '元信息描述文字元素，设置辅助说明文案的颜色与行高样式',
+            descEn: 'Meta description text element with secondary color and line-height styles',
+            version: '4.3.0',
+          },
+        ],
+      },
+    ],
   },
 
   Cascader: {
@@ -406,6 +510,48 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         descZh: '文本元素，包含文本的内边距和与复选框的间距样式',
         descEn: 'Label text element with padding and spacing styles relative to the checkbox',
         version: '4.3.0',
+      },
+    ],
+    subComponents: [
+      {
+        key: 'Checkbox.Group',
+        label: 'Checkbox.Group',
+        tagName: 'a-checkbox-group',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-checkbox-group',
+            descZh: '复选框组根容器元素，设置弹性换行布局、间距与方向样式',
+            descEn:
+              'Root container element of Checkbox.Group with flex wrap, gap and direction styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'item',
+            selector: '.ant-checkbox-group-item, .ant-checkbox-wrapper',
+            descZh: '组内单个复选框项根元素，设置每个选项的容器布局与外边距样式',
+            descEn:
+              'Individual checkbox item wrapper element inside the group with layout and margin styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemIcon',
+            selector: '.ant-checkbox-group .ant-checkbox',
+            descZh: '组内每个复选框的勾选框图标元素，控制尺寸、边框、圆角与选中态样式',
+            descEn:
+              'Checkbox icon element of each item in the group controlling size, border, radius and checked styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemLabel',
+            selector: '.ant-checkbox-group .ant-checkbox + span',
+            descZh: '组内每个复选框的文本标签元素，设置选项文本的内边距、颜色与字体样式',
+            descEn:
+              'Label text element of each item in the group with padding, text color and typography styles',
+            version: '4.3.0',
+          },
+        ],
       },
     ],
   },
@@ -900,6 +1046,79 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         version: '4.3.0',
       },
     ],
+    subComponents: [
+      {
+        key: 'FloatButton.Group',
+        label: 'FloatButton.Group',
+        tagName: 'a-float-button-group',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-float-btn-group',
+            descZh: '悬浮按钮组根元素，设置固定定位、层级、尺寸与菜单展开方向容器样式',
+            descEn:
+              'Root element of FloatButton.Group with positioning, z-index, size and menu placement container styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'list',
+            selector: '.ant-float-btn-group-wrap',
+            descZh: '展开菜单按钮列表容器元素，设置子按钮排列方向、间距、圆角与阴影样式',
+            descEn:
+              'Expanded menu list container element with flex direction, gap, border radius and shadow styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'item',
+            selector: '.ant-float-btn-group-wrap .ant-float-btn',
+            descZh: '组内单个悬浮按钮项元素，设置子按钮尺寸、背景色、阴影与交互状态样式',
+            descEn:
+              'Individual float button item element inside the group with size, background, shadow and interaction styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemIcon',
+            selector: '.ant-float-btn-group-wrap .ant-float-btn-icon',
+            descZh: '组内子按钮的图标元素，设置子按钮图标的尺寸、颜色与对齐样式',
+            descEn: 'Icon element of group child buttons with size, color and alignment styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemContent',
+            selector: '.ant-float-btn-group-wrap .ant-float-btn-content',
+            descZh: '组内子按钮的内容容器元素，包裹子按钮图标与文字描述并控制排版样式',
+            descEn:
+              'Content wrapper element of group child buttons containing icon and description with typography styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'trigger',
+            selector: '.ant-float-btn-group-trigger',
+            descZh: '菜单模式下的触发按钮元素，设置主入口按钮的背景色、形状、阴影与交互态样式',
+            descEn:
+              'Trigger button element in menu mode with background, shape, shadow and interactive state styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'triggerIcon',
+            selector: '.ant-float-btn-group-trigger .ant-float-btn-icon',
+            descZh: '触发按钮内部的图标元素（展开/收起图标），控制尺寸与颜色样式',
+            descEn:
+              'Icon element inside the trigger button (open/close icon) controlling size and color styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'triggerContent',
+            selector: '.ant-float-btn-group-trigger .ant-float-btn-content',
+            descZh: '触发按钮内部的内容容器元素，控制触发按钮图标与文案的排版与颜色样式',
+            descEn:
+              'Content wrapper element inside the trigger button controlling icon and text layout and color',
+            version: '4.3.0',
+          },
+        ],
+      },
+    ],
   },
 
   Form: {
@@ -1041,6 +1260,173 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         descZh: '字数统计展示元素',
         descEn: 'Character count indicator element',
         version: '4.3.0',
+      },
+    ],
+    subComponents: [
+      {
+        key: 'Input.TextArea',
+        label: 'Input.TextArea',
+        tagName: 'a-textarea',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-input-textarea, .ant-input-affix-wrapper, textarea.ant-input',
+            descZh: '文本域外层根容器元素，包含字数统计与清除按钮的包装结构',
+            descEn:
+              'Outer root container element of TextArea including count and clear wrapper layout',
+            version: '4.3.0',
+          },
+          {
+            name: 'textarea',
+            selector: 'textarea.ant-input',
+            descZh: '原生 <textarea> 文本域元素（兼容 input 别名），设置字体、行高、缩放与输入样式',
+            descEn:
+              'Native <textarea> element (input alias) with font, line-height, resize and input styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'count',
+            selector: '.ant-input-data-count',
+            descZh: '多行文本字数统计元素，设置计数文本的字体大小、颜色与对齐样式',
+            descEn:
+              'Character count element for TextArea with font size, color and alignment styles',
+            version: '4.3.0',
+          },
+        ],
+      },
+      {
+        key: 'Input.Search',
+        label: 'Input.Search',
+        tagName: 'a-input-search',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-input-search',
+            descZh: '搜索输入框根容器元素，包含输入框与右侧搜索按钮组合布局',
+            descEn:
+              'Root container element of Input.Search combining input field and search action button',
+            version: '4.3.0',
+          },
+          {
+            name: 'prefix',
+            selector: '.ant-input-prefix',
+            descZh: '搜索框前缀容器元素',
+            descEn: 'Leading prefix container inside Input.Search',
+            version: '4.3.0',
+          },
+          {
+            name: 'input',
+            selector: 'input.ant-input',
+            descZh: '原生 <input> 搜索输入元素',
+            descEn: 'Native <input> search input element',
+            version: '4.3.0',
+          },
+          {
+            name: 'suffix',
+            selector: '.ant-input-suffix',
+            descZh: '搜索框后缀容器元素',
+            descEn: 'Trailing suffix container inside Input.Search',
+            version: '4.3.0',
+          },
+          {
+            name: 'count',
+            selector: '.ant-input-show-count-suffix',
+            descZh: '搜索框字数统计展示元素',
+            descEn: 'Character count indicator element inside Input.Search',
+            version: '4.3.0',
+          },
+          {
+            name: 'button.root',
+            selector: '.ant-input-search-button',
+            descZh: '右侧搜索按钮根元素，设置按钮尺寸、边框、圆角与背景样式',
+            descEn: 'Search button root element with size, border, radius and background styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'button.icon',
+            selector: '.ant-input-search-button .ant-btn-icon, .ant-input-search-button .anticon',
+            descZh: '搜索按钮内部图标元素，设置搜索图标的尺寸与颜色样式',
+            descEn: 'Icon element inside the search button with icon size and color styles',
+            version: '4.3.0',
+          },
+        ],
+      },
+      {
+        key: 'Input.Password',
+        label: 'Input.Password',
+        tagName: 'a-input-password',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-input-password, .ant-input-affix-wrapper',
+            descZh: '密码输入框根容器元素，包裹前缀、密码输入框与显隐切换图标',
+            descEn:
+              'Root wrapper element of Input.Password containing prefix, password field and visibility toggle',
+            version: '4.3.0',
+          },
+          {
+            name: 'prefix',
+            selector: '.ant-input-prefix',
+            descZh: '密码框前缀图标或文案容器',
+            descEn: 'Leading prefix container inside Input.Password',
+            version: '4.3.0',
+          },
+          {
+            name: 'input',
+            selector: 'input.ant-input',
+            descZh: '原生密码 <input> 输入框元素',
+            descEn: 'Native password <input> element',
+            version: '4.3.0',
+          },
+          {
+            name: 'suffix',
+            selector: '.ant-input-suffix',
+            descZh: '密码框后缀容器元素，包含密码可见性切换按钮',
+            descEn: 'Trailing suffix container including password visibility toggle icon',
+            version: '4.3.0',
+          },
+          {
+            name: 'count',
+            selector: '.ant-input-show-count-suffix',
+            descZh: '密码框字数统计展示元素',
+            descEn: 'Character count indicator element inside Input.Password',
+            version: '4.3.0',
+          },
+        ],
+      },
+      {
+        key: 'Input.OTP',
+        label: 'Input.OTP',
+        tagName: 'a-input-o-t-p',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-otp',
+            descZh: '一次性密码框根容器元素，设置行内弹性布局与输入框间距样式',
+            descEn:
+              'Root container element of Input.OTP with inline-flex layout and cell gap styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'input',
+            selector: 'input.ant-otp-input, .ant-otp-input',
+            descZh: '单个验证码输入格 <input> 元素，设置单元格尺寸、居中对齐、边框与焦点态样式',
+            descEn:
+              'Individual OTP cell <input> element with cell size, centered text, border and focus styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'separator',
+            selector: '.ant-otp-separator',
+            descZh: '输入格之间的分隔符元素，设置分隔符文字颜色与对齐样式',
+            descEn: 'Separator element between OTP input cells with color and alignment styles',
+            version: '4.3.0',
+          },
+        ],
       },
     ],
   },
@@ -1821,6 +2207,48 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         version: '4.3.0',
       },
     ],
+    subComponents: [
+      {
+        key: 'Radio.Group',
+        label: 'Radio.Group',
+        tagName: 'a-radio-group',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-radio-group',
+            descZh: '单选框组根容器元素，设置排列方向、间距与基础布局样式',
+            descEn:
+              'Root container element of Radio.Group with orientation, spacing and layout styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'item',
+            selector: '.ant-radio-group .ant-radio-wrapper',
+            descZh: '组内单个单选框项根元素，设置每个选项的容器布局与外边距样式',
+            descEn:
+              'Individual radio item wrapper element inside the group with layout and margin styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemIcon',
+            selector: '.ant-radio-group .ant-radio',
+            descZh: '组内每个单选框的圆形指示图标元素，控制尺寸、边框与选中圆点样式',
+            descEn:
+              'Radio icon element of each item in the group controlling size, border and checked dot styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemLabel',
+            selector: '.ant-radio-group .ant-radio + span',
+            descZh: '组内每个单选框的文本标签元素，设置选项文本的内边距、颜色与字体样式',
+            descEn:
+              'Label text element of each item in the group with padding, text color and typography styles',
+            version: '4.3.0',
+          },
+        ],
+      },
+    ],
   },
 
   Result: {
@@ -2001,6 +2429,35 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         descEn:
           'Paragraph element with padding, list item styles, background color, border radius and other paragraph placeholder styles',
         version: '4.3.0',
+      },
+    ],
+    subComponents: [
+      {
+        key: 'Skeleton.Element',
+        label: 'Skeleton.Element',
+        tagName: 'a-skeleton-button',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-skeleton-element',
+            descZh:
+              '占位元素根容器（适用于 Skeleton.Button / Avatar / Input / Image / Node），设置行内块布局与外层容器样式',
+            descEn:
+              'Root container of Skeleton.Button / Avatar / Input / Image / Node with inline-block wrapper styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'content',
+            selector:
+              '.ant-skeleton-button, .ant-skeleton-avatar, .ant-skeleton-input, .ant-skeleton-image',
+            descZh:
+              '内部占位图形内容元素，设置按钮、头像、输入框或图片占位块的尺寸、圆角与背景样式',
+            descEn:
+              'Inner placeholder graphic content element controlling size, border radius and background for Button / Avatar / Input / Image',
+            version: '4.3.0',
+          },
+        ],
       },
     ],
   },
@@ -2257,6 +2714,14 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         version: '4.3.0',
       },
       {
+        name: 'itemHeader',
+        selector: '.ant-steps-item-title',
+        descZh: '步骤项头部元素，包含 flex 布局、禁止换行、对齐方式等头部区域的布局样式',
+        descEn:
+          'Step item header element with flex layout, nowrap, alignment and other header area layout styles',
+        version: '4.3.0',
+      },
+      {
         name: 'itemSection',
         selector: '.ant-steps-item-content',
         descZh: '步骤项区域元素，包含步骤项内容区域的布局和样式',
@@ -2294,6 +2759,88 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         descEn:
           'Step item rail element with border-style, border-width, transitions and other connecting line styles',
         version: '4.3.0',
+      },
+    ],
+    subComponents: [
+      {
+        key: 'Steps.Item',
+        label: 'StepItem',
+        tagName: 'a-step',
+        parentTagName: 'a-steps',
+        snippetKind: 'items',
+        functional: false,
+        semantics: [
+          {
+            name: 'item',
+            selector: '.ant-steps-item:first-child',
+            descZh: '当前步骤项根容器元素，用于单独定制某个步骤项的布局与外层样式',
+            descEn:
+              'Root container of an individual step item for per-item layout and outer styling',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemWrapper',
+            selector: '.ant-steps-item:first-child .ant-steps-item-container',
+            descZh: '当前步骤项内部包裹容器元素，控制点击区域与内部排版结构',
+            descEn:
+              'Inner container wrapper of an individual step item controlling interactive area and layout',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemIcon',
+            selector: '.ant-steps-item:first-child .ant-steps-item-icon',
+            descZh: '当前步骤项图标元素（兼容 icon 别名），控制单个步骤序号或自定义图标样式',
+            descEn:
+              'Icon element of an individual step item (icon alias) styling the step number or custom icon',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemHeader',
+            selector: '.ant-steps-item:first-child .ant-steps-item-title',
+            descZh: '当前步骤项头部区域元素，包裹标题与副标题的排版容器',
+            descEn: 'Header area element of an individual step item wrapping title and subtitle',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemSection',
+            selector: '.ant-steps-item:first-child .ant-steps-item-content',
+            descZh: '当前步骤项内容区块元素，包裹标题与描述详情区域',
+            descEn:
+              'Section container of an individual step item wrapping both title and description',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemTitle',
+            selector: '.ant-steps-item:first-child .ant-steps-item-title',
+            descZh: '当前步骤项标题元素（兼容 title 别名），设置单个步骤标题文字样式',
+            descEn: 'Title element of an individual step item (title alias) for title text styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemSubtitle',
+            selector: '.ant-steps-item:first-child .ant-steps-item-subtitle',
+            descZh: '当前步骤项副标题元素，设置副标题文字颜色、字号与间距样式',
+            descEn:
+              'Subtitle element of an individual step item for subtitle color, font size and spacing',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemContent',
+            selector: '.ant-steps-item:first-child .ant-steps-item-description',
+            descZh: '当前步骤项描述内容元素（兼容 description 别名），设置单个步骤详情文案样式',
+            descEn:
+              'Description content element of an individual step item (description alias) for detail text styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'itemRail',
+            selector: '.ant-steps-item:first-child .ant-steps-item-tail',
+            descZh: '当前步骤项尾部连接轨道元素，控制步骤间连接线样式',
+            descEn:
+              'Tail rail element of an individual step item styling the connecting line between steps',
+            version: '4.3.0',
+          },
+        ],
       },
     ],
   },
@@ -2544,6 +3091,32 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         version: '4.3.0',
       },
     ],
+    subComponents: [
+      {
+        key: 'Tag.CheckableTagGroup',
+        label: 'Tag.CheckableTagGroup',
+        tagName: 'a-checkable-tag-group',
+        functional: true,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-tag-checkable-group',
+            descZh: '可选择标签组根容器元素，设置标签组的 flex 换行布局、间距与背景样式',
+            descEn:
+              'Root container element of CheckableTagGroup with flex wrap layout, gap and background styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'item',
+            selector: '.ant-tag-checkable-group-item',
+            descZh: '组内单个可选择标签元素，设置标签项的边框、背景色、选中态与交互样式',
+            descEn:
+              'Individual checkable tag item element with border, background, checked state and interaction styles',
+            version: '4.3.0',
+          },
+        ],
+      },
+    ],
   },
 
   TimePicker: {
@@ -2703,6 +3276,84 @@ export const SEMANTICS_DATA: Record<string, ComponentSemanticConfig> = {
         descEn:
           'Item rail element with timeline node connection track line positioning, height, border color, width and style',
         version: '4.3.0',
+      },
+    ],
+    subComponents: [
+      {
+        key: 'Timeline.Item',
+        label: 'TimelineItem',
+        tagName: 'a-timeline-item',
+        parentTagName: 'a-timeline',
+        snippetKind: 'items',
+        functional: false,
+        semantics: [
+          {
+            name: 'root',
+            selector: '.ant-timeline-item:first-child',
+            descZh: '单个时间节点根元素，用于单独定制某一节点的高度、间距与容器样式',
+            descEn:
+              'Root element of an individual timeline item for per-item height, spacing and container styling',
+            version: '4.3.0',
+          },
+          {
+            name: 'wrapper',
+            selector: '.ant-timeline-item:first-child .ant-timeline-item-wrapper',
+            descZh: '单个时间节点包装元素，包裹图标与内容区域的内部容器',
+            descEn:
+              'Wrapper element of an individual timeline item enclosing its icon and content section',
+            version: '4.3.0',
+          },
+          {
+            name: 'icon',
+            selector:
+              '.ant-timeline-item:first-child .ant-timeline-item-icon, .ant-timeline-item:first-child .ant-timeline-item-head',
+            descZh: '单个时间节点的圆点或自定义图标元素，设置节点图标尺寸、边框与颜色样式',
+            descEn:
+              'Dot or custom icon element of an individual timeline item with size, border and color styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'section',
+            selector: '.ant-timeline-item:first-child .ant-timeline-item-section',
+            descZh: '单个时间节点的内容区块容器，包裹节点头部与正文内容',
+            descEn: 'Section container of an individual timeline item wrapping header and content',
+            version: '4.3.0',
+          },
+          {
+            name: 'header',
+            selector: '.ant-timeline-item:first-child .ant-timeline-item-header',
+            descZh: '单个时间节点的头部区域容器，控制时间标题区域的对齐与布局',
+            descEn:
+              'Header container of an individual timeline item controlling title alignment and layout',
+            version: '4.3.0',
+          },
+          {
+            name: 'title',
+            selector:
+              '.ant-timeline-item:first-child .ant-timeline-item-title, .ant-timeline-item:first-child .ant-timeline-item-label',
+            descZh: '单个时间节点的标题/标签文字元素，设置字体大小、颜色与行高样式',
+            descEn:
+              'Title/label text element of an individual timeline item with font size, color and line-height styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'content',
+            selector: '.ant-timeline-item:first-child .ant-timeline-item-content',
+            descZh: '单个时间节点的正文描述内容元素，设置文字颜色、透明度与换行样式',
+            descEn:
+              'Body description content element of an individual timeline item with color, opacity and wrap styles',
+            version: '4.3.0',
+          },
+          {
+            name: 'rail',
+            selector:
+              '.ant-timeline-item:first-child .ant-timeline-item-rail, .ant-timeline-item:first-child .ant-timeline-item-tail',
+            descZh: '单个时间节点的连接轨道线条元素，可单独定制虚线、粗细与颜色样式',
+            descEn:
+              'Connecting rail line element of an individual timeline item for custom dashed style, width and color',
+            version: '4.3.0',
+          },
+        ],
       },
     ],
   },

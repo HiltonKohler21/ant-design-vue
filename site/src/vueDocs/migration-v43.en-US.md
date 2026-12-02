@@ -1,8 +1,10 @@
-# Migrating from 4.2.6 to 4.3.0
+# Migrating from 4.2.6 to 4.3.x
 
-This handbook guides you through upgrading smoothly from `ant-design-vue@4.2.6` to `@hiltonkohler21/ant-design-vue@4.3.0` (covering all `4.2.7` and `4.3.0` improvements, aligned with `antd@6.7.2`). `4.3.0` brings the Ant Design v6 performance layer (**native CSS Variables enabled by default** and **zero-runtime static CSS extraction**), adds **6 new top-level components** and **6 new subcomponents**, introduces **functional Semantic DOM (`classNames`/`styles`)** across **61 components**, wires **72 `ConfigProvider` per-component defaults**, syncs **74 locale packs**, expands **Component Design Tokens to 317+**, and modernizes component APIs across the entire library.
+This handbook guides you through upgrading smoothly from `ant-design-vue@4.2.6` to `@hiltonkohler21/ant-design-vue@4.3.x` (latest stable **`4.3.1`**, covering all `4.2.7`, `4.3.0`, and `4.3.1` improvements aligned with `antd@6.7.2`). `4.3.x` brings the Ant Design v6 performance layer (**native CSS Variables enabled by default** and **zero-runtime static CSS extraction**), adds **6 new top-level components** and **6 new subcomponents**, introduces **functional Semantic DOM (`classNames`/`styles`)** across **61 components**, wires **72 `ConfigProvider` per-component defaults**, syncs **74 locale packs**, expands **Component Design Tokens to 600 runtime tokens (632 documented across 66 components + 209 global tokens)**, and modernizes component APIs across the entire library.
 
 > Upgrading from `3.x`? Please follow the [V3 to V4 Migration Guide](/docs/vue/migration-v4) first.
+>
+> **What's New in `4.3.1`** (non-breaking patch release recommended for all `4.3.0` users): expands runtime Component Design Tokens to 600 with complete bilingual metadata across 66 components & 209 global tokens; wires `TimePicker` / `TimeRangePicker` with `ConfigProvider` & functional Semantic DOM; fixes outer-page scroll side effects in `Anchor` and `Tabs` overflow menus; polishes `Steps` / `Badge` / `Pagination` / `Table` centering and panel spacing; upgrades the docs site with 13 compound subcomponent `SemanticPreview` stages, 17 new demos, 221 modernized demos, and 150 standardized component API docs. See the full [Change Log](/docs/vue/changelog).
 
 ## Compatibility Guarantee
 
@@ -22,17 +24,17 @@ Upgrading from `4.2.6` to `4.3.0` is designed to be **incremental and low-risk**
 - **Node.js**: `>= 18`
 - **Browsers**: Last 2 versions of modern browsers (native CSS Custom Properties and `calc()` are used by default; for older browsers see [Compatible Style](/docs/vue/compatible-style))
 
-### Install `4.3.0`
+### Install `4.3.1`
 
 ```bash
 # npm
-npm install @hiltonkohler21/ant-design-vue@4.3.0
+npm install @hiltonkohler21/ant-design-vue@4.3.1
 
 # yarn
-yarn add @hiltonkohler21/ant-design-vue@4.3.0
+yarn add @hiltonkohler21/ant-design-vue@4.3.1
 
 # pnpm
-pnpm add @hiltonkohler21/ant-design-vue@4.3.0
+pnpm add @hiltonkohler21/ant-design-vue@4.3.1
 ```
 
 If your project uses Ant Design icons, update `@ant-design/icons-vue` to the latest 7.x release as well:

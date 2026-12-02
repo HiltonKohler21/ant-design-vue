@@ -49,7 +49,7 @@
           </router-link>
         </a-col>
 
-        <!-- 2. 4.3.0 Upgrade & Migration Guide -->
+        <!-- 2. 4.3.x Upgrade & Migration Guide -->
         <a-col :xs="24" :md="12">
           <router-link
             :to="getLocalizedPathname('/docs/vue/migration-v43', isZhCN)"
@@ -60,8 +60,8 @@
             </div>
             <div class="home-framework-card-content">
               <div class="home-framework-title-row">
-                <h3>{{ isZhCN ? '4.3.0 升级指南' : '4.3.0 Migration Guide' }}</h3>
-                <a-tag color="blue" :bordered="false">v4.3.0</a-tag>
+                <h3>{{ isZhCN ? '4.3.x 升级指南' : '4.3.x Migration Guide' }}</h3>
+                <a-tag color="blue" :bordered="false">v4.3.1</a-tag>
               </div>
               <p>
                 {{
@@ -71,7 +71,7 @@
                 }}
               </p>
               <span class="home-framework-link">
-                {{ isZhCN ? '查看 4.3.0 迁移指南' : 'View Migration Guide' }}
+                {{ isZhCN ? '查看 4.3.x 迁移指南' : 'View Migration Guide' }}
                 <ArrowRightOutlined />
               </span>
             </div>

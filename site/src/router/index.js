@@ -211,20 +211,20 @@ const routes = [
       {
         path: 'vue/migration-v43-cn',
         meta: {
-          enTitle: '4.2.6 to 4.3.0',
-          title: '从 4.2.6 到 4.3.0',
+          enTitle: '4.2.6 to 4.3.x',
+          title: '从 4.2.6 到 4.3.x',
           category: 'docs',
-          tag: '4.3.0',
+          tag: '4.3.1',
         },
         component: () => import('../vueDocs/migration-v43.zh-CN.md'),
       },
       {
         path: 'vue/migration-v43',
         meta: {
-          enTitle: '4.2.6 to 4.3.0',
-          title: '4.2.6 to 4.3.0',
+          enTitle: '4.2.6 to 4.3.x',
+          title: '4.2.6 to 4.3.x',
           category: 'docs',
-          tag: '4.3.0',
+          tag: '4.3.1',
         },
         component: () => import('../vueDocs/migration-v43.en-US.md'),
       },

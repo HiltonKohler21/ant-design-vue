@@ -1,8 +1,10 @@
-# 从 4.2.6 升级到 4.3.0
+# 从 4.2.6 升级到 4.3.x
 
-本手册将帮助你从 `ant-design-vue@4.2.6` 平滑升级到 `@hiltonkohler21/ant-design-vue@4.3.0`（覆盖 `4.2.7` 与 `4.3.0` 全部演进，全面对齐 `antd@6.7.2`）。`4.3.0` 完整落地了 Ant Design v6 性能层（**默认开启原生 CSS Variables** 与**零运行时静态样式提取**），新增 **6 个顶级组件** 与 **6 个高频子组件**，在 **61 个组件**上统一了**函数式语义化 DOM（`classNames`/`styles`）**，接入全部 **72 项 `ConfigProvider` 组件默认配置**，同步 **74 套国际化语言包**，将 **Component Design Tokens 扩展至 317+ 项**，并全面完成向下兼容的 v6 API 升级。
+本手册将帮助你从 `ant-design-vue@4.2.6` 平滑升级到 `@hiltonkohler21/ant-design-vue@4.3.x`（当前最新稳定版 **`4.3.1`**，覆盖 `4.2.7`、`4.3.0` 与 `4.3.1` 全部演进，全面对齐 `antd@6.7.2`）。`4.3.x` 完整落地了 Ant Design v6 性能层（**默认开启原生 CSS Variables** 与**零运行时静态样式提取**），新增 **6 个顶级组件** 与 **6 个高频子组件**，在 **61 个组件**上统一了**函数式语义化 DOM（`classNames`/`styles`）**，接入全部 **72 项 `ConfigProvider` 组件默认配置**，同步 **74 套国际化语言包**，将 **Component Design Tokens 扩展至 600 项运行时 Token（632 项带中英文说明 Token + 209 项全局 Token）**，并全面完成向下兼容的 v6 API 升级。
 
 > 如果你是从 `3.x` 升级，请先阅读 [从 V3 到 V4 升级指南](/docs/vue/migration-v4-cn)。
+>
+> **4.3.1 补丁更新要点**（零破坏性变更，推荐所有 `4.3.0` 用户直接升级）：全量补齐 600 项运行时组件 Token 与 209 项全局 Token 中英文元数据；`TimePicker` / `TimeRangePicker` 补齐 `ConfigProvider` 与函数式语义化支持；修复 `Anchor` 与 `Tabs` 溢出菜单滚动影响外层页面的问题；修复 `Steps` / `Badge` / `Pagination` / `Table` 视觉居中与面板间距细节；文档站补齐 13 个复合子组件交互式 Semantic DOM 舞台、17 个缺失示例、221 个示例 v6 现代化与全量 75 组件标准化 API 文档。完整记录详见 [更新日志](/docs/vue/changelog-cn)。
 
 ## 兼容性保障
 
@@ -24,17 +26,17 @@
 
 ### 升级命令
 
-使用你偏好的包管理器将 `@hiltonkohler21/ant-design-vue` 升级至 `4.3.0`：
+使用你偏好的包管理器将 `@hiltonkohler21/ant-design-vue` 升级至最新 `4.3.1`：
 
 ```bash
 # npm
-npm install @hiltonkohler21/ant-design-vue@4.3.0
+npm install @hiltonkohler21/ant-design-vue@4.3.1
 
 # yarn
-yarn add @hiltonkohler21/ant-design-vue@4.3.0
+yarn add @hiltonkohler21/ant-design-vue@4.3.1
 
 # pnpm
-pnpm add @hiltonkohler21/ant-design-vue@4.3.0
+pnpm add @hiltonkohler21/ant-design-vue@4.3.1
 ```
 
 如项目中使用了图标库，建议同步更新 `@ant-design/icons-vue` 至最新 7.x 版本：

@@ -1,6 +1,6 @@
 # Use in Vite
 
-[Vite](https://vitejs.dev/) is the recommended build tool for modern Vue 3 applications, offering instant dev server startup and fast HMR. This guide walks through setting up `@hiltonkohler21/ant-design-vue@4.3.0` in a Vite + Vue 3 + TypeScript project, including automatic on-demand imports, icons, theming, and dev performance tips.
+[Vite](https://vitejs.dev/) is the recommended build tool for modern Vue 3 applications, offering instant dev server startup and fast HMR. This guide walks through setting up `@hiltonkohler21/ant-design-vue@4.3.1` in a Vite + Vue 3 + TypeScript project, including automatic on-demand imports, icons, theming, and dev performance tips.
 
 ## 1. Create a Vite Project
 

@@ -27,7 +27,7 @@ Following the Ant Design specification, `@hiltonkohler21/ant-design-vue` is a Vu
 - Native CSS Variables enabled by default in `4.3.0`, plus optional zero-runtime static CSS extraction (`zeroRuntime`).
 - Shared [Ant Design](https://ant.design/docs/spec/introduce) design system and visual Theme Editor.
 
-> Upgrading from `4.2.6`? Read the [4.2.6 to 4.3.0 Migration Guide](/docs/vue/migration-v43).
+> Upgrading from `4.2.6`? Read the [4.2.6 to 4.3.x Migration Guide](/docs/vue/migration-v43).
 
 ## Environment Support
 
@@ -52,11 +52,11 @@ Subscribe to new releases via Atom feed: <https://github.com/HiltonKohler21/ant-
 **We recommend installing via a package manager** to take advantage of modern bundlers like Vite, ES module tree shaking, and full TypeScript tooling.
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.0
+npm install @hiltonkohler21/ant-design-vue@4.3.1
 # or
-yarn add @hiltonkohler21/ant-design-vue@4.3.0
+yarn add @hiltonkohler21/ant-design-vue@4.3.1
 # or
-pnpm add @hiltonkohler21/ant-design-vue@4.3.0
+pnpm add @hiltonkohler21/ant-design-vue@4.3.1
 ```
 
 For Vite setup and automatic on-demand imports, see [Use in Vite](/docs/vue/use-with-vite).

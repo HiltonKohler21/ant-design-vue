@@ -10,6 +10,29 @@
 
 ---
 
+## 4.3.1
+
+`2026-12-02`
+
+`Deep antd@6.7.2 polish: 600 runtime component tokens, TimePicker Semantic DOM, visual alignment fixes, 221 modernized demos & 75 standardized component API docs`
+
+- 🌟 Complete Component Design Token & bilingual metadata alignment with `antd@6.7.2`:
+  - Align `ComponentToken` interfaces and `prepareComponentToken` defaults across `Menu`, `Tabs`, `Modal`, `Slider`, `ColorPicker`, `Collapse`, `Popover`, `Skeleton`, `Cascader`, `InputNumber`, `Steps`, `Anchor`, `Space` / `Space.Addon`, `Tree`, `Empty`, `Notification`, `Result`, `Avatar`, `Calendar`, `Flex`, `Pagination`, `Transfer`, `Radio`, `Badge`, `Descriptions`, `Drawer`, `Dropdown`, `Form`, `QRCode`, and `Upload`, registering `Space.Addon` and `TreeComponentToken` in `ComponentTokenMap`.
+  - Expand runtime Component Design Tokens to **600** across 72 components in `token.json` (0 missing / 0 `NaN`), and complete bilingual `@desc` / `@descEN` metadata in `token-meta.json` for all **209 global tokens** and **632 component tokens across 66 components**.
+  - Fix `scripts/collect-token-statistic.js` rendering order (wireframe first, default second) so default theme token values are preserved accurately.
+- 🌟 Wire `TimePicker` and `TimeRangePicker` with `useComponentConfig('timePicker' / 'rangePicker')` and `useMergeSemantic`, enabling static and functional `classNames` / `styles` plus `ConfigProvider` defaults.
+- 🐞 Fix `Anchor` clicks scrolling the outer document instead of only the target scroll container (consistently use `preventDefault()` + `history.pushState`/`replaceState` preserving `history.state`, and scope horizontal `scrollIntoView` to `anchorRef`).
+- 🐞 Fix `Tabs` overflow dropdown menu scrolling the outer page by switching to `scroll-into-view-if-needed` scoped to `popupEle`.
+- 💄 Fix visual centering and spacing regressions:
+  - `Steps`: fix step icon circle vertical centering, panel steps first-item left padding and outlined active primary color, navigation/vertical/progress visuals, and all 19 component tokens.
+  - `Badge`: fix vertical centering for `size="small"` count numbers; `Pagination`: fix vertical centering across mini/default/large items; `Table`: center `+`/`-` expand icon glyphs.
+- 📖 Align documentation site, interactive previews, and demos with `ant.design`:
+  - Upgrade `SemanticPreview` (`#semantic-dom`) with an `<a-segmented>` subcomponent switcher and **13 interactive compound subcomponent stages** (`Input.TextArea` / `Search` / `Password` / `OTP`, `Badge.Ribbon`, `Card.Meta`, `Checkbox.Group`, `Radio.Group`, `FloatButton.Group`, `Skeleton.Element`, `Steps.StepItem`, `Tag.CheckableTagGroup`, `Timeline.TimelineItem`), and fix the `#semantic-dom` anchor guard in `Demo.vue`.
+  - Add and register **17 missing demos** (`Transfer` large-data, `Layout` / `List` / `Typography` semantic `style-class.vue`, and 13 `component-token.vue` debug demos for `QRCode`, `FloatButton`, `Tooltip`, `Spin`, `Popconfirm`, `Dropdown`, `Affix`, `BackTop`, `InputNumber`, `Listy`, `Masonry`, `Splitter`, and `Tour`), remove 3 orphaned legacy `Steps` demos, and maintain 0 unregistered demos repo-wide.
+  - Modernize **221 component demos** in place with dark-mode polish (`<a-space orientation="vertical">`, `variant="borderless"`, `styles.*` / `classNames.*`, `dotPlacement`, `tabPlacement`, `FloatButton.content`, `Timeline` `items`/`loading`, etc.), and align `Anchor` (`cols: 1`) and `Image` (`cols: 2`) layouts.
+  - Standardize all **75 components / 150 bilingual API docs**: add `Common props` reference links across 150/150 docs, add `[Global Config]` columns across all 74 non-`ConfigProvider` components aligned with `ConfigProvider` context, link `classNames` / `styles` to `[SemanticDOM](#semantic-dom)` across all 61 semantic components while removing duplicate static Semantic DOM sections from 18 components, and remove stale `tag: 4.3.0` sidebar tags from `ColorPicker` and `Splitter` (synced with `demoRoutes.js`).
+  - Polish site Header: replace broken self-redirecting `3x`/`2x`/`1x` version selector items with current version, Change Log, Migration Guide, and GitHub Releases (migrated to `:popup-match-select-width="false"`), migrate mobile menu `Popover` to `:class-names` and `:arrow`, and remove unused legacy `site/src/components/surelyVue.vue`.
+
 ## 4.3.0
 
 `2026-11-26`

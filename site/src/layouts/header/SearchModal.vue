@@ -202,9 +202,9 @@ const QUICK_ACCESS_IDS = [
 
 const DOC_EXTRA_KEYWORDS: Record<string, { zh: string; en: string; keywords: string }> = {
   '/docs/vue/migration-v43': {
-    zh: '4.2.6 升级至 4.3.0 完整迁移指南（cssVar、语义化 DOM、新组件）',
-    en: '4.2.6 to 4.3.0 migration guide (cssVar, Semantic DOM, new components)',
-    keywords: '4.3.0 4.2.6 migration upgrade 迁移 升级 cssvar realtoken zeroruntime',
+    zh: '4.2.6 升级至 4.3.x（4.3.1）完整迁移指南（cssVar、语义化 DOM、新组件）',
+    en: '4.2.6 to 4.3.x (4.3.1) migration guide (cssVar, Semantic DOM, new components)',
+    keywords: '4.3.1 4.3.0 4.2.6 migration upgrade 迁移 升级 cssvar realtoken zeroruntime',
   },
   '/docs/vue/use-with-vite': {
     zh: '在 Vite 中按需加载、配置主题与 TypeScript',

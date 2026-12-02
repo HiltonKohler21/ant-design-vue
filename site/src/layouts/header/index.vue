@@ -19,10 +19,10 @@
       <a-popover
         v-if="isMobile"
         v-model:open="menuOpen"
-        overlay-class-name="popover-menu"
+        :class-names="{ root: 'popover-menu' }"
         placement="bottomRight"
         trigger="click"
-        arrow-point-at-center
+        :arrow="{ pointAtCenter: true }"
       >
         <UnorderedListOutlined class="nav-phone-icon" />
         <template #content>
