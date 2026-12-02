@@ -104,7 +104,7 @@ export default defineComponent({
                 }
               : alignConfig;
             result = alignElement(source, element, baseAlign);
-            if (result) {
+            if (result && shouldUseAutoShift(alignConfig)) {
               result = applyAutoShift(source, element, alignConfig, result);
             }
           } else if (point) {
@@ -276,7 +276,7 @@ export default defineComponent({
           winResizeRef.value = null;
         }
       },
-      { flush: 'post' },
+      { immediate: true, flush: 'post' },
     );
     onUnmounted(() => {
       resizeMonitor.value.cancel();

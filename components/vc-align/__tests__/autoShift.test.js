@@ -1,7 +1,8 @@
 import { defineComponent, nextTick, ref } from 'vue';
 import { mount } from '@vue/test-utils';
 import Align from '../Align';
-import { applyAutoShift } from '../autoShift';
+import * as autoShiftModule from '../autoShift';
+const { applyAutoShift } = autoShiftModule;
 import { getScrollableAncestors } from '../util';
 import Popconfirm from '../../popconfirm';
 import Popover from '../../popover';
@@ -457,6 +458,235 @@ describe('vc-align scroll realignment & auto-shift', () => {
     expect(() => wrapper.vm.popconfirmRef.forceAlign()).not.toThrow();
     expect(() => wrapper.vm.popoverRef.forcePopupAlign()).not.toThrow();
 
+    wrapper.unmount();
+  });
+
+  it('does not let target-only overflow-x:hidden ancestor clip body-mounted RangePicker upward', () => {
+    const prevClientWidth = Object.getOwnPropertyDescriptor(
+      document.documentElement,
+      'clientWidth',
+    );
+    const prevClientHeight = Object.getOwnPropertyDescriptor(
+      document.documentElement,
+      'clientHeight',
+    );
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      value: 1280,
+    });
+    Object.defineProperty(document.documentElement, 'clientHeight', {
+      configurable: true,
+      value: 900,
+    });
+
+    try {
+      // Simulate .search-grid-container: CSS `overflow-x: hidden` causes computed `overflow-y: auto`
+      // without being a vertical scroll container or containing the body-mounted popup.
+      const searchBox = document.createElement('div');
+      searchBox.style.overflowX = 'hidden';
+      searchBox.style.overflowY = 'auto';
+      searchBox.getBoundingClientRect = () => createRect(16, 113, 1200, 157);
+      Object.defineProperty(searchBox, 'clientWidth', { configurable: true, value: 1200 });
+      Object.defineProperty(searchBox, 'clientHeight', { configurable: true, value: 157 });
+      Object.defineProperty(searchBox, 'scrollHeight', { configurable: true, value: 157 });
+
+      const target = document.createElement('div');
+      target.getBoundingClientRect = () => createRect(200, 197, 320, 31);
+      searchBox.appendChild(target);
+      document.body.appendChild(searchBox);
+
+      const source = document.createElement('div');
+      source.className = 'ant-picker-dropdown ant-picker-dropdown-range';
+      source.style.position = 'absolute';
+      source.style.left = '0px';
+      source.style.top = '0px';
+      source.getBoundingClientRect = () => {
+        const l = parseFloat(source.style.left) || 0;
+        const t = parseFloat(source.style.top) || 0;
+        return createRect(l, t, 680, 316);
+      };
+      document.body.appendChild(source);
+
+      const bottomLeftAlign = {
+        points: ['tl', 'bl'],
+        offset: [0, 4],
+        targetOffset: [0, 0],
+        overflow: { adjustX: 1, adjustY: 1 },
+      };
+      const dummyResult = {
+        points: ['tl', 'bl'],
+        offset: [0, 4],
+        targetOffset: [0, 0],
+        overflow: { adjustX: false, adjustY: false },
+      };
+
+      const res = applyAutoShift(source, target, bottomLeftAlign, dummyResult);
+      expect(res.points).toEqual(['tl', 'bl']);
+      expect(parseFloat(source.style.top)).toBe(232);
+    } finally {
+      if (prevClientWidth) {
+        Object.defineProperty(document.documentElement, 'clientWidth', prevClientWidth);
+      } else {
+        delete document.documentElement.clientWidth;
+      }
+      if (prevClientHeight) {
+        Object.defineProperty(document.documentElement, 'clientHeight', prevClientHeight);
+      } else {
+        delete document.documentElement.clientHeight;
+      }
+    }
+  });
+
+  it('keeps bottom placement when flipping up would clip top behind viewport on short screens', () => {
+    const prevClientWidth = Object.getOwnPropertyDescriptor(
+      document.documentElement,
+      'clientWidth',
+    );
+    const prevClientHeight = Object.getOwnPropertyDescriptor(
+      document.documentElement,
+      'clientHeight',
+    );
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      value: 1280,
+    });
+    Object.defineProperty(document.documentElement, 'clientHeight', {
+      configurable: true,
+      value: 540,
+    });
+
+    try {
+      const target = document.createElement('div');
+      document.body.appendChild(target);
+
+      const source = document.createElement('div');
+      source.style.position = 'absolute';
+      source.style.left = '0px';
+      source.style.top = '0px';
+      source.getBoundingClientRect = () => {
+        const l = parseFloat(source.style.left) || 0;
+        const t = parseFloat(source.style.top) || 0;
+        return createRect(l, t, 680, 316);
+      };
+      document.body.appendChild(source);
+
+      const bottomLeftAlign = {
+        points: ['tl', 'bl'],
+        offset: [0, 4],
+        targetOffset: [0, 0],
+        overflow: { adjustX: 1, adjustY: 1 },
+      };
+      const dummyResult = {
+        points: ['tl', 'bl'],
+        offset: [0, 4],
+        targetOffset: [0, 0],
+        overflow: { adjustX: false, adjustY: false },
+      };
+
+      // Target near middle of a 540px viewport: bottom overflows by 72px (244px still visible),
+      // topLeft would sit at -60px (cut off above viewport). Must remain bottomLeft.
+      target.getBoundingClientRect = () => createRect(200, 260, 320, 32);
+      const midRes = applyAutoShift(source, target, bottomLeftAlign, dummyResult);
+      expect(midRes.points).toEqual(['tl', 'bl']);
+      expect(parseFloat(source.style.top)).toBe(296);
+
+      // Target near bottom of the 540px viewport: topLeft fits cleanly inside [0..540], so flip up.
+      target.getBoundingClientRect = () => createRect(200, 480, 320, 32);
+      source.style.left = '0px';
+      source.style.top = '0px';
+      const bottomRes = applyAutoShift(source, target, bottomLeftAlign, dummyResult);
+      expect(bottomRes.points).toEqual(['bl', 'tl']);
+      expect(parseFloat(source.style.top)).toBe(160);
+    } finally {
+      if (prevClientWidth) {
+        Object.defineProperty(document.documentElement, 'clientWidth', prevClientWidth);
+      } else {
+        delete document.documentElement.clientWidth;
+      }
+      if (prevClientHeight) {
+        Object.defineProperty(document.documentElement, 'clientHeight', prevClientHeight);
+      } else {
+        delete document.documentElement.clientHeight;
+      }
+    }
+  });
+
+  it('attaches window resize listener on mount when monitorWindowResize is true', async () => {
+    const target = document.createElement('button');
+    document.body.appendChild(target);
+
+    Object.defineProperty(target, 'offsetWidth', { configurable: true, value: 120 });
+    Object.defineProperty(target, 'offsetHeight', { configurable: true, value: 32 });
+    target.getBoundingClientRect = () => createRect(200, 150, 120, 32);
+
+    const onAlign = jest.fn();
+    const wrapper = mount(Align, {
+      props: {
+        target: () => target,
+        monitorWindowResize: true,
+        align: {
+          points: ['tl', 'bl'],
+          offset: [0, 4],
+          overflow: { adjustX: 1, adjustY: 1 },
+        },
+        disabled: false,
+        onAlign,
+      },
+      slots: {
+        default: () => <div class="popup-box">Popup</div>,
+      },
+      attachTo: document.body,
+    });
+
+    await nextTick();
+    await new Promise(resolve => setTimeout(resolve, 40));
+    const callsAfterMount = onAlign.mock.calls.length;
+    expect(callsAfterMount).toBeGreaterThanOrEqual(1);
+
+    window.dispatchEvent(new Event('resize'));
+    await new Promise(resolve => setTimeout(resolve, 40));
+    expect(onAlign.mock.calls.length).toBeGreaterThan(callsAfterMount);
+
+    const callsBeforeUnmount = onAlign.mock.calls.length;
+    wrapper.unmount();
+    window.dispatchEvent(new Event('resize'));
+    await new Promise(resolve => setTimeout(resolve, 40));
+    expect(onAlign.mock.calls.length).toBe(callsBeforeUnmount);
+  });
+
+  it('skips applyAutoShift when shouldUseAutoShift is false (useCssTransform: true)', async () => {
+    const applySpy = jest.spyOn(autoShiftModule, 'applyAutoShift');
+    const target = document.createElement('button');
+    document.body.appendChild(target);
+    Object.defineProperty(target, 'offsetWidth', { configurable: true, value: 120 });
+    Object.defineProperty(target, 'offsetHeight', { configurable: true, value: 32 });
+    target.getBoundingClientRect = () => createRect(200, 500, 120, 32);
+
+    const onAlign = jest.fn();
+    const wrapper = mount(Align, {
+      props: {
+        target: () => target,
+        align: {
+          points: ['tl', 'bl'],
+          offset: [0, 4],
+          overflow: { adjustX: 1, adjustY: 1 },
+          useCssTransform: true,
+        },
+        disabled: false,
+        onAlign,
+      },
+      slots: {
+        default: () => <div style={{ width: '200px', height: '300px' }}>Popup</div>,
+      },
+      attachTo: document.body,
+    });
+
+    await nextTick();
+    await new Promise(resolve => setTimeout(resolve, 40));
+    expect(onAlign).toHaveBeenCalled();
+    expect(applySpy).not.toHaveBeenCalled();
+
+    applySpy.mockRestore();
     wrapper.unmount();
   });
 });

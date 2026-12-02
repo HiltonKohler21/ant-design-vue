@@ -81,12 +81,74 @@ function flipAxisPoints(points: string[], regex: RegExp, map: Record<string, str
   return points.map(p => p.replace(regex, ch => map[ch] || ch));
 }
 
+function intersectElementAncestors(
+  startEl: HTMLElement | null,
+  body: HTMLElement | null,
+  docEl: HTMLElement | null,
+  win: Window,
+  bounds: { left: number; top: number; right: number; bottom: number },
+  visited: Set<HTMLElement>,
+  ignoreImplicitScrollPair = false,
+) {
+  let cur = startEl?.parentElement || null;
+  while (cur && cur !== body && cur !== docEl) {
+    if (!visited.has(cur) && cur.nodeType === 1) {
+      visited.add(cur);
+      let overflowX = cur.style?.overflowX || cur.style?.overflow || '';
+      let overflowY = cur.style?.overflowY || cur.style?.overflow || '';
+      try {
+        const style = win.getComputedStyle(cur);
+        overflowX = style.overflowX || style.overflow;
+        overflowY = style.overflowY || style.overflow;
+      } catch {
+        // Ignore jsdom / nwsapi getComputedStyle errors on detached nodes or unsupported selectors
+      }
+      let clipX = OVERFLOW_CLIP_REGEX.test(overflowX);
+      let clipY = OVERFLOW_CLIP_REGEX.test(overflowY);
+      if (ignoreImplicitScrollPair) {
+        // CSS coerces `overflow-y: visible` to `auto` whenever `overflow-x` is `hidden`/`clip`
+        // (and vice versa). Do not treat a non-scrolling element as clipping on that derived axis.
+        if (
+          clipY &&
+          overflowY === 'auto' &&
+          (overflowX === 'hidden' || overflowX === 'clip') &&
+          cur.scrollHeight <= cur.clientHeight + 1
+        ) {
+          clipY = false;
+        }
+        if (
+          clipX &&
+          overflowX === 'auto' &&
+          (overflowY === 'hidden' || overflowY === 'clip') &&
+          cur.scrollWidth <= cur.clientWidth + 1
+        ) {
+          clipX = false;
+        }
+      }
+      if (clipX || clipY) {
+        const rect = cur.getBoundingClientRect();
+        const innerWidth = cur.clientWidth > 0 ? cur.clientWidth : rect.width;
+        const innerHeight = cur.clientHeight > 0 ? cur.clientHeight : rect.height;
+        if (clipX && innerWidth > 0) {
+          bounds.left = Math.max(bounds.left, rect.left + cur.clientLeft);
+          bounds.right = Math.min(bounds.right, rect.left + cur.clientLeft + innerWidth);
+        }
+        if (clipY && innerHeight > 0) {
+          bounds.top = Math.max(bounds.top, rect.top + cur.clientTop);
+          bounds.bottom = Math.min(bounds.bottom, rect.top + cur.clientTop + innerHeight);
+        }
+      }
+    }
+    cur = cur.parentElement;
+  }
+}
+
 function getVisibleClipRect(
-  target: HTMLElement,
-  source: HTMLElement,
+  startEl: HTMLElement,
   alwaysByViewport: boolean | undefined,
+  ignoreImplicitScrollPair = false,
 ): RectLike | null {
-  const doc = target.ownerDocument || document;
+  const doc = startEl.ownerDocument || document;
   const win = doc.defaultView || window;
   const docEl = doc.documentElement;
   const body = doc.body;
@@ -94,65 +156,39 @@ function getVisibleClipRect(
   const viewportWidth = docEl.clientWidth || win.innerWidth || 0;
   const viewportHeight = docEl.clientHeight || win.innerHeight || 0;
 
-  let left = alwaysByViewport === false ? -Infinity : 0;
-  let top = alwaysByViewport === false ? -Infinity : 0;
-  let right = alwaysByViewport === false ? Infinity : viewportWidth;
-  let bottom = alwaysByViewport === false ? Infinity : viewportHeight;
-
-  const visited = new Set<HTMLElement>();
-  const intersectAncestors = (startEl: HTMLElement | null) => {
-    let cur = startEl?.parentElement || null;
-    while (cur && cur !== body && cur !== docEl) {
-      if (!visited.has(cur) && cur.nodeType === 1) {
-        visited.add(cur);
-        let overflowX = cur.style?.overflowX || cur.style?.overflow || '';
-        let overflowY = cur.style?.overflowY || cur.style?.overflow || '';
-        try {
-          const style = win.getComputedStyle(cur);
-          overflowX = style.overflowX || style.overflow;
-          overflowY = style.overflowY || style.overflow;
-        } catch {
-          // Ignore jsdom / nwsapi getComputedStyle errors on detached nodes or unsupported selectors
-        }
-        const clipX = OVERFLOW_CLIP_REGEX.test(overflowX);
-        const clipY = OVERFLOW_CLIP_REGEX.test(overflowY);
-        if (clipX || clipY) {
-          const rect = cur.getBoundingClientRect();
-          const innerWidth = cur.clientWidth > 0 ? cur.clientWidth : rect.width;
-          const innerHeight = cur.clientHeight > 0 ? cur.clientHeight : rect.height;
-          if (clipX && innerWidth > 0) {
-            left = Math.max(left, rect.left + cur.clientLeft);
-            right = Math.min(right, rect.left + cur.clientLeft + innerWidth);
-          }
-          if (clipY && innerHeight > 0) {
-            top = Math.max(top, rect.top + cur.clientTop);
-            bottom = Math.min(bottom, rect.top + cur.clientTop + innerHeight);
-          }
-        }
-      }
-      cur = cur.parentElement;
-    }
+  const bounds = {
+    left: alwaysByViewport === false ? -Infinity : 0,
+    top: alwaysByViewport === false ? -Infinity : 0,
+    right: alwaysByViewport === false ? Infinity : viewportWidth,
+    bottom: alwaysByViewport === false ? Infinity : viewportHeight,
   };
 
-  intersectAncestors(target);
-  intersectAncestors(source);
+  intersectElementAncestors(
+    startEl,
+    body,
+    docEl,
+    win,
+    bounds,
+    new Set<HTMLElement>(),
+    ignoreImplicitScrollPair,
+  );
 
-  if (!Number.isFinite(left)) left = 0;
-  if (!Number.isFinite(top)) top = 0;
-  if (!Number.isFinite(right)) right = viewportWidth;
-  if (!Number.isFinite(bottom)) bottom = viewportHeight;
+  if (!Number.isFinite(bounds.left)) bounds.left = 0;
+  if (!Number.isFinite(bounds.top)) bounds.top = 0;
+  if (!Number.isFinite(bounds.right)) bounds.right = viewportWidth;
+  if (!Number.isFinite(bounds.bottom)) bounds.bottom = viewportHeight;
 
-  if (right <= left || bottom <= top) {
+  if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) {
     return null;
   }
 
   return {
-    left,
-    top,
-    right,
-    bottom,
-    width: right - left,
-    height: bottom - top,
+    left: bounds.left,
+    top: bounds.top,
+    right: bounds.right,
+    bottom: bounds.bottom,
+    width: bounds.right - bounds.left,
+    height: bounds.bottom - bounds.top,
   };
 }
 
@@ -365,7 +401,8 @@ export function applyAutoShift(
     height: targetRect.height,
   });
 
-  const visibleRect = getVisibleClipRect(target, source, overflow?.alwaysByViewport);
+  const visibleRect = getVisibleClipRect(source, overflow?.alwaysByViewport);
+  const targetClipRect = getVisibleClipRect(target, overflow?.alwaysByViewport, true);
   const basePos = computeAlignedPos(
     sourceSize,
     targetRect,
@@ -391,71 +428,75 @@ export function applyAutoShift(
     };
   }
 
+  const targetBounds = targetClipRect || visibleRect;
   const isTargetVisible =
-    targetRect.right > visibleRect.left &&
-    targetRect.left < visibleRect.right &&
-    targetRect.bottom > visibleRect.top &&
-    targetRect.top < visibleRect.bottom;
+    !!targetClipRect &&
+    targetRect.right > Math.max(visibleRect.left, targetBounds.left) &&
+    targetRect.left < Math.min(visibleRect.right, targetBounds.right) &&
+    targetRect.bottom > Math.max(visibleRect.top, targetBounds.top) &&
+    targetRect.top < Math.min(visibleRect.bottom, targetBounds.bottom);
 
   // Step 1: Independent vertical & horizontal flip towards the side with strictly less overflow
   let finalPoints = [...origPoints];
   const finalOffset: [number, number] = [...origOffset];
   const finalTargetOffset: [number, number] = [...origTargetOffset];
 
-  if (canAdjustY) {
-    const origOverflowY =
-      Math.max(0, visibleRect.top - basePos.top) +
-      Math.max(0, basePos.top + sourceSize.height - visibleRect.bottom);
-    if (origOverflowY > 0.5) {
-      const flippedPointsY = flipAxisPoints(origPoints, /[tb]/gi, { t: 'b', b: 't' });
-      if (flippedPointsY[0] !== origPoints[0] || flippedPointsY[1] !== origPoints[1]) {
-        const flippedOffsetY: [number, number] = [origOffset[0], -origOffset[1]];
-        const flippedTargetOffsetY: [number, number] = [origTargetOffset[0], -origTargetOffset[1]];
-        const flippedPosY = computeAlignedPos(
-          sourceSize,
-          targetRect,
-          flippedPointsY,
-          flippedOffsetY,
-          flippedTargetOffsetY,
-        );
-        const flippedOverflowY =
-          Math.max(0, visibleRect.top - flippedPosY.top) +
-          Math.max(0, flippedPosY.top + sourceSize.height - visibleRect.bottom);
-        if (flippedOverflowY < origOverflowY - 0.5) {
-          finalPoints = flipAxisPoints(finalPoints, /[tb]/gi, { t: 'b', b: 't' });
-          finalOffset[1] = -finalOffset[1];
-          finalTargetOffset[1] = -finalTargetOffset[1];
-        }
-      }
+  const tryFlipAxis = (axis: 'x' | 'y') => {
+    const startKey = axis === 'y' ? 'top' : 'left';
+    const endKey = axis === 'y' ? 'bottom' : 'right';
+    const sizeKey = axis === 'y' ? 'height' : 'width';
+    const offsetIdx = axis === 'y' ? 1 : 0;
+    const regex = axis === 'y' ? /[tb]/gi : /[lr]/gi;
+    const map: Record<string, string> = axis === 'y' ? { t: 'b', b: 't' } : { l: 'r', r: 'l' };
+
+    const origOverflow =
+      Math.max(0, visibleRect[startKey] - basePos[startKey]) +
+      Math.max(0, basePos[startKey] + sourceSize[sizeKey] - visibleRect[endKey]);
+    if (origOverflow <= 0.5) return;
+
+    const flippedPoints = flipAxisPoints(origPoints, regex, map);
+    if (flippedPoints[0] === origPoints[0] && flippedPoints[1] === origPoints[1]) return;
+
+    const flippedOffset: [number, number] = [...origOffset];
+    flippedOffset[offsetIdx] = -origOffset[offsetIdx];
+    const flippedTargetOffset: [number, number] = [...origTargetOffset];
+    flippedTargetOffset[offsetIdx] = -origTargetOffset[offsetIdx];
+
+    const flippedPos = computeAlignedPos(
+      sourceSize,
+      targetRect,
+      flippedPoints,
+      flippedOffset,
+      flippedTargetOffset,
+    );
+    const flippedOverflow =
+      Math.max(0, visibleRect[startKey] - flippedPos[startKey]) +
+      Math.max(0, flippedPos[startKey] + sourceSize[sizeKey] - visibleRect[endKey]);
+    // Never flip from bottom/right into top/left clipping (e.g. negative top occluded by browser
+    // chrome or negative left off viewport) when the original side still has meaningful room.
+    const origVisibleLen = Math.max(
+      0,
+      Math.min(visibleRect[endKey], basePos[startKey] + sourceSize[sizeKey]) -
+        Math.max(visibleRect[startKey], basePos[startKey]),
+    );
+    const introducesStartClip =
+      basePos[startKey] >= visibleRect[startKey] - 0.5 &&
+      flippedPos[startKey] < visibleRect[startKey] - 0.5 &&
+      origVisibleLen >= Math.min(48, sourceSize[sizeKey] * 0.25);
+
+    if (flippedOverflow < origOverflow - 0.5 && !introducesStartClip) {
+      finalPoints = flipAxisPoints(finalPoints, regex, map);
+      finalOffset[offsetIdx] = -finalOffset[offsetIdx];
+      finalTargetOffset[offsetIdx] = -finalTargetOffset[offsetIdx];
     }
+  };
+
+  if (canAdjustY) {
+    tryFlipAxis('y');
   }
 
   if (canAdjustX) {
-    const origOverflowX =
-      Math.max(0, visibleRect.left - basePos.left) +
-      Math.max(0, basePos.left + sourceSize.width - visibleRect.right);
-    if (origOverflowX > 0.5) {
-      const flippedPointsX = flipAxisPoints(origPoints, /[lr]/gi, { l: 'r', r: 'l' });
-      if (flippedPointsX[0] !== origPoints[0] || flippedPointsX[1] !== origPoints[1]) {
-        const flippedOffsetX: [number, number] = [-origOffset[0], origOffset[1]];
-        const flippedTargetOffsetX: [number, number] = [-origTargetOffset[0], origTargetOffset[1]];
-        const flippedPosX = computeAlignedPos(
-          sourceSize,
-          targetRect,
-          flippedPointsX,
-          flippedOffsetX,
-          flippedTargetOffsetX,
-        );
-        const flippedOverflowX =
-          Math.max(0, visibleRect.left - flippedPosX.left) +
-          Math.max(0, flippedPosX.left + sourceSize.width - visibleRect.right);
-        if (flippedOverflowX < origOverflowX - 0.5) {
-          finalPoints = flipAxisPoints(finalPoints, /[lr]/gi, { l: 'r', r: 'l' });
-          finalOffset[0] = -finalOffset[0];
-          finalTargetOffset[0] = -finalTargetOffset[0];
-        }
-      }
-    }
+    tryFlipAxis('x');
   }
 
   const desiredPos = computeAlignedPos(
@@ -527,14 +568,14 @@ export function applyAutoShift(
       finalTop,
       sourceSize.width,
       sourceSize.height,
-      visibleRect,
+      targetBounds,
     ) &&
     isRectCompletelyOutside(
       basePos.left,
       basePos.top,
       sourceSize.width,
       sourceSize.height,
-      visibleRect,
+      targetBounds,
     )
   ) {
     const deltaX = Math.round(basePos.left - sourceRect.left);
