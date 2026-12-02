@@ -171,10 +171,11 @@ const getLunarParts = (d: Date) => {
   let month = '';
   let day = 1;
   for (const part of parts) {
-    if (part.type === 'relatedYear') relatedYear = part.value;
-    else if (part.type === 'yearName') yearName = part.value;
-    else if (part.type === 'month') month = part.value;
-    else if (part.type === 'day') day = parseInt(part.value, 10) || 1;
+    const type = part.type as string;
+    if (type === 'relatedYear') relatedYear = part.value;
+    else if (type === 'yearName') yearName = part.value;
+    else if (type === 'month') month = part.value;
+    else if (type === 'day') day = parseInt(part.value, 10) || 1;
   }
   return { relatedYear, yearName, month, day };
 };

@@ -30,8 +30,9 @@ The dropdown menu with shortcut.
 <script lang="ts" setup>
 import { h } from 'vue';
 import { DownOutlined, SettingOutlined } from '@ant-design/icons-vue';
+import type { MenuProps } from '@hiltonkohler21/ant-design-vue';
 
-const items = [
+const items: MenuProps['items'] = [
   {
     key: '1',
     label: 'My Account',

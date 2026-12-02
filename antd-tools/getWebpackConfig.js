@@ -1,7 +1,6 @@
 const { getProjectPath, resolve } = require('./utils/projectHelper');
 const path = require('path');
 const webpack = require('webpack');
-const WebpackBar = require('webpackbar');
 const { merge } = require('webpack-merge');
 const TerserPlugin = require('terser-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -173,10 +172,7 @@ ${pkg.name} v${pkg.version}
 Copyright 2017-present, Ant Design Vue.
 All rights reserved.
       `),
-      new WebpackBar({
-        name: '🚚  Ant Design Vue Tools',
-        color: '#2f54eb',
-      }),
+      new webpack.ProgressPlugin(),
       new CleanUpStatsPlugin(),
     ],
     performance: {

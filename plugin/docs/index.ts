@@ -48,27 +48,32 @@ export default (options: Options = {}): Plugin[] => {
   const vueToMarkdown = createVueToMarkdownRenderFn(root);
   const markdownToVue = createMarkdownToVueRenderFn(root, markdown);
   const demoMetaMap = new Map<string, DemoMeta>();
+  let isBuild = false;
 
   return [
     {
       name: 'vueToMdToVue',
+      configResolved(config) {
+        isBuild = config.command === 'build';
+      },
       async transform(code, id) {
         if (id.includes('?')) return;
         const cleanId = normalizeId(id);
         const isDemo = isComponentDemoFile(cleanId);
         if (isDemo || cleanId.includes('/examples/App.vue')) {
-          const res = vueToMarkdown(code, id);
+          const useCache = !isBuild;
+          const res = vueToMarkdown(code, id, useCache);
           if (res.ignore) {
             if (isDemo) {
               demoMetaMap.delete(cleanId);
             }
-            return {
-              code: res.vueSrc,
-              map: null,
-            };
+            return;
           }
           // transform .md files into vueSrc so plugin-vue can handle it
-          const compiled = await markdownToVue(res.vueSrc, id);
+          const compiled = await markdownToVue(res.vueSrc, id, {
+            vueCode: res.vueCode,
+            useCache,
+          });
           if (isDemo) {
             demoMetaMap.set(
               cleanId,
@@ -90,6 +95,9 @@ export default (options: Options = {}): Plugin[] => {
         const cleanId = normalizeId(id);
         const meta = demoMetaMap.get(cleanId);
         if (!meta) return;
+        if (isBuild) {
+          demoMetaMap.delete(cleanId);
+        }
 
         // Match the last line-anchored `export default ` so embedded demo source strings
         // inside render functions are never touched.

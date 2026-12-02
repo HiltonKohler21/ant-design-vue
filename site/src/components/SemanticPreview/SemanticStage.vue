@@ -1474,18 +1474,18 @@ export default defineComponent({
       {
         uid: '1',
         name: 'semantic-spec.pdf',
-        status: 'done',
+        status: 'done' as const,
       },
       {
         uid: '2',
         name: 'design-tokens.json',
-        status: 'uploading',
+        status: 'uploading' as const,
         percent: 58,
       },
       {
         uid: '3',
         name: 'failed-sample.png',
-        status: 'error',
+        status: 'error' as const,
       },
     ];
 

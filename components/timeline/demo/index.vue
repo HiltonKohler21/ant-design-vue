@@ -13,9 +13,6 @@
     <title-span />
     <semantic />
     <style-class />
-    <right />
-    <label-demo />
-    <color />
     <component-token />
   </demo-sort>
 </template>
@@ -33,9 +30,6 @@ import TitleDemo from './title.vue';
 import TitleSpan from './title-span.vue';
 import Semantic from './semantic.vue';
 import StyleClass from './style-class.vue';
-import Right from './right.vue';
-import LabelDemo from './label.vue';
-import Color from './color.vue';
 import ComponentToken from './component-token.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
@@ -57,9 +51,6 @@ export default defineComponent({
     TitleSpan,
     Semantic,
     StyleClass,
-    Right,
-    LabelDemo,
-    Color,
     ComponentToken,
   },
   setup() {

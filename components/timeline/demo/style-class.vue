@@ -50,7 +50,7 @@ const stylesFn: TimelineProps['styles'] = info => {
   if (info.props.orientation === 'vertical') {
     return {
       root: {
-        padding: '10px 6px',
+        padding: '14px 16px',
         border: '1px solid #A294F9',
       },
       itemIcon: {
@@ -77,7 +77,7 @@ const items: TimelineProps['items'] = [
 </script>
 
 <style>
-.demo-timeline-semantic-root {
+.ant-timeline.demo-timeline-semantic-root {
   padding: 8px;
   border-radius: 4px;
 }

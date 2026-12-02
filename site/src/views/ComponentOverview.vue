@@ -3,7 +3,7 @@
     <div class="components-overview-header">
       <h1>
         {{ isZhCN ? '组件总览' : 'Components Overview' }}
-        <a-tag :bordered="false" color="processing" class="components-overview-total-tag">
+        <a-tag variant="filled" color="processing" class="components-overview-total-tag">
           {{ hasSearch ? `${filteredCount} / ${totalCount}` : totalCount }}
         </a-tag>
       </h1>
@@ -67,7 +67,7 @@
         <h2 class="ant-typography components-overview-group-title">
           <a-space align="center" :size="8">
             <span>{{ isZhCN ? group.title : group.enTitle || group.title }}</span>
-            <a-tag :bordered="false" color="processing" class="components-overview-tag">
+            <a-tag variant="filled" color="processing" class="components-overview-tag">
               {{ group.children.length }}
             </a-tag>
           </a-space>

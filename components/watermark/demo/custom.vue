@@ -106,6 +106,6 @@ const model = reactive({
   zIndex: 11,
   rotate: -22,
   gap: [100, 100] as [number, number],
-  offset: [],
+  offset: [] as unknown as [number, number],
 });
 </script>

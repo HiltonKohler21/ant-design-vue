@@ -81,7 +81,11 @@ Implement a customized column search example via `customFilterDropdown`.
           )"
           :key="i"
         >
-          <mark v-if="fragment.toLowerCase() === state.searchText.toLowerCase()" class="highlight">
+          <mark
+            v-if="fragment.toLowerCase() === state.searchText.toLowerCase()"
+            :key="i"
+            class="highlight"
+          >
             {{ fragment }}
           </mark>
           <template v-else>{{ fragment }}</template>

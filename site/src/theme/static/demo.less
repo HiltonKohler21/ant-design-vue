@@ -134,10 +134,21 @@
 
   &-description {
     padding: 18px 24px 12px;
+    font-size: 14px;
+    line-height: 1.7;
+
+    > code,
+    :not(pre) > code {
+      padding: 1px 6px;
+      font-size: 0.88em;
+      background: var(--site-markdown-code-bg);
+      border: 0;
+      border-radius: 4px;
+    }
   }
 
   &-demo {
-    padding: 24px;
+    padding: 42px 24px 50px;
     color: var(--site-text-color);
     border-bottom: 1px solid var(--site-border-color-split);
     border-radius: 8px 8px 0 0;

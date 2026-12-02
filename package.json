@@ -62,7 +62,7 @@
     "routes": "node site/scripts/genrateRoutes.js",
     "tsc": "tsc --noEmit",
     "vue-tsc": "vue-tsc --noEmit",
-    "build": "node --max_old_space_size=8192 ./node_modules/vite/bin/vite.js build site --base=/",
+    "build": "node --max_old_space_size=4096 ./node_modules/vite/bin/vite.js build site --base=/",
     "pub:site": "npm run build && node site/scripts/pushToOSS.js",
     "prepare": "husky install",
     "version": "node ./scripts/generate-version",

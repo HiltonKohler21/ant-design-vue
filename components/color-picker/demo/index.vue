@@ -17,6 +17,7 @@
     <panel-render />
     <style-class />
     <pure-panel />
+    <component-token />
   </demo-sort>
 </template>
 
@@ -41,6 +42,7 @@ import TriggerEvent from './trigger-event.vue';
 import PanelRender from './panel-render.vue';
 import StyleClass from './style-class.vue';
 import PurePanel from './pure-panel.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   CN,
@@ -63,6 +65,7 @@ export default defineComponent({
     PanelRender,
     StyleClass,
     PurePanel,
+    ComponentToken,
   },
   setup() {
     return {};

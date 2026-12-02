@@ -18,11 +18,11 @@ Table with editable rows.
 <template>
   <a-table :columns="columns" :data-source="dataSource" bordered>
     <template #bodyCell="{ column, text, record }">
-      <template v-if="['name', 'age', 'address'].includes(column.dataIndex)">
+      <template v-if="['name', 'age', 'address'].includes(String(column.dataIndex))">
         <div>
           <a-input
             v-if="editableData[record.key]"
-            v-model:value="editableData[record.key][column.dataIndex]"
+            v-model:value="editableData[record.key][column.dataIndex as 'name' | 'age' | 'address']"
             style="margin: -5px 0"
           />
           <template v-else>

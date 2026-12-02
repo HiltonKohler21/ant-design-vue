@@ -66,7 +66,7 @@
                     v-for="(seg, sIdx) in splitHighlight(getDisplayTitle(item), query)"
                     :key="sIdx"
                   >
-                    <mark v-if="seg.hit" class="site-search-mark">{{ seg.text }}</mark>
+                    <mark v-if="seg.hit" :key="sIdx" class="site-search-mark">{{ seg.text }}</mark>
                     <template v-else>{{ seg.text }}</template>
                   </template>
                 </span>
@@ -75,7 +75,7 @@
                     v-for="(seg, sIdx) in splitHighlight(getDisplaySubtitle(item), query)"
                     :key="sIdx"
                   >
-                    <mark v-if="seg.hit" class="site-search-mark">{{ seg.text }}</mark>
+                    <mark v-if="seg.hit" :key="sIdx" class="site-search-mark">{{ seg.text }}</mark>
                     <template v-else>{{ seg.text }}</template>
                   </template>
                 </span>

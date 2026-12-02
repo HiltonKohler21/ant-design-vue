@@ -1,6 +1,6 @@
 <docs>
 ---
-order: 16
+order: 13
 debug: true
 title:
   zh-CN: 组件 Token

@@ -738,6 +738,7 @@ export default {
     ],
   },
   build: {
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
         manualChunks: {

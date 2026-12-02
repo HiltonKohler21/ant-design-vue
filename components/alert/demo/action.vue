@@ -18,13 +18,13 @@ Custom action.
 
 <template>
   <a-space orientation="vertical" style="width: 100%">
-    <a-alert message="Success Tips" type="success" show-icon closable>
+    <a-alert title="Success Tips" type="success" show-icon closable>
       <template #action>
         <a-button size="small" type="text">UNDO</a-button>
       </template>
     </a-alert>
     <a-alert
-      message="Error Text"
+      title="Error Text"
       show-icon
       description="Error Description Error Description Error Description Error Description"
       type="error"
@@ -33,7 +33,7 @@ Custom action.
         <a-button size="small" danger>Detail</a-button>
       </template>
     </a-alert>
-    <a-alert message="Warning Text" type="warning" closable>
+    <a-alert title="Warning Text" type="warning" closable>
       <template #action>
         <a-space>
           <a-button size="small" type="ghost">Done</a-button>
@@ -41,7 +41,7 @@ Custom action.
       </template>
     </a-alert>
     <a-alert
-      message="Info Text"
+      title="Info Text"
       description="Info Description Info Description Info Description Info Description"
       type="info"
       closable

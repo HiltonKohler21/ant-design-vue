@@ -8,31 +8,40 @@ title:
 
 ## zh-CN
 
-当任务状态正在发生，还在记录过程中，可在 `items` 中通过 `loading: true` 表示当前进行中的时间节点。`reverse` 属性用于控制节点排序，为 `false` 时按正序排列，为 `true` 时按倒序排列。
+节点支持 `loading` 属性表示加载，`reverse` 属性用于控制节点排序。
 
 ## en-US
 
-When the timeline is incomplete and ongoing, mark the ongoing item with `loading: true` in `items`. `reverse` is used for reversing nodes.
+Node supports `loading` to indicate loading, and `reverse` property to control the order of nodes.
 
 </docs>
 
 <template>
-  <div>
-    <a-timeline :items="items" :reverse="reverse" />
-    <a-button type="primary" style="margin-top: 16px" @click="handleClick">Toggle Reverse</a-button>
-  </div>
+  <a-flex vertical gap="middle" align="flex-start">
+    <a-timeline :reverse="reverse" :items="items" />
+    <a-button type="primary" @click="handleClick">Toggle Reverse</a-button>
+  </a-flex>
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue';
-import type { TimelineItemType } from '@hiltonkohler21/ant-design-vue';
+import type { TimelineProps } from '@hiltonkohler21/ant-design-vue';
 
 const reverse = ref<boolean>(false);
 
-const items: TimelineItemType[] = [
-  { content: 'Create a services site 2015-09-01' },
-  { content: 'Solve initial network problems 2015-09-01' },
-  { content: 'Technical testing 2015-09-01' },
-  { content: 'Recording...', loading: true },
+const items: TimelineProps['items'] = [
+  {
+    content: 'Create a services site 2015-09-01',
+  },
+  {
+    content: 'Solve initial network problems 2015-09-01',
+  },
+  {
+    content: 'Technical testing 2015-09-01',
+  },
+  {
+    loading: true,
+    content: 'Recording...',
+  },
 ];
 
 const handleClick = () => {

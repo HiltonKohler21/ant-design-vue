@@ -24,7 +24,7 @@ Without `description`, Alert vertically centers the icon, content, action, and c
 
     <a-alert
       :class="{ 'alert-first-line-align': alignMode === 'first-line' }"
-      :message="longMessage"
+      :title="longMessage"
       type="info"
       show-icon
       closable
@@ -32,7 +32,7 @@ Without `description`, Alert vertically centers the icon, content, action, and c
 
     <a-alert
       :class="{ 'alert-first-line-align': alignMode === 'first-line' }"
-      :message="longMessage"
+      :title="longMessage"
       type="success"
       show-icon
       closable

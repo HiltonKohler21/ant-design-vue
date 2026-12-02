@@ -18,9 +18,9 @@ There are 4 types of Alert: `success`, `info`, `warning`, `error`.
 
 <template>
   <a-space orientation="vertical" style="width: 100%">
-    <a-alert message="Success Text" type="success" />
-    <a-alert message="Info Text" type="info" />
-    <a-alert message="Warning Text" type="warning" />
-    <a-alert message="Error Text" type="error" />
+    <a-alert title="Success Text" type="success" />
+    <a-alert title="Info Text" type="info" />
+    <a-alert title="Warning Text" type="warning" />
+    <a-alert title="Error Text" type="error" />
   </a-space>
 </template>

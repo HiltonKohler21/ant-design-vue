@@ -6,6 +6,7 @@
     <config-provider />
     <style-class />
     <description />
+    <component-token />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -15,6 +16,7 @@ import Customize from './customize.vue';
 import ConfigProvider from './config-provider.vue';
 import StyleClass from './style-class.vue';
 import Description from './description.vue';
+import ComponentToken from './component-token.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
 import { defineComponent } from 'vue';
@@ -28,6 +30,7 @@ export default defineComponent({
     ConfigProvider,
     StyleClass,
     Description,
+    ComponentToken,
   },
   setup() {
     return {};

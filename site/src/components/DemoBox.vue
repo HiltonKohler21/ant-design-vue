@@ -215,10 +215,11 @@
           </a-tooltip>
         </div>
       </section>
-      <section :class="highlightClass">
+      <section v-if="codeExpand" :class="highlightClass">
         <div ref="codeRef" class="highlight">
-          <slot v-if="type === 'TS'" name="htmlCode" />
-          <slot v-else name="jsVersionHtml" />
+          <slot v-if="type === 'TS' && $slots.htmlCode" name="htmlCode" />
+          <slot v-else-if="type === 'JS' && $slots.jsVersionHtml" name="jsVersionHtml" />
+          <pre v-else class="language-vue"><code v-html="highlightedCode"></code></pre>
         </div>
         <div
           tabindex="0"
@@ -253,6 +254,7 @@ import {
   watch,
 } from 'vue';
 import { useRoute } from 'vue-router';
+import Prism from 'prismjs';
 import { BadgeRibbon } from '@hiltonkohler21/ant-design-vue';
 import {
   BugOutlined,
@@ -500,6 +502,14 @@ export default defineComponent({
     const activeCode = computed(() =>
       type.value === 'TS' ? sourceCode.value : jsSourceCode.value || sourceCode.value,
     );
+    const highlightedCode = computed(() => {
+      if (!codeExpand.value) return '';
+      const code = activeCode.value;
+      if (!code) return '';
+      return Prism.languages.markup
+        ? Prism.highlight(code, Prism.languages.markup, 'markup')
+        : code;
+    });
 
     const docHtml = computed(() => {
       const rawDoc = props.jsfiddle?.docHtml;
@@ -655,6 +665,7 @@ export default defineComponent({
       handleCodeExpand,
       handleChangeType,
       highlightClass,
+      highlightedCode,
       sourceCode,
       jsSourceCode,
       codeRef,

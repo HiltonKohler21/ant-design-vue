@@ -17,23 +17,36 @@ Alternate timeline.
 </docs>
 
 <template>
-  <a-timeline mode="alternate">
-    <a-timeline-item>Create a services site 2015-09-01</a-timeline-item>
-    <a-timeline-item color="green">Solve initial network problems 2015-09-01</a-timeline-item>
-    <a-timeline-item>
-      <template #dot><ClockCircleOutlined style="font-size: 16px" /></template>
-      Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-      laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto
-      beatae vitae dicta sunt explicabo.
-    </a-timeline-item>
-    <a-timeline-item color="red">Network problems being solved 2015-09-01</a-timeline-item>
-    <a-timeline-item>Create a services site 2015-09-01</a-timeline-item>
-    <a-timeline-item>
-      <template #dot><ClockCircleOutlined style="font-size: 16px" /></template>
-      Technical testing 2015-09-01
-    </a-timeline-item>
-  </a-timeline>
+  <a-timeline mode="alternate" :items="items" />
 </template>
 <script lang="ts" setup>
+import { h } from 'vue';
 import { ClockCircleOutlined } from '@ant-design/icons-vue';
+import type { TimelineProps } from '@hiltonkohler21/ant-design-vue';
+
+const items: TimelineProps['items'] = [
+  {
+    content: 'Create a services site 2015-09-01',
+  },
+  {
+    content: 'Solve initial network problems 2015-09-01',
+    color: 'green',
+  },
+  {
+    icon: h(ClockCircleOutlined, { style: { fontSize: '16px' } }),
+    content:
+      'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+  },
+  {
+    color: 'red',
+    content: 'Network problems being solved 2015-09-01',
+  },
+  {
+    content: 'Create a services site 2015-09-01',
+  },
+  {
+    icon: h(ClockCircleOutlined, { style: { fontSize: '16px' } }),
+    content: 'Technical testing 2015-09-01',
+  },
+];
 </script>

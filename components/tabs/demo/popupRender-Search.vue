@@ -22,6 +22,7 @@ Customize the Tabs more dropdown menu via `popupRender` prop, supporting search 
 
 <script lang="ts" setup>
 import { computed, defineComponent, h, ref } from 'vue';
+import type { PropType } from 'vue';
 import { Input, Menu } from '@hiltonkohler21/ant-design-vue';
 import { SearchOutlined } from '@ant-design/icons-vue';
 import type { TabsProps } from '@hiltonkohler21/ant-design-vue';
@@ -39,9 +40,9 @@ const items: TabsProps['items'] = Array.from({ length: 30 }, (_, i) => {
 const SearchPopup = defineComponent({
   name: 'SearchPopup',
   props: {
-    restTabs: { type: Array as () => any[], required: true },
+    restTabs: { type: Array as PropType<any[]>, required: true },
     activeKey: { type: String, required: true },
-    onSelect: { type: Function as () => (key: string) => void, required: true },
+    onSelect: { type: Function as PropType<(key: string) => void>, required: true },
   },
   setup(props) {
     const searchTerm = ref('');

@@ -18,13 +18,13 @@ Preview a collection from one image.
 
 <template>
   <a-image
-    :preview="{ visible: false }"
+    :preview="{ open: false }"
     :width="200"
     src="https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp"
-    @click="visible = true"
+    @click="open = true"
   />
   <div style="display: none">
-    <a-image-preview-group :preview="{ visible, onVisibleChange: vis => (visible = vis) }">
+    <a-image-preview-group :preview="{ open, onOpenChange: val => (open = val) }">
       <a-image
         src="https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp"
       />
@@ -39,5 +39,5 @@ Preview a collection from one image.
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue';
-const visible = ref(false);
+const open = ref(false);
 </script>

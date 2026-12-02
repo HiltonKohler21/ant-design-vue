@@ -227,7 +227,7 @@ export default defineComponent({
         fallbackDemos.value.forEach(item => {
           const key = String(item?.href || '').toLocaleLowerCase();
           if (key && !seen.has(key)) {
-            merged.push(item);
+            merged.push({ ...item, debug: Boolean(item.debug) });
           }
         });
         return merged;
@@ -675,6 +675,21 @@ export default defineComponent({
 });
 </script>
 <style lang="less" scoped>
+@media only screen and (min-width: 1200px) {
+  .content-body :deep(.prev-next-nav) {
+    margin-inline-start: 40px;
+    margin-inline-end: 32px;
+  }
+}
+
+.toc-affix {
+  flex: 0 0 164px;
+  width: 164px;
+  padding-block: 4px 16px;
+  padding-inline: 4px 12px;
+  margin-top: 24px;
+}
+
 .toc-affix :deep(.ant-anchor-wrapper) {
   background: transparent;
   padding-inline-start: 4px;
@@ -682,7 +697,7 @@ export default defineComponent({
 }
 
 .toc-affix :deep(.ant-anchor) {
-  width: 168px;
+  width: 100%;
   font-size: 12px;
 
   .ant-anchor-link {

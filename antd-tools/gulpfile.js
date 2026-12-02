@@ -51,6 +51,7 @@ function dist(done) {
       if (err.details) {
         console.error(err.details);
       }
+      done(err);
       return;
     }
 

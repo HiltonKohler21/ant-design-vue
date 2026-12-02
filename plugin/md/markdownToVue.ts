@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import LRUCache from 'lru-cache';
-import type { MarkdownOptions, MarkdownParsedData, MarkdownRenderer } from './markdown/markdown';
+import type { MarkdownOptions, MarkdownParsedData } from './markdown/markdown';
 import { createMarkdownRenderer } from './markdown/markdown';
 import { deeplyParseHeader } from './utils/parseHeader';
 import type { PageData, HeadConfig } from '../shared';
@@ -20,20 +20,34 @@ export interface MarkdownCompileResult {
   pageData: PageData;
 }
 
+export interface MarkdownRenderOptions {
+  vueCode?: string;
+  useCache?: boolean;
+}
+
+const COMPONENT_INDEX_MD_RE = /^components\/[^/]+\/index\.(?:zh-CN|en-US)\.md$/i;
+
 export function createMarkdownToVueRenderFn(
   root: string = process.cwd(),
   options: MarkdownOptions = {},
 ) {
   const md = createMarkdownRenderer(options);
 
-  return async (src: string, file: string): Promise<MarkdownCompileResult> => {
+  return async (
+    src: string,
+    file: string,
+    renderOptions: MarkdownRenderOptions = {},
+  ): Promise<MarkdownCompileResult> => {
+    const { vueCode: externalVueCode, useCache = true } = renderOptions;
     const relativePath = slash(path.relative(root, file));
 
-    const cacheKey = `${file}\0${src}`;
-    const cached = cache.get(cacheKey);
-    if (cached) {
-      debug(`[cache hit] ${relativePath}`);
-      return cached;
+    const cacheKey = useCache ? `${file}\0${src}\0${externalVueCode || ''}` : '';
+    if (useCache) {
+      const cached = cache.get(cacheKey);
+      if (cached) {
+        debug(`[cache hit] ${relativePath}`);
+        return cached;
+      }
     }
 
     const start = Date.now();
@@ -45,6 +59,7 @@ export function createMarkdownToVueRenderFn(
     html = html
       .replace(/import\.meta/g, 'import.<wbr/>meta')
       .replace(/process\.env/g, 'process.<wbr/>env');
+    const resolvedVueCode = externalVueCode ?? data.vueCode;
     // TODO validate data.links?
     const pageData: PageData = {
       title: inferTitle(frontmatter, content),
@@ -52,7 +67,6 @@ export function createMarkdownToVueRenderFn(
       frontmatter,
       headers: data.headers,
       relativePath,
-      content: escapeHtml(content),
       html,
       // TODO use git timestamp?
       lastUpdated: Math.round(fs.statSync(file).mtimeMs),
@@ -60,8 +74,8 @@ export function createMarkdownToVueRenderFn(
     const isComponentDemo =
       (file.endsWith('.vue') || relativePath.endsWith('.vue')) && !relativePath.includes('vueDocs');
     const newContent =
-      data.vueCode && isComponentDemo
-        ? await genComponentCode(md, data, pageData)
+      resolvedVueCode && isComponentDemo
+        ? await genComponentCode(resolvedVueCode, data, pageData, useCache)
         : await genDocCode(pageData, data);
 
     debug(`[render] ${file} in ${Date.now() - start}ms.`);
@@ -69,26 +83,27 @@ export function createMarkdownToVueRenderFn(
       vueSrc: newContent?.trim(),
       pageData,
     };
-    cache.set(cacheKey, result);
+    if (useCache) {
+      cache.set(cacheKey, result);
+    }
     return result;
   };
 }
 
-async function genComponentCode(md: MarkdownRenderer, data: PageData, pageData: PageData) {
-  const { vueCode, headers = [] } = data as MarkdownParsedData;
+async function genComponentCode(
+  vueCode: string,
+  data: MarkdownParsedData,
+  pageData: PageData,
+  useCache: boolean,
+) {
+  const { headers = [] } = data;
   const cn = headers.find(h => h.title === 'zh-CN')?.content;
   const us = headers.find(h => h.title === 'en-US')?.content;
-  let { html } = md.render(`\`\`\`vue
-${vueCode?.trim()}
-\`\`\``);
-  html = html
-    .replace(/import\.meta/g, 'import.<wbr/>meta')
-    .replace(/process\.env/g, 'process.<wbr/>env');
   const template = fetchCode(vueCode, 'template');
   const script = fetchCode(vueCode, 'script');
   const style = fetchCode(vueCode, 'style');
   const scriptContent = fetchCode(vueCode, 'scriptContent');
-  let jsCode = (await tsToJs(scriptContent))?.trim();
+  let jsCode = (await tsToJs(scriptContent, useCache))?.trim();
   const isScriptSetup = /<script\b[^>]*\bsetup\b/i.test(script);
   const jsScriptOpenTag = isScriptSetup ? '<script setup>' : '<script>';
   jsCode = jsCode
@@ -101,22 +116,14 @@ ${template}
 ${jsCode}
 ${style}
   `.trim();
-  let { html: jsVersion } = md.render(`\`\`\`vue
-${jsSourceCode}
-\`\`\``);
-  jsVersion = jsVersion
-    .replace(/import\.meta/g, 'import.<wbr/>meta')
-    .replace(/process\.env/g, 'process.<wbr/>env');
 
   const jsfiddle = escapeHtml(
     JSON.stringify({
       us,
       cn,
-      docHtml: pageData.html.split('<pre class="language-vue" v-pre>')[0],
+      docHtml: (pageData.html || '').split('<pre class="language-vue" v-pre>')[0],
       ...pageData.frontmatter,
       relativePath: pageData.relativePath,
-      // htmlCode: Buffer.from(html).toString('base64'),
-      // jsVersionHtml: Buffer.from(jsVersion).toString('base64'),
       sourceCode: Buffer.from(vueCode).toString('base64'),
       jsSourceCode: Buffer.from(jsSourceCode).toString('base64'),
     }),
@@ -126,8 +133,6 @@ ${jsSourceCode}
     <template>
       <demo-box :jsfiddle="${jsfiddle}">
         ${template.replace('<template>', '<template v-slot:default>')}
-        <template #htmlCode>${html}</template>
-        <template #jsVersionHtml>${jsVersion}</template>
       </demo-box>
     </template>
     ${script}
@@ -155,7 +160,27 @@ const DOC_COMPONENTS = [
 ];
 
 async function genDocCode(pageData: PageData, data: MarkdownParsedData) {
-  const usedComponents = DOC_COMPONENTS.filter(({ re }) => re.test(pageData.html));
+  const isComponentIndexDoc = COMPONENT_INDEX_MD_RE.test(pageData.relativePath);
+  const hoistedStyles = (data?.hoistedTags || [])
+    .filter(tag => /^<style(?=[\s>])/i.test(tag.trim()))
+    .join('\n');
+
+  // Component index markdowns (`components/*/index.{zh-CN,en-US}.md`) are only consumed
+  // as `CN`/`US` data objects (`pageData`) by `site/src/layouts/Demo.vue` and never mounted
+  // as Vue components. Skip compiling their giant API tables into dead template ASTs.
+  if (isComponentIndexDoc) {
+    return `
+<script>
+export default {
+    pageData: ${JSON.stringify(pageData)}
+}
+</script>
+${hoistedStyles}
+`;
+  }
+
+  const docHtml = pageData.html || '';
+  const usedComponents = DOC_COMPONENTS.filter(({ re }) => re.test(docHtml));
   const imports = usedComponents
     .map(({ name, path: compPath }) => `import ${name} from '${compPath}';`)
     .join('\n');
@@ -164,16 +189,17 @@ async function genDocCode(pageData: PageData, data: MarkdownParsedData) {
         .map(({ name }) => name)
         .join(',\n        ')}\n    },\n`
     : '';
-  const hoistedStyles = (data?.hoistedTags || [])
-    .filter(tag => /^<style(?=[\s>])/i.test(tag.trim()))
-    .join('\n');
+
+  // Standalone docs (`vueDocs/*.md`, `CHANGELOG.*.md`) render via `<template>` and only
+  // read `headers`/`title`/`frontmatter` from `pageData`; omit duplicated `html` string.
+  const { html: _omittedHtml, ...lightPageData } = pageData;
   return `
-<template><article class="markdown">${pageData.html}</article></template>
+<template><article class="markdown">${docHtml}</article></template>
 
 <script>
 ${imports}
 export default {
-${componentsBlock}    pageData: ${JSON.stringify(pageData)}
+${componentsBlock}    pageData: ${JSON.stringify(lightPageData)}
 }
 </script>
 ${hoistedStyles}

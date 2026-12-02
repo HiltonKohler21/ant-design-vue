@@ -19,7 +19,7 @@ Smoothly and unaffectedly unmount Alert.
 <template>
   <a-alert
     v-if="visible"
-    message="Alert Message Text"
+    title="Alert Message Text"
     type="success"
     closable
     :after-close="handleClose"

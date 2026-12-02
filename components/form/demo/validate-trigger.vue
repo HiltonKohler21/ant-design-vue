@@ -24,7 +24,7 @@ Control validation timing and debouncing with `validateTrigger`, `validateDeboun
     autocomplete="off"
   >
     <a-alert
-      message="Use 'max' rule, continue typing chars to see it"
+      title="Use 'max' rule, continue typing chars to see it"
       type="info"
       style="margin-bottom: 16px"
     />

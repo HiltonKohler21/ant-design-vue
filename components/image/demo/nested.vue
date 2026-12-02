@@ -33,7 +33,7 @@ Preview single images and image preview groups nested inside modals.
         <a-divider />
         <a-image-preview-group
           :preview="{
-            onVisibleChange: vis => console.log('preview visible:', vis),
+            onOpenChange: open => console.log('preview open:', open),
           }"
         >
           <a-space>

@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 interface Window {
   docsearch: any;
   notBlockEnabled: any;
@@ -23,3 +25,11 @@ declare module '*.md' {
 }
 
 declare module '*.svg';
+
+declare module 'prismjs' {
+  const Prism: {
+    languages: Record<string, any>;
+    highlight(text: string, grammar: any, language: string): string;
+  };
+  export default Prism;
+}

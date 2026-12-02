@@ -6,12 +6,14 @@
     <Wrap />
     <Combination />
     <Debug />
+    <ComponentToken />
   </demo-sort>
 </template>
 <script lang="ts">
 import Align from './align.vue';
 import Basic from './basic.vue';
 import Combination from './combination.vue';
+import ComponentToken from './component-token.vue';
 import Debug from './debug.vue';
 import Gap from './gap.vue';
 import Wrap from './wrap.vue';
@@ -25,6 +27,7 @@ export default defineComponent({
     Align,
     Basic,
     Combination,
+    ComponentToken,
     Debug,
     Gap,
     Wrap,

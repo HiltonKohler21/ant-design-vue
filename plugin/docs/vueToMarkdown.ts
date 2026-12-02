@@ -5,21 +5,25 @@ import fetchCode from '../md/utils/fetchCode';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const debug = require('debug')('vitepress:md');
-const cache = new LRUCache<string, MarkdownCompileResult>({ max: 1024 });
+const cache = new LRUCache<string, VueToMarkdownResult>({ max: 1024 });
 
-interface MarkdownCompileResult {
+export interface VueToMarkdownResult {
   vueSrc: string;
+  vueCode?: string;
+  ignore: boolean;
 }
 
-export function createVueToMarkdownRenderFn(root: string = process.cwd()): any {
-  return (src: string, file: string): MarkdownCompileResult => {
+export function createVueToMarkdownRenderFn(root: string = process.cwd()) {
+  return (src: string, file: string, useCache = true): VueToMarkdownResult => {
     const relativePath = slash(path.relative(root, file));
 
-    const cacheKey = `${file}\0${src}`;
-    const cached = cache.get(cacheKey);
-    if (cached) {
-      debug(`[cache hit] ${relativePath}`);
-      return cached;
+    const cacheKey = useCache ? `${file}\0${src}` : '';
+    if (useCache) {
+      const cached = cache.get(cacheKey);
+      if (cached) {
+        debug(`[cache hit] ${relativePath}`);
+        return cached;
+      }
     }
 
     const start = Date.now();
@@ -27,19 +31,17 @@ export function createVueToMarkdownRenderFn(root: string = process.cwd()): any {
     const template = fetchCode(src, 'template');
     const script = fetchCode(src, 'script');
     const style = fetchCode(src, 'style');
-    const newContent = `${docs}
-\`\`\`vue
-${template}
-${script}
-${style}
-\`\`\`
-`;
+    const vueCode = `${template}\n${script}\n${style}`.trim();
+
     debug(`[render] ${file} in ${Date.now() - start}ms.`);
-    const result = {
-      vueSrc: newContent?.trim(),
+    const result: VueToMarkdownResult = {
+      vueSrc: docs || '',
+      vueCode,
       ignore: !docs,
     };
-    cache.set(cacheKey, result);
+    if (useCache) {
+      cache.set(cacheKey, result);
+    }
     return result;
   };
 }

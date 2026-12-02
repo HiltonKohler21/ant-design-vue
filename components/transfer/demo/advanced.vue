@@ -27,7 +27,7 @@ You can customize the labels of the transfer buttons, the width and height of th
         height: '300px',
       },
     }"
-    :operations="['to right', 'to left']"
+    :actions="['to right', 'to left']"
     :render="item => `${item.title}-${item.description}`"
     @change="handleChange"
   >

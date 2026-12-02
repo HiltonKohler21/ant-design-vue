@@ -18,7 +18,7 @@ Lookup-Patterns - Uncertain Category.
   <div class="global-search-wrapper" style="width: 300px">
     <a-auto-complete
       v-model:value="value"
-      :dropdown-match-select-width="252"
+      :popup-match-select-width="252"
       style="width: 300px"
       :options="dataSource"
       @select="onSelect"

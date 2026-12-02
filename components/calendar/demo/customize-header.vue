@@ -32,7 +32,7 @@ Customize Calendar header content.
             <a-col>
               <a-select
                 size="small"
-                :dropdown-match-select-width="false"
+                :popup-match-select-width="false"
                 class="my-year-select"
                 :value="String(current.year())"
                 @change="
@@ -53,7 +53,7 @@ Customize Calendar header content.
             <a-col>
               <a-select
                 size="small"
-                :dropdown-match-select-width="false"
+                :popup-match-select-width="false"
                 :value="String(current.month())"
                 @change="
                   selectedMonth => {

@@ -137,19 +137,23 @@
     </section>
     <slot />
     <section v-if="api" class="markdown api-container" v-html="api"></section>
-    <section v-if="hasSemanticDom" class="markdown semantic-dom-section">
-      <h2 id="semantic-dom">
-        <span>{{ isZhCN ? '语义化 DOM' : 'Semantic DOM' }}</span>
-        <a href="#semantic-dom" class="anchor">#</a>
-      </h2>
+    <section v-if="hasSemanticDom" class="semantic-dom-section">
+      <div class="markdown">
+        <h2 id="semantic-dom">
+          <span>{{ isZhCN ? '语义化 DOM' : 'Semantic DOM' }}</span>
+          <a href="#semantic-dom" class="anchor">#</a>
+        </h2>
+      </div>
       <slot v-if="$slots['semantic-dom']" name="semantic-dom" />
       <SemanticPreview v-else :component="semanticCompName" :is-zh-c-n="isZhCN" />
     </section>
-    <section v-if="hasDesignTokens" id="design-tokens" class="markdown design-tokens-section">
-      <h2>
-        <span>{{ isZhCN ? '主题变量（Design Token）' : 'Design Token' }}</span>
-        <a href="#design-tokens" class="anchor">#</a>
-      </h2>
+    <section v-if="hasDesignTokens" id="design-tokens" class="design-tokens-section">
+      <div class="markdown">
+        <h2>
+          <span>{{ isZhCN ? '主题变量（Design Token）' : 'Design Token' }}</span>
+          <a href="#design-tokens" class="anchor">#</a>
+        </h2>
+      </div>
       <ComponentTokenTable :component="tokenCompName" />
     </section>
     <Contributor :is-zn="isZhCN" />
@@ -483,16 +487,17 @@ export default defineComponent({
 .component-meta {
   max-width: 100%;
   margin: 0 0 20px;
-  padding: 12px 16px;
+  padding: 0 0 16px;
   overflow-x: auto;
   box-sizing: border-box;
-  background: var(--color-fill-alter, var(--site-markdown-code-bg));
-  border: 1px solid var(--site-border-color-split);
-  border-radius: var(--border-radius-base, 8px);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--site-border-color-split);
+  border-radius: 0;
 }
 
 .component-meta-table {
-  width: 100%;
+  width: auto;
   margin: 0;
   border-collapse: collapse;
   font-size: 13px;
@@ -500,14 +505,15 @@ export default defineComponent({
 
   th,
   td {
-    padding: 4px 0;
+    padding: 3px 0;
     border: 0;
     vertical-align: middle;
     text-align: start;
   }
 
   th {
-    width: 68px;
+    min-width: 52px;
+    width: 52px;
     padding-inline-end: 16px;
     color: var(--site-text-color-secondary);
     font-weight: 400;
@@ -524,18 +530,23 @@ export default defineComponent({
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 2px 8px;
+  margin-inline-start: -6px;
+  padding: 2px 6px;
   color: var(--site-text-color);
   font-size: 13px;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  border: 0;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s;
 
   &:hover {
     background: var(--site-hover-bg);
-    border-color: var(--site-border-color-split);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
   }
 
   code {

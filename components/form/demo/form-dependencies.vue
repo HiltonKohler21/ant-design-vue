@@ -24,7 +24,7 @@ Set field dependencies via `dependencies` to automatically re-validate when upst
     layout="vertical"
   >
     <a-alert
-      message="Try modify `Password2` and then modify `Password`"
+      title="Try modify `Password2` and then modify `Password`"
       type="info"
       show-icon
       style="margin-bottom: 16px"

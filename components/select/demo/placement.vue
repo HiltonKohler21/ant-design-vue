@@ -28,7 +28,7 @@ You can manually specify the position of the popup via `placement`.
   <a-select
     v-model:value="value"
     style="width: 120px"
-    :dropdown-match-select-width="false"
+    :popup-match-select-width="false"
     :placement="placement"
   >
     <a-select-option value="HangZhou">HangZhou #310000</a-select-option>

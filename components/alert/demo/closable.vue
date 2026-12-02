@@ -19,13 +19,13 @@ To show close button.
 <template>
   <a-space orientation="vertical" style="width: 100%">
     <a-alert
-      message="Warning Text Warning Text Warning TextW arning Text Warning Text Warning TextWarning Text"
+      title="Warning Text Warning Text Warning TextW arning Text Warning Text Warning TextWarning Text"
       type="warning"
       closable
       @close="onClose"
     />
     <a-alert
-      message="Error Text"
+      title="Error Text"
       description="Error Description Error Description Error Description Error Description Error Description Error Description"
       type="error"
       closable

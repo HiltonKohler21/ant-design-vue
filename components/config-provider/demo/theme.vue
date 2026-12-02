@@ -19,14 +19,16 @@ Modify theme by `theme` prop.
 
 <template>
   <a-config-provider
-    :theme="{ token: { colorPrimary: data.colorPrimary, borderRadius: `${data.borderRadius}px` } }"
+    :theme="{
+      token: { colorPrimary: data.colorPrimary, borderRadius: Number(data.borderRadius) || 0 },
+    }"
   >
     <a-form :model="data" name="theme" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
       <a-form-item name="colorPrimary" label="Primary Color">
         <input
           type="color"
           :value="data.colorPrimary"
-          @input="e => (data.colorPrimary = e.target.value)"
+          @input="e => (data.colorPrimary = (e.target as HTMLInputElement).value)"
         />
       </a-form-item>
       <a-form-item name="borderRadius" label="Border Radius">

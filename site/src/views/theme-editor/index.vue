@@ -18,7 +18,7 @@
           <Suspense>
             <template #fallback>
               <div :style="{ textAlign: 'center', width: '100%', padding: '24px 0' }">
-                <a-spin :tip="locale.initialEditor" />
+                <a-spin :description="locale.initialEditor" />
               </div>
             </template>
             <template #default>

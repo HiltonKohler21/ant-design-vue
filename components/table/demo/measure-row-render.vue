@@ -87,6 +87,7 @@ Debug `sticky` table measure row rendering together with custom filter dropdowns
           >
             <mark
               v-if="fragment.toLowerCase() === searchText.toLowerCase()"
+              :key="i"
               :style="{ backgroundColor: '#ffc069', color: '#000', padding: '0' }"
             >
               {{ fragment }}

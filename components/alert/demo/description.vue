@@ -18,7 +18,7 @@ Additional description for alert message.
 
 <template>
   <a-space orientation="vertical" style="width: 100%">
-    <a-alert message="Success Text" type="success">
+    <a-alert title="Success Text" type="success">
       <template #description>
         <p>
           Success Description
@@ -28,17 +28,17 @@ Additional description for alert message.
       </template>
     </a-alert>
     <a-alert
-      message="Info Text"
+      title="Info Text"
       description="Info Description Info Description Info Description Info Description"
       type="info"
     />
     <a-alert
-      message="Warning Text"
+      title="Warning Text"
       description="Warning Description Warning Description Warning Description Warning Description"
       type="warning"
     />
     <a-alert
-      message="Error Text"
+      title="Error Text"
       description="Error Description Error Description Error Description Error Description"
       type="error"
     />
