@@ -17,7 +17,7 @@ We can set the date format by `format`.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-date-picker v-model:value="value1" :format="dateFormat" />
     <a-date-picker v-model:value="value2" :format="dateFormatList" />
     <a-date-picker v-model:value="value3" :format="monthFormat" picker="month" />

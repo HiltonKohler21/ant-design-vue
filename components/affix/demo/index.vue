@@ -4,6 +4,7 @@
     <on-change />
     <target />
     <debug />
+    <component-token />
   </demo-sort>
 </template>
 
@@ -15,6 +16,7 @@ import Basic from './basic.vue';
 import OnChange from './on-change.vue';
 import Target from './target.vue';
 import Debug from './debug.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   CN,
@@ -24,6 +26,7 @@ export default defineComponent({
     OnChange,
     Target,
     Debug,
+    ComponentToken,
   },
 });
 </script>

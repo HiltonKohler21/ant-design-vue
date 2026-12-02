@@ -16,7 +16,7 @@ Use Space.Compact create compact style, See the [Space.Compact](/components/spac
 </docs>
 
 <template>
-  <a-space direction="vertical" size="middle" style="width: 100%">
+  <a-space orientation="vertical" size="middle" style="width: 100%">
     <a-space-compact style="width: 100%">
       <a-input default-value="26888888" />
     </a-space-compact>

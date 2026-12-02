@@ -63,7 +63,7 @@ const customStatusRender: QRCodeProps['statusRender'] = info => {
         ]),
       ]);
     case 'loading':
-      return h(Space, { direction: 'vertical' }, () => [h(Spin), h('p', 'Loading...')]);
+      return h(Space, { orientation: 'vertical' }, () => [h(Spin), h('p', 'Loading...')]);
     case 'scanned':
       return h('div', [
         h(CheckCircleFilled, { style: { color: '#52c41a' } }),

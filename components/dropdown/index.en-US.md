@@ -14,31 +14,33 @@ When there are more than a few options to choose from, you can wrap them in a `D
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Dropdown
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| align | This value will be merged into placement's config, please refer to the settings [dom-align](https://github.com/yiminghe/dom-align) | Object | - |  |
-| arrow | Whether the dropdown arrow should be visible | boolean \| { pointAtCenter: boolean } | false | 3.3.0 |
-| autoAdjustOverflow | Whether to adjust dropdown placement automatically when dropdown is off screen | boolean \| { adjustX?: 0 \| 1; adjustY?: 0 \| 1 } | true | 4.3.0 |
-| classNames | Customize class for each semantic structure inside the Dropdown component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props: DropdownProps }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| destroyOnHidden | Whether destroy dropdown when hidden (replaces `destroyPopupOnHide`) | boolean | false | 4.3.0 |
-| ~~destroyPopupOnHide~~ | Whether destroy dropdown when hidden (deprecated, please use `destroyOnHidden` instead) | boolean | false | 3.0 |
-| disabled | Whether the dropdown menu is disabled | boolean | - |  |
-| ~~dropdownRender~~ | Customize dropdown content (deprecated, please use `popupRender` instead) | `(menus: VNode) => VNode` | - |  |
-| getPopupContainer | To set the container of the dropdown menu. The default is to create a `div` element in `body`, you can reset it to the scrolling area and make a relative reposition. [example](https://codepen.io/afc163/pen/zEjNOy?editors=0010) | Function(triggerNode) | `() => document.body` |  |
-| menu | The menu props | [MenuProps](/components/menu/#api) | - | 4.3.0 |
-| open(v-model) | Whether the dropdown menu is open | boolean | - | 4.0 |
-| overlay(v-slot) | The dropdown menu | [Menu](/components/menu) | - |  |
-| ~~overlayClassName~~ | The class name of the dropdown root element, please use `classNames.root` instead | string | - |  |
-| ~~overlayStyle~~ | The style of the dropdown root element, please use `styles.root` instead | object | - |  |
-| placement | Placement of pop menu: `bottomLeft` `bottom` `bottomRight` `topLeft` `top` `topRight` `left` `leftTop` `leftBottom` `right` `rightTop` `rightBottom` | string | `bottomLeft` | `left*` / `right*`: 4.3.0 |
-| popupRender | Customize dropdown content (replaces `dropdownRender`) | `(menus: VNode) => VNode` | - | 4.3.0 |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the Dropdown component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props: DropdownProps }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| trigger | The trigger mode which executes the drop-down action, hover doesn't work on mobile device | Array&lt;`click` \| `hover` \| `contextmenu`> | `['hover']` |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| align | This value will be merged into placement's config, please refer to the settings [dom-align](https://github.com/yiminghe/dom-align) | Object | - |  | × |
+| arrow | Whether the dropdown arrow should be visible | boolean \| { pointAtCenter: boolean } | false | 3.3.0 | × |
+| autoAdjustOverflow | Whether to adjust dropdown placement automatically when dropdown is off screen | boolean \| { adjustX?: 0 \| 1; adjustY?: 0 \| 1 } | true | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the Dropdown component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: DropdownProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| destroyOnHidden | Whether destroy dropdown when hidden (replaces `destroyPopupOnHide`) | boolean | false | 4.3.0 | × |
+| ~~destroyPopupOnHide~~ | Whether destroy dropdown when hidden (deprecated, please use `destroyOnHidden` instead) | boolean | false | 3.0 | × |
+| disabled | Whether the dropdown menu is disabled | boolean | - |  | × |
+| ~~dropdownRender~~ | Customize dropdown content (deprecated, please use `popupRender` instead) | `(menus: VNode) => VNode` | - |  | × |
+| getPopupContainer | To set the container of the dropdown menu. The default is to create a `div` element in `body`, you can reset it to the scrolling area and make a relative reposition. [example](https://codepen.io/afc163/pen/zEjNOy?editors=0010) | Function(triggerNode) | `() => document.body` |  | × |
+| menu | The menu props | [MenuProps](/components/menu/#api) | - | 4.3.0 | × |
+| open(v-model) | Whether the dropdown menu is open | boolean | - | 4.0 | × |
+| overlay(v-slot) | The dropdown menu | [Menu](/components/menu) | - |  | × |
+| ~~overlayClassName~~ | The class name of the dropdown root element, please use `classNames.root` instead | string | - |  | × |
+| ~~overlayStyle~~ | The style of the dropdown root element, please use `styles.root` instead | object | - |  | × |
+| placement | Placement of pop menu: `bottomLeft` `bottom` `bottomRight` `topLeft` `top` `topRight` `left` `leftTop` `leftBottom` `right` `rightTop` `rightBottom` | string | `bottomLeft` | `left*` / `right*`: 4.3.0 | × |
+| popupRender | Customize dropdown content (replaces `dropdownRender`) | `(menus: VNode) => VNode` | - | 4.3.0 | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the Dropdown component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: DropdownProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| trigger | The trigger mode which executes the drop-down action, hover doesn't work on mobile device | Array&lt;`click` \| `hover` \| `contextmenu`> | `['hover']` |  | × |
 
-> Supported `SemanticDOM` keys: `root` \| `menu` \| `item` \| `itemTitle` \| `itemIcon` \| `itemContent`.
+> Supported [SemanticDOM](#semantic-dom) keys: `root` \| `menu` \| `item` \| `itemTitle` \| `itemIcon` \| `itemContent`.
 
 ### events
 

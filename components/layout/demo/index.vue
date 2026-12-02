@@ -12,6 +12,7 @@
     <FixedSider />
     <CustomTriggerDebug />
     <ComponentToken />
+    <StyleClass />
   </demo-sort>
 </template>
 
@@ -28,6 +29,7 @@ import Fixed from './fixed.vue';
 import FixedSider from './fixed-sider.vue';
 import CustomTriggerDebug from './custom-trigger-debug.vue';
 import ComponentToken from './component-token.vue';
+import StyleClass from './style-class.vue';
 
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
@@ -49,6 +51,7 @@ export default defineComponent({
     FixedSider,
     CustomTriggerDebug,
     ComponentToken,
+    StyleClass,
   },
   setup() {
     return {};

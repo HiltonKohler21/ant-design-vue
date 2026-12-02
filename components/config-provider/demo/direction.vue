@@ -24,7 +24,7 @@ Components which support rtl direction are listed here, you can toggle the direc
   </a-radio-group>
   <a-divider />
   <a-config-provider :direction="state.direction">
-    <a-space direction="vertical" class="direction-components">
+    <a-space orientation="vertical" class="direction-components">
       <a-row>
         <a-col :span="24">
           <a-divider orientation="left">Cascader example</a-divider>
@@ -106,9 +106,9 @@ Components which support rtl direction are listed here, you can toggle the direc
         <a-col :span="12">
           <a-divider orientation="left">Tree example</a-divider>
           <a-tree
-            v-model:expandedKeys="expandedKeys"
-            v-model:selectedKeys="selectedKeys"
-            v-model:checkedKeys="checkedKeys"
+            v-model:expanded-keys="expandedKeys"
+            v-model:selected-keys="selectedKeys"
+            v-model:checked-keys="checkedKeys"
             show-line
             checkable
             :tree-data="treeData"
@@ -123,7 +123,7 @@ Components which support rtl direction are listed here, you can toggle the direc
       <a-row>
         <a-col :span="24">
           <a-divider orientation="left">Input (Input Group) example</a-divider>
-          <a-space direction="vertical" style="width: 100%">
+          <a-space orientation="vertical" style="width: 100%">
             <a-input-group size="large">
               <a-row :gutter="8">
                 <a-col :span="5">
@@ -203,7 +203,7 @@ Components which support rtl direction are listed here, you can toggle the direc
                   <a-tree-select
                     show-search
                     style="width: 100%"
-                    :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+                    :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
                     placeholder="Please select"
                     allow-clear
                     tree-default-expand-all

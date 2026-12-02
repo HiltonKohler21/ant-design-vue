@@ -15,7 +15,7 @@ title:
 Switch in different types of pickers by Select.
 </docs>
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-select v-model:value="type">
       <a-select-option value="time">Time</a-select-option>
       <a-select-option value="date">Date</a-select-option>

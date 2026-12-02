@@ -25,8 +25,7 @@ Use form in drawer with submit button.
     title="Create a new account"
     :width="720"
     :open="open"
-    :body-style="{ paddingBottom: '80px' }"
-    :footer-style="{ textAlign: 'right' }"
+    :styles="{ body: { paddingBottom: '80px' }, footer: { textAlign: 'right' } }"
     @close="onClose"
   >
     <a-form :model="form" :rules="rules" layout="vertical">

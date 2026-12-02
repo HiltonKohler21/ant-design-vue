@@ -17,7 +17,7 @@ Custom component token.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-config-provider :theme="theme1">
       <a-segmented v-model:value="value1" :options="options" />
     </a-config-provider>

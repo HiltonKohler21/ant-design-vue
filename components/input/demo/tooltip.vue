@@ -16,7 +16,7 @@ You can use the Input in conjunction with [Tooltip](/components/tooltip/) compon
 
 </docs>
 <template>
-  <a-tooltip :trigger="['focus']" placement="topLeft" overlay-class-name="numeric-input">
+  <a-tooltip :trigger="['focus']" placement="topLeft" :class-names="{ root: 'numeric-input' }">
     <template v-if="inputValue" #title>
       <span class="numeric-input-title">
         {{ formatValue }}

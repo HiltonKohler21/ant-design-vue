@@ -16,7 +16,7 @@ The most basic usage.
 
 </docs>
 <template>
-  <a-space direction="vertical">
-    <a-color-picker defaultValue="#1677ff" />
+  <a-space orientation="vertical">
+    <a-color-picker default-value="#1677ff" />
   </a-space>
 </template>

@@ -17,7 +17,7 @@ Skeleton contains sub component.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%" :size="16">
+  <a-space orientation="vertical" style="width: 100%" :size="16">
     <a-skeleton :loading="loading">
       <div>
         <h4>Ant Design Vue, a design language</h4>

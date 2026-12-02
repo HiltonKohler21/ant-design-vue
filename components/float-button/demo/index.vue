@@ -16,6 +16,7 @@
     <badge-debug></badge-debug>
     <style-class></style-class>
     <render-panel></render-panel>
+    <component-token></component-token>
   </demo-sort>
 </template>
 
@@ -36,6 +37,7 @@ import Badge from './badge.vue';
 import BadgeDebug from './badge-debug.vue';
 import StyleClass from './style-class.vue';
 import RenderPanel from './render-panel.vue';
+import ComponentToken from './component-token.vue';
 
 import { defineComponent } from 'vue';
 import US from '../index.en-US.md';
@@ -61,6 +63,7 @@ export default defineComponent({
     BadgeDebug,
     StyleClass,
     RenderPanel,
+    ComponentToken,
   },
   setup() {
     return {};

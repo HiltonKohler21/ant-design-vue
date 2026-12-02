@@ -28,33 +28,37 @@ A form consists of one or more form fields whose type includes input, textarea, 
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Form
 
-| Property | Description | Type | Default Value | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<FormSemanticName, string>` \| `(info: { props: FormProps }) => Record<FormSemanticName, string>` | - | 4.3.0 |
-| colon | Change default props colon value of Form.Item (only effective when prop layout is horizontal) | boolean | true |  |
-| disabled | Set form component disable, only available for antdv components | boolean | false | '4.0' |
-| feedbackIcons | Can be passed custom icons while `Form.Item` element has `hasFeedback` | `({ status, errors, warnings }) => Partial<Record<ValidateStatus, VueNode>>` | - | 4.3.0 |
-| ~~hideRequiredMark~~ | Hide required mark of all form items (deprecated, please use `requiredMark` instead) | boolean | false |  |
-| labelAlign | Text align of label of all items | `'left'` \| `'right'` \| `'start'` \| `'end'` | `'right'` | `start`/`end`: 4.3.0 |
-| labelCol | The layout of label. You can set `span` `offset` to something like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}` same as with `<Col>` | [object](/components/grid/#col) | - |  |
-| labelWrap | Whether label can be wrap | boolean | false | '3.0' |
-| layout | Define form layout | `'horizontal'` \| `'vertical'` \| `'inline'` | `'horizontal'` |  |
-| model | Data of form component | object | - |  |
-| name | Form name. Will be the prefix of Field `id` | string | - | 2.0.0 |
-| requiredMark | Required mark style. Supports required, optional, hidden, or custom render function | boolean \| `'optional'` \| `((label: VueNode, info: { required: boolean }) => VueNode)` | true | `renderProps`: 4.3.0 |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| rules | Validation rules of form | object | - |  |
-| scrollToFirstError | Auto scroll to first failed field when submit | boolean \| [options](https://github.com/stipsan/scroll-into-view-if-needed/#options) \| `{ focus?: boolean }` | false | 2.0.0 \| `focus`: 4.3.0 |
-| size | Set field component size (antdv components only) | `'small'` \| `'middle'` \| `'large'` | - |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<FormSemanticName, CSSProperties>` \| `(info: { props: FormProps }) => Record<FormSemanticName, CSSProperties>` | - | 4.3.0 |
-| tooltip | Config default tooltip props for form items | `TooltipProps & { icon?: VueNode }` | - | 4.3.0 |
-| validateMessages | Validation prompt template | ValidateMessages | - |  |
-| validateOnRuleChange | Whether to trigger validation when the `rules` prop is changed | boolean | true |  |
-| validateTrigger | Config field validate trigger | string \| string\[] | `change` | 2.0.0 |
-| variant | Variant of components inside form | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 |
-| wrapperCol | The layout for input controls, same as `labelCol` | [object](/components/grid/#col) | - |  |
+| Property | Description | Type | Default Value | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: FormProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| colon | Change default props colon value of Form.Item (only effective when prop layout is horizontal) | boolean | true |  | 4.3.0 |
+| disabled | Set form component disable, only available for antdv components | boolean | false | '4.0' | × |
+| feedbackIcons | Can be passed custom icons while `Form.Item` element has `hasFeedback` | `({ status, errors, warnings }) => Partial<Record<ValidateStatus, VueNode>>` | - | 4.3.0 | × |
+| ~~hideRequiredMark~~ | Hide required mark of all form items (deprecated, please use `requiredMark` instead) | boolean | false |  | × |
+| labelAlign | Text align of label of all items | `'left'` \| `'right'` \| `'start'` \| `'end'` | `'right'` | `start`/`end`: 4.3.0 | 4.3.0 |
+| labelCol | The layout of label. You can set `span` `offset` to something like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}` same as with `<Col>` | [object](/components/grid/#col) | - |  | × |
+| labelWrap | Whether label can be wrap | boolean | false | '3.0' | 4.3.0 |
+| layout | Define form layout | `'horizontal'` \| `'vertical'` \| `'inline'` | `'horizontal'` |  | × |
+| model | Data of form component | object | - |  | × |
+| name | Form name. Will be the prefix of Field `id` | string | - | 2.0.0 | × |
+| requiredMark | Required mark style. Supports required, optional, hidden, or custom render function | boolean \| `'optional'` \| `((label: VueNode, info: { required: boolean }) => VueNode)` | true | `renderProps`: 4.3.0 | 4.3.0 |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| rules | Validation rules of form | object | - |  | × |
+| scrollToFirstError | Auto scroll to first failed field when submit | boolean \| [options](https://github.com/stipsan/scroll-into-view-if-needed/#options) \| `{ focus?: boolean }` | false | 2.0.0 \| `focus`: 4.3.0 | 4.3.0 |
+| size | Set field component size (antdv components only) | `'small'` \| `'middle'` \| `'large'` | - |  | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: FormProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| tooltip | Config default tooltip props for form items | `TooltipProps & { icon?: VueNode }` | - | 4.3.0 | 4.3.0 |
+| validateMessages | Validation prompt template | ValidateMessages | - |  | 3.0 |
+| validateOnRuleChange | Whether to trigger validation when the `rules` prop is changed | boolean | true |  | × |
+| validateTrigger | Config field validate trigger | string \| string\[] | `change` | 2.0.0 | × |
+| variant | Variant of components inside form | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
+| wrapperCol | The layout for input controls, same as `labelCol` | [object](/components/grid/#col) | - |  | × |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `label` \| `content` \| `help` \| `helpItem` \| `extra`.
 
 ### Events
 
@@ -214,17 +218,6 @@ If the form field to be monitored does not meet the conditions of automatic moni
 | whitespace | treat required fields that only contain whitespace as errors | boolean | `false` |
 
 See more advanced usage at [async-validator](https://github.com/yiminghe/async-validator).
-
-## Semantic DOM
-
-| Name | Description | Version |
-| --- | --- | --- |
-| root | Root form element styles | 4.3.0 |
-| label | Label element with label color, font size, height, and required mark display styles | 4.3.0 |
-| content | Content element with form control container styling | 4.3.0 |
-| help | Help container element with spacing, motion, and presentation styles for help and validation areas | 4.3.0 |
-| helpItem | Single help message item with typography styles for prompt, error, and warning text | 4.3.0 |
-| extra | Extra prompt container element with spacing, color, and typography styles for supplementary text | 4.3.0 |
 
 ### useForm (v2.2)
 

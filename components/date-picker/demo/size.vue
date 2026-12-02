@@ -17,7 +17,7 @@ The input box comes in three sizes. `default` will be used if `size` is omitted.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-radio-group v-model:value="size">
       <a-radio-button value="large">Large</a-radio-button>
       <a-radio-button value="default">Default</a-radio-button>

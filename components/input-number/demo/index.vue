@@ -25,6 +25,7 @@
     <controls-debug />
     <render-panel />
     <debug-token />
+    <component-token />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -51,6 +52,7 @@ import BorderlessHeightDebug from './borderless-height-debug.vue';
 import ControlsDebug from './controls.vue';
 import RenderPanel from './render-panel.vue';
 import DebugToken from './debug-token.vue';
+import ComponentToken from './component-token.vue';
 import statusVue from './status.vue';
 import iconVue from './icon.vue';
 import CN from '../index.zh-CN.md';
@@ -86,6 +88,7 @@ export default defineComponent({
     ControlsDebug,
     RenderPanel,
     DebugToken,
+    ComponentToken,
   },
 });
 </script>

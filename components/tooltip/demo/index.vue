@@ -16,6 +16,7 @@
     <wrap-custom-component />
     <style-class />
     <arrow-point-at-center />
+    <component-token />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -35,6 +36,7 @@ import DisabledChildren from './disabled-children.vue';
 import WrapCustomComponent from './wrap-custom-component.vue';
 import StyleClass from './style-class.vue';
 import arrowPointAtCenter from './arrow-point-at-center.vue';
+import ComponentToken from './component-token.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
 import { defineComponent } from 'vue';
@@ -59,6 +61,7 @@ export default defineComponent({
     WrapCustomComponent,
     StyleClass,
     arrowPointAtCenter,
+    ComponentToken,
   },
   setup() {
     return {};

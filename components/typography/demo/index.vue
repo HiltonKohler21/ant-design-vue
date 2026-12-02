@@ -15,6 +15,7 @@
     <ComponentTokenDebug />
     <LinkDangerDebug />
     <TableDemo />
+    <StyleClass />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -33,6 +34,7 @@ import Suffix from './suffix.vue';
 import ComponentTokenDebug from './componentToken-debug.vue';
 import LinkDangerDebug from './link-danger-debug.vue';
 import TableDemo from './table.vue';
+import StyleClass from './style-class.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
 import { defineComponent } from 'vue';
@@ -56,6 +58,7 @@ export default defineComponent({
     ComponentTokenDebug,
     LinkDangerDebug,
     TableDemo,
+    StyleClass,
   },
   setup() {
     return {};

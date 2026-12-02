@@ -18,7 +18,7 @@ Component Token Debug.
 
 <template>
   <a-config-provider :theme="pickerTheme">
-    <a-space direction="vertical">
+    <a-space orientation="vertical">
       <a-date-picker :presets="presets" />
       <a-range-picker />
       <a-time-picker />

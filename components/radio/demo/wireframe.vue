@@ -18,7 +18,7 @@ Radio.Group display in wireframe theme mode.
 
 <template>
   <a-config-provider :theme="{ token: { wireframe: true } }">
-    <a-space direction="vertical">
+    <a-space orientation="vertical">
       <a-radio-group v-model:value="value" :options="options" />
       <a-radio-group :value="1" :options="options" disabled />
     </a-space>

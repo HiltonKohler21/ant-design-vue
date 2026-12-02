@@ -20,7 +20,7 @@ or use `tagRender` slot for custom rendering of tags.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-select
       v-model:value="value"
       mode="multiple"
@@ -63,7 +63,7 @@ or use `tagRender` slot for custom rendering of tags.
   </a-space>
   <br />
   <br />
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-select
       v-model:value="value"
       mode="multiple"

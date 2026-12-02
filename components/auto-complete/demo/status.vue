@@ -18,7 +18,7 @@ Add status to AutoComplete with `status`, which could be `error` or `warning`.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-auto-complete
       v-model:value="value"
       :options="options"

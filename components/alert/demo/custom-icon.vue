@@ -18,7 +18,7 @@ Custom Icon make information more clear and more friendly.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-alert message="showIcon = false" type="success">
       <template #icon><smile-outlined /></template>
     </a-alert>

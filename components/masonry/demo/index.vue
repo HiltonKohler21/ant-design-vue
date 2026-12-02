@@ -6,6 +6,7 @@
     <dynamic />
     <style-class />
     <fresh />
+    <component-token />
   </demo-sort>
 </template>
 
@@ -19,6 +20,7 @@ import Dynamic from './dynamic.vue';
 import ImageDemo from './image.vue';
 import StyleClass from './style-class.vue';
 import Fresh from './fresh.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   CN,
@@ -30,6 +32,7 @@ export default defineComponent({
     ImageDemo,
     StyleClass,
     Fresh,
+    ComponentToken,
   },
 });
 </script>

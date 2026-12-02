@@ -36,6 +36,6 @@ FloatButton with Badge.
     <a-float-button-back-top :visibility-height="0" />
   </a-float-button-group>
 </template>
-<script setup>
+<script lang="ts" setup>
 import { QuestionCircleOutlined } from '@ant-design/icons-vue';
 </script>

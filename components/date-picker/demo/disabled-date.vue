@@ -18,7 +18,7 @@ Disabled part of dates and time by `disabledDate` and `disabledTime` respectivel
 
 <template>
   <a-space
-    direction="vertical"
+    orientation="vertical"
     style="max-width: 100%"
     :styles="{ item: { minWidth: 0, maxWidth: '100%' } }"
   >

@@ -20,7 +20,7 @@ Asynchronous loading tree node.
     v-model:value="value"
     tree-data-simple-mode
     style="width: 100%"
-    :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+    :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
     :tree-data="treeData"
     placeholder="Please select"
     :load-data="onLoadData"

@@ -22,7 +22,21 @@ Set `okText` and `cancelText` props to customize the button's labels.
     description="Are you sure to delete this task?"
     ok-text="Yes"
     cancel-text="No"
+    @confirm="confirm"
+    @cancel="cancel"
   >
     <a-button danger>Delete</a-button>
   </a-popconfirm>
 </template>
+
+<script lang="ts" setup>
+import { message } from '@hiltonkohler21/ant-design-vue';
+
+const confirm = () => {
+  message.success('Confirmed');
+};
+
+const cancel = () => {
+  message.info('Cancelled');
+};
+</script>

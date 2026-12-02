@@ -18,7 +18,7 @@ Component Token Debug.
 
 <template>
   <a-config-provider :theme="themeConfig">
-    <a-space direction="vertical">
+    <a-space orientation="vertical">
       <a-badge :count="5">
         <a-avatar shape="square" size="large" />
       </a-badge>

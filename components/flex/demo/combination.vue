@@ -17,7 +17,7 @@ Nesting can achieve more complex layouts.
 </docs>
 
 <template>
-  <a-card :style="cardStyle" :body-style="{ padding: 0, overflow: 'hidden' }">
+  <a-card :style="cardStyle" :styles="{ body: { padding: 0, overflow: 'hidden' } }">
     <a-flex justify="space-between">
       <img
         alt="avatar"

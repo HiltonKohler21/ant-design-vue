@@ -21,7 +21,7 @@ Allows for custom rendering of tags.
     v-model:value="value"
     show-search
     style="width: 100%"
-    :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+    :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
     placeholder="Please select"
     allow-clear
     multiple

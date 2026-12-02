@@ -11,6 +11,7 @@
     <ErrorLevel />
     <Popover />
     <StyleClass />
+    <ComponentToken />
   </demo-sort>
 </template>
 
@@ -29,6 +30,7 @@ import Download from './download.vue';
 import ErrorLevel from './errorLevel.vue';
 import Popover from './popover.vue';
 import StyleClass from './style-class.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   components: {
@@ -43,6 +45,7 @@ export default defineComponent({
     ErrorLevel,
     Popover,
     StyleClass,
+    ComponentToken,
   },
   category: 'Components',
   subtitle: '二维码',

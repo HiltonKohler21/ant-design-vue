@@ -15,6 +15,7 @@
     <grid-drag-sorting-handler />
     <virtual-list />
     <component-token />
+    <style-class />
     <spin-debug />
   </demo-sort>
 </template>
@@ -34,6 +35,7 @@ import GridDragSorting from './grid-drag-sorting.vue';
 import GridDragSortingHandler from './grid-drag-sorting-handler.vue';
 import VirtualList from './virtual-list.vue';
 import ComponentToken from './component-token.vue';
+import StyleClass from './style-class.vue';
 import SpinDebug from './spin-debug.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
@@ -57,6 +59,7 @@ export default defineComponent({
     GridDragSortingHandler,
     VirtualList,
     ComponentToken,
+    StyleClass,
     SpinDebug,
   },
   setup() {

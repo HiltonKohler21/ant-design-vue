@@ -18,7 +18,7 @@ A loading indicator can be added to a button by setting the `loading` property o
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-dropdown-button type="primary" loading>
       <template #overlay>
         <a-menu>

@@ -16,7 +16,7 @@ A plain list and a virtual scrolling list.
 
 </docs>
 <template>
-  <a-space direction="vertical" style="width: 100%" :size="24">
+  <a-space orientation="vertical" style="width: 100%" :size="24">
     <a-listy :items="data" row-key="key" :item-render="renderItem" />
     <a-listy
       :items="largeData"

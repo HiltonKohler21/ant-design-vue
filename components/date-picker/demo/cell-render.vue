@@ -16,7 +16,7 @@ We can customize the rendering of the cells in the calendar by providing a `cell
 </docs>
 
 <template>
-  <a-space :size="12" direction="vertical" style="max-width: 100%">
+  <a-space :size="12" orientation="vertical" style="max-width: 100%">
     <a-date-picker :cell-render="cellRender" />
     <a-range-picker :cell-render="cellRender" />
   </a-space>

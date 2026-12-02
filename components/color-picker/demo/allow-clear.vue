@@ -16,8 +16,8 @@ Allow clearing the selected color via `allowClear`.
 
 </docs>
 <template>
-  <a-space direction="vertical" :size="12">
-    <a-color-picker v-model:value="color" allowClear showText />
+  <a-space orientation="vertical" :size="12">
+    <a-color-picker v-model:value="color" allow-clear show-text />
     <span style="font-size: 13px; color: #888">当前颜色：{{ color || '(已清除)' }}</span>
   </a-space>
 </template>

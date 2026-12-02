@@ -16,7 +16,7 @@ Three sizes and two shapes are available.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="32">
+  <a-space orientation="vertical" :size="32">
     <a-space wrap :size="16">
       <a-avatar :size="64">
         <template #icon><UserOutlined /></template>

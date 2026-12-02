@@ -43,9 +43,9 @@ const themeConfig: ConfigProviderProps['theme'] = {
   components: {
     Collapse: {
       headerPadding: '0px 10px 20px 30px',
-      headerBg: '#eaeeff',
+      headerBg: 'rgba(105, 111, 199, 0.14)',
       contentPadding: '0px 10px 20px 30px',
-      contentBg: '#e6f7ff',
+      contentBg: 'rgba(22, 119, 255, 0.08)',
     } as Record<string, any>,
   },
 };

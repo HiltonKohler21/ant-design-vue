@@ -17,7 +17,7 @@ Use `locale` to support special calendar format.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-typography-title :level="4">By locale props</a-typography-title>
     <a-date-picker :default-value="defaultValue" :locale="buddhistLocale" @change="onChange" />
     <a-date-picker
@@ -29,7 +29,7 @@ Use `locale` to support special calendar format.
 
     <a-typography-title :level="4">By ConfigProvider</a-typography-title>
     <a-config-provider :locale="globalBuddhistLocale">
-      <a-space direction="vertical">
+      <a-space orientation="vertical">
         <a-date-picker :default-value="defaultValue" @change="onChange" />
         <a-date-picker :default-value="defaultValue" show-time @change="onChange" />
       </a-space>

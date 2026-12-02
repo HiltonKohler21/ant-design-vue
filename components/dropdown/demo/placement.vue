@@ -16,7 +16,7 @@ Support 12 placements.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-space wrap>
       <a-dropdown :menu="{ items }" placement="bottomLeft">
         <a-button>bottomLeft</a-button>

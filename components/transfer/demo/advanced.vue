@@ -21,9 +21,11 @@ You can customize the labels of the transfer buttons, the width and height of th
     v-model:target-keys="targetKeys"
     :data-source="mockData"
     show-search
-    :list-style="{
-      width: '250px',
-      height: '300px',
+    :styles="{
+      section: {
+        width: '250px',
+        height: '300px',
+      },
     }"
     :operations="['to right', 'to left']"
     :render="item => `${item.title}-${item.description}`"

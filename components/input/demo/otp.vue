@@ -35,7 +35,7 @@ One-time password input supporting `formatter`, `mask`, custom `separator`, `sta
 
     <div>
       <a-typography-title :level="5">With custom separator</a-typography-title>
-      <a-space direction="vertical">
+      <a-space orientation="vertical">
         <a-input-otp separator="/" @change="onChange" />
         <a-input-otp :separator="renderSeparator" @change="onChange" />
       </a-space>
@@ -43,7 +43,7 @@ One-time password input supporting `formatter`, `mask`, custom `separator`, `sta
 
     <div>
       <a-typography-title :level="5">With status (error & warning)</a-typography-title>
-      <a-space direction="vertical">
+      <a-space orientation="vertical">
         <a-input-otp status="error" default-value="1234" />
         <a-input-otp status="warning" default-value="5678" />
       </a-space>

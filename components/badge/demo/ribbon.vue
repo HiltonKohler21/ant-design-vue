@@ -16,7 +16,7 @@ Use ribbon badge.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-badge-ribbon text="Hippies">
       <a-card title="Pushes open the window" size="small">and raises the spyglass.</a-card>
     </a-badge-ribbon>

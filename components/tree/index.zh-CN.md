@@ -15,46 +15,48 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*_9MMRpWoOcYAAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 ### Tree props
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| allowDrop | 是否允许拖拽时放置在该节点 | ({ dropNode, dropPosition }) => boolean | - |  |
-| autoExpandParent | 是否自动展开父节点 | boolean | false |  |
-| blockNode | 是否节点占据一行 | boolean | false |  |
-| checkable | 节点前添加 Checkbox 复选框 | boolean | false |  |
-| checkedKeys(v-model) | （受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。当设置`checkable`和`checkStrictly`，它是一个有`checked`和`halfChecked`属性的对象，并且父子节点的选中与否不再关联 | string\[] \| number\[] \| {checked: string\[] \| number\[], halfChecked: string\[] \| number\[]} | \[] |  |
-| checkStrictly | checkable 状态下节点选择完全受控（父子节点选中状态不再关联） | boolean | false |  |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<SemanticDOM, string> \| (info: { props: TreeProps }) => Record<SemanticDOM, string> | - | 4.3.0 |
-| defaultCheckedKeys | 默认选中复选框的树节点 | string\[] \| number\[] | \[] |  |
-| defaultExpandAll | 默认展开所有树节点, 如果是异步数据，需要在数据返回后再实例化，建议用 v-if="data.length"；当有 expandedKeys 时，defaultExpandAll 将失效 | boolean | false |  |
-| defaultExpandedKeys | 默认展开指定的树节点 | string\[] \| number\[] | \[] |  |
-| defaultExpandParent | 默认展开父节点 | boolean | true |  |
-| defaultSelectedKeys | 默认选中的树节点 | string\[] \| number\[] | \[] |  |
-| disabled | 将树禁用 | boolean | false |  |
-| draggable | 设置节点可拖拽 | boolean \| ((node: DataNode) => boolean) \| { icon?: VueNode \| false, nodeDraggable?: (node: DataNode) => boolean } | false |  |
-| expandedKeys(v-model) | （受控）展开指定的树节点 | string\[] \| number\[] | \[] |  |
-| fieldNames | 替换 treeNode 中 title,key,children 字段为 treeData 中对应的字段 | object | {children:'children', title:'title', key:'key' } | 3.0.0 |
-| filterTreeNode | 按需筛选树节点（高亮），返回 true | function(node) | - |  |
-| height | `height` 为正数时，无论 `virtual` 如何设置，均限制树的纵向滚动区域的最大高度。省略 `height` 或将其设为 `0` 时，树的高度随内容增长 | number | - |  |
-| loadData | 异步加载数据 | function(node) | - |  |
-| loadedKeys | （受控）已经加载的节点，需要配合 `loadData` 使用 | string\[] \| number\[] | \[] |  |
-| multiple | 支持点选多个节点（节点本身） | boolean | false |  |
-| rootClassName | 根节点 className | string | - | 4.3.0 |
-| ~~rootStyle~~ | Tree 最外层样式，请使用 `styles.root` 替代 | CSSProperties | - | 4.3.0 |
-| selectable | 是否可选中 | boolean | true |  |
-| selectedKeys(v-model) | （受控）设置选中的树节点 | string\[] \| number\[] | - |  |
-| showIcon | 是否展示 TreeNode title 前的图标，没有默认样式，如设置为 true，需要自行定义图标相关样式 | boolean | false |  |
-| showLine | 是否展示连接线 | boolean \| {showLeafIcon: boolean}(3.0+) | false |  |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<SemanticDOM, CSSProperties> \| (info: { props: TreeProps }) => Record<SemanticDOM, CSSProperties> | - | 4.3.0 |
-| switcherIcon | 自定义树节点的展开/折叠图标 | v-slot:switcherIcon="{active, checked, expanded, loading, selected, halfChecked, title, key, children, dataRef, data, defaultIcon, switcherCls}" | - |  |
-| switcherLoadingIcon | 自定义树节点的加载图标 | VNode \| v-slot:switcherLoadingIcon | - | 4.3.0 |
-| title | 自定义标题 | slot |  | 2.0.0 |
-| titleRender | 自定义渲染节点 | (nodeData: DataNode) => VueNode | - | 4.3.0 |
-| treeData | treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（key 在整个树范围内唯一） | [TreeNode\[\]](#treenode) | -- |  |
-| virtual | `height` 为正数时是否启用节点的虚拟渲染 | boolean | true | 3.0 |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowDrop | 是否允许拖拽时放置在该节点 | ({ dropNode, dropPosition }) => boolean | - |  | × |
+| autoExpandParent | 是否自动展开父节点 | boolean | false |  | × |
+| blockNode | 是否节点占据一行 | boolean | false |  | × |
+| checkable | 节点前添加 Checkbox 复选框 | boolean | false |  | × |
+| checkedKeys(v-model) | （受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。当设置`checkable`和`checkStrictly`，它是一个有`checked`和`halfChecked`属性的对象，并且父子节点的选中与否不再关联 | string\[] \| number\[] \| {checked: string\[] \| number\[], halfChecked: string\[] \| number\[]} | \[] |  | × |
+| checkStrictly | checkable 状态下节点选择完全受控（父子节点选中状态不再关联） | boolean | false |  | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TreeProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultCheckedKeys | 默认选中复选框的树节点 | string\[] \| number\[] | \[] |  | × |
+| defaultExpandAll | 默认展开所有树节点, 如果是异步数据，需要在数据返回后再实例化，建议用 v-if="data.length"；当有 expandedKeys 时，defaultExpandAll 将失效 | boolean | false |  | × |
+| defaultExpandedKeys | 默认展开指定的树节点 | string\[] \| number\[] | \[] |  | × |
+| defaultExpandParent | 默认展开父节点 | boolean | true |  | × |
+| defaultSelectedKeys | 默认选中的树节点 | string\[] \| number\[] | \[] |  | × |
+| disabled | 将树禁用 | boolean | false |  | × |
+| draggable | 设置节点可拖拽 | boolean \| ((node: DataNode) => boolean) \| { icon?: VueNode \| false, nodeDraggable?: (node: DataNode) => boolean } | false |  | × |
+| expandedKeys(v-model) | （受控）展开指定的树节点 | string\[] \| number\[] | \[] |  | × |
+| fieldNames | 替换 treeNode 中 title,key,children 字段为 treeData 中对应的字段 | object | {children:'children', title:'title', key:'key' } | 3.0.0 | × |
+| filterTreeNode | 按需筛选树节点（高亮），返回 true | function(node) | - |  | × |
+| height | `height` 为正数时，无论 `virtual` 如何设置，均限制树的纵向滚动区域的最大高度。省略 `height` 或将其设为 `0` 时，树的高度随内容增长 | number | - |  | × |
+| loadData | 异步加载数据 | function(node) | - |  | × |
+| loadedKeys | （受控）已经加载的节点，需要配合 `loadData` 使用 | string\[] \| number\[] | \[] |  | × |
+| multiple | 支持点选多个节点（节点本身） | boolean | false |  | × |
+| rootClassName | 根节点 className | string | - | 4.3.0 | × |
+| ~~rootStyle~~ | Tree 最外层样式，请使用 `styles.root` 替代 | CSSProperties | - | 4.3.0 | × |
+| selectable | 是否可选中 | boolean | true |  | × |
+| selectedKeys(v-model) | （受控）设置选中的树节点 | string\[] \| number\[] | - |  | × |
+| showIcon | 是否展示 TreeNode title 前的图标，没有默认样式，如设置为 true，需要自行定义图标相关样式 | boolean | false |  | × |
+| showLine | 是否展示连接线 | boolean \| {showLeafIcon: boolean}(3.0+) | false |  | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: TreeProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| switcherIcon | 自定义树节点的展开/折叠图标 | v-slot:switcherIcon="{active, checked, expanded, loading, selected, halfChecked, title, key, children, dataRef, data, defaultIcon, switcherCls}" | - |  | × |
+| switcherLoadingIcon | 自定义树节点的加载图标 | VNode \| v-slot:switcherLoadingIcon | - | 4.3.0 | × |
+| title | 自定义标题 | slot |  | 2.0.0 | × |
+| titleRender | 自定义渲染节点 | (nodeData: DataNode) => VueNode | - | 4.3.0 | × |
+| treeData | treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（key 在整个树范围内唯一） | [TreeNode\[\]](#treenode) | -- |  | × |
+| virtual | `height` 为正数时是否启用节点的虚拟渲染 | boolean | true | 3.0 | 3.0 |
 
-> 语义化结构 `SemanticDOM` 支持：`root` \| `item` \| `itemIcon` \| `itemTitle` \| `itemSwitcher`。
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `item` \| `itemIcon` \| `itemTitle` \| `itemSwitcher`。
 
 ### 事件
 

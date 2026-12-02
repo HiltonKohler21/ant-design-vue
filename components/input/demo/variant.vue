@@ -17,7 +17,7 @@ Use the `variant` prop to switch the visual variant of the input: `outlined` `bo
 
 </docs>
 <template>
-  <a-space direction="vertical" :size="16" style="width: 100%">
+  <a-space orientation="vertical" :size="16" style="width: 100%">
     <a-input v-model:value="value" variant="outlined" placeholder="Outlined" />
     <a-input v-model:value="value" variant="filled" placeholder="Filled" />
     <a-input v-model:value="value" variant="borderless" placeholder="Borderless" />

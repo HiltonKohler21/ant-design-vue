@@ -17,7 +17,7 @@ Debug usage. Do not use in your production.
 </docs>
 
 <template>
-  <div :style="{ padding: '32px', background: '#e6e6e6' }">
+  <div :style="{ padding: '32px', background: 'var(--ant-color-bg-layout, #e6e6e6)' }">
     <InternalDrawer title="Hello Title" :style="{ height: '300px' }" footer="Footer!">
       Hello Content
     </InternalDrawer>

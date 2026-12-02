@@ -22,7 +22,7 @@ When `RangePicker` does not satisfied your requirements, try to implement simila
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker
       v-model:value="startValue"
       :disabled-date="disabledStartDate"

@@ -16,15 +16,17 @@ Application wrapper for some global usages.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### App
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| component | Config render element, if `false` will not create DOM node | string \| Component \| false | `div` | 4.3.0 |
-| message | Global config for Message | [MessageConfig](/components/message/#messageconfig) | - | 4.x |
-| notification | Global config for Notification | [NotificationConfig](/components/notification/#notificationconfig) | - | 4.x |
-| prefixCls | Custom prefix class name | string | `ant-app` | 4.3.0 |
-| rootClassName | Root element class name | string | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| component | Config render element, if `false` will not create DOM node | string \| Component \| false | `div` | 4.3.0 | × |
+| message | Global config for Message | [MessageConfig](/components/message/#messageconfig) | - | 4.x | × |
+| notification | Global config for Notification | [NotificationConfig](/components/notification/#notificationconfig) | - | 4.x | × |
+| prefixCls | Custom prefix class name | string | `ant-app` | 4.3.0 | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
 
 ## How to use
 

@@ -17,43 +17,45 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*WtgsSLPa1Z4AAA
 
 ## API
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| afterClose | Modal 完全关闭后的回调 | function | - |  |
-| afterOpenChange | 打开和关闭 Modal 时动画结束后的回调 | (open: boolean) => void | - | 4.3.0 |
-| ~~bodyStyle~~ | Modal body 样式。请使用 `styles.body` 替代 | CSSProperties | {} |  |
-| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  |
-| cancelText | 取消按钮文字 | string \| slot | `取消` |  |
-| centered | 垂直居中展示 Modal | boolean | `false` |  |
-| classNames | 用于自定义 Modal 组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 |
-| closable | 是否显示右上角的关闭按钮 | boolean \| [ClosableType](#closabletype) | true | 4.3.0 |
-| closeIcon | 自定义关闭图标。设置为 `null` 或 `false` 时隐藏关闭按钮 | VNode \| slot | &lt;CloseOutlined /> |  |
-| confirmLoading | 确定按钮 loading | boolean | false |  |
-| ~~destroyOnClose~~ | 关闭时销毁 Modal 里的子元素。请使用 `destroyOnHidden` 替代 | boolean | false |  |
-| destroyOnHidden | 关闭时销毁 Modal 里的子元素 | boolean | false | 4.3.0 |
-| focusable | 对话框内焦点管理的配置 | `{ trap?: boolean; focusTriggerAfterClose?: boolean }` | - | 4.3.0 |
-| ~~focusTriggerAfterClose~~ | 对话框关闭后是否需要聚焦触发元素。请使用 `focusable.focusTriggerAfterClose` 替代 | boolean | true |  |
-| footer | 底部内容，当不需要默认底部按钮时，可以设为 `:footer="null"` | string \| VNode \| slot \| (originNode: VueNode, extra: { OkBtn, CancelBtn }) => VueNode | (确定取消按钮) | renderFunction: 4.3.0 |
-| forceRender | 强制渲染 Modal | boolean | false |  |
-| getContainer | 指定 Modal 挂载的 HTML 节点，`false` 为挂载在当前位置 | HTMLElement \| () => HTMLElement \| string \| false | () => document.body |  |
-| keyboard | 是否支持键盘 esc 关闭 | boolean | true |  |
-| loading | 显示骨架屏加载状态 | boolean | false | 4.3.0 |
-| mask | 遮罩效果 | boolean \| `{ enabled?: boolean; blur?: boolean; closable?: boolean }` | true | 4.3.0 |
-| ~~maskClosable~~ | 点击蒙层是否允许关闭。请使用 `mask.closable` 替代 | boolean | true |  |
-| ~~maskStyle~~ | 遮罩样式。请使用 `styles.mask` 替代 | CSSProperties | {} |  |
-| modalRender | 自定义渲染对话框 | (arg: { originVNode: VueNode }) => VueNode \| slot | - |  |
-| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  |
-| okText | 确认按钮文字 | string \| slot | `确定` |  |
-| okType | 确认按钮类型 | string | `primary` |  |
-| open(v-model) | 对话框是否可见 | boolean | false |  |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| rootStyle | 根节点样式 | CSSProperties | - | 4.3.0 |
-| scrollLock | 打开对话框时是否锁定页面滚动 | boolean | `true` | 4.3.0 |
-| styles | 用于自定义 Modal 组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 |
-| title | 标题 | string \| slot | - |  |
-| width | 宽度 | string \| number \| Partial<Record<[Breakpoint](/components/grid-cn/#col), string \| number>> | 520 | Breakpoint: 4.3.0 |
-| wrapClassName | 对话框外层容器的类名 | string | - |  |
-| zIndex | 设置 Modal 的 `z-index` | number | 1000 |  |
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| afterClose | Modal 完全关闭后的回调 | function | - |  | × |
+| afterOpenChange | 打开和关闭 Modal 时动画结束后的回调 | (open: boolean) => void | - | 4.3.0 | × |
+| ~~bodyStyle~~ | Modal body 样式。请使用 `styles.body` 替代 | CSSProperties | {} |  | × |
+| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  | 4.3.0 |
+| cancelText | 取消按钮文字 | string \| slot | `取消` |  | × |
+| centered | 垂直居中展示 Modal | boolean | `false` |  | 4.3.0 |
+| classNames | 用于自定义 Modal 组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closable | 是否显示右上角的关闭按钮 | boolean \| [ClosableType](#closabletype) | true | 4.3.0 | 4.3.0 |
+| closeIcon | 自定义关闭图标。设置为 `null` 或 `false` 时隐藏关闭按钮 | VNode \| slot | &lt;CloseOutlined /> |  | 4.3.0 |
+| confirmLoading | 确定按钮 loading | boolean | false |  | × |
+| ~~destroyOnClose~~ | 关闭时销毁 Modal 里的子元素。请使用 `destroyOnHidden` 替代 | boolean | false |  | × |
+| destroyOnHidden | 关闭时销毁 Modal 里的子元素 | boolean | false | 4.3.0 | × |
+| focusable | 对话框内焦点管理的配置 | `{ trap?: boolean; focusTriggerAfterClose?: boolean }` | - | 4.3.0 | 4.3.0 |
+| ~~focusTriggerAfterClose~~ | 对话框关闭后是否需要聚焦触发元素。请使用 `focusable.focusTriggerAfterClose` 替代 | boolean | true |  | × |
+| footer | 底部内容，当不需要默认底部按钮时，可以设为 `:footer="null"` | string \| VNode \| slot \| (originNode: VueNode, extra: { OkBtn, CancelBtn }) => VueNode | (确定取消按钮) | renderFunction: 4.3.0 | × |
+| forceRender | 强制渲染 Modal | boolean | false |  | × |
+| getContainer | 指定 Modal 挂载的 HTML 节点，`false` 为挂载在当前位置 | HTMLElement \| () => HTMLElement \| string \| false | () => document.body |  | × |
+| keyboard | 是否支持键盘 esc 关闭 | boolean | true |  | × |
+| loading | 显示骨架屏加载状态 | boolean | false | 4.3.0 | × |
+| mask | 遮罩效果 | boolean \| `{ enabled?: boolean; blur?: boolean; closable?: boolean }` | true | 4.3.0 | 4.3.0 |
+| ~~maskClosable~~ | 点击蒙层是否允许关闭。请使用 `mask.closable` 替代 | boolean | true |  | × |
+| ~~maskStyle~~ | 遮罩样式。请使用 `styles.mask` 替代 | CSSProperties | {} |  | × |
+| modalRender | 自定义渲染对话框 | (arg: { originVNode: VueNode }) => VueNode \| slot | - |  | × |
+| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  | 4.3.0 |
+| okText | 确认按钮文字 | string \| slot | `确定` |  | × |
+| okType | 确认按钮类型 | string | `primary` |  | × |
+| open(v-model) | 对话框是否可见 | boolean | false |  | × |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| rootStyle | 根节点样式 | CSSProperties | - | 4.3.0 | × |
+| scrollLock | 打开对话框时是否锁定页面滚动 | boolean | `true` | 4.3.0 | × |
+| styles | 用于自定义 Modal 组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | 标题 | string \| slot | - |  | × |
+| width | 宽度 | string \| number \| Partial<Record<[Breakpoint](/components/grid-cn/#col), string \| number>> | 520 | Breakpoint: 4.3.0 | × |
+| wrapClassName | 对话框外层容器的类名 | string | - |  | × |
+| zIndex | 设置 Modal 的 `z-index` | number | 1000 |  | × |
 
 ### 事件
 
@@ -180,20 +182,6 @@ router.beforeEach(() => {
 // 点击 `onOk` 时返回 `true`，点击 `onCancel` 时返回 `false`
 const confirmed = await modal.confirm({ ... });
 ```
-
-## Semantic DOM
-
-| 语义化名称 | 说明 | 版本 |
-| --- | --- | --- |
-| root | 根元素，包含相对定位、顶部位置、宽度、最大宽度、外边距等模态框容器的基础布局样式 | 4.3.0 |
-| mask | 遮罩层元素，包含固定定位、层级、背景色、动画过渡等遮罩层的样式 | 4.3.0 |
-| wrapper | 包裹层元素，一般用于动画容器，包含动画和过渡效果的样式 | 4.3.0 |
-| container / content | Modal 容器元素，包含相对定位、背景色、圆角、阴影、内边距等模态框主体样式 | 4.3.0 |
-| header | 头部元素，包含头部内边距、下边框等头部区域样式 | 4.3.0 |
-| title | 标题元素，包含外边距、颜色、字体权重、字体大小、行高等标题文字样式 | 4.3.0 |
-| body | 内容元素，包含内容区域的背景色、内边距等内容展示样式 | 4.3.0 |
-| footer | 底部元素，包含底部的背景色、内边距、上边框、圆角等底部区域样式 | 4.3.0 |
-| close | 关闭按钮元素，设置关闭按钮的样式 | 4.3.0 |
 
 ## FAQ
 

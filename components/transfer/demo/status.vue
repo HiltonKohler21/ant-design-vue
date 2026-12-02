@@ -18,7 +18,7 @@ Add status to DatePicker with `status`, which could be `error` or `warning`.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-transfer status="error" />
     <a-transfer status="warning" show-search />
   </a-space>

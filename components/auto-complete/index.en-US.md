@@ -21,48 +21,52 @@ The differences with Select are:
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ```html
 <a-auto-complete v-model:value="value" :options="options" />
 ```
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| allowClear | Show clear button | boolean | false |  |
-| autofocus | Get focus when component mounted | boolean | false |  |
-| backfill | Backfill selected item into the input when using keyboard | boolean | false |  |
-| ~~bordered~~ | Whether has border style (deprecated, please use `variant` instead) | boolean | true | 4.0 |
-| classNames | Customize class for each semantic structure inside the component (supports object and function `({ props }) => ...`) | `{ root?: string; prefix?: string; suffix?: string; popup?: { root?: string } } \| ((info: { props: AutoCompleteProps }) => ...)` | - | 4.3.0 |
-| clearIcon | Use slot custom clear icon | slot | `<CloseCircleFilled />` | 4.0 |
-| default (for customize input element) | Customize input element | slot | `<Input />` |  |
-| defaultActiveFirstOption | Whether active first option by default | boolean | true |  |
-| defaultOpen | Initial open state of dropdown | boolean | - |  |
-| defaultValue | Initial selected option | string | - |  |
-| disabled | Whether disabled select | boolean | false |  |
-| ~~dropdownMatchSelectWidth~~ | Determine whether the dropdown menu and the select input are the same width (deprecated, please use `popupMatchSelectWidth` instead) | boolean \| number | true |  |
-| dropdownMenuStyle | Additional style applied to dropdown menu | object | - | 1.5.0 |
-| ~~dropdownRender~~ | Customize dropdown content (deprecated, please use `popupRender` instead) | `({ menuNode, props }) => VNode` \| slot | - |  |
-| ~~dropdownStyle~~ | The style of dropdown menu (deprecated, please use `styles.popup.root` instead) | CSSProperties | - |  |
-| filterOption | If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns `true`, the option will be included in the filtered set; Otherwise, it will be excluded. | boolean \| function(inputValue, option) | true |  |
-| getPopupContainer | Parent node of the dropdown. Default to body | function(triggerNode) | () => document.body |  |
-| notFoundContent | Specify content to show when no result matches | string \| slot | - |  |
-| open | Controlled open state of dropdown | boolean | - |  |
-| option | Custom render option by slot | v-slot:option="{value, label, [disabled, key, title]}" | - | 3.0 |
-| options | Data source for autocomplete | [DataSourceItemType](https://github.com/HiltonKohler21/ant-design-vue/blob/724d53b907e577cf5880c1e6742d4c3f924f8f49/components/auto-complete/index.vue#L9)\[] | - |  |
-| placeholder | Placeholder of input | string \| slot | - |  |
-| ~~popupClassName~~ | The className of dropdown menu (deprecated, please use `classNames.popup.root` instead) | string | - | 4.0 |
-| popupMatchSelectWidth | Determine whether the popup menu and the select input are the same width. Default set `min-width` same as input. Will ignore when value less than select width. `false` will disable virtual scroll | boolean \| number | true | 4.3.0 |
-| popupRender | Customize popup content (supports prop and `#popupRender` slot, receives the menu VNode directly) | `(originNode: VNode) => VNode` \| slot | - | 4.3.0 |
-| prefix | The custom prefix | VNode \| slot | - | 4.3.0 |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| showSearch | Search configuration (supports boolean or object) | boolean \| [showSearch](#showsearch) | - | Object: 4.3.0 |
-| size | Size of input | `large` \| `middle` \| `small` | - |  |
-| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 |
-| styles | Customize inline style for each semantic structure inside the component (supports object and function `({ props }) => ...`) | `{ root?: CSSProperties; prefix?: CSSProperties; suffix?: CSSProperties; popup?: { root?: CSSProperties } } \| ((info: { props: AutoCompleteProps }) => ...)` | - | 4.3.0 |
-| suffix | The custom suffix icon (replaces `suffixIcon`) | VNode \| slot | - | 4.3.0 |
-| ~~suffixIcon~~ | The custom suffix icon (deprecated, please use `suffix` instead) | VNode \| slot | - |  |
-| v-model:value | Selected option | string \| string\[] \| { key: string, label: string \| vNodes } \| Array&lt;{ key: string, label: string \| vNodes }> | - |  |
-| variant | Variants of selector | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 |
-| virtual | Disable virtual scroll when set to false | boolean | true | 3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowClear | Show clear button | boolean | false |  | 4.3.0 |
+| autofocus | Get focus when component mounted | boolean | false |  | × |
+| backfill | Backfill selected item into the input when using keyboard | boolean | false |  | × |
+| ~~bordered~~ | Whether has border style (deprecated, please use `variant` instead) | boolean | true | 4.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: AutoCompleteProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| clearIcon | Use slot custom clear icon | slot | `<CloseCircleFilled />` | 4.0 | × |
+| default (for customize input element) | Customize input element | slot | `<Input />` |  | × |
+| defaultActiveFirstOption | Whether active first option by default | boolean | true |  | × |
+| defaultOpen | Initial open state of dropdown | boolean | - |  | × |
+| defaultValue | Initial selected option | string | - |  | × |
+| disabled | Whether disabled select | boolean | false |  | × |
+| ~~dropdownMatchSelectWidth~~ | Determine whether the dropdown menu and the select input are the same width (deprecated, please use `popupMatchSelectWidth` instead) | boolean \| number | true |  | × |
+| dropdownMenuStyle | Additional style applied to dropdown menu | object | - | 1.5.0 | × |
+| ~~dropdownRender~~ | Customize dropdown content (deprecated, please use `popupRender` instead) | `({ menuNode, props }) => VNode` \| slot | - |  | × |
+| ~~dropdownStyle~~ | The style of dropdown menu (deprecated, please use `styles.popup.root` instead) | CSSProperties | - |  | × |
+| filterOption | If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns `true`, the option will be included in the filtered set; Otherwise, it will be excluded. | boolean \| function(inputValue, option) | true |  | × |
+| getPopupContainer | Parent node of the dropdown. Default to body | function(triggerNode) | () => document.body |  | × |
+| notFoundContent | Specify content to show when no result matches | string \| slot | - |  | × |
+| open | Controlled open state of dropdown | boolean | - |  | × |
+| option | Custom render option by slot | v-slot:option="{value, label, [disabled, key, title]}" | - | 3.0 | × |
+| options | Data source for autocomplete | [DataSourceItemType](https://github.com/HiltonKohler21/ant-design-vue/blob/724d53b907e577cf5880c1e6742d4c3f924f8f49/components/auto-complete/index.vue#L9)\[] | - |  | × |
+| placeholder | Placeholder of input | string \| slot | - |  | × |
+| ~~popupClassName~~ | The className of dropdown menu (deprecated, please use `classNames.popup.root` instead) | string | - | 4.0 | × |
+| popupMatchSelectWidth | Determine whether the popup menu and the select input are the same width. Default set `min-width` same as input. Will ignore when value less than select width. `false` will disable virtual scroll | boolean \| number | true | 4.3.0 | × |
+| popupRender | Customize popup content (supports prop and `#popupRender` slot, receives the menu VNode directly) | `(originNode: VNode) => VNode` \| slot | - | 4.3.0 | × |
+| prefix | The custom prefix | VNode \| slot | - | 4.3.0 | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| showSearch | Search configuration (supports boolean or object) | boolean \| [showSearch](#showsearch) | - | Object: 4.3.0 | × |
+| size | Size of input | `large` \| `middle` \| `small` | - |  | × |
+| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: AutoCompleteProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| suffix | The custom suffix icon (replaces `suffixIcon`) | VNode \| slot | - | 4.3.0 | × |
+| ~~suffixIcon~~ | The custom suffix icon (deprecated, please use `suffix` instead) | VNode \| slot | - |  | × |
+| v-model:value | Selected option | string \| string\[] \| { key: string, label: string \| vNodes } \| Array&lt;{ key: string, label: string \| vNodes }> | - |  | × |
+| variant | Variants of selector | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
+| virtual | Disable virtual scroll when set to false | boolean | true | 3.0 | × |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `suffix` \| `popup.root`.
 
 ### showSearch
 

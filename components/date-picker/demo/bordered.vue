@@ -17,17 +17,17 @@ Bordered-less style component.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
-    <a-date-picker v-model:value="value1" :bordered="false" />
-    <a-date-picker v-model:value="value2" picker="week" :bordered="false" />
-    <a-date-picker v-model:value="value3" picker="month" :bordered="false" />
-    <a-date-picker v-model:value="value4" picker="quarter" :bordered="false" />
-    <a-date-picker v-model:value="value5" picker="year" :bordered="false" />
+  <a-space orientation="vertical" :size="12">
+    <a-date-picker v-model:value="value1" variant="borderless" />
+    <a-date-picker v-model:value="value2" picker="week" variant="borderless" />
+    <a-date-picker v-model:value="value3" picker="month" variant="borderless" />
+    <a-date-picker v-model:value="value4" picker="quarter" variant="borderless" />
+    <a-date-picker v-model:value="value5" picker="year" variant="borderless" />
 
-    <a-range-picker v-model:value="value6" :bordered="false" />
-    <a-range-picker v-model:value="value7" picker="week" :bordered="false" />
-    <a-range-picker v-model:value="value8" picker="month" :bordered="false" />
-    <a-range-picker v-model:value="value9" picker="year" :bordered="false" />
+    <a-range-picker v-model:value="value6" variant="borderless" />
+    <a-range-picker v-model:value="value7" picker="week" variant="borderless" />
+    <a-range-picker v-model:value="value8" picker="month" variant="borderless" />
+    <a-range-picker v-model:value="value9" picker="year" variant="borderless" />
   </a-space>
 </template>
 <script lang="ts" setup>

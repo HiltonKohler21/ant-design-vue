@@ -16,7 +16,7 @@ Focus with additional option.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-space wrap>
       <a-button @click="focusInput({ cursor: 'start' })">Focus at first</a-button>
       <a-button @click="focusInput({ cursor: 'end' })">Focus at last</a-button>

@@ -24,7 +24,7 @@ The height of the input field for the select defaults to 32px. If size is set to
   </a-radio-group>
   <br />
   <br />
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-select
       v-model:value="value1"
       :size="size"

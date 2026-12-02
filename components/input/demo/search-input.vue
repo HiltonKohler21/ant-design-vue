@@ -16,7 +16,7 @@ Example of creating a search box by grouping a standard input with a search butt
 
 </docs>
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-input-search
       v-model:value="value"
       placeholder="input search text"

@@ -17,7 +17,7 @@ You can customize the [semantic dom](#semantic-dom) style of Tag by passing obje
 </docs>
 
 <template>
-  <a-space size="large" direction="vertical" class="tag-style-class-demo" style="max-width: 100%">
+  <a-space size="large" orientation="vertical" class="tag-style-class-demo" style="max-width: 100%">
     <a-flex gap="middle" wrap>
       <a-tag :class-names="tagClassNames" :styles="stylesObject">
         <template #icon>

@@ -18,7 +18,7 @@ We can set presetted ranges to RangePicker to improve user experience.
 
 <template>
   <a-space
-    direction="vertical"
+    orientation="vertical"
     :size="12"
     style="max-width: 100%"
     :styles="{ item: { minWidth: 0, maxWidth: '100%' } }"

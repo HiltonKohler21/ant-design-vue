@@ -18,7 +18,7 @@ Determing which panel to show with `mode` and `onPanelChange`.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-date-picker
       :mode="mode1"
       show-time

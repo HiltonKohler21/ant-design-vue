@@ -16,7 +16,7 @@ List pagination can be used and set through the `pagination` property.
 </docs>
 
 <template>
-  <a-space direction="vertical" :style="{ marginBottom: '20px', maxWidth: '100%' }" size="middle">
+  <a-space orientation="vertical" :style="{ marginBottom: '20px', maxWidth: '100%' }" size="middle">
     <a-space wrap>
       <span>Pagination Position:</span>
       <a-radio-group v-model:value="position" option-type="button">

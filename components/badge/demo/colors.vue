@@ -17,20 +17,17 @@ New feature after 3.16.0. We preset a series of colorful Badge styles for use in
 </docs>
 
 <template>
-  <h4 style="margin-bottom: 16px">Presets:</h4>
-  <div>
-    <div v-for="color in colors" :key="color">
-      <a-badge :color="color" :text="color" />
-    </div>
-  </div>
-  <a-divider orientation="left">Custom</a-divider>
-  <a-badge color="#f50" text="#f50" />
-  <br />
-  <a-badge color="#2db7f5" text="#2db7f5" />
-  <br />
-  <a-badge color="#87d068" text="#87d068" />
-  <br />
-  <a-badge color="#108ee9" text="#108ee9" />
+  <a-divider title-placement="start">Presets</a-divider>
+  <a-space orientation="vertical">
+    <a-badge v-for="color in colors" :key="color" :color="color" :text="color" />
+  </a-space>
+  <a-divider title-placement="start">Custom</a-divider>
+  <a-space orientation="vertical">
+    <a-badge color="#f50" text="#f50" />
+    <a-badge color="rgb(45, 183, 245)" text="rgb(45, 183, 245)" />
+    <a-badge color="hsl(102, 53%, 61%)" text="hsl(102, 53%, 61%)" />
+    <a-badge color="hwb(205 6% 9%)" text="hwb(205 6% 9%)" />
+  </a-space>
 </template>
 <script lang="ts" setup>
 const colors = [

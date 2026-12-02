@@ -29,33 +29,37 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*ylFATY6w-ygAAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 ### Form
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `Record<FormSemanticName, string>` \| `(info: { props: FormProps }) => Record<FormSemanticName, string>` | - | 4.3.0 |
-| colon | 配置 Form.Item 的 colon 的默认值 (只有在属性 layout 为 horizontal 时有效) | boolean | true |  |
-| disabled | 设置表单组件禁用，仅对 antdv 组件有效 | boolean | false | '4.0' |
-| feedbackIcons | 当 `Form.Item` 有 `hasFeedback` 属性时可以自定义图标 | `({ status, errors, warnings }) => Partial<Record<ValidateStatus, VueNode>>` | - | 4.3.0 |
-| ~~hideRequiredMark~~ | 隐藏所有表单项的必选标记（已废弃，请使用 `requiredMark`） | boolean | false |  |
-| labelAlign | label 标签的文本对齐方式 | `'left'` \| `'right'` \| `'start'` \| `'end'` | `'right'` | `start`/`end`: 4.3.0 |
-| labelCol | label 标签布局，同 `<Col>` 组件，设置 `span` `offset` 值，如 `{span: 3, offset: 12}` 或 `sm: {span: 3, offset: 12}` | [object](/components/grid-cn/#col) | - |  |
-| labelWrap | label 标签的文本换行方式 | boolean | false | '3.0' |
-| layout | 表单布局 | `'horizontal'` \| `'vertical'` \| `'inline'` | `'horizontal'` |  |
-| model | 表单数据对象 | object | - |  |
-| name | 表单名称，会作为表单字段 `id` 前缀使用 | string | - | 2.0.0 |
-| requiredMark | 必选样式，可以切换为必选、可选、隐藏或自定义渲染函数样式 | boolean \| `'optional'` \| `((label: VueNode, info: { required: boolean }) => VueNode)` | true | `renderProps`: 4.3.0 |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| rules | 表单验证规则 | object | - |  |
-| scrollToFirstError | 提交失败自动滚动到第一个错误字段 | boolean \| [options](https://github.com/stipsan/scroll-into-view-if-needed/#options) \| `{ focus?: boolean }` | false | 2.0.0 \| `focus`: 4.3.0 |
-| size | 设置字段组件的尺寸（仅限 antdv 组件） | `'small'` \| `'middle'` \| `'large'` | - |  |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `Record<FormSemanticName, CSSProperties>` \| `(info: { props: FormProps }) => Record<FormSemanticName, CSSProperties>` | - | 4.3.0 |
-| tooltip | 统一配置表单项提示属性 | `TooltipProps & { icon?: VueNode }` | - | 4.3.0 |
-| validateMessages | 验证提示模板 | ValidateMessages | - |  |
-| validateOnRuleChange | 是否在 rules 属性改变后立即触发一次验证 | boolean | true |  |
-| validateTrigger | 统一设置字段校验规则 | string \| string\[] | `change` | 2.0.0 |
-| variant | 表单内控件变体 | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 |
-| wrapperCol | 需要为输入控件设置布局样式时，使用该属性，用法同 labelCol | [object](/components/grid-cn/#col) | - |  |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: FormProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| colon | 配置 Form.Item 的 colon 的默认值 (只有在属性 layout 为 horizontal 时有效) | boolean | true |  | 4.3.0 |
+| disabled | 设置表单组件禁用，仅对 antdv 组件有效 | boolean | false | '4.0' | × |
+| feedbackIcons | 当 `Form.Item` 有 `hasFeedback` 属性时可以自定义图标 | `({ status, errors, warnings }) => Partial<Record<ValidateStatus, VueNode>>` | - | 4.3.0 | × |
+| ~~hideRequiredMark~~ | 隐藏所有表单项的必选标记（已废弃，请使用 `requiredMark`） | boolean | false |  | × |
+| labelAlign | label 标签的文本对齐方式 | `'left'` \| `'right'` \| `'start'` \| `'end'` | `'right'` | `start`/`end`: 4.3.0 | 4.3.0 |
+| labelCol | label 标签布局，同 `<Col>` 组件，设置 `span` `offset` 值，如 `{span: 3, offset: 12}` 或 `sm: {span: 3, offset: 12}` | [object](/components/grid-cn/#col) | - |  | × |
+| labelWrap | label 标签的文本换行方式 | boolean | false | '3.0' | 4.3.0 |
+| layout | 表单布局 | `'horizontal'` \| `'vertical'` \| `'inline'` | `'horizontal'` |  | × |
+| model | 表单数据对象 | object | - |  | × |
+| name | 表单名称，会作为表单字段 `id` 前缀使用 | string | - | 2.0.0 | × |
+| requiredMark | 必选样式，可以切换为必选、可选、隐藏或自定义渲染函数样式 | boolean \| `'optional'` \| `((label: VueNode, info: { required: boolean }) => VueNode)` | true | `renderProps`: 4.3.0 | 4.3.0 |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| rules | 表单验证规则 | object | - |  | × |
+| scrollToFirstError | 提交失败自动滚动到第一个错误字段 | boolean \| [options](https://github.com/stipsan/scroll-into-view-if-needed/#options) \| `{ focus?: boolean }` | false | 2.0.0 \| `focus`: 4.3.0 | 4.3.0 |
+| size | 设置字段组件的尺寸（仅限 antdv 组件） | `'small'` \| `'middle'` \| `'large'` | - |  | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: FormProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| tooltip | 统一配置表单项提示属性 | `TooltipProps & { icon?: VueNode }` | - | 4.3.0 | 4.3.0 |
+| validateMessages | 验证提示模板 | ValidateMessages | - |  | 3.0 |
+| validateOnRuleChange | 是否在 rules 属性改变后立即触发一次验证 | boolean | true |  | × |
+| validateTrigger | 统一设置字段校验规则 | string \| string\[] | `change` | 2.0.0 | × |
+| variant | 表单内控件变体 | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
+| wrapperCol | 需要为输入控件设置布局样式时，使用该属性，用法同 labelCol | [object](/components/grid-cn/#col) | - |  | × |
+
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `label` \| `content` \| `help` \| `helpItem` \| `extra`。
 
 ### 事件
 
@@ -212,17 +216,6 @@ Form.Item 会对唯一子元素进行劫持，并监听 `blur` 和 `change` 事�
 | whitespace | 必选时，空格是否会被视为错误 | boolean | `false` |
 
 更多高级用法可研究 [async-validator](https://github.com/yiminghe/async-validator)。
-
-## Semantic DOM
-
-| 名称     | 说明                                                               | 版本  |
-| -------- | ------------------------------------------------------------------ | ----- |
-| root     | 根元素，包含表单容器的基础样式                                     | 4.3.0 |
-| label    | 标签元素，包含标签的颜色、字体大小、高度、必填标记等显示样式       | 4.3.0 |
-| content  | 内容元素，包含表单控件内容容器的相关样式                           | 4.3.0 |
-| help     | 帮助信息容器元素，包含帮助文案与校验信息区域的间距、过渡与展示样式 | 4.3.0 |
-| helpItem | 帮助信息单项元素，包含错误、警告与提示文案的排版样式               | 4.3.0 |
-| extra    | 额外提示容器元素，包含补充说明文案的间距、颜色与排版样式           | 4.3.0 |
 
 ### useForm (v2.2)
 

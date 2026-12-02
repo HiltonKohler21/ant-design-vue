@@ -64,7 +64,7 @@ const stylesObject: AutoCompleteProps['styles'] = {
   popup: {
     root: {
       border: '1px solid #1890ff',
-      backgroundColor: 'rgba(240, 240, 240, 0.85)',
+      backgroundColor: 'var(--ant-color-bg-elevated, #f5f5f5)',
     },
   },
 };
@@ -77,8 +77,8 @@ const stylesFn: AutoCompleteProps['styles'] = ({ props }) => {
       },
       popup: {
         root: {
-          border: '1px solid #ccc',
-          backgroundColor: 'rgba(240, 240, 240, 0.85)',
+          border: '1px solid var(--ant-color-border, #ccc)',
+          backgroundColor: 'var(--ant-color-bg-elevated, #f5f5f5)',
         },
       },
     };

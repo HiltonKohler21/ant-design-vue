@@ -17,7 +17,7 @@ Customize handle rendering with `handleRender` and listen for committed values v
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-slider
       v-model:value="singleValue"
       :handle-render="handleRender"

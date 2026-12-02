@@ -24,7 +24,7 @@ Component Token Debug.
         height: '300px',
         overflow: 'hidden',
         padding: '32px',
-        background: '#e6e6e6',
+        background: 'var(--ant-color-bg-layout, #e6e6e6)',
       }"
     >
       <a-button type="primary" @click="open = true">Open Drawer</a-button>

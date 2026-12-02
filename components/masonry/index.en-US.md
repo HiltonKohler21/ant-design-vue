@@ -18,19 +18,21 @@ A masonry layout that distributes variable-height items into multiple columns (a
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Masonry
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| items | Data source | MasonryItemType[] | [] | 4.3.0 |
-| columns | Column count, supports breakpoints | number \| `Record<Breakpoint, number>` | 2 | 4.3.0 |
-| gutter | Gap: number, `[horizontal, vertical]`, or breakpoint map | number \| `[number, number]` \| `Record<Breakpoint, number>` | 16 | 4.3.0 |
-| itemRender | Custom render (also supports `#item="{ item, index }"` slot) | ({ key, data, index, ... }) => VueNode \| slot | - | 4.3.0 |
-| onLayoutChange | Fired when layout changes (item key → column) | (info: { key, column }[]) => void | - | 4.3.0 |
-| fresh | Observe per-item size changes via `ResizeObserver`; set `false` to disable per-item observation | boolean | true | 4.3.0 |
-| classNames | Semantic class names (static object or function) | `Record<'root' \| 'item', string>` \| `(info: { props }) => Record<'root' \| 'item', string>` | - | 4.3.0 |
-| styles | Semantic styles (static object or function) | `Record<'root' \| 'item', CSSProperties>` \| `(info: { props }) => Record<'root' \| 'item', CSSProperties>` | - | 4.3.0 |
-| rootClassName | Root class name | string | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| items | Data source | MasonryItemType[] | [] | 4.3.0 | × |
+| columns | Column count, supports breakpoints | number \| `Record<Breakpoint, number>` | 2 | 4.3.0 | × |
+| gutter | Gap: number, `[horizontal, vertical]`, or breakpoint map | number \| `[number, number]` \| `Record<Breakpoint, number>` | 16 | 4.3.0 | × |
+| itemRender | Custom render (also supports `#item="{ item, index }"` slot) | ({ key, data, index, ... }) => VueNode \| slot | - | 4.3.0 | × |
+| onLayoutChange | Fired when layout changes (item key → column) | (info: { key, column }[]) => void | - | 4.3.0 | × |
+| fresh | Observe per-item size changes via `ResizeObserver`; set `false` to disable per-item observation | boolean | true | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: MasonryProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: MasonryProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| rootClassName | Root class name | string | - | 4.3.0 | × |
 
 ### MasonryItemType
 
@@ -47,10 +49,3 @@ A masonry layout that distributes variable-height items into multiple columns (a
 | Property      | Description      | Type                     | Version |
 | ------------- | ---------------- | ------------------------ | ------- |
 | nativeElement | Root DOM element | `HTMLDivElement \| null` | 4.3.0   |
-
-### Semantic DOM
-
-`classNames` and `styles` support the following semantic slots (static object or `(info: { props }) => ...` function):
-
-- `root`: Root masonry container element
-- `item`: Individual masonry item wrapper element

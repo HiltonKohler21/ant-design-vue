@@ -38,7 +38,7 @@ const onChange = (time: Dayjs | string | null, timeString: string) => {
 
 <style>
 .myCustomClassName .ant-picker-panel-container {
-  background-color: #f6ffed;
-  border: 1px solid #b7eb8f;
+  background-color: var(--ant-color-success-bg, #f6ffed);
+  border: 1px solid var(--ant-color-success-border, #b7eb8f);
 }
 </style>

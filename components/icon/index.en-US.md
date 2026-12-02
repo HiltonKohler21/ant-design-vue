@@ -29,17 +29,19 @@ bun add @ant-design/icons-vue
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 Since 2.0, `@hiltonkohler21/ant-design-vue` no longer includes the built-in Icon component. Please use the standalone `@ant-design/icons-vue` package.
 
 ### Common Icon
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| class | The class name of Icon | string | - |  |
-| rotate | Rotate by n degrees (not working in IE9) | number | - |  |
-| spin | Rotate icon with animation | boolean | false |  |
-| style | The style properties of icon, like `fontSize` and `color` | CSSProperties | - |  |
-| twoToneColor | Only supports the two-tone icon. Specify the primary color, or primary and secondary colors | string \| \[string, string] | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| class | The class name of Icon | string | - |  | × |
+| rotate | Rotate by n degrees (not working in IE9) | number | - |  | × |
+| spin | Rotate icon with animation | boolean | false |  | × |
+| style | The style properties of icon, like `fontSize` and `color` | CSSProperties | - |  | × |
+| twoToneColor | Only supports the two-tone icon. Specify the primary color, or primary and secondary colors | string \| \[string, string] | - |  | × |
 
 We provide three different themes for icons, and the icon component name is the icon name suffixed by the theme name.
 
@@ -56,12 +58,12 @@ We provide three different themes for icons, and the icon component name is the 
 
 ### Custom Icon
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| component | The component used for the root node, typically a Vue component rendering an `<svg>` root element, or passed via the `#component` slot | Component \| slot | - |  |
-| rotate | Rotate degrees (not working in IE9) | number | - |  |
-| spin | Rotate icon with animation | boolean | false |  |
-| style | The style properties of icon, like `fontSize` and `color` | CSSProperties | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| component | The component used for the root node, typically a Vue component rendering an `<svg>` root element, or passed via the `#component` slot | Component \| slot | - |  | × |
+| rotate | Rotate degrees (not working in IE9) | number | - |  | × |
+| spin | Rotate icon with animation | boolean | false |  | × |
+| style | The style properties of icon, like `fontSize` and `color` | CSSProperties | - |  | × |
 
 ### About SVG icons
 

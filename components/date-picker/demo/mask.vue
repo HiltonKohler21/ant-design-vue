@@ -17,7 +17,7 @@ Align the date format. Switch the selection by arrow keys. Will try to align the
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker
       :format="{
         format: 'YYYY-MM-DD',

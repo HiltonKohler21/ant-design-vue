@@ -20,7 +20,7 @@ Can set `width: 100%` to fill a row.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-card title="Card" style="width: 300px">
       <p>Card content</p>
       <p>Card content</p>

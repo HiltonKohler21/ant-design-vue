@@ -17,7 +17,7 @@ Set range picker type by `picker` prop.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-range-picker v-model:value="value1" />
     <a-range-picker v-model:value="value2" show-time />
     <a-range-picker v-model:value="value3" picker="week" />

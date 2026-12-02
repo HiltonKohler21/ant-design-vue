@@ -17,8 +17,8 @@ Bordered-less style component.
 </docs>
 
 <template>
-  <a-space direction="vertical">
-    <a-time-picker :bordered="false" />
-    <a-time-range-picker :bordered="false" />
+  <a-space orientation="vertical">
+    <a-time-picker variant="borderless" />
+    <a-time-range-picker variant="borderless" />
   </a-space>
 </template>

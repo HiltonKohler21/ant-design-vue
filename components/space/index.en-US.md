@@ -17,21 +17,23 @@ Set components spacing.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Space
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| align | Align items | `start` \| `end` \| `center` \| `baseline` \| `stretch` | - | 1.6.5 \| stretch: 4.3.0 |
-| classNames | Semantic DOM class, supports static object or function | `{ root?: string; item?: string; separator?: string }` \| `(info: { props: SpaceProps }) => ...` | - | 4.3.0 |
-| direction | (Deprecated, please use `orientation`) The space direction | `vertical` \| `horizontal` | `horizontal` | 1.6.5 |
-| orientation | The space orientation, takes precedence over `vertical` and `direction` | `vertical` \| `horizontal` | `horizontal` | 4.3.0 |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
-| separator | Set separator between items (replaces `split`) | VueNode \| v-slot | - | 4.3.0 |
-| size | The space size | `small` \| `middle` \| `large` \| `number` \| `[Size, Size]` | `small` | 1.6.5 |
-| split | (Deprecated, please use `separator`) Set split | VueNode \| v-slot | - | 2.2.0 |
-| styles | Semantic DOM style, supports static object or function | `{ root?: CSSProperties; item?: CSSProperties; separator?: CSSProperties }` \| `(info: { props: SpaceProps }) => ...` | - | 4.3.0 |
-| vertical | Shorthand for vertical direction (overridden by `orientation`) | boolean | false | 4.3.0 |
-| wrap | Auto wrap line, when `horizontal` effective | boolean | false | 2.2.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| align | Align items | `start` \| `end` \| `center` \| `baseline` \| `stretch` | - | 1.6.5 \| stretch: 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: SpaceProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| direction | (Deprecated, please use `orientation`) The space direction | `vertical` \| `horizontal` | `horizontal` | 1.6.5 | × |
+| orientation | The space orientation, takes precedence over `vertical` and `direction` | `vertical` \| `horizontal` | `horizontal` | 4.3.0 | × |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
+| separator | Set separator between items (replaces `split`) | VueNode \| v-slot | - | 4.3.0 | × |
+| size | The space size | `small` \| `middle` \| `large` \| `number` \| `[Size, Size]` | `small` | 1.6.5 | 3.0 |
+| split | (Deprecated, please use `separator`) Set split | VueNode \| v-slot | - | 2.2.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: SpaceProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| vertical | Shorthand for vertical direction (overridden by `orientation`) | boolean | false | 4.3.0 | × |
+| wrap | Auto wrap line, when `horizontal` effective | boolean | false | 2.2.0 | × |
 
 ### Space.Compact
 
@@ -69,11 +71,3 @@ Used to create styled addon cells inside `Space.Compact`.
 | size | Size of the addon (inherits from `Space.Compact` when omitted) | `large` \| `middle` \| `small` | - | 4.3.0 |
 | status | Validation status | `error` \| `warning` | - | 4.3.0 |
 | variant | Visual variant matching form controls | `outlined` \| `filled` \| `borderless` \| `underlined` | `outlined` | 4.3.0 |
-
-### Semantic DOM
-
-`classNames` and `styles` support the following semantic slots (static object or `(info: { props }) => ...` function):
-
-- `root`: Root container element
-- `item`: Wrapper element for each child item
-- `separator`: Separator element between items

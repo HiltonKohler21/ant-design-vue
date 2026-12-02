@@ -17,7 +17,7 @@ title:
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker suffix />
     <a-date-picker :suffix="false" />
     <a-date-picker />

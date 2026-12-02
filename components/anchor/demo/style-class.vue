@@ -1,6 +1,7 @@
 <docs>
 ---
 order: 10
+compact: true
 version: 4.3.0
 title:
   zh-CN: 自定义语义结构的样式和类
@@ -17,30 +18,33 @@ You can customize the [semantic dom](#semantic-dom) style of Anchor by passing o
 </docs>
 
 <template>
-  <div ref="containerRef" :style="{ height: '200px', overflowY: 'auto' }">
+  <div
+    ref="containerRef"
+    :style="{ height: '200px', overflowY: 'auto', overscrollBehavior: 'contain' }"
+  >
     <a-row>
       <a-col :span="16">
         <div
           id="semantic-part-1"
-          :style="{ height: '160px', background: 'rgba(255, 0, 0, 0.08)', padding: '8px' }"
+          :style="{ height: '200px', background: 'rgba(255, 0, 0, 0.08)', padding: '8px 12px' }"
         >
           Part 1
         </div>
         <div
           id="semantic-part-2"
-          :style="{ height: '160px', background: 'rgba(0, 255, 0, 0.08)', padding: '8px' }"
+          :style="{ height: '200px', background: 'rgba(0, 255, 0, 0.08)', padding: '8px 12px' }"
         >
           Part 2
         </div>
         <div
           id="semantic-part-3"
-          :style="{ height: '160px', background: 'rgba(0, 0, 255, 0.08)', padding: '8px' }"
+          :style="{ height: '200px', background: 'rgba(0, 0, 255, 0.08)', padding: '8px 12px' }"
         >
           Part 3
         </div>
       </a-col>
       <a-col :span="8">
-        <div :style="{ position: 'sticky', top: '0px' }">
+        <div :style="{ position: 'sticky', top: '0px', padding: '8px' }">
           <a-anchor
             replace
             :affix="false"

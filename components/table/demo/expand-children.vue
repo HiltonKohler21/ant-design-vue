@@ -20,14 +20,30 @@ You can control the indent width by setting `indentSize`.
 
 <template>
   <a-space align="center" style="margin-bottom: 16px">
-    CheckStrictly:
-    <a-switch v-model:checked="rowSelection.checkStrictly"></a-switch>
+    <span>CheckStrictly:</span>
+    <a-switch v-model:checked="checkStrictly" />
   </a-space>
-  <a-table :columns="columns" :data-source="data" :row-selection="rowSelection" />
+  <a-table
+    :columns="columns"
+    :data-source="data"
+    :row-selection="rowSelection"
+    :scroll="{ x: 'max-content' }"
+  />
 </template>
+
 <script lang="ts" setup>
-import { ref } from 'vue';
-const columns = [
+import { computed, ref } from 'vue';
+import type { TableColumnsType, TableProps } from '@hiltonkohler21/ant-design-vue';
+
+interface DataItem {
+  key: number;
+  name: string;
+  age: number;
+  address: string;
+  children?: DataItem[];
+}
+
+const columns: TableColumnsType<DataItem> = [
   {
     title: 'Name',
     dataIndex: 'name',
@@ -46,14 +62,6 @@ const columns = [
     key: 'address',
   },
 ];
-
-interface DataItem {
-  key: number;
-  name: string;
-  age: number;
-  address: string;
-  children?: DataItem[];
-}
 
 const data: DataItem[] = [
   {
@@ -116,20 +124,22 @@ const data: DataItem[] = [
     key: 2,
     name: 'Joe Black',
     age: 32,
-    address: 'Sidney No. 1 Lake Park',
+    address: 'Sydney No. 1 Lake Park',
   },
 ];
 
-const rowSelection = ref({
-  checkStrictly: false,
-  onChange: (selectedRowKeys: (string | number)[], selectedRows: DataItem[]) => {
+const checkStrictly = ref<boolean>(false);
+
+const rowSelection = computed<TableProps<DataItem>['rowSelection']>(() => ({
+  checkStrictly: checkStrictly.value,
+  onChange: (selectedRowKeys, selectedRows) => {
     console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
   },
-  onSelect: (record: DataItem, selected: boolean, selectedRows: DataItem[]) => {
+  onSelect: (record, selected, selectedRows) => {
     console.log(record, selected, selectedRows);
   },
-  onSelectAll: (selected: boolean, selectedRows: DataItem[], changeRows: DataItem[]) => {
+  onSelectAll: (selected, selectedRows, changeRows) => {
     console.log(selected, selectedRows, changeRows);
   },
-});
+}));
 </script>

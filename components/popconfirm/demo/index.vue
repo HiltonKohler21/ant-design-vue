@@ -11,6 +11,7 @@
     <style-class />
     <render-panel />
     <wireframe />
+    <component-token />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -25,6 +26,7 @@ import promiseVue from './promise.vue';
 import StyleClass from './style-class.vue';
 import RenderPanel from './render-panel.vue';
 import Wireframe from './wireframe.vue';
+import ComponentToken from './component-token.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
 import { defineComponent } from 'vue';
@@ -44,6 +46,7 @@ export default defineComponent({
     StyleClass,
     RenderPanel,
     Wireframe,
+    ComponentToken,
   },
   setup() {
     return {};

@@ -1,6 +1,6 @@
 <docs>
 ---
-order: 9
+order: 11
 title:
   zh-CN: 导航步骤
   en-US: Navigation Steps
@@ -16,37 +16,35 @@ Navigation steps.
 </docs>
 
 <template>
-  <div>
+  <a-flex vertical gap="large">
     <a-steps
       v-model:current="current"
       type="navigation"
       size="small"
-      :style="stepStyle"
       :items="[
         {
           title: 'Step 1',
           subTitle: '00:00:05',
           status: 'finish',
-          description: 'This is a description.',
+          content: 'This is a content.',
         },
         {
           title: 'Step 2',
           subTitle: '00:01:02',
           status: 'process',
-          description: 'This is a description.',
+          content: 'This is a content.',
         },
         {
           title: 'Step 3',
           subTitle: 'waiting for longlong time',
           status: 'wait',
-          description: 'This is a description.',
+          content: 'This is a content.',
         },
       ]"
-    ></a-steps>
+    />
     <a-steps
       v-model:current="current"
       type="navigation"
-      :style="stepStyle"
       :items="[
         {
           status: 'finish',
@@ -65,12 +63,11 @@ Navigation steps.
           title: 'Step 4',
         },
       ]"
-    ></a-steps>
+    />
     <a-steps
       v-model:current="current"
       type="navigation"
       size="small"
-      :style="stepStyle"
       :items="[
         {
           status: 'finish',
@@ -90,15 +87,10 @@ Navigation steps.
           disabled: true,
         },
       ]"
-    ></a-steps>
-  </div>
+    />
+  </a-flex>
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue';
 const current = ref<number>(0);
-
-const stepStyle = {
-  marginBottom: '60px',
-  boxShadow: '0px -1px 0 0 #e8e8e8 inset',
-};
 </script>

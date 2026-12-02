@@ -17,7 +17,7 @@ Click the clear icon to empty the value. `change` receives `null`. Supports a cu
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-input-number allow-clear :default-value="100" :style="{ width: '120px' }" />
     <a-input-number allow-clear :default-value="0" suffix="kg" :style="{ width: '120px' }" />
     <a-input-number allow-clear mode="spinner" :default-value="0" :style="{ width: '150px' }" />

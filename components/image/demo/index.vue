@@ -1,5 +1,5 @@
 <template>
-  <demo-sort :cols="1">
+  <demo-sort>
     <basic />
     <placeholder />
     <fallback />

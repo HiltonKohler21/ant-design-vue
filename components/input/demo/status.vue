@@ -17,7 +17,7 @@ Add status to Input with `status`, which could be `error` or `warning`.
 
 </docs>
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-input status="error" placeholder="Error" />
     <a-input status="warning" placeholder="Warning" />
     <a-input status="error" placeholder="Error with prefix">

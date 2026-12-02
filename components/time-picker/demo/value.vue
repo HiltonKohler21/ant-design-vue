@@ -18,7 +18,7 @@ value 和 onChange 需要配合使用。也可以直接使用v-model。
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <p>use value and @change</p>
     <a-time-picker :value="value" @change="onChange" />
     <p>v-model</p>

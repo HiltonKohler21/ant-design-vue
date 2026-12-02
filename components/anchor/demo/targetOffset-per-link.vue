@@ -1,6 +1,7 @@
 <docs>
 ---
 order: 6
+compact: true
 version: 4.3.0
 debug: true
 title:
@@ -18,37 +19,45 @@ You can set different `targetOffset` for each Anchor.Link. The link-level `targe
 </docs>
 
 <template>
-  <div ref="containerRef" :style="{ height: '200px', overflowY: 'auto', position: 'relative' }">
-    <div :style="fixedHeaderStyle">Fixed Top Block</div>
+  <div
+    ref="containerRef"
+    :style="{
+      height: '200px',
+      overflowY: 'auto',
+      position: 'relative',
+      overscrollBehavior: 'contain',
+    }"
+  >
     <a-row>
       <a-col :span="14">
+        <div :style="fixedHeaderStyle">Fixed Top Block</div>
         <div
           id="per-link-part-1"
-          :style="{ height: '160px', background: 'rgba(255, 0, 0, 0.2)', padding: '8px' }"
+          :style="{ height: '180px', background: 'rgba(255, 0, 0, 0.2)', padding: '8px' }"
         >
           Part 1
         </div>
         <div
           id="per-link-part-2"
-          :style="{ height: '160px', background: 'rgba(0, 255, 0, 0.2)', padding: '8px' }"
+          :style="{ height: '180px', background: 'rgba(0, 255, 0, 0.2)', padding: '8px' }"
         >
           Part 2
         </div>
         <div
           id="per-link-part-3"
-          :style="{ height: '160px', background: 'rgba(0, 0, 255, 0.2)', padding: '8px' }"
+          :style="{ height: '180px', background: 'rgba(0, 0, 255, 0.2)', padding: '8px' }"
         >
           Part 3
         </div>
         <div
           id="per-link-part-4"
-          :style="{ height: '160px', background: 'rgba(0, 255, 229, 0.2)', padding: '8px' }"
+          :style="{ height: '180px', background: 'rgba(0, 255, 229, 0.2)', padding: '8px' }"
         >
           Part 4
         </div>
       </a-col>
       <a-col :span="10">
-        <div :style="{ position: 'sticky', top: '24px' }">
+        <div :style="{ position: 'sticky', top: '0px', padding: '8px' }">
           <a-anchor
             :affix="false"
             :target-offset="20"
@@ -76,7 +85,6 @@ const fixedHeaderStyle: CSSProperties = {
   position: 'sticky',
   top: '0px',
   zIndex: 1,
-  width: '100%',
   color: '#fff',
   paddingInline: '8px',
   fontSize: '12px',

@@ -16,7 +16,7 @@ You can manually specify the position of the popup via `placement`.
 </docs>
 
 <template>
-  <a-space direction="vertical" :style="{ maxWidth: '100%' }">
+  <a-space orientation="vertical" :style="{ maxWidth: '100%' }">
     <a-radio-group v-model:value="placement">
       <a-radio-button value="topLeft">topLeft</a-radio-button>
       <a-radio-button value="topRight">topRight</a-radio-button>

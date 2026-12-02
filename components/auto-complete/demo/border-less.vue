@@ -21,7 +21,7 @@ border less.
     :options="options"
     style="width: 200px"
     placeholder="border less"
-    :bordered="false"
+    variant="borderless"
     @select="onSelect"
     @search="onSearch"
   />

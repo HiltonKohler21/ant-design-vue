@@ -17,7 +17,7 @@ Support `count` when using colorful badge.
 </docs>
 
 <template>
-  <a-space direction="vertical" size="middle" style="width: 100%">
+  <a-space orientation="vertical" size="middle" style="width: 100%">
     <a-space wrap :size="['large', 'middle']">
       <a-badge v-for="color in colors" :key="color" :color="color" :count="44">
         <div :style="boxStyle">{{ color }}</div>
@@ -58,8 +58,9 @@ const boxStyle: CSSProperties = {
   width: '72px',
   height: '72px',
   lineHeight: '72px',
-  background: '#ccc',
+  background: 'var(--ant-color-fill-secondary)',
+  borderRadius: '6px',
   textAlign: 'center',
-  color: '#000',
+  color: 'var(--ant-color-text)',
 };
 </script>

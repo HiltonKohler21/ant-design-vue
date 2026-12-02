@@ -18,7 +18,7 @@ Component Token debug.
 
 <template>
   <a-config-provider :theme="theme">
-    <a-space direction="vertical">
+    <a-space orientation="vertical">
       <a-radio :checked="true">Test</a-radio>
       <a-radio :checked="true" disabled>Disabled</a-radio>
       <a-radio-group v-model:value="value1">

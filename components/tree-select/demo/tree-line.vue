@@ -17,7 +17,7 @@ Use `treeLine` to show the line style.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-switch
       v-model:checked="treeLine"
       checked-children="treeLine"

@@ -17,7 +17,7 @@ Render extra footer in panel for customized requirements.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker>
       <template #renderExtraFooter>extra footer</template>
     </a-date-picker>

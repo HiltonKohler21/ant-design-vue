@@ -43,6 +43,8 @@ ConfigProvider 使用 Vue 3 的 [provide / inject](https://cn.vuejs.org/guide/co
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
 | ~~autoInsertSpaceInButton~~ | 已废弃，请使用 `button: { autoInsertSpace: false }` 替代 | boolean | `true` |  |

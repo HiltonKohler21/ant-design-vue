@@ -25,7 +25,7 @@ You can manually specify the position of the popup via `placement`.
   </a-radio-group>
   <br />
   <br />
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-time-picker v-model:value="value1" :placement="placement" />
     <a-time-range-picker v-model:value="value2" :placement="placement" />
   </a-space>

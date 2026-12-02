@@ -17,13 +17,13 @@ Specify the trigger area of collapsible by `collapsible`.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
-    <a-collapse v-model:activeKey="activeKey" collapsible="header">
+  <a-space orientation="vertical" style="width: 100%">
+    <a-collapse v-model:active-key="activeKey" collapsible="header">
       <a-collapse-panel key="1" header="This panel can only be collapsed by clicking text">
         <p>{{ text }}</p>
       </a-collapse-panel>
     </a-collapse>
-    <a-collapse v-model:activeKey="activeKey" collapsible="icon">
+    <a-collapse v-model:active-key="activeKey" collapsible="icon">
       <a-collapse-panel key="1" header="This panel can only be collapsed by clicking icon">
         <p>{{ text }}</p>
       </a-collapse-panel>

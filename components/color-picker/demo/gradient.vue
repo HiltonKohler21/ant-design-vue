@@ -18,12 +18,12 @@ Support switching between single colors and linear gradients by setting `mode="[
 </docs>
 <template>
   <a-space
-    direction="vertical"
+    orientation="vertical"
     :size="12"
     style="max-width: 100%"
     :styles="{ item: { minWidth: 0, maxWidth: '100%' } }"
   >
-    <a-color-picker v-model:value="color" :mode="['single', 'gradient']" showText />
+    <a-color-picker v-model:value="color" :mode="['single', 'gradient']" show-text />
     <div style="font-size: 13px; color: #888; overflow-wrap: anywhere; word-break: break-word">
       CSS 结果：{{ color }}
     </div>

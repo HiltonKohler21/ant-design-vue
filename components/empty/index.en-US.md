@@ -16,20 +16,24 @@ Empty state placeholder.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ```jsx
 <Empty>
   <Button>Create</Button>
 </Empty>
 ```
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<'root' \| 'image' \| 'description' \| 'footer', string> \| (info: { props }) => Record<'root' \| 'image' \| 'description' \| 'footer', string>` | - | 4.3.0 |
-| description | Customize description | string \| v-slot | - |  |
-| image | Customize image. Will treat as image url when string provided | string \| v-slot | `Empty.PRESENTED_IMAGE_DEFAULT` |  |
-| ~~imageStyle~~ | Style of image (deprecated, please use `styles.image` instead) | CSSProperties | - |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<'root' \| 'image' \| 'description' \| 'footer', CSSProperties> \| (info: { props }) => Record<'root' \| 'image' \| 'description' \| 'footer', CSSProperties>` | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: EmptyProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| description | Customize description | string \| v-slot | - |  | × |
+| image | Customize image. Will treat as image url when string provided | string \| v-slot | `Empty.PRESENTED_IMAGE_DEFAULT` |  | 4.3.0 |
+| ~~imageStyle~~ | Style of image (deprecated, please use `styles.image` instead) | CSSProperties | - |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: EmptyProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `image` \| `description` \| `footer`.
 
 ## Built-in images
 

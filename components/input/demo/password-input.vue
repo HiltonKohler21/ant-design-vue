@@ -16,7 +16,7 @@ Input type of password.
 
 </docs>
 <template>
-  <a-space direction="vertical" size="middle" style="width: 100%">
+  <a-space orientation="vertical" size="middle" style="width: 100%">
     <a-input-password v-model:value="value" placeholder="input password" />
     <a-input-password v-model:value="value2" placeholder="input password">
       <template #iconRender="v">

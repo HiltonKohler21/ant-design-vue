@@ -23,7 +23,7 @@ Standalone badge with status.
   <a-badge status="warning" />
   <br />
 
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-badge status="success" text="Success" />
     <a-badge status="error" text="Error" />
     <a-badge status="default" text="Default" />

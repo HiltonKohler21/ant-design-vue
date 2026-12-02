@@ -16,27 +16,29 @@ The difference with the `confirm` modal dialog is that it's more lightweight tha
 
 ## API
 
-| Param | Description | Type | Default value | Version |
-| --- | --- | --- | --- | --- |
-| cancelButton | Custom render cancel button | slot | - | 3.0 |
-| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - |  |
-| cancelText | The text of the Cancel button | string \| slot | `Cancel` |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| defaultOpen | Whether the popconfirm is open by default | boolean | `false` | 4.3.0 |
-| description | The description of the confirmation box title | string \| slot \| () => VueNode | - | 4.0 |
-| disabled | Whether show popconfirm when click its childrenNode | boolean | `false` |  |
-| icon | Customize icon of confirmation | VueNode \| slot \| null | `<ExclamationCircleFilled />` |  |
-| okButton | Custom render confirm button | slot | - | 3.0 |
-| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - |  |
-| okText | The text of the Confirm button | string \| slot | `OK` |  |
-| okType | Button `type` of the Confirm button | string | `primary` |  |
-| open (v-model) | Whether the popconfirm is open | boolean | `false` | 4.0 |
-| rootClassName | Root class name | string | - | 4.3.0 |
-| showCancel | Show cancel button | boolean | `true` | 3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| title | The title of the confirmation box | string \| slot \| () => VueNode | - |  |
+Common props ref: [Common props](/docs/vue/common-props)
 
-> Supported `SemanticDOM` keys: `root` \| `container` \| `body` (alias of `container`) \| `title` \| `content` \| `arrow` \| `icon` (`4.3.0`).
+| Param | Description | Type | Default value | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| cancelButton | Custom render cancel button | slot | - | 3.0 | × |
+| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - |  | × |
+| cancelText | The text of the Cancel button | string \| slot | `Cancel` |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultOpen | Whether the popconfirm is open by default | boolean | `false` | 4.3.0 | × |
+| description | The description of the confirmation box title | string \| slot \| () => VueNode | - | 4.0 | × |
+| disabled | Whether show popconfirm when click its childrenNode | boolean | `false` |  | × |
+| icon | Customize icon of confirmation | VueNode \| slot \| null | `<ExclamationCircleFilled />` |  | × |
+| okButton | Custom render confirm button | slot | - | 3.0 | × |
+| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - |  | × |
+| okText | The text of the Confirm button | string \| slot | `OK` |  | × |
+| okType | Button `type` of the Confirm button | string | `primary` |  | × |
+| open (v-model) | Whether the popconfirm is open | boolean | `false` | 4.0 | × |
+| rootClassName | Root class name | string | - | 4.3.0 | × |
+| showCancel | Show cancel button | boolean | `true` | 3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | The title of the confirmation box | string \| slot \| () => VueNode | - |  | × |
+
+> Supported [SemanticDOM](#semantic-dom) keys: `root` \| `container` \| `body` (alias of `container`) \| `title` \| `content` \| `arrow` \| `icon` (`4.3.0`).
 
 ### Events
 

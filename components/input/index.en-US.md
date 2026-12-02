@@ -15,31 +15,35 @@ A basic widget for getting the user input is a text field. Keyboard and mouse ca
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Input
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| addonAfter | The label text displayed after (on the right side of) the input field | string \| slot | - |  |
-| addonBefore | The label text displayed before (on the left side of) the input field | string \| slot | - |  |
-| allowClear | Allow to remove input content with clear icon | boolean \| [AllowClearConfig](#allowclearconfig) | - | 4.3.0 |
-| ~~bordered~~ | Whether has border style (deprecated, use `variant` instead) | boolean | `true` | 3.0 |
-| classNames | Semantic DOM class names (supports object and function `({ props }) => ...`) | `{ root?: string; input?: string; prefix?: string; suffix?: string; count?: string } \| ((info: { props: InputProps }) => ...)` | - | 4.3.0 |
-| clearIcon | Custom clear icon when `allowClear` is `true` | slot | `<CloseCircleFilled />` | 3.3.0 |
-| count | Character count config | [CountConfig](#countconfig) | - | 4.3.0 |
-| defaultValue | The initial input content | string | - |  |
-| disabled | Whether the input is disabled | boolean | `false` |  |
-| id | The ID for input | string | - |  |
-| maxlength | Max length | number | - | 1.5.0 |
-| prefix | The prefix icon for the Input | string \| slot | - |  |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| showCount | Whether show text count | boolean \| { formatter: (info: { value: string, count: number, maxLength?: number }) => string } | `false` | 3.0 |
-| size | The size of the input box. Note: in the context of a form, the `middle` size is used. Available: `large` `middle` `small` | `large` \| `middle` \| `small` | - |  |
-| status | Set validation status | `error` \| `warning` | - | 3.3.0 |
-| styles | Semantic DOM inline styles (supports object and function `({ props }) => ...`) | `{ root?: CSSProperties; input?: CSSProperties; prefix?: CSSProperties; suffix?: CSSProperties; count?: CSSProperties } \| ((info: { props: InputProps }) => ...)` | - | 4.3.0 |
-| suffix | The suffix icon for the Input | string \| slot | - |  |
-| type | The type of input, see: [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#Form_%3Cinput%3E_types) (use `<a-textarea />` instead of `type="textarea"`) | string | `text` |  |
-| value(v-model) | The input content value | string | - |  |
-| variant | Variant of the input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| addonAfter | The label text displayed after (on the right side of) the input field | string \| slot | - |  | × |
+| addonBefore | The label text displayed before (on the left side of) the input field | string \| slot | - |  | × |
+| allowClear | Allow to remove input content with clear icon | boolean \| [AllowClearConfig](#allowclearconfig) | - | 4.3.0 | 4.3.0 |
+| ~~bordered~~ | Whether has border style (deprecated, use `variant` instead) | boolean | `true` | 3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: InputProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| clearIcon | Custom clear icon when `allowClear` is `true` | slot | `<CloseCircleFilled />` | 3.3.0 | × |
+| count | Character count config | [CountConfig](#countconfig) | - | 4.3.0 | × |
+| defaultValue | The initial input content | string | - |  | × |
+| disabled | Whether the input is disabled | boolean | `false` |  | × |
+| id | The ID for input | string | - |  | × |
+| maxlength | Max length | number | - | 1.5.0 | × |
+| prefix | The prefix icon for the Input | string \| slot | - |  | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| showCount | Whether show text count | boolean \| { formatter: (info: { value: string, count: number, maxLength?: number }) => string } | `false` | 3.0 | × |
+| size | The size of the input box. Note: in the context of a form, the `middle` size is used. Available: `large` `middle` `small` | `large` \| `middle` \| `small` | - |  | × |
+| status | Set validation status | `error` \| `warning` | - | 3.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: InputProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| suffix | The suffix icon for the Input | string \| slot | - |  | × |
+| type | The type of input, see: [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#Form_%3Cinput%3E_types) (use `<a-textarea />` instead of `type="textarea"`) | string | `text` |  | × |
+| value(v-model) | The input content value | string | - |  | × |
+| variant | Variant of the input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `input` \| `suffix` \| `count`.
 
 ### Input Events
 
@@ -79,17 +83,19 @@ A basic widget for getting the user input is a text field. Keyboard and mouse ca
 
 ### TextArea
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| allowClear | Allow to remove input content with clear icon | boolean | - | 1.5.0 |
-| autoSize / autosize | Height autosize feature, can be set to `true` / `false` or an object `{ minRows: 2, maxRows: 6 }` | boolean \| { minRows?: number; maxRows?: number } | `false` |  |
-| classNames | Semantic DOM class names (supports object and function `({ props }) => ...`) | `{ root?: string; textarea?: string; input?: string; count?: string } \| ((info: { props: TextAreaProps }) => ...)` | - | 4.3.0 |
-| defaultValue | The initial input content | string | - |  |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| showCount | Whether show text count | boolean \| { formatter: (info: { value: string, count: number, maxLength?: number }) => string } | `false` | 3.0 |
-| styles | Semantic DOM inline styles (supports object and function `({ props }) => ...`) | `{ root?: CSSProperties; textarea?: CSSProperties; input?: CSSProperties; count?: CSSProperties } \| ((info: { props: TextAreaProps }) => ...)` | - | 4.3.0 |
-| value(v-model) | The input content value | string | - |  |
-| variant | Variant of the textarea | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowClear | Allow to remove input content with clear icon | boolean | - | 1.5.0 | 4.3.0 |
+| autoSize / autosize | Height autosize feature, can be set to `true` / `false` or an object `{ minRows: 2, maxRows: 6 }` | boolean \| { minRows?: number; maxRows?: number } | `false` |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TextAreaProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultValue | The initial input content | string | - |  | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| showCount | Whether show text count | boolean \| { formatter: (info: { value: string, count: number, maxLength?: number }) => string } | `false` | 3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: TextAreaProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| value(v-model) | The input content value | string | - |  | × |
+| variant | Variant of the textarea | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `textarea` (alias `input`) \| `count`.
 
 ### TextArea Events
 
@@ -101,14 +107,16 @@ The rest of the props of `TextArea` are the same as the original [textarea](http
 
 ### Input.Search
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Semantic DOM class names (supports object and function `({ props }) => ...`) | `{ root?: string; input?: string; prefix?: string; suffix?: string; count?: string } \| ((info: { props: SearchProps }) => ...)` | - | 4.3.0 |
-| enterButton | To show an enter button after input. This prop conflicts with addon | boolean \| VueNode \| slot | `false` |  |
-| loading | Search box with loading | boolean | `false` | 1.5.0 |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| searchIcon | Custom search icon (replaces default `<SearchOutlined />` when `enterButton` is boolean) | VueNode \| slot | `<SearchOutlined />` | 4.3.0 |
-| styles | Semantic DOM inline styles (supports object and function `({ props }) => ...`) | `{ root?: CSSProperties; input?: CSSProperties; prefix?: CSSProperties; suffix?: CSSProperties; count?: CSSProperties } \| ((info: { props: SearchProps }) => ...)` | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: SearchProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| enterButton | To show an enter button after input. This prop conflicts with addon | boolean \| VueNode \| slot | `false` |  | × |
+| loading | Search box with loading | boolean | `false` | 1.5.0 | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| searchIcon | Custom search icon (replaces default `<SearchOutlined />` when `enterButton` is boolean) | VueNode \| slot | `<SearchOutlined />` | 4.3.0 | 4.3.0 |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: SearchProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `input` \| `suffix` \| `count` \| `button.root` \| `button.icon`.
 
 ### Input.Search Events
 
@@ -134,14 +142,16 @@ Supports all props of `Input`.
 
 ### Input.Password
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Semantic DOM class names (supports object and function `({ props }) => ...`) | `{ root?: string; input?: string; prefix?: string; suffix?: string; count?: string } \| ((info: { props: PasswordProps }) => ...)` | - | 4.3.0 |
-| iconRender | Custom toggle button | (visible: boolean) => VueNode \| slot | - | 1.14.0 |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| styles | Semantic DOM inline styles (supports object and function `({ props }) => ...`) | `{ root?: CSSProperties; input?: CSSProperties; prefix?: CSSProperties; suffix?: CSSProperties; count?: CSSProperties } \| ((info: { props: PasswordProps }) => ...)` | - | 4.3.0 |
-| visibilityToggle | Whether show toggle button or control password visibility | boolean | `true` | 1.14.0 |
-| visible(v-model) | Password visibility | boolean | `false` | 3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: PasswordProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| iconRender | Custom toggle button | (visible: boolean) => VueNode \| slot | - | 1.14.0 | 4.3.0 |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: PasswordProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| visibilityToggle | Whether show toggle button or control password visibility | boolean | `true` | 1.14.0 | × |
+| visible(v-model) | Password visibility | boolean | `false` | 3.0 | × |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `input` \| `suffix` \| `count`.
 
 Supports all props of `Input`.
 
@@ -149,25 +159,27 @@ Supports all props of `Input`.
 
 One-time password input box (via `Input.OTP` or global tag `<a-input-o-t-p>`, available since `4.3.0`).
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| autoComplete | Native `autocomplete` attribute (also inherits from `ConfigProvider.otp.autoComplete`) | string | - | 4.3.0 |
-| autoFocus | Focus input automatically on mount | boolean | `false` | 4.3.0 |
-| classNames | Semantic DOM class names (supports object and function `({ props }) => ...`) | `{ root?: string; input?: string; separator?: string } \| ((info: { props: OTPProps }) => ...)` | - | 4.3.0 |
-| defaultValue | Default value | string | - | 4.3.0 |
-| disabled | Whether the input is disabled | boolean | `false` | 4.3.0 |
-| formatter | Format display; empty fields are ignored by `formatter` | (value: string) => string | - | 4.3.0 |
-| inputMode | Native `inputMode` attribute | string | - | 4.3.0 |
-| length | Number of input elements | number | `6` | 4.3.0 |
-| mask | Custom display mask (e.g. `true` or `'🔒'`) | boolean \| string | `false` | 4.3.0 |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| separator | Custom separator between input cells | string \| ((index: number) => VueNode) | - | 4.3.0 |
-| size | Size of the input box | `large` \| `middle` \| `small` | `middle` | 4.3.0 |
-| status | Set validation status | `error` \| `warning` | - | 4.3.0 |
-| styles | Semantic DOM inline styles (supports object and function `({ props }) => ...`) | `{ root?: CSSProperties; input?: CSSProperties; separator?: CSSProperties } \| ((info: { props: OTPProps }) => ...)` | - | 4.3.0 |
-| type | Native input type for cells | string | `text` | 4.3.0 |
-| value(v-model) | Input content value | string | - | 4.3.0 |
-| variant | Variant of the input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| autoComplete | Native `autocomplete` attribute (also inherits from `ConfigProvider.otp.autoComplete`) | string | - | 4.3.0 | × |
+| autoFocus | Focus input automatically on mount | boolean | `false` | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: OTPProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultValue | Default value | string | - | 4.3.0 | × |
+| disabled | Whether the input is disabled | boolean | `false` | 4.3.0 | × |
+| formatter | Format display; empty fields are ignored by `formatter` | (value: string) => string | - | 4.3.0 | × |
+| inputMode | Native `inputMode` attribute | string | - | 4.3.0 | × |
+| length | Number of input elements | number | `6` | 4.3.0 | × |
+| mask | Custom display mask (e.g. `true` or `'🔒'`) | boolean \| string | `false` | 4.3.0 | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| separator | Custom separator between input cells | string \| ((index: number) => VueNode) | - | 4.3.0 | × |
+| size | Size of the input box | `large` \| `middle` \| `small` | `middle` | 4.3.0 | × |
+| status | Set validation status | `error` \| `warning` | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: OTPProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| type | Native input type for cells | string | `text` | 4.3.0 | × |
+| value(v-model) | Input content value | string | - | 4.3.0 | × |
+| variant | Variant of the input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `input` \| `separator`.
 
 ### Input.OTP Events
 

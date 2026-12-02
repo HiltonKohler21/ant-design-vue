@@ -16,7 +16,7 @@ Standalone Cascader panel without dropdown popup.
 
 </docs>
 <template>
-  <a-space direction="vertical" align="start">
+  <a-space orientation="vertical" align="start">
     <a-switch
       v-model:checked="disabled"
       checked-children="Disabled"

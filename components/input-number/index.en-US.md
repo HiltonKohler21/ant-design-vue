@@ -14,41 +14,45 @@ When a numeric value needs to be provided.
 
 ## API
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| ~~addonAfter~~ | The label text displayed after (on the right side of) the input field (use `Space.Compact` instead) | slot | - | 3.0 |
-| ~~addonBefore~~ | The label text displayed before (on the left side of) the input field (use `Space.Compact` instead) | slot | - | 3.0 |
-| allowClear | Whether to show a clear button (cleared value: `null`) | boolean \| [AllowClearConfig](#allowclearconfig) | `false` | 4.3.0 |
-| autofocus | Get focus when component mounted | boolean | `false` |  |
-| ~~bordered~~ | Whether has border style (deprecated, use `variant` instead) | boolean | `true` | 3.0 |
-| changeOnBlur | Trigger `change` when blur (e.g. reset value in range by blur) | boolean | `true` | 4.3.0 |
-| changeOnWheel | Allows to change value by wheel | boolean | `false` | 4.3.0 |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | `{ root?: string; prefix?: string; suffix?: string; input?: string; actions?: string; action?: string; clear?: string } \| ((info: { props: InputNumberProps }) => ...)` | - | 4.3.0 |
-| controls | Whether to show `+-` controls, or set custom arrow icons | boolean \| { upIcon?: VueNode; downIcon?: VueNode } | `true` | 3.0 / object: 4.3.0 |
-| decimalSeparator | Decimal separator | string | - |  |
-| defaultValue | Initial value | number | - |  |
-| disabled | Disable the input | boolean | `false` |  |
-| downIcon | Custom down icon | slot | `<DownOutlined />` | 3.3.0 |
-| formatter | Specifies the format of the value presented | function(value: number \| string, info: { userTyping: boolean, input: string }): string | - | info: 3.0 |
-| keyboard | If enable keyboard behavior | boolean | `true` | 3.0 |
-| max | Max value | number | Infinity |  |
-| min | Min value | number | -Infinity |  |
-| mode | Show input or spinner | `'input'` \| `'spinner'` | `'input'` | 4.3.0 |
-| parser | Specifies the value extracted from formatter | function(string): number | - |  |
-| placeholder | Placeholder of input | string | - |  |
-| precision | Precision of input value | number | - |  |
-| prefix | The prefix icon for the Input | string \| slot | - | 3.0 |
-| readonly | If the input is readonly | boolean | `false` |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| size | Height of input box | `'large'` \| `'middle'` \| `'small'` | - |  |
-| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 |
-| step | The number to which the current value is increased or decreased. It can be an integer or decimal. | number \| string | 1 |  |
-| stringMode | Set value as string to support high precision decimals. Will return string value by `change` | boolean | `false` | 3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | `{ root?: CSSProperties; prefix?: CSSProperties; suffix?: CSSProperties; input?: CSSProperties; actions?: CSSProperties; action?: CSSProperties; clear?: CSSProperties } \| ((info: { props: InputNumberProps }) => ...)` | - | 4.3.0 |
-| suffix | The suffix icon for the Input | string \| slot | - | 4.3.0 |
-| upIcon | Custom up icon | slot | `<UpOutlined />` | 3.3.0 |
-| value(v-model) | Current value | number | - |  |
-| variant | Variants of InputNumber | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 |
+Common props ref: [Common props](/docs/vue/common-props)
+
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| ~~addonAfter~~ | The label text displayed after (on the right side of) the input field (use `Space.Compact` instead) | slot | - | 3.0 | × |
+| ~~addonBefore~~ | The label text displayed before (on the left side of) the input field (use `Space.Compact` instead) | slot | - | 3.0 | × |
+| allowClear | Whether to show a clear button (cleared value: `null`) | boolean \| [AllowClearConfig](#allowclearconfig) | `false` | 4.3.0 | 4.3.0 |
+| autofocus | Get focus when component mounted | boolean | `false` |  | × |
+| ~~bordered~~ | Whether has border style (deprecated, use `variant` instead) | boolean | `true` | 3.0 | × |
+| changeOnBlur | Trigger `change` when blur (e.g. reset value in range by blur) | boolean | `true` | 4.3.0 | × |
+| changeOnWheel | Allows to change value by wheel | boolean | `false` | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: InputNumberProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| controls | Whether to show `+-` controls, or set custom arrow icons | boolean \| { upIcon?: VueNode; downIcon?: VueNode } | `true` | 3.0 / object: 4.3.0 | × |
+| decimalSeparator | Decimal separator | string | - |  | × |
+| defaultValue | Initial value | number | - |  | × |
+| disabled | Disable the input | boolean | `false` |  | × |
+| downIcon | Custom down icon | slot | `<DownOutlined />` | 3.3.0 | × |
+| formatter | Specifies the format of the value presented | function(value: number \| string, info: { userTyping: boolean, input: string }): string | - | info: 3.0 | × |
+| keyboard | If enable keyboard behavior | boolean | `true` | 3.0 | × |
+| max | Max value | number | Infinity |  | × |
+| min | Min value | number | -Infinity |  | × |
+| mode | Show input or spinner | `'input'` \| `'spinner'` | `'input'` | 4.3.0 | × |
+| parser | Specifies the value extracted from formatter | function(string): number | - |  | × |
+| placeholder | Placeholder of input | string | - |  | × |
+| precision | Precision of input value | number | - |  | × |
+| prefix | The prefix icon for the Input | string \| slot | - | 3.0 | × |
+| readonly | If the input is readonly | boolean | `false` |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| size | Height of input box | `'large'` \| `'middle'` \| `'small'` | - |  | × |
+| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 | × |
+| step | The number to which the current value is increased or decreased. It can be an integer or decimal. | number \| string | 1 |  | × |
+| stringMode | Set value as string to support high precision decimals. Will return string value by `change` | boolean | `false` | 3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: InputNumberProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| suffix | The suffix icon for the Input | string \| slot | - | 4.3.0 | × |
+| upIcon | Custom up icon | slot | `<UpOutlined />` | 3.3.0 | × |
+| value(v-model) | Current value | number | - |  | × |
+| variant | Variants of InputNumber | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `input` \| `suffix` \| `actions` \| `action` \| `clear`.
 
 ### AllowClearConfig
 

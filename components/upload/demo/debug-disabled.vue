@@ -17,7 +17,7 @@ Debug disabled styles across text, button, picture-card, picture-circle, and Dra
 </docs>
 
 <template>
-  <a-space direction="vertical" :style="{ width: '100%' }">
+  <a-space orientation="vertical" :style="{ width: '100%' }">
     <a-upload disabled>Click Text to Upload</a-upload>
     <a-upload disabled>
       <a-button disabled>

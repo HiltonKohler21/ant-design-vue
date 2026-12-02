@@ -15,7 +15,7 @@ title:
 Provides multiple types of text and a link.
 </docs>
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-typography-text>Ant Design (default)</a-typography-text>
     <a-typography-text type="secondary">Ant Design (secondary)</a-typography-text>
     <a-typography-text type="success">Ant Design (success)</a-typography-text>

@@ -17,26 +17,31 @@ title:
 </docs>
 
 <template>
-  <div
-    id="components-float-button-demo-back-top-scroll"
-    :style="{
-      height: '220px',
-      overflow: 'auto',
-      padding: '16px',
-      border: '1px solid var(--ant-color-border-secondary, rgba(0, 0, 0, 0.06))',
-      borderRadius: '8px',
-    }"
-  >
+  <div :style="{ position: 'relative' }">
+    <div
+      ref="scrollContainerRef"
+      :style="{
+        height: '220px',
+        overflow: 'auto',
+        padding: '16px',
+        border: '1px solid var(--ant-color-border-secondary, rgba(0, 0, 0, 0.06))',
+        borderRadius: '8px',
+      }"
+    >
+      <p style="color: var(--ant-color-text-tertiary, #999)">向下滚动查看右下角回到顶部按钮</p>
+      <div v-for="i in 30" :key="i" style="line-height: 28px">滚动内容行 {{ i }}</div>
+    </div>
     <a-float-button-back-top
-      :target="() => getTarget()"
+      :target="getTarget"
       :visibility-height="50"
-      :style="{ position: 'absolute', right: '24px', bottom: '24px' }"
+      :style="{ position: 'absolute', insetInlineEnd: '24px', bottom: '24px' }"
     />
-    <p style="color: var(--ant-color-text-tertiary, #999)">向下滚动查看右下角回到顶部按钮</p>
-    <div v-for="i in 30" :key="i" style="line-height: 28px">滚动内容行 {{ i }}</div>
   </div>
 </template>
 
 <script lang="ts" setup>
-const getTarget = () => document.getElementById('components-float-button-demo-back-top-scroll');
+import { ref } from 'vue';
+
+const scrollContainerRef = ref<HTMLElement | null>(null);
+const getTarget = () => scrollContainerRef.value || window;
 </script>

@@ -16,15 +16,17 @@ Comparing with `Tooltip`, besides information `Popover` card can also provide ac
 
 ## API
 
-| Param | Description | Type | Default value | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| content | Content of the card | string\|slot\|vNode | - |  |
-| rootClassName | Root class name | string | - | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| title | Title of the card | string\|slot\|VNode | - |  |
+Common props ref: [Common props](/docs/vue/common-props)
 
-> Supported `SemanticDOM` keys: `root` \| `container` \| `body` (alias of `container`) \| `title` \| `content` \| `arrow`.
+| Param | Description | Type | Default value | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| content | Content of the card | string\|slot\|vNode | - |  | × |
+| rootClassName | Root class name | string | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | Title of the card | string\|slot\|VNode | - |  | × |
+
+> Supported [SemanticDOM](#semantic-dom) keys: `root` \| `container` \| `body` (alias of `container`) \| `title` \| `content` \| `arrow`.
 
 Consult [Tooltip's documentation](/components/tooltip/#api) to find more APIs.
 

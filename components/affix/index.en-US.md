@@ -16,12 +16,14 @@ Please note that Affix should not cover other content on the page, especially wh
 
 ## API
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| offsetBottom | Offset from the bottom of the viewport (in pixels) | number | - |  |
-| offsetTop | Offset from the top of the viewport (in pixels) | number | 0 |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| target | Specifies the scrollable area DOM node | () => Window \| HTMLElement \| null | () => window |  |
+Common props ref: [Common props](/docs/vue/common-props)
+
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| offsetBottom | Offset from the bottom of the viewport (in pixels) | number | - |  | × |
+| offsetTop | Offset from the top of the viewport (in pixels) | number | 0 |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| target | Specifies the scrollable area DOM node | () => Window \| HTMLElement \| null | () => window |  | × |
 
 ### events
 

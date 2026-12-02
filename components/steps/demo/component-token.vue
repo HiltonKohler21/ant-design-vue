@@ -22,7 +22,7 @@ Component Token Debug.
       <a-steps :current="1" :items="basicItems" />
       <a-steps size="small" :current="1" :items="basicItems" />
       <a-steps :items="iconItems" />
-      <a-steps progress-dot :current="1" :items="dotItems" />
+      <a-steps type="dot" :current="1" :items="dotItems" />
       <a-steps type="navigation" :current="1" :items="navItems" />
     </a-flex>
   </a-config-provider>
@@ -56,7 +56,7 @@ const theme: ConfigProviderProps['theme'] = {
       navArrowColor: '#163CFF',
       navContentMaxWidth: 100,
       descriptionMaxWidth: 100,
-    } as Record<string, any>,
+    },
   },
 };
 

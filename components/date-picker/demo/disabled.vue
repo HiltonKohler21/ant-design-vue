@@ -17,7 +17,7 @@ A disabled state of the `DatePicker`.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker v-model:value="value1" />
     <a-date-picker v-model:value="value2" disabled picker="month" />
     <a-range-picker v-model:value="value3" disabled />

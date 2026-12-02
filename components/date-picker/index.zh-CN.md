@@ -15,6 +15,8 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*wz1QTJSQgmAAAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 日期类组件包括以下五种形式。
 
 - DatePicker
@@ -77,53 +79,55 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*wz1QTJSQgmAAAA
 
 以下 API 为 DatePicker、 RangePicker 共享的 API。
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| allowClear | 是否显示清除按钮 | boolean \| [AllowClearConfig](#allowclearconfig) | true | 4.3.0 |
-| autofocus | 自动获取焦点 | boolean | false |  |
-| ~~bordered~~ | 是否有边框，请使用 `variant` 替代 | boolean | true |  |
-| cellRender | 自定义单元格的内容 | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` \| v-slot:cellRender | - | 4.3.0 |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| `(info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| clearIcon | 自定义清空图标 | VNode \| slot | `<CloseCircleFilled />` | 4.3.0 |
-| components | 自定义面板、输入框和底部按钮 | [Components](#components) | - | 4.3.0 |
-| ~~dateRender~~ | 自定义日期单元格的内容，请使用 `cellRender` 替代 | v-slot:dateRender="{current, today}" | - |  |
-| defaultOpen | 初始是否展开弹出日历 | boolean | - |  |
-| disabled | 禁用 | boolean | false |  |
-| disabledDate | 不可选择的日期 | (currentDate: dayjs, info?: { from?: dayjs, type?: Picker }) => boolean | - |  |
-| ~~dropdownClassName~~ | 弹出日历的 className，请使用 `classNames.popup.root` 替代 | string | - |  |
-| format | 设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 [dayjs](https://day.js.org/docs/zh-CN/display/format)，支持[自定义格式](#components-date-picker-demo-format) | [formatType](#formattype) | `YYYY-MM-DD` | `mask`: 4.3.0 |
-| getPopupContainer | 定义浮层的容器，默认为 body 上新建 div | function(trigger) | - |  |
-| id | 输入框 `id` | string \| `{ start?: string, end?: string }` | - |  |
-| inputReadOnly | 设置输入框为只读（避免在移动设备上打开虚拟键盘） | boolean | false |  |
-| locale | 国际化配置 | object | [默认配置](https://github.com/HiltonKohler21/ant-design-vue/blob/main/components/date-picker/locale/example.json) | - |
-| maxDate | 最大日期，同时限制可选日期范围 | [dayjs](https://day.js.org/) | - | 4.3.0 |
-| minDate | 最小日期，同时限制可选日期范围 | [dayjs](https://day.js.org/) | - | 4.3.0 |
-| mode | 日期面板的状态 | `time` \| `date` \| `month` \| `year` \| `decade` | - |  |
-| needConfirm | 是否需要点击确认按钮触发值变更（`showTime` / `TimePicker` 默认为 `true`，`multiple` 默认为 `false`） | boolean | - | 4.3.0 |
-| nextIcon | 自定义下一个图标 | slot | - | 3.0 |
-| open | 控制弹层是否展开 | boolean | - |  |
-| order | 多选、范围时是否自动排序 | boolean | true | 4.3.0 |
-| panelRender | 自定义渲染面板 | `(panelNode: VNode) => VNode` | - |  |
-| picker | 设置选择器类型 | `date` \| `week` \| `month` \| `quarter` \| `year` | `date` | `quarter` |
-| placeholder | 输入框提示文字 | string \| \[string, string] | - |  |
-| placement | 选择框弹出的位置 | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft | 3.3.0 |
-| ~~popupClassName~~ | 额外的弹出日历 className，请使用 `classNames.popup.root` 替代 | string | - |  |
-| ~~popupStyle~~ | 额外的弹出日历样式，请使用 `styles.popup.root` 替代 | CSSProperties | {} |  |
-| prefix | 自定义前缀 | VNode \| slot | - | 4.3.0 |
-| preserveInvalidOnBlur | 失去焦点是否要清空输入框内无效内容 | boolean | false | 4.3.0 |
-| presets | 预设时间范围快捷选择 | { label: slot, value: [dayjs](https://day.js.org/) \| (() => [dayjs](https://day.js.org/)) }[] | - | 4.0 |
-| prevIcon | 自定义上一个图标 | slot | - | 3.0 |
-| previewValue | 当用户选择日期悬停选项时，输入字段的值是否发生临时更改 | `false` \| `'hover'` | `'hover'` | 4.3.0 |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| size | 输入框大小，`large` 高度为 40px，`small` 为 24px，默认是 32px | `large` \| `middle` \| `small` | - |  |
-| status | 设置校验状态 | `'error'` \| `'warning'` | - | 3.3.0 |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| `(info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| suffix | 自定义后缀 | VNode \| slot | - | 4.3.0 |
-| ~~suffixIcon~~ | 自定义的选择框后缀图标，请使用 `suffix` 替代 | v-slot:suffixIcon | - |  |
-| superNextIcon | 自定义 `<<` 切换图标 | slot | - | 3.0 |
-| superPrevIcon | 自定义 `>>` 切换图标 | slot | - | 3.0 |
-| valueFormat | 可选，绑定值的格式，对 value、defaultValue、defaultPickerValue 起作用。不指定则绑定值为 dayjs 对象 | string，[具体格式](https://day.js.org/docs/zh-CN/display/format) | - |  |
-| variant | 形态变体 | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowClear | 是否显示清除按钮 | boolean \| [AllowClearConfig](#allowclearconfig) | true | 4.3.0 | 4.3.0 |
+| autofocus | 自动获取焦点 | boolean | false |  | × |
+| ~~bordered~~ | 是否有边框，请使用 `variant` 替代 | boolean | true |  | × |
+| cellRender | 自定义单元格的内容 | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` \| v-slot:cellRender | - | 4.3.0 | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: DatePickerProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| clearIcon | 自定义清空图标 | VNode \| slot | `<CloseCircleFilled />` | 4.3.0 | 4.3.0 |
+| components | 自定义面板、输入框和底部按钮 | [Components](#components) | - | 4.3.0 | × |
+| ~~dateRender~~ | 自定义日期单元格的内容，请使用 `cellRender` 替代 | v-slot:dateRender="{current, today}" | - |  | × |
+| defaultOpen | 初始是否展开弹出日历 | boolean | - |  | × |
+| disabled | 禁用 | boolean | false |  | × |
+| disabledDate | 不可选择的日期 | (currentDate: dayjs, info?: { from?: dayjs, type?: Picker }) => boolean | - |  | × |
+| ~~dropdownClassName~~ | 弹出日历的 className，请使用 `classNames.popup.root` 替代 | string | - |  | × |
+| format | 设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 [dayjs](https://day.js.org/docs/zh-CN/display/format)，支持[自定义格式](#components-date-picker-demo-format) | [formatType](#formattype) | `YYYY-MM-DD` | `mask`: 4.3.0 | × |
+| getPopupContainer | 定义浮层的容器，默认为 body 上新建 div | function(trigger) | - |  | × |
+| id | 输入框 `id` | string \| `{ start?: string, end?: string }` | - |  | × |
+| inputReadOnly | 设置输入框为只读（避免在移动设备上打开虚拟键盘） | boolean | false |  | × |
+| locale | 国际化配置 | object | [默认配置](https://github.com/HiltonKohler21/ant-design-vue/blob/main/components/date-picker/locale/example.json) | - | × |
+| maxDate | 最大日期，同时限制可选日期范围 | [dayjs](https://day.js.org/) | - | 4.3.0 | × |
+| minDate | 最小日期，同时限制可选日期范围 | [dayjs](https://day.js.org/) | - | 4.3.0 | × |
+| mode | 日期面板的状态 | `time` \| `date` \| `month` \| `year` \| `decade` | - |  | × |
+| needConfirm | 是否需要点击确认按钮触发值变更（`showTime` / `TimePicker` 默认为 `true`，`multiple` 默认为 `false`） | boolean | - | 4.3.0 | × |
+| nextIcon | 自定义下一个图标 | slot | - | 3.0 | × |
+| open | 控制弹层是否展开 | boolean | - |  | × |
+| order | 多选、范围时是否自动排序 | boolean | true | 4.3.0 | × |
+| panelRender | 自定义渲染面板 | `(panelNode: VNode) => VNode` | - |  | × |
+| picker | 设置选择器类型 | `date` \| `week` \| `month` \| `quarter` \| `year` | `date` | `quarter` | × |
+| placeholder | 输入框提示文字 | string \| \[string, string] | - |  | × |
+| placement | 选择框弹出的位置 | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft | 3.3.0 | × |
+| ~~popupClassName~~ | 额外的弹出日历 className，请使用 `classNames.popup.root` 替代 | string | - |  | × |
+| ~~popupStyle~~ | 额外的弹出日历样式，请使用 `styles.popup.root` 替代 | CSSProperties | {} |  | × |
+| prefix | 自定义前缀 | VNode \| slot | - | 4.3.0 | × |
+| preserveInvalidOnBlur | 失去焦点是否要清空输入框内无效内容 | boolean | false | 4.3.0 | × |
+| presets | 预设时间范围快捷选择 | { label: slot, value: [dayjs](https://day.js.org/) \| (() => [dayjs](https://day.js.org/)) }[] | - | 4.0 | × |
+| prevIcon | 自定义上一个图标 | slot | - | 3.0 | × |
+| previewValue | 当用户选择日期悬停选项时，输入字段的值是否发生临时更改 | `false` \| `'hover'` | `'hover'` | 4.3.0 | × |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| size | 输入框大小，`large` 高度为 40px，`small` 为 24px，默认是 32px | `large` \| `middle` \| `small` | - |  | × |
+| status | 设置校验状态 | `'error'` \| `'warning'` | - | 3.3.0 | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: DatePickerProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| suffix | 自定义后缀 | VNode \| slot | - | 4.3.0 | 4.3.0 |
+| ~~suffixIcon~~ | 自定义的选择框后缀图标，请使用 `suffix` 替代 | v-slot:suffixIcon | - |  | 4.3.0 |
+| superNextIcon | 自定义 `<<` 切换图标 | slot | - | 3.0 | × |
+| superPrevIcon | 自定义 `>>` 切换图标 | slot | - | 3.0 | × |
+| valueFormat | 可选，绑定值的格式，对 value、defaultValue、defaultPickerValue 起作用。不指定则绑定值为 dayjs 对象 | string，[具体格式](https://day.js.org/docs/zh-CN/display/format) | - |  | × |
+| variant | 形态变体 | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
+
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `prefix` \| `input` \| `suffix` \| `popup.root` \| `popup.container` \| `popup.header` \| `popup.body` \| `popup.content` \| `popup.item` \| `popup.footer`。
 
 ### Components
 
@@ -213,23 +217,23 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*wz1QTJSQgmAAAA
 
 ### RangePicker
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| allowEmpty | 允许起始项部分为空 | \[boolean, boolean] | \[false, false] |  |
-| cellRender | 自定义单元格的内容 | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` | - | 4.3.0 |
-| ~~dateRender~~ | 自定义日期单元格的内容，请使用 `cellRender` 替代 | v-slot:dateRender="{current: dayjs, today: dayjs, info: { range: `start` \| `end` }}" | - |  |
-| defaultPickerValue | 默认面板日期 | [dayjs](https://day.js.org/)\[] | - |  |
-| defaultValue | 默认日期 | [dayjs](https://day.js.org/)\[] | - |  |
-| disabled | 禁用起始项 | boolean \| \[boolean, boolean] | - |  |
-| disabledTime | 不可选择的时间 | function(date: dayjs, partial: `start` \| `end`) | - |  |
-| format | 展示的日期格式 | [formatType](#formattype) | `YYYY-MM-DD HH:mm:ss` |  |
-| presets | 预设时间范围快捷选择 | { label: slot, value: [dayjs](https://day.js.org/)\[] }[] | - | 4.0 |
-| ranges | 预设时间范围快捷选择 | { \[range: string]: [dayjs](https://day.js.org/)\[] } \| { \[range: string]: () => [dayjs](https://day.js.org/)\[] } | - |  |
-| renderExtraFooter | 在面板中添加额外的页脚 | v-slot:renderExtraFooter="mode" | - |  |
-| separator | 设置分隔符 | string \| VNode \| v-slot:separator | `<SwapRightOutlined />` |  |
-| showTime | 增加时间选择功能 | Object\|boolean | [TimePicker Options](/components/time-picker/#api) |  |
-| showTime.defaultValue | 设置用户选择日期时默认的时分秒，[例子](#components-date-picker-demo-disabled-date) | [dayjs](https://day.js.org/)\[] | \[dayjs(), dayjs()] |  |
-| value(v-model) | 日期 | [dayjs](https://day.js.org/)\[] | - |  |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowEmpty | 允许起始项部分为空 | \[boolean, boolean] | \[false, false] |  | × |
+| cellRender | 自定义单元格的内容 | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` | - | 4.3.0 | × |
+| ~~dateRender~~ | 自定义日期单元格的内容，请使用 `cellRender` 替代 | v-slot:dateRender="{current: dayjs, today: dayjs, info: { range: `start` \| `end` }}" | - |  | × |
+| defaultPickerValue | 默认面板日期 | [dayjs](https://day.js.org/)\[] | - |  | × |
+| defaultValue | 默认日期 | [dayjs](https://day.js.org/)\[] | - |  | × |
+| disabled | 禁用起始项 | boolean \| \[boolean, boolean] | - |  | × |
+| disabledTime | 不可选择的时间 | function(date: dayjs, partial: `start` \| `end`) | - |  | × |
+| format | 展示的日期格式 | [formatType](#formattype) | `YYYY-MM-DD HH:mm:ss` |  | × |
+| presets | 预设时间范围快捷选择 | { label: slot, value: [dayjs](https://day.js.org/)\[] }[] | - | 4.0 | × |
+| ranges | 预设时间范围快捷选择 | { \[range: string]: [dayjs](https://day.js.org/)\[] } \| { \[range: string]: () => [dayjs](https://day.js.org/)\[] } | - |  | × |
+| renderExtraFooter | 在面板中添加额外的页脚 | v-slot:renderExtraFooter="mode" | - |  | × |
+| separator | 设置分隔符 | string \| VNode \| v-slot:separator | `<SwapRightOutlined />` |  | 4.3.0 |
+| showTime | 增加时间选择功能 | Object\|boolean | [TimePicker Options](/components/time-picker/#api) |  | × |
+| showTime.defaultValue | 设置用户选择日期时默认的时分秒，[例子](#components-date-picker-demo-disabled-date) | [dayjs](https://day.js.org/)\[] | \[dayjs(), dayjs()] |  | × |
+| value(v-model) | 日期 | [dayjs](https://day.js.org/)\[] | - |  | × |
 
 ### RangePicker 事件
 
@@ -256,22 +260,6 @@ export type FormatType =
       type?: 'mask';
     };
 ```
-
-## Semantic DOM
-
-| 插槽            | 说明                 | 版本  |
-| --------------- | -------------------- | ----- |
-| root            | 根元素容器           | 4.3.0 |
-| prefix          | 前缀元素             | 4.3.0 |
-| input           | 输入框元素           | 4.3.0 |
-| suffix          | 后缀元素             | 4.3.0 |
-| popup.root      | 弹出层根元素         | 4.3.0 |
-| popup.container | 弹出面板容器元素     | 4.3.0 |
-| popup.header    | 弹出面板头部元素     | 4.3.0 |
-| popup.body      | 弹出面板主体元素     | 4.3.0 |
-| popup.content   | 弹出面板内容表格元素 | 4.3.0 |
-| popup.item      | 弹出面板单元格元素   | 4.3.0 |
-| popup.footer    | 弹出面板底部元素     | 4.3.0 |
 
 ## FAQ
 

@@ -15,21 +15,25 @@ Checkbox component.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Props
 
 #### Checkbox
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| autofocus | Get focus when component mounted | boolean | false |  |
-| checked(v-model) | Specifies whether the checkbox is selected. | boolean | false |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| defaultChecked | Specifies the initial state: whether or not the checkbox is selected | boolean | false |  |
-| disabled | Disable checkbox | boolean | false |  |
-| indeterminate | Indeterminate checked state of checkbox | boolean | false |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| value | Value of checkbox in CheckboxGroup | boolean \| string \| number | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| autofocus | Get focus when component mounted | boolean | false |  | × |
+| checked(v-model) | Specifies whether the checkbox is selected. | boolean | false |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: CheckboxProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultChecked | Specifies the initial state: whether or not the checkbox is selected | boolean | false |  | × |
+| disabled | Disable checkbox | boolean | false |  | × |
+| indeterminate | Indeterminate checked state of checkbox | boolean | false |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: CheckboxProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| value | Value of checkbox in CheckboxGroup | boolean \| string \| number | - |  | × |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `icon` \| `label`.
 
 #### events
 
@@ -39,16 +43,18 @@ Checkbox component.
 
 #### Checkbox Group
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<GroupSemanticDOM, string> \| (info: { props }) => Record<GroupSemanticDOM, string>` | - | 4.3.0 |
-| defaultValue | Default selected value | (boolean \| string \| number)\[] | \[] |  |
-| disabled | Disable all checkboxes | boolean | false |  |
-| name | The `name` property of all `input[type="checkbox"]` children | string | - | 1.5.0 |
-| options | Specifies options, you can customize `label` with slot = "label" slot-scope="option" | string\[] \| Array&lt;{ label: string, value: string, disabled?: boolean, indeterminate?: boolean, className?: string, style?: CSSProperties, title?: string, onChange?: function }> | \[] |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<GroupSemanticDOM, CSSProperties> \| (info: { props }) => Record<GroupSemanticDOM, CSSProperties>` | - | 4.3.0 |
-| value(v-model) | Used for setting the currently selected value. | (boolean \| string \| number)\[] | \[] |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: CheckboxGroupProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | × |
+| defaultValue | Default selected value | (boolean \| string \| number)\[] | \[] |  | × |
+| disabled | Disable all checkboxes | boolean | false |  | × |
+| name | The `name` property of all `input[type="checkbox"]` children | string | - | 1.5.0 | × |
+| options | Specifies options, you can customize `label` with slot = "label" slot-scope="option" | string\[] \| Array&lt;{ label: string, value: string, disabled?: boolean, indeterminate?: boolean, className?: string, style?: CSSProperties, title?: string, onChange?: function }> | \[] |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: CheckboxGroupProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | × |
+| value(v-model) | Used for setting the currently selected value. | (boolean \| string \| number)\[] | \[] |  | × |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `item` \| `itemIcon` \| `itemLabel`.
 
 #### events
 
@@ -64,8 +70,3 @@ Checkbox component.
 | ------- | ------------ | ------- |
 | blur()  | remove focus |         |
 | focus() | get focus    |         |
-
-## Semantic DOM
-
-- **Checkbox**: `root` (wrapper element), `icon` (checkbox box element), `label` (label text element).
-- **Checkbox.Group**: `root` (group wrapper), `item` (option wrapper), `itemIcon` (option checkbox box), `itemLabel` (option label text).

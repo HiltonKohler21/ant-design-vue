@@ -17,7 +17,7 @@ This property provide an additional time selection. When `showTime` is an Object
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-date-picker show-time placeholder="Select Time" @change="onChange" @ok="onOk" />
     <a-range-picker
       :show-time="{ format: 'HH:mm' }"

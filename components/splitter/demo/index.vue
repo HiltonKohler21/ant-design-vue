@@ -16,6 +16,7 @@
     <nested-in-tabs />
     <debug />
     <size-mix />
+    <component-token />
   </demo-sort>
 </template>
 
@@ -39,6 +40,7 @@ import Reset from './reset.vue';
 import NestedInTabs from './nested-in-tabs.vue';
 import Debug from './debug.vue';
 import SizeMix from './size-mix.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   CN,
@@ -60,6 +62,7 @@ export default defineComponent({
     NestedInTabs,
     Debug,
     SizeMix,
+    ComponentToken,
   },
   setup() {
     return {};

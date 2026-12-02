@@ -14,6 +14,8 @@ By clicking the input box, you can select a date from a popup calendar.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 There are five kinds of picker:
 
 - DatePicker
@@ -76,53 +78,55 @@ If there are special needs (only modifying single component language), Please us
 
 The following APIs are shared by DatePicker, RangePicker.
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| allowClear | Whether to show clear button | boolean \| [AllowClearConfig](#allowclearconfig) | true | 4.3.0 |
-| autofocus | If get focus when component mounted | boolean | false |  |
-| ~~bordered~~ | Whether has border style, please use `variant` instead | boolean | true |  |
-| cellRender | Custom rendering function for picker cells | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` \| v-slot:cellRender | - | 4.3.0 |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| `(info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| clearIcon | Custom clear icon | VNode \| slot | `<CloseCircleFilled />` | 4.3.0 |
-| components | Custom panels, input, and footer buttons | [Components](#components) | - | 4.3.0 |
-| ~~dateRender~~ | Custom rendering function for date cells, please use `cellRender` instead | v-slot:dateRender="{current, today}" | - |  |
-| defaultOpen | Initial open state of picker | boolean | - |  |
-| disabled | Determine whether the DatePicker is disabled | boolean | false |  |
-| disabledDate | Specify the date that cannot be selected | (currentDate: dayjs, info?: { from?: dayjs, type?: Picker }) => boolean | - |  |
-| ~~dropdownClassName~~ | The className of popup calendar, please use `classNames.popup.root` instead | string | - |  |
-| format | To set the date format, refer to [dayjs](https://day.js.org/). When an array is provided, all values are used for parsing and first value is used for formatting, support [Custom Format](#components-date-picker-demo-format) | [formatType](#formattype) | `YYYY-MM-DD` | `mask`: 4.3.0 |
-| getPopupContainer | To set the container of the floating layer, while the default is to create a `div` element in `body` | function(trigger) | - |  |
-| id | Input `id` attribute | string \| `{ start?: string, end?: string }` | - |  |
-| inputReadOnly | Set the `readonly` attribute of the input tag (avoids virtual keyboard on touch devices) | boolean | false |  |
-| locale | Localization configuration | object | [default](https://github.com/HiltonKohler21/ant-design-vue/blob/main/components/date-picker/locale/example.json) |  |
-| maxDate | The maximum date, which also limits the selectable range | [dayjs](https://day.js.org/) | - | 4.3.0 |
-| minDate | The minimum date, which also limits the selectable range | [dayjs](https://day.js.org/) | - | 4.3.0 |
-| mode | The picker panel mode | `time` \| `date` \| `month` \| `year` \| `decade` | - |  |
-| needConfirm | Require clicking the OK button to confirm selection (defaults to `true` when `showTime` or `TimePicker` is used, `false` when `multiple`) | boolean | - | 4.3.0 |
-| nextIcon | The custom next icon | slot | - | 3.0 |
-| open | The open state of picker | boolean | - |  |
-| order | Auto order date when multiple or range selection | boolean | true | 4.3.0 |
-| panelRender | Customize panel render | `(panelNode: VNode) => VNode` | - |  |
-| picker | Set picker type | `date` \| `week` \| `month` \| `quarter` \| `year` | `date` | `quarter` |
-| placeholder | The placeholder of date input | string \| \[string,string] | - |  |
-| placement | The position where the selection box pops up | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft | 3.3.0 |
-| ~~popupClassName~~ | To customize the className of the popup calendar, use `classNames.popup.root` instead | string | - |  |
-| ~~popupStyle~~ | To customize the style of the popup calendar, use `styles.popup.root` instead | CSSProperties | {} |  |
-| prefix | The custom prefix | VNode \| slot | - | 4.3.0 |
-| preserveInvalidOnBlur | Don't clear the input on blur even when the typed value is invalid | boolean | false | 4.3.0 |
-| presets | The preset ranges for quick selection | { label: slot, value: [dayjs](https://day.js.org/) \| (() => [dayjs](https://day.js.org/)) }[] | - | 4.0 |
-| prevIcon | The custom prev icon | slot | - | 3.0 |
-| previewValue | When the user selects the date hover option, whether the input field undergoes a temporary change | `false` \| `'hover'` | `'hover'` | 4.3.0 |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| size | To determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px | `large` \| `middle` \| `small` | - |  |
-| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| `(info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| suffix | The custom suffix | VNode \| slot | - | 4.3.0 |
-| ~~suffixIcon~~ | The custom suffix icon, please use `suffix` instead | v-slot:suffixIcon | - |  |
-| superNextIcon | The custom super next icon | slot | - | 3.0 |
-| superPrevIcon | The custom super prev icon | slot | - | 3.0 |
-| valueFormat | Optional, format of binding value. If not specified, the binding value will be a dayjs object | string, [date formats](https://day.js.org/docs/en/display/format) | - |  |
-| variant | Variants of selector | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowClear | Whether to show clear button | boolean \| [AllowClearConfig](#allowclearconfig) | true | 4.3.0 | 4.3.0 |
+| autofocus | If get focus when component mounted | boolean | false |  | × |
+| ~~bordered~~ | Whether has border style, please use `variant` instead | boolean | true |  | × |
+| cellRender | Custom rendering function for picker cells | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` \| v-slot:cellRender | - | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: DatePickerProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| clearIcon | Custom clear icon | VNode \| slot | `<CloseCircleFilled />` | 4.3.0 | 4.3.0 |
+| components | Custom panels, input, and footer buttons | [Components](#components) | - | 4.3.0 | × |
+| ~~dateRender~~ | Custom rendering function for date cells, please use `cellRender` instead | v-slot:dateRender="{current, today}" | - |  | × |
+| defaultOpen | Initial open state of picker | boolean | - |  | × |
+| disabled | Determine whether the DatePicker is disabled | boolean | false |  | × |
+| disabledDate | Specify the date that cannot be selected | (currentDate: dayjs, info?: { from?: dayjs, type?: Picker }) => boolean | - |  | × |
+| ~~dropdownClassName~~ | The className of popup calendar, please use `classNames.popup.root` instead | string | - |  | × |
+| format | To set the date format, refer to [dayjs](https://day.js.org/). When an array is provided, all values are used for parsing and first value is used for formatting, support [Custom Format](#components-date-picker-demo-format) | [formatType](#formattype) | `YYYY-MM-DD` | `mask`: 4.3.0 | × |
+| getPopupContainer | To set the container of the floating layer, while the default is to create a `div` element in `body` | function(trigger) | - |  | × |
+| id | Input `id` attribute | string \| `{ start?: string, end?: string }` | - |  | × |
+| inputReadOnly | Set the `readonly` attribute of the input tag (avoids virtual keyboard on touch devices) | boolean | false |  | × |
+| locale | Localization configuration | object | [default](https://github.com/HiltonKohler21/ant-design-vue/blob/main/components/date-picker/locale/example.json) |  | × |
+| maxDate | The maximum date, which also limits the selectable range | [dayjs](https://day.js.org/) | - | 4.3.0 | × |
+| minDate | The minimum date, which also limits the selectable range | [dayjs](https://day.js.org/) | - | 4.3.0 | × |
+| mode | The picker panel mode | `time` \| `date` \| `month` \| `year` \| `decade` | - |  | × |
+| needConfirm | Require clicking the OK button to confirm selection (defaults to `true` when `showTime` or `TimePicker` is used, `false` when `multiple`) | boolean | - | 4.3.0 | × |
+| nextIcon | The custom next icon | slot | - | 3.0 | × |
+| open | The open state of picker | boolean | - |  | × |
+| order | Auto order date when multiple or range selection | boolean | true | 4.3.0 | × |
+| panelRender | Customize panel render | `(panelNode: VNode) => VNode` | - |  | × |
+| picker | Set picker type | `date` \| `week` \| `month` \| `quarter` \| `year` | `date` | `quarter` | × |
+| placeholder | The placeholder of date input | string \| \[string,string] | - |  | × |
+| placement | The position where the selection box pops up | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft | 3.3.0 | × |
+| ~~popupClassName~~ | To customize the className of the popup calendar, use `classNames.popup.root` instead | string | - |  | × |
+| ~~popupStyle~~ | To customize the style of the popup calendar, use `styles.popup.root` instead | CSSProperties | {} |  | × |
+| prefix | The custom prefix | VNode \| slot | - | 4.3.0 | × |
+| preserveInvalidOnBlur | Don't clear the input on blur even when the typed value is invalid | boolean | false | 4.3.0 | × |
+| presets | The preset ranges for quick selection | { label: slot, value: [dayjs](https://day.js.org/) \| (() => [dayjs](https://day.js.org/)) }[] | - | 4.0 | × |
+| prevIcon | The custom prev icon | slot | - | 3.0 | × |
+| previewValue | When the user selects the date hover option, whether the input field undergoes a temporary change | `false` \| `'hover'` | `'hover'` | 4.3.0 | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| size | To determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px | `large` \| `middle` \| `small` | - |  | × |
+| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: DatePickerProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| suffix | The custom suffix | VNode \| slot | - | 4.3.0 | 4.3.0 |
+| ~~suffixIcon~~ | The custom suffix icon, please use `suffix` instead | v-slot:suffixIcon | - |  | 4.3.0 |
+| superNextIcon | The custom super next icon | slot | - | 3.0 | × |
+| superPrevIcon | The custom super prev icon | slot | - | 3.0 | × |
+| valueFormat | Optional, format of binding value. If not specified, the binding value will be a dayjs object | string, [date formats](https://day.js.org/docs/en/display/format) | - |  | × |
+| variant | Variants of selector | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `input` \| `suffix` \| `popup.root` \| `popup.container` \| `popup.header` \| `popup.body` \| `popup.content` \| `popup.item` \| `popup.footer`.
 
 ### Components
 
@@ -212,23 +216,23 @@ The following APIs are shared by DatePicker, RangePicker.
 
 ### RangePicker
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| allowEmpty | Allow start or end input leave empty | \[boolean, boolean] | \[false, false] |  |
-| cellRender | Custom rendering function for picker cells | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` | - | 4.3.0 |
-| ~~dateRender~~ | Customize date cell, please use `cellRender` instead | v-slot:dateRender="{current: dayjs, today: dayjs, info: { range: `start` \| `end` }}" | - |  |
-| defaultPickerValue | To set default picker date | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  |
-| defaultValue | To set default date | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  |
-| disabled | If disable start or end | boolean \| \[boolean, boolean] | - |  |
-| disabledTime | To specify the time that cannot be selected | function(date: dayjs, partial: `start` \| `end`) | - |  |
-| format | To set the date format, refer to [dayjs](https://day.js.org/) | [formatType](#formattype) | `YYYY-MM-DD HH:mm:ss` |  |
-| presets | The preset ranges for quick selection | { label: slot, value: [dayjs](https://day.js.org/)\[] }[] | - | 4.0 |
-| ranges | The preseted ranges for quick selection | { \[range: string]: [dayjs](https://day.js.org/)\[] } \| { \[range: string]: () => [dayjs](https://day.js.org/)\[] } | - |  |
-| renderExtraFooter | Render extra footer in panel | v-slot:renderExtraFooter="mode" | - |  |
-| separator | Set separator between inputs | string \| VNode \| v-slot:separator | `<SwapRightOutlined />` |  |
-| showTime | To provide an additional time selection | object \| boolean | [TimePicker Options](/components/time-picker/#api) |  |
-| showTime.defaultValue | To set default time of selected date, [demo](#components-date-picker-demo-disabled-date) | [dayjs](https://day.js.org/)\[] | \[dayjs(), dayjs()] |  |
-| value(v-model) | To set date | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowEmpty | Allow start or end input leave empty | \[boolean, boolean] | \[false, false] |  | × |
+| cellRender | Custom rendering function for picker cells | `(current: dayjs, info: { originNode: VNode, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale }) => VNode` | - | 4.3.0 | × |
+| ~~dateRender~~ | Customize date cell, please use `cellRender` instead | v-slot:dateRender="{current: dayjs, today: dayjs, info: { range: `start` \| `end` }}" | - |  | × |
+| defaultPickerValue | To set default picker date | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  | × |
+| defaultValue | To set default date | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  | × |
+| disabled | If disable start or end | boolean \| \[boolean, boolean] | - |  | × |
+| disabledTime | To specify the time that cannot be selected | function(date: dayjs, partial: `start` \| `end`) | - |  | × |
+| format | To set the date format, refer to [dayjs](https://day.js.org/) | [formatType](#formattype) | `YYYY-MM-DD HH:mm:ss` |  | × |
+| presets | The preset ranges for quick selection | { label: slot, value: [dayjs](https://day.js.org/)\[] }[] | - | 4.0 | × |
+| ranges | The preseted ranges for quick selection | { \[range: string]: [dayjs](https://day.js.org/)\[] } \| { \[range: string]: () => [dayjs](https://day.js.org/)\[] } | - |  | × |
+| renderExtraFooter | Render extra footer in panel | v-slot:renderExtraFooter="mode" | - |  | × |
+| separator | Set separator between inputs | string \| VNode \| v-slot:separator | `<SwapRightOutlined />` |  | 4.3.0 |
+| showTime | To provide an additional time selection | object \| boolean | [TimePicker Options](/components/time-picker/#api) |  | × |
+| showTime.defaultValue | To set default time of selected date, [demo](#components-date-picker-demo-disabled-date) | [dayjs](https://day.js.org/)\[] | \[dayjs(), dayjs()] |  | × |
+| value(v-model) | To set date | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  | × |
 
 ### RangePicker Events
 
@@ -255,22 +259,6 @@ export type FormatType =
       type?: 'mask';
     };
 ```
-
-## Semantic DOM
-
-| Slot            | Description                       | Version |
-| --------------- | --------------------------------- | ------- |
-| root            | Root container element            | 4.3.0   |
-| prefix          | Prefix element                    | 4.3.0   |
-| input           | Input element                     | 4.3.0   |
-| suffix          | Suffix element                    | 4.3.0   |
-| popup.root      | Popup overlay root element        | 4.3.0   |
-| popup.container | Popup panel container element     | 4.3.0   |
-| popup.header    | Popup panel header element        | 4.3.0   |
-| popup.body      | Popup panel body element          | 4.3.0   |
-| popup.content   | Popup panel content table element | 4.3.0   |
-| popup.item      | Popup panel cell inner element    | 4.3.0   |
-| popup.footer    | Popup panel footer element        | 4.3.0   |
 
 ## FAQ
 

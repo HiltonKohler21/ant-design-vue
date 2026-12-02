@@ -20,7 +20,7 @@ Debug focus outlines for components pending `focusOutline` coverage.
 <template>
   <a-config-provider :get-popup-container="getPopupContainer" :theme="themeConfig">
     <a-app :notification="{ getContainer: getNotificationContainer }">
-      <a-space direction="vertical" size="middle" style="width: 100%">
+      <a-space orientation="vertical" size="middle" style="width: 100%">
         <a-space wrap>
           <a-switch v-model:checked="focusOutline" />
           <a-typography-text>focusOutline: {{ String(focusOutline) }}</a-typography-text>
@@ -707,7 +707,7 @@ Debug focus outlines for components pending `focusOutline` coverage.
               </a-typography-text>
             </div>
             <div class="focus-control">
-              <a-space direction="vertical">
+              <a-space orientation="vertical">
                 <a-radio>Radio</a-radio>
                 <a-radio-group default-value="left">
                   <a-radio-button value="left">Left</a-radio-button>

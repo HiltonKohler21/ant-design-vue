@@ -17,7 +17,7 @@ Render addon contents to timepicker panel's bottom.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-time-picker v-model:value="value" v-model:open="open" @openChange="handleOpenChange">
       <template #renderExtraFooter="{ prefixCls }">
         <a-button size="small" type="primary" @click="handleClose">OK {{ prefixCls }}</a-button>

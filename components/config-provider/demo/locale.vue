@@ -25,7 +25,7 @@ Components which need localization support are listed here, you can toggle the l
   </div>
   <a-config-provider :locale="locale === 'en' ? enUS : zhCN">
     <a-space
-      direction="vertical"
+      orientation="vertical"
       :size="[0, 16]"
       :style="{ width: '100%', paddingTop: '16px', borderTop: `1px solid ${token.colorBorder}` }"
     >

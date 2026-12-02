@@ -14,30 +14,32 @@ Use when you want to guide users through a product.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Tour
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| actionsRender | Customize action buttons rendering | `(originNode: VueNode, info: { current: number; total: number }) => VueNode` | - | 4.3.0 |
-| arrow | Whether to show the arrow, including the configuration whether to point to the center of the element | `boolean` \| `{ pointAtCenter: boolean }` | `true` |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props: TourProps }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| closeIcon | Customize close icon | `VueNode \| boolean` | `true` | 4.3.0 |
-| current(v-model) | What is the current step | `number` | - |  |
-| disabledInteraction | Disable interaction on highlighted area | `boolean` | `false` | 4.3.0 |
-| gap | Control the radius of the highlighted area and the offset between highlighted area and the element | `{ offset?: number \| [number, number]; radius?: number }` | `{ offset: 6, radius: 2 }` | array `offset`: 4.3.0 |
-| getPopupContainer | Set the rendering node of Tour floating layer | `(node: HTMLElement) => HTMLElement` | `() => document.body` | 4.3.0 |
-| indicatorsRender | Custom indicator | `(current: number, total: number) => VueNode` \| `v-slot:indicatorsRender="{current, total}"` | - | 4.3.0 |
-| keyboard | Whether to enable keyboard shortcuts (`ArrowLeft` / `ArrowRight` / `Escape`) | `boolean` | `true` | 4.3.0 |
-| mask | Whether to enable masking, change mask style and fill color by pass custom props | `boolean` \| `{ style?: CSSProperties; color?: string; }` | `true` |  |
-| open | Open tour | `boolean` | - |  |
-| placement | Position of the guide card relative to the target element | `center` `left` `leftTop` `leftBottom` `right` `rightTop` `rightBottom` `top` `topLeft` `topRight` `bottom` `bottomLeft` `bottomRight` | `bottom` |  |
-| rootClassName | The class name of the root element | `string` | - | 4.3.0 |
-| scrollIntoViewOptions | Support pass custom scrollIntoView options | `boolean` \| `ScrollIntoViewOptions` | `true` |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props: TourProps }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| type | Type, affects the background color and text color | `default` \| `primary` | `default` |  |
-| zIndex | Tour's zIndex | `number` | `1001` |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| actionsRender | Customize action buttons rendering | `(originNode: VueNode, info: { current: number; total: number }) => VueNode` | - | 4.3.0 | × |
+| arrow | Whether to show the arrow, including the configuration whether to point to the center of the element | `boolean` \| `{ pointAtCenter: boolean }` | `true` |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TourProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closeIcon | Customize close icon | `VueNode \| boolean` | `true` | 4.3.0 | 4.3.0 |
+| current(v-model) | What is the current step | `number` | - |  | × |
+| disabledInteraction | Disable interaction on highlighted area | `boolean` | `false` | 4.3.0 | × |
+| gap | Control the radius of the highlighted area and the offset between highlighted area and the element | `{ offset?: number \| [number, number]; radius?: number }` | `{ offset: 6, radius: 2 }` | array `offset`: 4.3.0 | × |
+| getPopupContainer | Set the rendering node of Tour floating layer | `(node: HTMLElement) => HTMLElement` | `() => document.body` | 4.3.0 | × |
+| indicatorsRender | Custom indicator | `(current: number, total: number) => VueNode` \| `v-slot:indicatorsRender="{current, total}"` | - | 4.3.0 | × |
+| keyboard | Whether to enable keyboard shortcuts (`ArrowLeft` / `ArrowRight` / `Escape`) | `boolean` | `true` | 4.3.0 | × |
+| mask | Whether to enable masking, change mask style and fill color by pass custom props | `boolean` \| `{ style?: CSSProperties; color?: string; }` | `true` |  | × |
+| open | Open tour | `boolean` | - |  | × |
+| placement | Position of the guide card relative to the target element | `center` `left` `leftTop` `leftBottom` `right` `rightTop` `rightBottom` `top` `topLeft` `topRight` `bottom` `bottomLeft` `bottomRight` | `bottom` |  | × |
+| rootClassName | The class name of the root element | `string` | - | 4.3.0 | × |
+| scrollIntoViewOptions | Support pass custom scrollIntoView options | `boolean` \| `ScrollIntoViewOptions` | `true` |  | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: TourProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| type | Type, affects the background color and text color | `default` \| `primary` | `default` |  | × |
+| zIndex | Tour's zIndex | `number` | `1001` |  | × |
 
-> Supported `SemanticDOM` keys: `root` \| `mask` \| `section` \| `cover` \| `close` \| `header` \| `title` \| `description` \| `footer` \| `actions` \| `indicators` \| `indicator`.
+> Supported [SemanticDOM](#semantic-dom) keys: `root` \| `mask` \| `section` \| `cover` \| `close` \| `header` \| `title` \| `description` \| `footer` \| `actions` \| `indicators` \| `indicator`.
 
 ### Tour events
 

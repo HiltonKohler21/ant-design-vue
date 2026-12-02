@@ -52,15 +52,8 @@ A simple playground for column count and gutter.
     </div>
     <a-row :gutter="[state.gutters[state.gutterKey], state.vgutters[state.vgutterKey]]">
       <a-col
-        v-for="item in state.colCounts[state.colCountKey]"
-        :key="item.toString()"
-        :span="24 / state.colCounts[state.colCountKey]"
-      >
-        <div>Column</div>
-      </a-col>
-      <a-col
-        v-for="item in state.colCounts[state.colCountKey]"
-        :key="item.toString()"
+        v-for="item in state.colCounts[state.colCountKey] * 2"
+        :key="item"
         :span="24 / state.colCounts[state.colCountKey]"
       >
         <div>Column</div>
@@ -70,13 +63,13 @@ A simple playground for column count and gutter.
     <a-row :gutter="[state.gutters[state.gutterKey], state.vgutters[state.vgutterKey]]">
       <a-col
         v-for="item in state.colCounts[state.colCountKey]"
-        :key="item.toString()"
+        :key="`second-${item}`"
         :span="24 / state.colCounts[state.colCountKey]"
       >
         <div>Column</div>
       </a-col>
     </a-row>
-    <pre>{{ rowColHtml }}</pre>
+    <pre>{{ doubleRowColHtml }}</pre>
     <br />
     <pre>{{ rowColHtml }}</pre>
   </div>
@@ -107,17 +100,19 @@ const state = reactive<{
 [2, 3, 4, 6, 8, 12].forEach((value, i) => {
   state.colCounts[i] = value;
 });
-const rowColHtml = computed(() => {
+const buildRowCode = (multiplier: number) => {
   const colCount = state.colCounts[state.colCountKey];
-  const getter = [state.gutters[state.gutterKey], state.vgutters[state.vgutterKey]];
-  let colCode = '<a-row :gutter="[' + getter + ']">\n';
-  for (let i = 0; i < colCount; i++) {
+  const gutter = [state.gutters[state.gutterKey], state.vgutters[state.vgutterKey]];
+  let colCode = `<a-row :gutter="[${gutter}]">\n`;
+  for (let i = 0; i < colCount * multiplier; i++) {
     const spanNum = 24 / colCount;
-    colCode += '  <a-col :span="' + spanNum + '"/>\n';
+    colCode += `  <a-col :span="${spanNum}" />\n`;
   }
   colCode += '</a-row>';
   return colCode;
-});
+};
+const doubleRowColHtml = computed(() => buildRowCode(2));
+const rowColHtml = computed(() => buildRowCode(1));
 </script>
 <style scoped>
 .components-grid-demo-playground :deep([class~='ant-col']) {
@@ -128,6 +123,8 @@ const rowColHtml = computed(() => {
   height: 120px;
   font-size: 14px;
   line-height: 120px;
+  text-align: center;
+  color: #fff;
   background: #0092ff;
   border-radius: 4px;
 }

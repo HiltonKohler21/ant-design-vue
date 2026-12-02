@@ -10,6 +10,7 @@
     <style-class />
     <fullscreen />
     <list-debug />
+    <component-token />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -23,6 +24,7 @@ import Percent from './percent.vue';
 import StyleClass from './style-class.vue';
 import Fullscreen from './fullscreen.vue';
 import ListDebug from './list-debug.vue';
+import ComponentToken from './component-token.vue';
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
 import { defineComponent } from 'vue';
@@ -40,6 +42,7 @@ export default defineComponent({
     StyleClass,
     Fullscreen,
     ListDebug,
+    ComponentToken,
   },
   setup() {
     return {};

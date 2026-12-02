@@ -62,7 +62,11 @@ You can customize the [semantic dom](#semantic-dom) style of Drawer by passing o
     <template #footer>
       <a-flex gap="middle" justify="flex-end">
         <a-button
-          :style="{ borderColor: '#ccc', color: '#171717', backgroundColor: '#fff' }"
+          :style="{
+            borderColor: 'var(--ant-color-border, #ccc)',
+            color: 'var(--ant-color-text, #171717)',
+            backgroundColor: 'var(--ant-color-bg-container, #fff)',
+          }"
           @click="drawerFnOpen = false"
         >
           Cancel
@@ -112,7 +116,7 @@ const stylesFn: DrawerProps['styles'] = info => {
       },
       footer: {
         padding: '16px 10px',
-        backgroundColor: '#fafafa',
+        backgroundColor: 'var(--ant-color-fill-alter, #fafafa)',
       },
     };
   }

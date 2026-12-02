@@ -16,7 +16,7 @@ Controlled color formats (HEX / RGB / HSB).
 
 </docs>
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-space>
       <a-radio-group v-model:value="format" button-style="solid">
         <a-radio-button value="hex">HEX</a-radio-button>
@@ -25,10 +25,10 @@ Controlled color formats (HEX / RGB / HSB).
       </a-radio-group>
     </a-space>
     <a-color-picker
-      defaultValue="#1677ff"
+      default-value="#1677ff"
       :format="format"
+      show-text
       @formatChange="val => (format = val)"
-      showText
     />
   </a-space>
 </template>

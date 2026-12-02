@@ -20,7 +20,7 @@ Set a number and automatically fold after exceeding.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-space>
       <a-button type="primary" @click="maxTagCount++">maxTagCount++</a-button>
       <a-button type="primary" @click="maxTagCount--">maxTagCount--</a-button>

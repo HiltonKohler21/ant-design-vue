@@ -19,18 +19,20 @@ Decorative component that renders a moving beam along a container border.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### BorderBeam
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| color | Beam color configuration. Supports a single color string, color array, or gradient stops. `percent` uses the `0 ~ 100` input range and BorderBeam reserves tail space for the transparent fade | `string \| string[] \| { color: string; percent: number }[]` | - | 4.3.0 |
-| count | Number of evenly distributed beams. It should be a positive integer | number | 1 | 4.3.0 |
-| duration | Time in seconds for the beam to complete one loop | number | 6 | 4.3.0 |
-| items | Per-beam configurations. The array length determines the number of beams and takes precedence over `count`. Omitted item properties inherit the top-level `color`, `lineWidth`, `outset`, and `size` | `BorderBeamItem[]` | - | 4.3.0 |
-| lineWidth | Width of the beam line. Numbers are treated as pixels | `number \| string` | `lineWidth` token (`1px`) | 4.3.0 |
-| outset | Outset distance of the beam layer from the container edge. Set to `0` for clipped containers | `number \| string` | host border width | 4.3.0 |
-| rootClassName | Beam element class name | string | - | 4.3.0 |
-| size | Size of the visible beam segment. Numbers are treated as pixels | `number \| string` | `100` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| color | Beam color configuration. Supports a single color string, color array, or gradient stops. `percent` uses the `0 ~ 100` input range and BorderBeam reserves tail space for the transparent fade | `string \| string[] \| { color: string; percent: number }[]` | - | 4.3.0 | × |
+| count | Number of evenly distributed beams. It should be a positive integer | number | 1 | 4.3.0 | × |
+| duration | Time in seconds for the beam to complete one loop | number | 6 | 4.3.0 | × |
+| items | Per-beam configurations. The array length determines the number of beams and takes precedence over `count`. Omitted item properties inherit the top-level `color`, `lineWidth`, `outset`, and `size` | `BorderBeamItem[]` | - | 4.3.0 | × |
+| lineWidth | Width of the beam line. Numbers are treated as pixels | `number \| string` | `lineWidth` token (`1px`) | 4.3.0 | × |
+| outset | Outset distance of the beam layer from the container edge. Set to `0` for clipped containers | `number \| string` | host border width | 4.3.0 | × |
+| rootClassName | Beam element class name | string | - | 4.3.0 | × |
+| size | Size of the visible beam segment. Numbers are treated as pixels | `number \| string` | `100` | 4.3.0 | × |
 
 ### BorderBeamItem
 

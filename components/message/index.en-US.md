@@ -15,6 +15,8 @@ Display global messages as feedback in response to user operations.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 This components provides some static methods, with usage and arguments as following:
 
 - `message.success(content, [duration], onClose)`
@@ -47,21 +49,21 @@ where `level` refers one static methods of `message`. The result of `then` metho
 
 The properties of config are as follows:
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| class | Customized CSS class | string | - |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| content | content of the message | string\| VNode \| () => VNode | - |  |
-| duration | time(seconds) before auto-dismiss, don't dismiss if set to 0 | number | 3 |  |
-| icon | Customized Icon | VNode \| ()=> VNode | - |  |
-| key | The unique identifier of the Message | string\|number | - |  |
-| pauseOnHover | Keep the timer running or not on hover | boolean | true | 4.3.0 |
-| style | Customized inline style | CSSProperties | - |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| onClick | Specify a function that will be called when the message is clicked | function | - |  |
-| onClose | Specify a function that will be called when the message is closed | function | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| class | Customized CSS class | string | - |  | 4.3.0 |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| content | content of the message | string\| VNode \| () => VNode | - |  | × |
+| duration | time(seconds) before auto-dismiss, don't dismiss if set to 0 | number | 3 |  | × |
+| icon | Customized Icon | VNode \| ()=> VNode | - |  | × |
+| key | The unique identifier of the Message | string\|number | - |  | × |
+| pauseOnHover | Keep the timer running or not on hover | boolean | true | 4.3.0 | × |
+| style | Customized inline style | CSSProperties | - |  | 4.3.0 |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| onClick | Specify a function that will be called when the message is clicked | function | - |  | × |
+| onClose | Specify a function that will be called when the message is closed | function | - |  | × |
 
-> Supported `SemanticDOM` keys: `root` \| `wrapper` \| `icon` \| `title` (alias `content`) \| `list`.
+> Supported [SemanticDOM](#semantic-dom) keys: `root` \| `wrapper` \| `icon` \| `title` (alias `content`) \| `list` \| `listContent`.
 
 ### Global static methods
 

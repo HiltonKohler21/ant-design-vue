@@ -16,7 +16,7 @@ Shows a selected item in a box using `showCheckedStrategy`.
 </docs>
 
 <template>
-  <a-space direction="vertical" :style="{ width: '100%' }">
+  <a-space orientation="vertical" :style="{ width: '100%' }">
     <a-cascader
       v-model:value="valueChild"
       :style="{ width: '100%' }"

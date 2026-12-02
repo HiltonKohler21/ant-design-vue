@@ -17,7 +17,7 @@ Debug usage.
 </docs>
 
 <template>
-  <a-space direction="vertical" :style="{ maxWidth: '100%' }">
+  <a-space orientation="vertical" :style="{ maxWidth: '100%' }">
     <a-menu
       mode="inline"
       :default-open-keys="['sub1']"

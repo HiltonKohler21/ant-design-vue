@@ -17,7 +17,7 @@ Debug row selection rendering performance with dynamic row count.
 </docs>
 
 <template>
-  <a-space direction="vertical" :style="{ width: '100%' }">
+  <a-space orientation="vertical" :style="{ width: '100%' }">
     <a-input-number v-model:value="count" :min="0" :max="500" />
     <a-table
       :row-selection="rowSelection"

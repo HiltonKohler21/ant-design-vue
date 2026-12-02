@@ -16,19 +16,21 @@ A breadcrumb displays the current location within a hierarchy. It allows going b
 
 ## API
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, string> \| (info: { props: BreadcrumbProps }) => Record<SemanticDOM, string> | - | 4.3.0 |
-| dropdownIcon | Custom dropdown icon for items with menu/overlay | VNode \| slot | `<DownOutlined />` | 4.3.0 |
-| itemRender | Custom item renderer, #itemRender="{route, params, routes, paths}" | ({route, params, routes, paths}) => vNode | - |  |
-| items | The routing stack information of router | [ItemType\[\]](#itemtype) | - | 4.3.0 |
-| params | Routing parameters | object | - |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
-| ~~routes~~ | The routing stack information of router (deprecated, please use `items` instead) | [routes\[\]](#routes) | - |  |
-| separator | Custom separator | string \| slot | `/` |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, CSSProperties> \| (info: { props: BreadcrumbProps }) => Record<SemanticDOM, CSSProperties> | - | 4.3.0 |
+Common props ref: [Common props](/docs/vue/common-props)
 
-> `SemanticDOM` slots: `root` \| `item` \| `separator`.
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: BreadcrumbProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| dropdownIcon | Custom dropdown icon for items with menu/overlay | VNode \| slot | `<DownOutlined />` | 4.3.0 | 4.3.0 |
+| itemRender | Custom item renderer, #itemRender="{route, params, routes, paths}" | ({route, params, routes, paths}) => vNode | - |  | × |
+| items | The routing stack information of router | [ItemType\[\]](#itemtype) | - | 4.3.0 | × |
+| params | Routing parameters | object | - |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |
+| ~~routes~~ | The routing stack information of router (deprecated, please use `items` instead) | [routes\[\]](#routes) | - |  | × |
+| separator | Custom separator | string \| slot | `/` |  | 4.3.0 |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: BreadcrumbProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `item` \| `separator`.
 
 ### ItemType
 

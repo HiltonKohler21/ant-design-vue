@@ -16,7 +16,7 @@ Add status to Mentions with `status`, which could be `error` or `warning`。
 
 </docs>
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-mentions
       v-model:value="value"
       :options="options"

@@ -17,7 +17,7 @@ Click `TimePicker`, and then we could select or input a time in panel.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-time-picker v-model:value="value" />
     <a-time-picker v-model:value="strValue" value-format="HH:mm:ss" />
   </a-space>

@@ -16,7 +16,7 @@ Manage color state in controlled mode via `value` and `onChange` (or `onChangeCo
 
 </docs>
 <template>
-  <a-space direction="vertical" :size="16">
+  <a-space orientation="vertical" :size="16">
     <a-space>
       <a-color-picker v-model:value="color" />
       <span>实时受控：{{ color }}</span>

@@ -17,7 +17,7 @@ Custom action.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-alert message="Success Tips" type="success" show-icon closable>
       <template #action>
         <a-button size="small" type="text">UNDO</a-button>
@@ -47,7 +47,7 @@ Custom action.
       closable
     >
       <template #action>
-        <a-space direction="vertical">
+        <a-space orientation="vertical">
           <a-button size="small" type="primary">Accept</a-button>
           <a-button size="small" danger type="ghost">Decline</a-button>
         </a-space>

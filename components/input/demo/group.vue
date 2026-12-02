@@ -18,7 +18,7 @@ Note: You don't need `Col` to control the width in the `compact` mode.
 
 </docs>
 <template>
-  <a-space class="site-input-group-wrapper" direction="vertical" size="middle">
+  <a-space class="site-input-group-wrapper" orientation="vertical" size="middle">
     <a-input-group size="large">
       <a-row :gutter="8">
         <a-col :span="5">

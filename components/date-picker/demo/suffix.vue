@@ -18,7 +18,7 @@ Customize the suffix icon through `suffixIcon`
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker @change="onChange">
       <template #suffixIcon>
         <SmileOutlined />

@@ -3,7 +3,6 @@ category: Components
 type: 数据展示
 title: Image
 subtitle: 图片
-cols: 1
 cover: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*FbOCS6aFMeUAAAAAAAAAAAAADrJ8AQ/original
 coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LVQ3R5JjjJEAAAAAAAAAAAAADrJ8AQ/original
 ---
@@ -17,26 +16,28 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LVQ3R5JjjJEAAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 ### Image
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| alt | 图像描述 | string | - | 2.0.0 |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| fallback | 加载失败容错地址 | string | - | 2.0.0 |
-| height | 图像高度 | string \| number | - | 2.0.0 |
-| placeholder | 加载占位，为 `true` 时使用默认占位；也可传入 `{ progress: true \| { percent?: number; render?: (progress: VueNode, percent: number) => VueNode } }` 启用水墨进度加载层 | boolean \| VueNode \| `{ progress?: boolean \| ImageProgressConfig }` \| slot | - | progress: 4.3.0 |
-| preview | 预览参数，为 `false` 时禁用 | boolean \| [PreviewType](#previewtype) | `true` | 2.0.0 |
-| previewMask | 自定义缩略图悬浮层（推荐使用 `preview.cover`） | false \| function \| slot | - | 3.2.0 |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| rootStyle | 根节点行内样式 | CSSProperties | - | 4.3.0 |
-| src | 图片地址 | string | - | 2.0.0 |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| width | 图像宽度 | string \| number | - | 2.0.0 |
-| wrapperClassName | 图片包裹容器类名 | string | - | 4.3.0 |
-| ~~wrapperStyle~~ | 图片包裹容器样式（推荐使用 `styles.root`） | CSSProperties | - | 4.3.0 |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| alt | 图像描述 | string | - | 2.0.0 | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: ImageProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| fallback | 加载失败容错地址 | string | - | 2.0.0 | 4.3.0 |
+| height | 图像高度 | string \| number | - | 2.0.0 | × |
+| placeholder | 加载占位，为 `true` 时使用默认占位；也可传入 `{ progress: true \| { percent?: number; render?: (progress: VueNode, percent: number) => VueNode } }` 启用水墨进度加载层 | boolean \| VueNode \| `{ progress?: boolean \| ImageProgressConfig }` \| slot | - | progress: 4.3.0 | × |
+| preview | 预览参数，为 `false` 时禁用 | boolean \| [PreviewType](#previewtype) | `true` | 2.0.0 | 4.3.0 |
+| previewMask | 自定义缩略图悬浮层（推荐使用 `preview.cover`） | false \| function \| slot | - | 3.2.0 | × |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| rootStyle | 根节点行内样式 | CSSProperties | - | 4.3.0 | × |
+| src | 图片地址 | string | - | 2.0.0 | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: ImageProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| width | 图像宽度 | string \| number | - | 2.0.0 | × |
+| wrapperClassName | 图片包裹容器类名 | string | - | 4.3.0 | × |
+| ~~wrapperStyle~~ | 图片包裹容器样式（推荐使用 `styles.root`） | CSSProperties | - | 4.3.0 | × |
 
-> 语义化结构 `SemanticDOM` 支持：`root` \| `image` \| `cover` \| `placeholder: { progress: { root, content, rail, indicator } }` \| `popup: { root, mask, body, footer, actions, close }`。
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `image` \| `cover` \| `placeholder: { progress: { root, content, rail, indicator } }` \| `popup: { root, mask, body, footer, actions, close }`。
 
 ### 事件
 
@@ -74,16 +75,16 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LVQ3R5JjjJEAAA
 
 用于多张图片组合预览，支持包裹多个 `<a-image>` 或直接传入 `items` 数组。
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| countRender | 自定义预览计数渲染（亦可在 `preview.countRender` 中配置） | `(current: number, total: number) => VueNode` | - | 4.3.0 |
-| fallback | 加载失败容错地址 | string | - | 4.3.0 |
-| icons | 自定义预览操作图标 | `{ rotateLeft?, rotateRight?, zoomIn?, zoomOut?, close?, left?, right?, flipX?, flipY? }` | - | 4.3.0 |
-| items | 预览图片列表 | `Array<string \| { src: string; alt?: string; width?: string \| number; height?: string \| number; crossOrigin?: string }>` | - | 4.3.0 |
-| preview | 预览参数，为 `false` 时禁用 | `boolean \| [PreviewGroupType](#previewgrouptype)` | `true` | 2.0.0 |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| onChange | 切换预览图片时的回调（亦可在 `preview.onChange` 中配置） | `(current: number, prevCurrent: number) => void` | - | 4.3.0 |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: ImageGroupProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| countRender | 自定义预览计数渲染（亦可在 `preview.countRender` 中配置） | `(current: number, total: number) => VueNode` | - | 4.3.0 | × |
+| fallback | 加载失败容错地址 | string | - | 4.3.0 | 4.3.0 |
+| icons | 自定义预览操作图标 | `{ rotateLeft?, rotateRight?, zoomIn?, zoomOut?, close?, left?, right?, flipX?, flipY? }` | - | 4.3.0 | × |
+| items | 预览图片列表 | `Array<string \| { src: string; alt?: string; width?: string \| number; height?: string \| number; crossOrigin?: string }>` | - | 4.3.0 | × |
+| preview | 预览参数，为 `false` 时禁用 | `boolean \| [PreviewGroupType](#previewgrouptype)` | `true` | 2.0.0 | 4.3.0 |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: ImageGroupProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| onChange | 切换预览图片时的回调（亦可在 `preview.onChange` 中配置） | `(current: number, prevCurrent: number) => void` | - | 4.3.0 | × |
 
 ### PreviewGroupType
 

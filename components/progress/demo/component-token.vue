@@ -18,7 +18,7 @@ Component Token Debug.
 
 <template>
   <a-config-provider :theme="themeConfig">
-    <a-space direction="vertical" style="width: 100%">
+    <a-space orientation="vertical" style="width: 100%">
       <a-progress :percent="50" />
       <a-progress :percent="50" size="small" />
       <a-progress :percent="50" :size="[300, 20]" />

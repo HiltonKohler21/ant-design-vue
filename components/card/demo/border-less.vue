@@ -18,7 +18,7 @@ A borderless card on a gray background.
 
 <template>
   <div style="background: var(--ant-color-bg-layout, #ececec); padding: 30px">
-    <a-card title="Card title" :bordered="false" style="width: 300px">
+    <a-card title="Card title" variant="borderless" style="width: 300px">
       <p>Card content</p>
       <p>Card content</p>
       <p>Card content</p>

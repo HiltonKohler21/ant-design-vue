@@ -8,32 +8,37 @@ title:
 
 ## zh-CN
 
-简单的步骤条。
+简单的步骤条，使用 `variant` 属性来设置不同的样式，使用 `size` 控制大小。
 
 ## en-US
 
-The most basic step bar.
+The most basic step bar. Use the `variant` property to set different styles and `size` to control the size.
 </docs>
 <template>
-  <a-steps
-    :current="1"
-    :items="[
-      {
-        title: 'Finished',
-        description,
-      },
-      {
-        title: 'In Progress',
-        description,
-        subTitle: 'Left 00:00:08',
-      },
-      {
-        title: 'Waiting',
-        description,
-      },
-    ]"
-  ></a-steps>
+  <a-flex vertical gap="large">
+    <a-steps :current="1" :items="items" />
+    <a-steps :current="1" :items="items" variant="outlined" />
+    <a-steps :current="1" :items="items" size="small" />
+    <a-steps :current="1" :items="items" size="small" variant="outlined" />
+  </a-flex>
 </template>
 <script lang="ts" setup>
-const description = 'This is a description.';
+import type { StepsProps } from '@hiltonkohler21/ant-design-vue';
+
+const content = 'This is a content.';
+const items: StepsProps['items'] = [
+  {
+    title: 'Finished',
+    content,
+  },
+  {
+    title: 'In Progress',
+    content,
+    subTitle: 'Left 00:00:08',
+  },
+  {
+    title: 'Waiting',
+    content,
+  },
+];
 </script>

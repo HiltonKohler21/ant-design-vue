@@ -22,7 +22,7 @@ Customize operation buttons via `actions` with custom icons, loading states, and
     v-model:selected-keys="selectedKeys"
     :data-source="mockData"
     :render="item => item.title"
-    :list-style="{ width: '140px', height: '260px' }"
+    :styles="{ section: { width: '140px', height: '260px' } }"
     :actions="actions"
     @change="handleChange"
     @select-change="handleSelectChange"

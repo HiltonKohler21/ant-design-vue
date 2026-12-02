@@ -17,7 +17,7 @@ Add a prefix or suffix inside input.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-input-number v-model:value="value1" prefix="￥" style="width: 100%" />
     <a-input-number v-model:value="value2" prefix="￥" suffix="RMB" style="width: 100%" />
     <a-input-number v-model:value="value3" style="width: 100%">

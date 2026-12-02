@@ -19,25 +19,29 @@ A high-performance list container with row hover, grouped sticky headers, horizo
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Listy
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record\<`root` \| `item` \| `groupHeader` \| `groupSection` \| `holder` \| `scrollbar`, string\> \| (info: { props: ListyProps }) => Record\<string, string\> | - | 4.3.0 |
-| group | Grouping config, see [Group](#group) below | [ListyGroupConfig](#group) | - | 4.3.0 |
-| height | Height of the scroll container; content scrolls when it overflows (works in both virtual and non-virtual modes) | number | - | 4.3.0 |
-| itemHeight | Optional row height override; auto-calculated from theme tokens when omitted | number | - | 4.3.0 |
-| itemRender | Render a single row; also supports `#item="{ item, index }"` slot | (item: T, index: number) => VueNode | - | 4.3.0 |
-| items | Data source of the list | T[] | `[]` | 4.3.0 |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| rowHoverable | Whether rows are hoverable | boolean | `true` | 4.3.0 |
-| rowKey | Unique key of an item, a field name or a getter function | string \| (item: T, index?: number) => Key | - | 4.3.0 |
-| scrollWidth | Horizontal scroll width of the content; scrolls horizontally when it exceeds the container | number | - | 4.3.0 |
-| sticky | Whether group headers stick to the top | boolean | `false` | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record\<`root` \| `item` \| `groupHeader` \| `groupSection` \| `holder` \| `scrollbar`, CSSProperties\> \| (info: { props: ListyProps }) => Record\<string, CSSProperties\> | - | 4.3.0 |
-| virtual | Whether to enable virtual scrolling, rendering only rows in view, requires `height` (falls back to `ConfigProvider.virtual`) | boolean | `false` | 4.3.0 |
-| ~~data~~ | Deprecated, please use `items` instead | T[] | - | 4.3.0 |
-| ~~itemKey~~ | Deprecated, please use `rowKey` instead | string \| (item: T, index?: number) => Key | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: ListyProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| group | Grouping config, see [Group](#group) below | [ListyGroupConfig](#group) | - | 4.3.0 | × |
+| height | Height of the scroll container; content scrolls when it overflows (works in both virtual and non-virtual modes) | number | - | 4.3.0 | × |
+| itemHeight | Optional row height override; auto-calculated from theme tokens when omitted | number | - | 4.3.0 | × |
+| itemRender | Render a single row; also supports `#item="{ item, index }"` slot | (item: T, index: number) => VueNode | - | 4.3.0 | × |
+| items | Data source of the list | T[] | `[]` | 4.3.0 | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| rowHoverable | Whether rows are hoverable | boolean | `true` | 4.3.0 | × |
+| rowKey | Unique key of an item, a field name or a getter function | string \| (item: T, index?: number) => Key | - | 4.3.0 | × |
+| scrollWidth | Horizontal scroll width of the content; scrolls horizontally when it exceeds the container | number | - | 4.3.0 | × |
+| sticky | Whether group headers stick to the top | boolean | `false` | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: ListyProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| virtual | Whether to enable virtual scrolling, rendering only rows in view, requires `height` (falls back to `ConfigProvider.virtual`) | boolean | `false` | 4.3.0 | × |
+| ~~data~~ | Deprecated, please use `items` instead | T[] | - | 4.3.0 | × |
+| ~~itemKey~~ | Deprecated, please use `rowKey` instead | string \| (item: T, index?: number) => Key | - | 4.3.0 | × |
+
+> [SemanticDOM](#semantic-dom) slots: `root` \| `holder` \| `groupSection` \| `groupHeader` \| `item` \| `scrollbar`.
 
 ### Events
 

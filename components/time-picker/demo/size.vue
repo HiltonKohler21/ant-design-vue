@@ -17,7 +17,7 @@ The input box comes in three sizes. large is used in the form, while the medium 
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-time-picker v-model:value="value1" size="large" />
     <a-time-picker v-model:value="value2" />
     <a-time-picker v-model:value="value3" size="small" />

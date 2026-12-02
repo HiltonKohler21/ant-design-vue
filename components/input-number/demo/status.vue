@@ -17,7 +17,7 @@ Add status to InputNumber with `status`, which could be `error` or `warning`.
 
 </docs>
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-input-number status="error" style="width: 100%" />
     <a-input-number status="warning" style="width: 100%" />
     <a-input-number status="error" style="width: 100%">

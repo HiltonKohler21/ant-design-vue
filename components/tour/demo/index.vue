@@ -9,6 +9,7 @@
     <gap />
     <style-class />
     <render-panel />
+    <component-token />
   </demo-sort>
 </template>
 <script lang="ts">
@@ -21,6 +22,7 @@ import ActionsRender from './actions-render.vue';
 import Gap from './gap.vue';
 import StyleClass from './style-class.vue';
 import RenderPanel from './render-panel.vue';
+import ComponentToken from './component-token.vue';
 
 import CN from '../index.zh-CN.md';
 import US from '../index.en-US.md';
@@ -39,6 +41,7 @@ export default defineComponent({
     Gap,
     StyleClass,
     RenderPanel,
+    ComponentToken,
   },
   setup() {
     return {};

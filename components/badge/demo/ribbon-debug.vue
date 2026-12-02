@@ -17,7 +17,7 @@ Buggy!
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-badge-ribbon text="啦啦啦啦">
       <a-card>推开窗户举起望远镜</a-card>
     </a-badge-ribbon>

@@ -17,7 +17,7 @@ title:
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-switch v-model:checked="state.checked1" />
     <a-switch v-model:checked="state.checked2" size="small" />
   </a-space>

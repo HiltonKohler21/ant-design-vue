@@ -18,7 +18,7 @@ Use `needConfirm` to control whether clicking the OK button is required to confi
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-time-picker v-model:value="value1" need-confirm placeholder="Need confirm" />
     <a-time-picker v-model:value="value2" :need-confirm="false" placeholder="Instant select" />
   </a-space>

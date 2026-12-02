@@ -20,9 +20,11 @@ Custom each Transfer Item, and in this way you can render a complex datasource.
   <a-transfer
     v-model:target-keys="targetKeys"
     :data-source="mockData"
-    :list-style="{
-      width: '300px',
-      height: '300px',
+    :styles="{
+      section: {
+        width: '300px',
+        height: '300px',
+      },
     }"
     @change="handleChange"
   >

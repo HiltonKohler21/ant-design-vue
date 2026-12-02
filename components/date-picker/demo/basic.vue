@@ -17,7 +17,7 @@ Basic use case. Users can select or input a date in panel.
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-date-picker v-model:value="value1" />
     <a-date-picker v-model:value="value2" picker="week" />
     <a-date-picker v-model:value="value3" picker="month" />

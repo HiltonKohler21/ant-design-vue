@@ -69,14 +69,14 @@ const collapseClassNames: CollapseProps['classNames'] = {
 
 const stylesObject: CollapseProps['styles'] = {
   root: {
-    backgroundColor: '#fafafa',
-    border: '1px solid #e0e0e0',
+    backgroundColor: 'var(--ant-color-fill-alter, #fafafa)',
+    border: '1px solid var(--ant-color-border, #e0e0e0)',
     borderRadius: '8px',
   },
   header: {
-    backgroundColor: '#f0f0f0',
+    backgroundColor: 'var(--ant-color-fill-tertiary, #f0f0f0)',
     padding: '12px 16px',
-    color: '#141414',
+    color: 'var(--ant-color-text, #141414)',
   },
 };
 
@@ -84,14 +84,14 @@ const stylesFn: CollapseProps['styles'] = ({ props }) => {
   if (props.size === 'large') {
     return {
       root: {
-        backgroundColor: '#fff',
+        backgroundColor: 'var(--ant-color-bg-container, #fff)',
         border: '1px solid #696FC7',
         borderRadius: '8px',
       },
       header: {
-        backgroundColor: '#F5EFFF',
+        backgroundColor: 'rgba(105, 111, 199, 0.14)',
         padding: '12px 16px',
-        color: '#141414',
+        color: 'var(--ant-color-text, #141414)',
       },
     };
   }
@@ -101,8 +101,8 @@ const stylesFn: CollapseProps['styles'] = ({ props }) => {
 
 <style scoped>
 .collapse-style-class-demo :deep(.custom-collapse-root) {
-  background-color: #fafafa;
-  border: 1px solid #e0e0e0;
+  background-color: var(--ant-color-fill-alter, #fafafa);
+  border: 1px solid var(--ant-color-border, #e0e0e0);
   border-radius: 8px;
 }
 </style>

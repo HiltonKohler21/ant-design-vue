@@ -17,12 +17,12 @@ The most basic usage.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-tree-select
       v-model:value="value"
       show-search
       style="width: 100%"
-      :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+      :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
       placeholder="Please select"
       allow-clear
       tree-default-expand-all
@@ -41,7 +41,7 @@ The most basic usage.
       v-model:value="value1"
       show-search
       style="width: 100%"
-      :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+      :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
       placeholder="Please select"
       allow-clear
       multiple

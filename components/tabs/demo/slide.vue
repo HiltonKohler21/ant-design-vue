@@ -20,13 +20,13 @@ In order to fit in more tabs, they can slide left and right (or up and down).
   <div>
     <a-radio-group v-model:value="mode" :style="{ marginBottom: '8px' }">
       <a-radio-button value="top">Horizontal</a-radio-button>
-      <a-radio-button value="left">Vertical</a-radio-button>
+      <a-radio-button value="start">Vertical</a-radio-button>
     </a-radio-group>
     <a-tabs
-      v-model:activeKey="activeKey"
-      :tab-position="mode"
+      v-model:active-key="activeKey"
+      :tab-placement="mode"
       :style="{ height: '200px' }"
-      @tabScroll="callback"
+      @tab-scroll="callback"
     >
       <a-tab-pane v-for="i in 30" :key="i" :tab="`Tab-${i}`">Content of tab {{ i }}</a-tab-pane>
     </a-tabs>
@@ -35,7 +35,7 @@ In order to fit in more tabs, they can slide left and right (or up and down).
 <script lang="ts" setup>
 import { ref } from 'vue';
 import type { TabsProps } from '@hiltonkohler21/ant-design-vue';
-const mode = ref<TabsProps['tabPosition']>('top');
+const mode = ref<TabsProps['tabPlacement']>('top');
 const activeKey = ref(1);
 const callback: TabsProps['onTabScroll'] = val => {
   console.log(val);

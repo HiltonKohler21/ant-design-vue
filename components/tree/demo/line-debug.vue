@@ -18,7 +18,7 @@ Debug connecting lines with custom `titleHeight` and `switcherSize` component to
 
 <template>
   <a-config-provider :theme="lineTheme">
-    <a-space direction="vertical" :style="{ width: '100%' }">
+    <a-space orientation="vertical" :style="{ width: '100%' }">
       <a-tree show-line default-expand-all :tree-data="treeData">
         <template #icon><carry-out-outlined /></template>
       </a-tree>

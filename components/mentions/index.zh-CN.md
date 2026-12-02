@@ -15,33 +15,35 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*pxR2S53P_xoAAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 ### Mentions
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| allowClear | 是否显示清除按钮 | boolean \| [AllowClearConfig](#allowclearconfig) | `false` | 4.3.0 |
-| autoSize | 自适应内容高度，可设置为 `true` \| `false` 或对象：`{ minRows: 2, maxRows: 6 }` | boolean \| { minRows?: number; maxRows?: number } | `false` | 4.3.0 |
-| autofocus | 自动获得焦点 | boolean | `false` |  |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `{ root?: string; textarea?: string; popup?: string; suffix?: string } \| ((info: { props: MentionsProps }) => ...)` | - | 4.3.0 |
-| defaultValue | 默认值 | string | - |  |
-| filterOption | 自定义过滤逻辑 | false \| (input: string, option: OptionProps) => boolean | - |  |
-| getPopupContainer | 指定建议框挂载的 HTML 节点 | () => HTMLElement | - |  |
-| loading | 加载中状态 | boolean | `false` |  |
-| notFoundContent | 当下拉列表为空时显示的内容 | string \| slot | 'Not Found' |  |
-| option | 通过 option 插槽，自定义节点 | v-slot:option="option" | - | 4.0 |
-| options | 选项配置 | [Options](#option) | \[] | 4.0 |
-| placement | 弹出层展示位置 | `top` \| `bottom` | `bottom` |  |
-| popupClassName | 下拉菜单的 className 属性 | string | - |  |
-| popupRender | 自定义下拉菜单渲染 | (menu: VueNode) => VueNode \| slot | - | 4.3.0 |
-| prefix | 设置触发关键字 | string \| string\[] | '@' |  |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| size | 控件大小 | `large` \| `middle` \| `small` | - | 4.3.0 |
-| split | 设置选中项前后分隔符 | string | ' ' |  |
-| status | 设置校验状态 | `'error'` \| `'warning'` | - | 3.3.0 |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `{ root?: CSSProperties; textarea?: CSSProperties; popup?: CSSProperties; suffix?: CSSProperties } \| ((info: { props: MentionsProps }) => ...)` | - | 4.3.0 |
-| validateSearch | 自定义触发验证逻辑 | (text: string, props: MentionsProps) => void | - |  |
-| value(v-model) | 设置值 | string | - |  |
-| variant | 形态变体 | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowClear | 是否显示清除按钮 | boolean \| [AllowClearConfig](#allowclearconfig) | `false` | 4.3.0 | 4.3.0 |
+| autoSize | 自适应内容高度，可设置为 `true` \| `false` 或对象：`{ minRows: 2, maxRows: 6 }` | boolean \| { minRows?: number; maxRows?: number } | `false` | 4.3.0 | × |
+| autofocus | 自动获得焦点 | boolean | `false` |  | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: MentionsProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultValue | 默认值 | string | - |  | × |
+| filterOption | 自定义过滤逻辑 | false \| (input: string, option: OptionProps) => boolean | - |  | × |
+| getPopupContainer | 指定建议框挂载的 HTML 节点 | () => HTMLElement | - |  | × |
+| loading | 加载中状态 | boolean | `false` |  | × |
+| notFoundContent | 当下拉列表为空时显示的内容 | string \| slot | 'Not Found' |  | × |
+| option | 通过 option 插槽，自定义节点 | v-slot:option="option" | - | 4.0 | × |
+| options | 选项配置 | [Options](#option) | \[] | 4.0 | × |
+| placement | 弹出层展示位置 | `top` \| `bottom` | `bottom` |  | × |
+| popupClassName | 下拉菜单的 className 属性 | string | - |  | × |
+| popupRender | 自定义下拉菜单渲染 | (menu: VueNode) => VueNode \| slot | - | 4.3.0 | × |
+| prefix | 设置触发关键字 | string \| string\[] | '@' |  | × |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| size | 控件大小 | `large` \| `middle` \| `small` | - | 4.3.0 | × |
+| split | 设置选中项前后分隔符 | string | ' ' |  | × |
+| status | 设置校验状态 | `'error'` \| `'warning'` | - | 3.3.0 | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: MentionsProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| validateSearch | 自定义触发验证逻辑 | (text: string, props: MentionsProps) => void | - |  | × |
+| value(v-model) | 设置值 | string | - |  | × |
+| variant | 形态变体 | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 | 4.3.0 |
 
 ### AllowClearConfig
 

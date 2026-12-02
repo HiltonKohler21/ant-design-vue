@@ -16,7 +16,7 @@ Controlled size through `size` property and resize events.
 
 </docs>
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-space>
       <a-button @click="sizes = [100]">Set 100px</a-button>
       <a-button @click="sizes = [200]">Set 200px</a-button>

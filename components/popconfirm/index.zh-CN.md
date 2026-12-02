@@ -15,27 +15,29 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*iwYsQpeFcB0AAA
 
 ## API
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| cancelButton | 完全自定义取消按钮 | slot | - | 3.0 |
-| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  |
-| cancelText | 取消按钮文字 | string \| slot | `取消` |  |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| defaultOpen | 默认是否显隐 | boolean | `false` | 4.3.0 |
-| description | 确认内容的详细描述 | string \| slot \| () => VueNode | - | 4.0 |
-| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | `false` |  |
-| icon | 自定义弹出气泡 Icon 图标 | VueNode \| slot \| null | `<ExclamationCircleFilled />` |  |
-| okButton | 完全自定义确认按钮 | slot | - | 3.0 |
-| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  |
-| okText | 确认按钮文字 | string \| slot | `确定` |  |
-| okType | 确认按钮类型 | string | `primary` |  |
-| open (v-model) | 是否显示 | boolean | `false` | 4.0 |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| showCancel | 是否显示取消按钮 | boolean | `true` | 3.0 |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| title | 确认框标题 | string \| slot \| () => VueNode | - |  |
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
 
-> 语义化结构 `SemanticDOM` 支持：`root` \| `container` \| `body`（`container` 别名） \| `title` \| `content` \| `arrow` \| `icon`（`4.3.0`）。
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| cancelButton | 完全自定义取消按钮 | slot | - | 3.0 | × |
+| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  | × |
+| cancelText | 取消按钮文字 | string \| slot | `取消` |  | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultOpen | 默认是否显隐 | boolean | `false` | 4.3.0 | × |
+| description | 确认内容的详细描述 | string \| slot \| () => VueNode | - | 4.0 | × |
+| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | `false` |  | × |
+| icon | 自定义弹出气泡 Icon 图标 | VueNode \| slot \| null | `<ExclamationCircleFilled />` |  | × |
+| okButton | 完全自定义确认按钮 | slot | - | 3.0 | × |
+| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn/#api) | - |  | × |
+| okText | 确认按钮文字 | string \| slot | `确定` |  | × |
+| okType | 确认按钮类型 | string | `primary` |  | × |
+| open (v-model) | 是否显示 | boolean | `false` | 4.0 | × |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| showCancel | 是否显示取消按钮 | boolean | `true` | 3.0 | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | 确认框标题 | string \| slot \| () => VueNode | - |  | × |
+
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `container` \| `body`（`container` 别名） \| `title` \| `content` \| `arrow` \| `icon`（`4.3.0`）。
 
 ### 事件
 

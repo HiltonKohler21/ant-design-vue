@@ -16,7 +16,7 @@ Renders the default text of the trigger, effective when `showText` is `true`. Wh
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-color-picker default-value="#1677ff" show-text allow-clear />
     <a-color-picker default-value="#1677ff" :show-text="customText" />
     <a-color-picker v-model:open="open" default-value="#1677ff" :show-text="renderArrow" />
@@ -37,7 +37,7 @@ const renderArrow = () =>
   h(DownOutlined, {
     rotate: open.value ? 180 : 0,
     style: {
-      color: 'rgba(0, 0, 0, 0.25)',
+      color: 'var(--ant-color-text-quaternary, rgba(0, 0, 0, 0.25))',
     },
   });
 </script>

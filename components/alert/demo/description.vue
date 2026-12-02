@@ -17,7 +17,7 @@ Additional description for alert message.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-alert message="Success Text" type="success">
       <template #description>
         <p>

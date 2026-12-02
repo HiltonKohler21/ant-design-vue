@@ -30,17 +30,19 @@ bun add @ant-design/icons-vue
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 从 2.0 开始，`@hiltonkohler21/ant-design-vue` 不再内置 Icon 组件，请使用独立的包 `@ant-design/icons-vue`。
 
 ### 通用图标
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| class | 设置图标的样式名 | string | - |  |
-| rotate | 图标旋转角度（IE9 无效） | number | - |  |
-| spin | 是否有旋转动画 | boolean | false |  |
-| style | 设置图标的样式，例如 `fontSize` 和 `color` | CSSProperties | - |  |
-| twoToneColor | 仅适用双色图标。设置双色图标的主要颜色，或主要颜色和次要颜色 | string \| \[string, string] | - |  |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| class | 设置图标的样式名 | string | - |  | × |
+| rotate | 图标旋转角度（IE9 无效） | number | - |  | × |
+| spin | 是否有旋转动画 | boolean | false |  | × |
+| style | 设置图标的样式，例如 `fontSize` 和 `color` | CSSProperties | - |  | × |
+| twoToneColor | 仅适用双色图标。设置双色图标的主要颜色，或主要颜色和次要颜色 | string \| \[string, string] | - |  | × |
 
 其中我们提供了三种主题的图标，不同主题的 Icon 组件名为图标名加主题做为后缀。
 
@@ -57,12 +59,12 @@ bun add @ant-design/icons-vue
 
 ### 自定义 Icon
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| component | 控制如何渲染图标，通常是一个渲染根标签为 `<svg>` 的 Vue 组件，也可通过 `#component` 插槽传入 | Component \| slot | - |  |
-| rotate | 图标旋转角度（IE9 无效） | number | - |  |
-| spin | 是否有旋转动画 | boolean | false |  |
-| style | 设置图标的样式，例如 `fontSize` 和 `color` | CSSProperties | - |  |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| component | 控制如何渲染图标，通常是一个渲染根标签为 `<svg>` 的 Vue 组件，也可通过 `#component` 插槽传入 | Component \| slot | - |  | × |
+| rotate | 图标旋转角度（IE9 无效） | number | - |  | × |
+| spin | 是否有旋转动画 | boolean | false |  | × |
+| style | 设置图标的样式，例如 `fontSize` 和 `color` | CSSProperties | - |  | × |
 
 ### 关于 SVG 图标
 

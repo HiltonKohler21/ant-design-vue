@@ -28,8 +28,8 @@ Use the `popupRender` prop to customize submenu popup rendering.
 </template>
 
 <script lang="ts" setup>
-import { h } from 'vue';
-import { Col, Flex, Row, Typography } from '@hiltonkohler21/ant-design-vue';
+import { computed, h } from 'vue';
+import { Col, Flex, Row, theme, Typography } from '@hiltonkohler21/ant-design-vue';
 import type { ConfigProviderProps, MenuProps } from '@hiltonkohler21/ant-design-vue';
 
 const renderCard = (title: string, description: string) =>
@@ -108,13 +108,15 @@ const popupRender: MenuProps['popupRender'] = (_node, { item }) => {
   );
 };
 
-const themeConfig: ConfigProviderProps['theme'] = {
+const { token } = theme.useToken();
+
+const themeConfig = computed<ConfigProviderProps['theme']>(() => ({
   components: {
     Menu: {
-      popupBg: '#fff',
+      popupBg: token.value.colorBgElevated,
     } as Record<string, any>,
   },
-};
+}));
 </script>
 
 <style>
@@ -129,7 +131,7 @@ const themeConfig: ConfigProviderProps['theme'] = {
 .custom-popup-leading-header {
   margin: 0 !important;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+  border-bottom: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.06));
 }
 .custom-popup-menu-item {
   padding: 8px;
@@ -137,7 +139,7 @@ const themeConfig: ConfigProviderProps['theme'] = {
   cursor: pointer;
 }
 .custom-popup-menu-item:hover {
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--ant-color-fill-tertiary, rgba(0, 0, 0, 0.02));
 }
 .custom-popup-margin-less {
   margin: 0 !important;

@@ -66,60 +66,62 @@ Specify `dataSource` of Table as an array of data.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Table
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| bodyCell | custom body cell by slot | v-slot:bodyCell="{text, record, index, column}" | - | 3.0 |
-| bordered | Whether to show all table borders | boolean | `false` |  |
-| childrenColumnName | The column contains children to display | string | `children` |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| column | Shared props applied to columns when the same property is not defined on the column itself | Partial<[ColumnType](#column)> | - | 4.3.0 |
-| columns | Columns of table [config](#column) | array | - |  |
-| components | Override default table elements, including row and expand-all icons through `ExpandIcon` | object | - | `ExpandIcon`: 4.3.0 |
-| customFilterDropdown | Customized filter overlay, need set `column.customFilterDropdown` | v-slot:customFilterDropdown="[FilterDropdownProps](#filterdropdownprops)" | - | 3.0 |
-| customFilterIcon | Customized filter icon | v-slot:customFilterIcon="{filtered, column}" | - | 3.0 |
-| customHeaderRow | Set props on per header row | Function(columns, index) | - |  |
-| customRow | Set props on per row | Function(record, index) | - |  |
-| dataSource | Data record array to be displayed | any\[] | - |  |
-| defaultExpandAllRows | Expand all rows initially | boolean | `false` |  |
-| defaultExpandedRowKeys | Initial expanded row keys | string\[] | - |  |
-| emptyText | Customize the display content when empty data | v-slot:emptyText | - | 3.0 |
-| expandable | Config expandable content as a unified object | [expandable](#expandable) | - | 4.3.0 |
-| expandedRowClassName | Expanded row's className | string \| Function(record, index, indent): string | - | 4.3.0 |
-| expandedRowKeys(v-model) | Current expanded row keys | string\[] | - |  |
-| expandedRowRender | Expanded container render for each row | Function({record, index, indent, expanded}):VNode\|v-slot | - |  |
-| expandFixed | Set column to be fixed: `true`(same as `'start'`/`'left'`) `'start'` `'end'` `'left'` `'right'` | boolean \| string | false | 3.0 |
-| expandColumnTitle | Set the title of the expand column | VueNode \| ({ expandIcon }) => VueNode \| v-slot | - | 4.0.0, function: 4.3.0 |
-| expandIcon | Customize row expand Icon. | Function(props):VNode \| v-slot:expandIcon="props" | - |  |
-| expandRowByClick | Whether to expand row by clicking anywhere in the whole row | boolean | `false` |  |
-| footer | Table footer renderer | Function(currentPageData)\| v-slot:footer="currentPageData" |  |  |
-| getPopupContainer | the render container of dropdowns in table | (triggerNode) => HTMLElement | `() => TableHtmlElement` | 1.5.0 |
-| headerCell | custom head cell by slot | v-slot:headerCell="{title, column}" | - | 3.0 |
-| indentSize | Indent size in pixels of tree data | number | 15 |  |
-| loading | Loading status of table | boolean\|[object](/components/spin) | `false` |  |
-| locale | i18n text including filter, sort, empty text, etc | object | filterConfirm: 'Ok' <br /> filterReset: 'Reset' <br /> emptyText: 'No Data' |  |
-| pagination | Config of pagination. You can ref table pagination [config](#pagination) or full [`pagination`](/components/pagination/) document, hide it by setting it to `false` | object \| `false` |  |  |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
-| rowClassName | Row's className | string \| Function(record, index):string | - |  |
-| rowExpandable | Enable row can be expandable | (record) => boolean | - |  |
-| rowHoverable | Whether row hover effect is enabled | boolean | `true` | 4.3.0 |
-| rowKey | Row's unique key, could be a string or function that returns a string | string\|Function(record, index):string | `key` |  |
-| rowSelection | Row selection [config](#rowselection) | object | null |  |
-| scroll | Whether the table can be scrollable, [config](#scroll) | object | - |  |
-| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | `false` | 4.3.0 |
-| showExpandColumn | Show expand column | boolean | true | 3.0 |
-| showHeader | Whether to show table header | boolean | `true` |  |
-| showSorterTooltip | The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object | boolean \| [Tooltip props](/components/tooltip/#api) & `{ target?: 'full-header' \| 'sorter-icon' }` | true | 3.0, target: 4.3.0 |
-| size | Size of table | `large` \| `medium` \| `middle` \| `small` | `large` | `medium`: 4.3.0 |
-| sortDirections | Supported sort way, could be `ascend`, `descend` | Array | \[`ascend`, `descend`] | 3.0 |
-| sticky | Set sticky header and scroll bar | boolean \| `{offsetHeader?: number, offsetScroll?: number, getContainer?: () => HTMLElement}` | - | 3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| summary | Summary content | v-slot:summary | - | 3.0 |
-| tableLayout | [table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout) attribute of table element | - \| 'auto' \| 'fixed' | -<hr />`fixed` when header/columns are fixed, or using `column.ellipsis` | 1.5.0 |
-| title | Table title renderer | Function(currentPageData)\| v-slot:title="currentPageData" |  |  |
-| transformCellText | The data can be changed again before rendering, generally used for the default configuration of empty data. You can configured globally through [ConfigProvider](/components/config-provider/) | Function({ text, column, record, index }) => any, The `text` here is the data processed by other defined cell api, and it may be of type VNode \| string \| number | - | 1.5.4 |
-| virtual | Support virtual list (enabled with `scroll.y`; supports horizontal `scroll.x`, sticky fixed columns and cell `ellipsis`) | boolean | `false` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| bodyCell | custom body cell by slot | v-slot:bodyCell="{text, record, index, column}" | - | 3.0 | × |
+| bordered | Whether to show all table borders | boolean | `false` |  | × |
+| childrenColumnName | The column contains children to display | string | `children` |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TableProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| column | Shared props applied to columns when the same property is not defined on the column itself | Partial<[ColumnType](#column)> | - | 4.3.0 | × |
+| columns | Columns of table [config](#column) | array | - |  | × |
+| components | Override default table elements, including row and expand-all icons through `ExpandIcon` | object | - | `ExpandIcon`: 4.3.0 | × |
+| customFilterDropdown | Customized filter overlay, need set `column.customFilterDropdown` | v-slot:customFilterDropdown="[FilterDropdownProps](#filterdropdownprops)" | - | 3.0 | × |
+| customFilterIcon | Customized filter icon | v-slot:customFilterIcon="{filtered, column}" | - | 3.0 | × |
+| customHeaderRow | Set props on per header row | Function(columns, index) | - |  | × |
+| customRow | Set props on per row | Function(record, index) | - |  | × |
+| dataSource | Data record array to be displayed | any\[] | - |  | × |
+| defaultExpandAllRows | Expand all rows initially | boolean | `false` |  | × |
+| defaultExpandedRowKeys | Initial expanded row keys | string\[] | - |  | × |
+| emptyText | Customize the display content when empty data | v-slot:emptyText | - | 3.0 | × |
+| expandable | Config expandable content as a unified object | [expandable](#expandable) | - | 4.3.0 | 4.3.0 |
+| expandedRowClassName | Expanded row's className | string \| Function(record, index, indent): string | - | 4.3.0 | × |
+| expandedRowKeys(v-model) | Current expanded row keys | string\[] | - |  | × |
+| expandedRowRender | Expanded container render for each row | Function({record, index, indent, expanded}):VNode\|v-slot | - |  | × |
+| expandFixed | Set column to be fixed: `true`(same as `'start'`/`'left'`) `'start'` `'end'` `'left'` `'right'` | boolean \| string | false | 3.0 | × |
+| expandColumnTitle | Set the title of the expand column | VueNode \| ({ expandIcon }) => VueNode \| v-slot | - | 4.0.0, function: 4.3.0 | × |
+| expandIcon | Customize row expand Icon. | Function(props):VNode \| v-slot:expandIcon="props" | - |  | × |
+| expandRowByClick | Whether to expand row by clicking anywhere in the whole row | boolean | `false` |  | × |
+| footer | Table footer renderer | Function(currentPageData)\| v-slot:footer="currentPageData" |  |  | × |
+| getPopupContainer | the render container of dropdowns in table | (triggerNode) => HTMLElement | `() => TableHtmlElement` | 1.5.0 | × |
+| headerCell | custom head cell by slot | v-slot:headerCell="{title, column}" | - | 3.0 | × |
+| indentSize | Indent size in pixels of tree data | number | 15 |  | × |
+| loading | Loading status of table | boolean\|[object](/components/spin) | `false` |  | × |
+| locale | i18n text including filter, sort, empty text, etc | object | filterConfirm: 'Ok' <br /> filterReset: 'Reset' <br /> emptyText: 'No Data' |  | × |
+| pagination | Config of pagination. You can ref table pagination [config](#pagination) or full [`pagination`](/components/pagination/) document, hide it by setting it to `false` | object \| `false` |  |  | × |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
+| rowClassName | Row's className | string \| Function(record, index):string | - |  | × |
+| rowExpandable | Enable row can be expandable | (record) => boolean | - |  | × |
+| rowHoverable | Whether row hover effect is enabled | boolean | `true` | 4.3.0 | × |
+| rowKey | Row's unique key, could be a string or function that returns a string | string\|Function(record, index):string | `key` |  | 4.3.0 |
+| rowSelection | Row selection [config](#rowselection) | object | null |  | × |
+| scroll | Whether the table can be scrollable, [config](#scroll) | object | - |  | 4.3.0 |
+| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | `false` | 4.3.0 | × |
+| showExpandColumn | Show expand column | boolean | true | 3.0 | × |
+| showHeader | Whether to show table header | boolean | `true` |  | × |
+| showSorterTooltip | The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object | boolean \| [Tooltip props](/components/tooltip/#api) & `{ target?: 'full-header' \| 'sorter-icon' }` | true | 3.0, target: 4.3.0 | × |
+| size | Size of table | `large` \| `medium` \| `middle` \| `small` | `large` | `medium`: 4.3.0 | × |
+| sortDirections | Supported sort way, could be `ascend`, `descend` | Array | \[`ascend`, `descend`] | 3.0 | × |
+| sticky | Set sticky header and scroll bar | boolean \| `{offsetHeader?: number, offsetScroll?: number, getContainer?: () => HTMLElement}` | - | 3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: TableProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| summary | Summary content | v-slot:summary | - | 3.0 | × |
+| tableLayout | [table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout) attribute of table element | - \| 'auto' \| 'fixed' | -<hr />`fixed` when header/columns are fixed, or using `column.ellipsis` | 1.5.0 | × |
+| title | Table title renderer | Function(currentPageData)\| v-slot:title="currentPageData" |  |  | × |
+| transformCellText | The data can be changed again before rendering, generally used for the default configuration of empty data. You can configured globally through [ConfigProvider](/components/config-provider/) | Function({ text, column, record, index }) => any, The `text` here is the data processed by other defined cell api, and it may be of type VNode \| string \| number | - | 1.5.4 | 1.5.4 |
+| virtual | Support virtual list (enabled with `scroll.y`; supports horizontal `scroll.x`, sticky fixed columns and cell `ellipsis`) | boolean | `false` | 4.3.0 | × |
 
 ### Table ref
 
@@ -328,26 +330,6 @@ interface FilterResetProps {
   closeDropdown?: boolean;
 }
 ```
-
-## Semantic DOM
-
-`classNames` and `styles` accept either an object or a function (`(info: { props }) => ...`) targeting the following semantic slots:
-
-| Semantic Slot     | Description                                                                |
-| ----------------- | -------------------------------------------------------------------------- |
-| `root`            | Root element (`.ant-table-wrapper`) with outer container styling           |
-| `section`         | Container element (`.ant-table-container`) wrapping the table body section |
-| `title`           | Title element (`.ant-table-title`)                                         |
-| `content`         | Content element (`.ant-table-content`)                                     |
-| `header.wrapper`  | Header wrapper element (`.ant-table-thead`)                                |
-| `header.row`      | Header row element (`.ant-table-thead > tr`)                               |
-| `header.cell`     | Header cell element (`.ant-table-thead > tr > th`)                         |
-| `body.wrapper`    | Body wrapper element (`.ant-table-tbody`)                                  |
-| `body.row`        | Body row element (`.ant-table-tbody > tr.ant-table-row`)                   |
-| `body.cell`       | Body cell element (`.ant-table-tbody > tr > td`)                           |
-| `footer`          | Footer element (`.ant-table-footer`)                                       |
-| `pagination.root` | Pagination root element (`.ant-pagination`)                                |
-| `pagination.item` | Pagination item element (`.ant-pagination-item`)                           |
 
 ## Note
 

@@ -28,6 +28,7 @@ Use `maxCount` to limit visible steps. Hidden ranges are collapsed into ellipsis
       </a-button>
       <a-input-number
         aria-label="Number of Steps"
+        mode="spinner"
         :min="3"
         :max="7"
         :value="count"

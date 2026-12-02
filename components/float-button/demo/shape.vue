@@ -17,13 +17,11 @@ The most basic usage.
 </docs>
 
 <template>
-  <a-float-button @click="handleClick" />
-
   <a-float-button
     shape="circle"
     type="primary"
     :style="{
-      right: '94px',
+      insetInlineEnd: '94px',
     }"
   >
     <template #icon>
@@ -35,7 +33,7 @@ The most basic usage.
     shape="square"
     type="primary"
     :style="{
-      right: '24px',
+      insetInlineEnd: '24px',
     }"
   >
     <template #icon>
@@ -46,5 +44,4 @@ The most basic usage.
 
 <script lang="ts" setup>
 import { CustomerServiceOutlined } from '@ant-design/icons-vue';
-const handleClick = () => console.log('click');
 </script>

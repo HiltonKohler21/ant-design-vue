@@ -21,21 +21,23 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*37T2R6O9oi0AAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 ### Space
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| align | 对齐方式 | `start` \| `end` \| `center` \| `baseline` \| `stretch` | - | 1.6.5 \| stretch: 4.3.0 |
-| classNames | 语义化结构 class，支持静态对象或函数 | `{ root?: string; item?: string; separator?: string }` \| `(info: { props: SpaceProps }) => ...` | - | 4.3.0 |
-| direction | （已废弃，请使用 `orientation`）间距方向 | `vertical` \| `horizontal` | `horizontal` | 1.6.5 |
-| orientation | 间距方向，优先级高于 `vertical` 与 `direction` | `vertical` \| `horizontal` | `horizontal` | 4.3.0 |
-| rootClassName | 根节点 className | string | - | 4.3.0 |
-| separator | 设置分隔符（替代 `split`） | VueNode \| v-slot | - | 4.3.0 |
-| size | 间距大小 | `small` \| `middle` \| `large` \| `number` \| `[Size, Size]` | `small` | 1.6.5 |
-| split | （已废弃，请使用 `separator`）设置分隔符 | VueNode \| v-slot | - | 2.2.0 |
-| styles | 语义化结构 style，支持静态对象或函数 | `{ root?: CSSProperties; item?: CSSProperties; separator?: CSSProperties }` \| `(info: { props: SpaceProps }) => ...` | - | 4.3.0 |
-| vertical | 是否垂直排列，与 `orientation` 同时设置时以 `orientation` 优先 | boolean | false | 4.3.0 |
-| wrap | 是否自动换行，仅在 `horizontal` 时有效 | boolean | false | 2.2.0 |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| align | 对齐方式 | `start` \| `end` \| `center` \| `baseline` \| `stretch` | - | 1.6.5 \| stretch: 4.3.0 | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: SpaceProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| direction | （已废弃，请使用 `orientation`）间距方向 | `vertical` \| `horizontal` | `horizontal` | 1.6.5 | × |
+| orientation | 间距方向，优先级高于 `vertical` 与 `direction` | `vertical` \| `horizontal` | `horizontal` | 4.3.0 | × |
+| rootClassName | 根节点 className | string | - | 4.3.0 | × |
+| separator | 设置分隔符（替代 `split`） | VueNode \| v-slot | - | 4.3.0 | × |
+| size | 间距大小 | `small` \| `middle` \| `large` \| `number` \| `[Size, Size]` | `small` | 1.6.5 | 3.0 |
+| split | （已废弃，请使用 `separator`）设置分隔符 | VueNode \| v-slot | - | 2.2.0 | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: SpaceProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| vertical | 是否垂直排列，与 `orientation` 同时设置时以 `orientation` 优先 | boolean | false | 4.3.0 | × |
+| wrap | 是否自动换行，仅在 `horizontal` 时有效 | boolean | false | 2.2.0 | × |
 
 ### Space.Compact
 
@@ -75,11 +77,3 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*37T2R6O9oi0AAA
 | size | 尺寸（未设置时自动继承 `Space.Compact` 尺寸） | `large` \| `middle` \| `small` | - | 4.3.0 |
 | status | 校验状态 | `error` \| `warning` | - | 4.3.0 |
 | variant | 形态变体 | `outlined` \| `filled` \| `borderless` \| `underlined` | `outlined` | 4.3.0 |
-
-### Semantic DOM
-
-`classNames` 与 `styles` 支持以下语义化节点（均支持静态对象或 `(info: { props }) => ...` 函数形式）：
-
-- `root`：根容器节点
-- `item`：子元素包裹节点
-- `separator`：分隔符节点

@@ -14,33 +14,35 @@ When you need to mention someone or something.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Mentions
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| allowClear | Whether to show a clear button | boolean \| [AllowClearConfig](#allowclearconfig) | `false` | 4.3.0 |
-| autoSize | Textarea height autosize feature, can be set to `true` \| `false` or an object `{ minRows: 2, maxRows: 6 }` | boolean \| { minRows?: number; maxRows?: number } | `false` | 4.3.0 |
-| autofocus | Auto get focus when component mounted | boolean | `false` |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | `{ root?: string; textarea?: string; popup?: string; suffix?: string } \| ((info: { props: MentionsProps }) => ...)` | - | 4.3.0 |
-| defaultValue | Default value | string | - |  |
-| filterOption | Customize filter option logic | false \| (input: string, option: OptionProps) => boolean | - |  |
-| getPopupContainer | Set the mount HTML node for suggestions | () => HTMLElement | - |  |
-| loading | Loading state | boolean | `false` |  |
-| notFoundContent | Set mentions content when not match | string \| slot | 'Not Found' |  |
-| option | custom option label | v-slot:option="option" | - | 4.0 |
-| options | Option Configuration | [Options](#option) | \[] | 4.0 |
-| placement | Set popup placement | `top` \| `bottom` | `bottom` |  |
-| popupClassName | The className of dropdown menu | string | - |  |
-| popupRender | Customize the dropdown menu rendering | (menu: VueNode) => VueNode \| slot | - | 4.3.0 |
-| prefix | Set trigger prefix keyword | string \| string\[] | '@' |  |
-| rootClassName | Root class name | string | - | 4.3.0 |
-| size | The size of the input box | `large` \| `middle` \| `small` | - | 4.3.0 |
-| split | Set split string before and after selected mention | string | ' ' |  |
-| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | `{ root?: CSSProperties; textarea?: CSSProperties; popup?: CSSProperties; suffix?: CSSProperties } \| ((info: { props: MentionsProps }) => ...)` | - | 4.3.0 |
-| validateSearch | Customize trigger search logic | (text: string, props: MentionsProps) => void | - |  |
-| value(v-model) | Set value of mentions | string | - |  |
-| variant | Variants of mentions | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| allowClear | Whether to show a clear button | boolean \| [AllowClearConfig](#allowclearconfig) | `false` | 4.3.0 | 4.3.0 |
+| autoSize | Textarea height autosize feature, can be set to `true` \| `false` or an object `{ minRows: 2, maxRows: 6 }` | boolean \| { minRows?: number; maxRows?: number } | `false` | 4.3.0 | × |
+| autofocus | Auto get focus when component mounted | boolean | `false` |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: MentionsProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultValue | Default value | string | - |  | × |
+| filterOption | Customize filter option logic | false \| (input: string, option: OptionProps) => boolean | - |  | × |
+| getPopupContainer | Set the mount HTML node for suggestions | () => HTMLElement | - |  | × |
+| loading | Loading state | boolean | `false` |  | × |
+| notFoundContent | Set mentions content when not match | string \| slot | 'Not Found' |  | × |
+| option | custom option label | v-slot:option="option" | - | 4.0 | × |
+| options | Option Configuration | [Options](#option) | \[] | 4.0 | × |
+| placement | Set popup placement | `top` \| `bottom` | `bottom` |  | × |
+| popupClassName | The className of dropdown menu | string | - |  | × |
+| popupRender | Customize the dropdown menu rendering | (menu: VueNode) => VueNode \| slot | - | 4.3.0 | × |
+| prefix | Set trigger prefix keyword | string \| string\[] | '@' |  | × |
+| rootClassName | Root class name | string | - | 4.3.0 | × |
+| size | The size of the input box | `large` \| `middle` \| `small` | - | 4.3.0 | × |
+| split | Set split string before and after selected mention | string | ' ' |  | × |
+| status | Set validation status | `'error'` \| `'warning'` | - | 3.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: MentionsProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| validateSearch | Customize trigger search logic | (text: string, props: MentionsProps) => void | - |  | × |
+| value(v-model) | Set value of mentions | string | - |  | × |
+| variant | Variants of mentions | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 4.3.0 | 4.3.0 |
 
 ### AllowClearConfig
 

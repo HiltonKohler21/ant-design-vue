@@ -18,7 +18,7 @@ Use `needConfirm` to require clicking the confirm button before applying the sel
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12">
+  <a-space orientation="vertical" :size="12">
     <a-date-picker v-model:value="value" need-confirm @change="onChange" />
   </a-space>
 </template>

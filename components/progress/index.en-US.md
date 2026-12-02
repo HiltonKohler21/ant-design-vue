@@ -17,25 +17,27 @@ If it will take a long time to complete an operation, you can use `Progress` to 
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 Properties that shared by all types.
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | `Record<SemanticDOM, string> \| ((info: { props }) => Record<SemanticDOM, string>)` | - | 4.3.0 |
-| format | The template function of the content | function(percent, successPercent) | (percent) => percent + `%` | - |
-| percent | To set the completion percentage | number | 0 | - |
-| railColor | The color of unfilled part (takes precedence over `trailColor`) | string | - | 4.3.0 |
-| rootClassName | Root class name | string | - | 4.3.0 |
-| showInfo | Whether to display the progress value and the status icon | boolean | true | - |
-| size | Progress size | `number \| [number \| string, number] \| { width?: number; height?: number } \| "small" \| "default" \| "medium"` | `"default"` | Object / `medium`: 4.3.0 |
-| status | To set the status of the Progress, options: `success` `exception` `normal` `active`(line only) | string | - | - |
-| strokeColor | The color of progress bar | string | - | - |
-| strokeLinecap | To set the style of the progress linecap | `round` \| `butt` \| `square`, see [stroke-linecap](https://developer.mozilla.org/docs/Web/SVG/Attribute/stroke-linecap) | `round` | - |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | `Record<SemanticDOM, CSSProperties> \| ((info: { props }) => Record<SemanticDOM, CSSProperties>)` | - | 4.3.0 |
-| success | Configs of successfully progress bar | `{ percent: number; strokeColor?: string }` | - | - |
-| title | html dom title | string | - | 3.0 |
-| ~~trailColor~~ | The color of unfilled part. Deprecated, please use `railColor` instead | string | - | - |
-| type | To set the type, options: `line` `circle` `dashboard` | string | `line` | - |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: ProgressProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| format | The template function of the content | function(percent, successPercent) | (percent) => percent + `%` | - | × |
+| percent | To set the completion percentage | number | 0 | - | × |
+| railColor | The color of unfilled part (takes precedence over `trailColor`) | string | - | 4.3.0 | × |
+| rootClassName | Root class name | string | - | 4.3.0 | × |
+| showInfo | Whether to display the progress value and the status icon | boolean | true | - | × |
+| size | Progress size | `number \| [number \| string, number] \| { width?: number; height?: number } \| "small" \| "default" \| "medium"` | `"default"` | Object / `medium`: 4.3.0 | × |
+| status | To set the status of the Progress, options: `success` `exception` `normal` `active`(line only) | string | - | - | × |
+| strokeColor | The color of progress bar | string | - | - | × |
+| strokeLinecap | To set the style of the progress linecap | `round` \| `butt` \| `square`, see [stroke-linecap](https://developer.mozilla.org/docs/Web/SVG/Attribute/stroke-linecap) | `round` | - | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: ProgressProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| success | Configs of successfully progress bar | `{ percent: number; strokeColor?: string }` | - | - | × |
+| title | html dom title | string | - | 3.0 | × |
+| ~~trailColor~~ | The color of unfilled part. Deprecated, please use `railColor` instead | string | - | - | × |
+| type | To set the type, options: `line` `circle` `dashboard` | string | `line` | - | × |
 
 ### `type="line"`
 
@@ -63,13 +65,3 @@ Properties that shared by all types.
 | ~~gapPosition~~ | The gap position. Deprecated, please use `gapPlacement` instead | `top` \| `bottom` \| `left` \| `right` | `bottom` | - |
 | steps | The total step count. When passing an object, `count` refers to the number of steps, and `gap` refers to the distance between them. When passing a number, the default value for `gap` is 2. | `number \| { count: number; gap: number }` | - | 4.3.0 |
 | strokeWidth | To set the width of the dashboard progress, unit: percentage of the canvas width | number | 6 | - |
-
-### Semantic DOM
-
-`classNames` and `styles` support static objects or `(info: { props }) => ...` functions with the following semantic keys:
-
-- `root`: Root element
-- `body`: Progress body container
-- `rail`: Unfilled rail element
-- `track`: Filled track element
-- `indicator`: Progress text/icon indicator

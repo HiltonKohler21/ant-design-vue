@@ -15,7 +15,7 @@ Basic Usage.
 </docs>
 
 <template>
-  <a-space direction="vertical" align="center">
+  <a-space orientation="vertical" align="center">
     <a-qrcode :value="text" />
     <a-input v-model:value="text" placeholder="-" :maxlength="60" />
   </a-space>

@@ -17,7 +17,7 @@ Configure tabs via the data-driven `items` prop, with optional `destroyOnHidden`
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-switch
       v-model:checked="destroyOnHidden"
       checked-children="destroyOnHidden"

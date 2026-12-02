@@ -51,8 +51,8 @@ const getContainer = () => domRef.value || document.body;
   padding: 48px;
   overflow: hidden;
   text-align: center;
-  background: #fafafa;
-  border: 1px solid #ebedf0;
+  background: var(--ant-color-fill-alter, #fafafa);
+  border: 1px solid var(--ant-color-border-secondary, #ebedf0);
   border-radius: 2px;
 }
 </style>

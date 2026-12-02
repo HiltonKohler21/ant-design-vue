@@ -17,7 +17,7 @@ Variants of Cascader, there are four variants: `outlined`, `filled`, `borderless
 
 </docs>
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-cascader :options="options" placeholder="Please select" variant="borderless" />
     <a-cascader :options="options" placeholder="Please select" variant="filled" />
     <a-cascader :options="options" placeholder="Please select" variant="outlined" />

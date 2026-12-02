@@ -16,7 +16,7 @@ Limit files with `maxCount`. Will replace current one when `maxCount` is `1`.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%" size="large">
+  <a-space orientation="vertical" style="width: 100%" size="large">
     <a-upload
       v-model:file-list="fileList"
       list-type="picture"

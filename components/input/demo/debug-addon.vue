@@ -17,7 +17,7 @@ Some special pre & post tabs example.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     Input addon Button:
     <a-input default-value="mysite">
       <template #addonAfter>

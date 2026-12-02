@@ -18,7 +18,7 @@ Using pre & post tabs example.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-input-number v-model:value="value1" addon-before="+" addon-after="$"></a-input-number>
     <a-input-number v-model:value="value2">
       <template #addonBefore>

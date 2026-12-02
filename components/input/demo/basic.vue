@@ -16,7 +16,7 @@ Basic usage example.
 
 </docs>
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-input v-model:value="value" placeholder="Basic usage" />
     <a-input v-model:value.lazy="value1" autofocus placeholder="Lazy usage" />
   </a-space>

@@ -14,43 +14,45 @@ When requiring users to interact with the application, but without jumping to a 
 
 ## API
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| afterClose | Specify a function that will be called when modal is closed completely | function | - |  |
-| afterOpenChange | Callback when the animation ends when Modal is turned on and off | (open: boolean) => void | - | 4.3.0 |
-| ~~bodyStyle~~ | Body style for modal body element. Please use `styles.body` instead | CSSProperties | {} |  |
-| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - |  |
-| cancelText | Text of the Cancel button | string \| slot | `Cancel` |  |
-| centered | Centered Modal | boolean | `false` |  |
-| classNames | Customize class for each semantic structure inside the Modal component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 |
-| closable | Whether a close (x) button is visible on top right of the modal dialog or not | boolean \| [ClosableType](#closabletype) | true | 4.3.0 |
-| closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| slot | &lt;CloseOutlined /> |  |
-| confirmLoading | Whether to apply loading visual effect for OK button or not | boolean | false |  |
-| ~~destroyOnClose~~ | Whether to unmount child components on close. Please use `destroyOnHidden` instead | boolean | false |  |
-| destroyOnHidden | Whether to unmount child components when hidden | boolean | false | 4.3.0 |
-| focusable | Configuration for focus management in the Modal | `{ trap?: boolean; focusTriggerAfterClose?: boolean }` | - | 4.3.0 |
-| ~~focusTriggerAfterClose~~ | Whether need to focus trigger element after dialog is closed. Please use `focusable.focusTriggerAfterClose` instead | boolean | true |  |
-| footer | Footer content, set as `:footer="null"` when you don't need default buttons | string \| VNode \| slot \| (originNode: VueNode, extra: { OkBtn, CancelBtn }) => VueNode | (OK and Cancel buttons) | renderFunction: 4.3.0 |
-| forceRender | Force render Modal | boolean | false |  |
-| getContainer | The mounted node for Modal, `false` renders in place | HTMLElement \| () => HTMLElement \| string \| false | () => document.body |  |
-| keyboard | Whether support press esc to close | boolean | true |  |
-| loading | Show the skeleton loading state | boolean | false | 4.3.0 |
-| mask | Mask effect | boolean \| `{ enabled?: boolean; blur?: boolean; closable?: boolean }` | true | 4.3.0 |
-| ~~maskClosable~~ | Whether to close the modal dialog when the mask (area outside the modal) is clicked. Please use `mask.closable` instead | boolean | true |  |
-| ~~maskStyle~~ | Style for modal's mask element. Please use `styles.mask` instead | CSSProperties | {} |  |
-| modalRender | Custom modal content render | (arg: { originVNode: VueNode }) => VueNode \| slot | - |  |
-| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - |  |
-| okText | Text of the OK button | string \| slot | `OK` |  |
-| okType | Button `type` of the OK button | string | `primary` |  |
-| open(v-model) | Whether the modal dialog is visible or not | boolean | false |  |
-| rootClassName | Root class name | string | - | 4.3.0 |
-| rootStyle | Root inline style | CSSProperties | - | 4.3.0 |
-| scrollLock | Whether to lock page scrolling while the Modal is open | boolean | `true` | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the Modal component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 |
-| title | The modal dialog's title | string \| slot | - |  |
-| width | Width of the modal dialog | string \| number \| Partial<Record<[Breakpoint](/components/grid/#col), string \| number>> | 520 | Breakpoint: 4.3.0 |
-| wrapClassName | The class name of the container of the modal dialog | string | - |  |
-| zIndex | The `z-index` of the Modal | number | 1000 |  |
+Common props ref: [Common props](/docs/vue/common-props)
+
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| afterClose | Specify a function that will be called when modal is closed completely | function | - |  | × |
+| afterOpenChange | Callback when the animation ends when Modal is turned on and off | (open: boolean) => void | - | 4.3.0 | × |
+| ~~bodyStyle~~ | Body style for modal body element. Please use `styles.body` instead | CSSProperties | {} |  | × |
+| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - |  | 4.3.0 |
+| cancelText | Text of the Cancel button | string \| slot | `Cancel` |  | × |
+| centered | Centered Modal | boolean | `false` |  | 4.3.0 |
+| classNames | Customize class for each semantic structure inside the Modal component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closable | Whether a close (x) button is visible on top right of the modal dialog or not | boolean \| [ClosableType](#closabletype) | true | 4.3.0 | 4.3.0 |
+| closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| slot | &lt;CloseOutlined /> |  | 4.3.0 |
+| confirmLoading | Whether to apply loading visual effect for OK button or not | boolean | false |  | × |
+| ~~destroyOnClose~~ | Whether to unmount child components on close. Please use `destroyOnHidden` instead | boolean | false |  | × |
+| destroyOnHidden | Whether to unmount child components when hidden | boolean | false | 4.3.0 | × |
+| focusable | Configuration for focus management in the Modal | `{ trap?: boolean; focusTriggerAfterClose?: boolean }` | - | 4.3.0 | 4.3.0 |
+| ~~focusTriggerAfterClose~~ | Whether need to focus trigger element after dialog is closed. Please use `focusable.focusTriggerAfterClose` instead | boolean | true |  | × |
+| footer | Footer content, set as `:footer="null"` when you don't need default buttons | string \| VNode \| slot \| (originNode: VueNode, extra: { OkBtn, CancelBtn }) => VueNode | (OK and Cancel buttons) | renderFunction: 4.3.0 | × |
+| forceRender | Force render Modal | boolean | false |  | × |
+| getContainer | The mounted node for Modal, `false` renders in place | HTMLElement \| () => HTMLElement \| string \| false | () => document.body |  | × |
+| keyboard | Whether support press esc to close | boolean | true |  | × |
+| loading | Show the skeleton loading state | boolean | false | 4.3.0 | × |
+| mask | Mask effect | boolean \| `{ enabled?: boolean; blur?: boolean; closable?: boolean }` | true | 4.3.0 | 4.3.0 |
+| ~~maskClosable~~ | Whether to close the modal dialog when the mask (area outside the modal) is clicked. Please use `mask.closable` instead | boolean | true |  | × |
+| ~~maskStyle~~ | Style for modal's mask element. Please use `styles.mask` instead | CSSProperties | {} |  | × |
+| modalRender | Custom modal content render | (arg: { originVNode: VueNode }) => VueNode \| slot | - |  | × |
+| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - |  | 4.3.0 |
+| okText | Text of the OK button | string \| slot | `OK` |  | × |
+| okType | Button `type` of the OK button | string | `primary` |  | × |
+| open(v-model) | Whether the modal dialog is visible or not | boolean | false |  | × |
+| rootClassName | Root class name | string | - | 4.3.0 | × |
+| rootStyle | Root inline style | CSSProperties | - | 4.3.0 | × |
+| scrollLock | Whether to lock page scrolling while the Modal is open | boolean | `true` | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the Modal component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | The modal dialog's title | string \| slot | - |  | × |
+| width | Width of the modal dialog | string \| number \| Partial<Record<[Breakpoint](/components/grid/#col), string \| number>> | 520 | Breakpoint: 4.3.0 | × |
+| wrapClassName | The class name of the container of the modal dialog | string | - |  | × |
+| zIndex | The `z-index` of the Modal | number | 1000 |  | × |
 
 ### Events
 
@@ -177,20 +179,6 @@ When you need to use Context, you can use `contextHolder` created by `Modal.useM
 // Return `true` when clicking `onOk` and `false` when clicking `onCancel`
 const confirmed = await modal.confirm({ ... });
 ```
-
-## Semantic DOM
-
-| Semantic Name | Description | Version |
-| --- | --- | --- |
-| root | Root element with relative positioning, top position, width, max-width, margins and other basic layout styles for modal container | 4.3.0 |
-| mask | Mask element with fixed positioning, z-index, background color, animation transitions and other mask layer styles | 4.3.0 |
-| wrapper | Wrapper element used for motion container with animation and transition effect styles | 4.3.0 |
-| container / content | Modal container element with relative positioning, background, border-radius, box-shadow, padding and other modal body styles | 4.3.0 |
-| header | Header element with padding, bottom border and other header area styles | 4.3.0 |
-| title | Title element with margin, color, font-weight, font-size, line-height and other title text styles | 4.3.0 |
-| body | Body element with content area background color, padding and other content display styles | 4.3.0 |
-| footer | Footer element with footer background color, padding, top border, border-radius and other footer area styles | 4.3.0 |
-| close | Close button element, sets basic close button styles | 4.3.0 |
 
 ## FAQ
 

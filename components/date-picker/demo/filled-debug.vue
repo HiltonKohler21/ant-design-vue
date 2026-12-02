@@ -17,7 +17,7 @@ Filled Debug
 </docs>
 
 <template>
-  <a-space direction="vertical" :size="12" style="width: 100%">
+  <a-space orientation="vertical" :size="12" style="width: 100%">
     <a-date-picker variant="filled" :default-value="dayjs('2015-06-06', dateFormat)" disabled />
     <a-date-picker
       variant="filled"

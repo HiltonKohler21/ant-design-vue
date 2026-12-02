@@ -6,6 +6,7 @@
     <advanced />
     <custom-item />
     <pagination />
+    <large-data />
     <table-transfer />
     <tree-transfer />
     <statusVue />
@@ -25,6 +26,7 @@ import CustomSelectAllLabels from './custom-select-all-labels.vue';
 import TableTransfer from './table-transfer.vue';
 import TreeTransfer from './tree-transfer.vue';
 import Pagination from './pagination.vue';
+import LargeData from './large-data.vue';
 import statusVue from './status.vue';
 import Actions from './actions.vue';
 import StyleClass from './style-class.vue';
@@ -45,6 +47,7 @@ export default defineComponent({
     CustomItem,
     CustomSelectAllLabels,
     Pagination,
+    LargeData,
     TableTransfer,
     TreeTransfer,
     Actions,

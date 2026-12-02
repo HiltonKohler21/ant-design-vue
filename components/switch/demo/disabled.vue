@@ -17,7 +17,7 @@ Disabled state of `Switch`.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-switch v-model:checked="checked" :disabled="disabled" />
     <a-button type="primary" @click="onToggle">Toggle disabled</a-button>
   </a-space>

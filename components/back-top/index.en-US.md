@@ -19,15 +19,17 @@ A button to return to the top of the page.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### BackTop
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| duration | Time to return to top (ms) | number | 450 | 4.3.0 |
-| target | Specifies the scrollable area dom node | () => HTMLElement | () => window | 4.3.0 |
-| visibilityHeight | The BackTop button will not show until the scroll height reaches this value | number | 400 | 4.3.0 |
-| onClick | A callback function, which can be executed when you click the button | function | - | 4.3.0 |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| duration | Time to return to top (ms) | number | 450 | 4.3.0 | × |
+| target | Specifies the scrollable area dom node | () => HTMLElement | () => window | 4.3.0 | × |
+| visibilityHeight | The BackTop button will not show until the scroll height reaches this value | number | 400 | 4.3.0 | × |
+| onClick | A callback function, which can be executed when you click the button | function | - | 4.3.0 | × |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
 
 ### Events
 

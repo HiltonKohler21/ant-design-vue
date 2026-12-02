@@ -19,16 +19,18 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*8yArQ43EGccAAA
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 > This component is available since `ant-design-vue@4.0.7`. The default behavior of Flex in horizontal mode is to align upward, In vertical mode, aligns the stretch, You can adjust this via properties.
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| orientation | Direction of the flex (takes priority over `vertical` when set) | `horizontal` \| `vertical` | `horizontal` | 4.3.0 |
-| vertical | Is direction of the flex vertical, use `flex-direction: column` | boolean | `false` |  |
-| wrap | Set whether the element is displayed in a single line or in multiple lines | reference [flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) \| boolean | nowrap | boolean: 4.3.0 |
-| justify | Sets the alignment of elements in the direction of the main axis | reference [justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content) | normal |  |
-| align | Sets the alignment of elements in the direction of the cross axis | reference [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items) | normal |  |
-| flex | flex CSS shorthand properties | reference [flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) | normal |  |
-| gap | Sets the gap between grids | `small` \| `middle` \| `large` \| string \| number | - |  |
-| component | Custom element type | Component | `div` |  |
-| rootClassName | Class name of the root element | string | - | 4.3.0 |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| orientation | Direction of the flex (takes priority over `vertical` when set) | `horizontal` \| `vertical` | `horizontal` | 4.3.0 | × |
+| vertical | Is direction of the flex vertical, use `flex-direction: column` | boolean | `false` |  | 4.3.0 |
+| wrap | Set whether the element is displayed in a single line or in multiple lines | reference [flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) \| boolean | nowrap | boolean: 4.3.0 | × |
+| justify | Sets the alignment of elements in the direction of the main axis | reference [justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content) | normal |  | × |
+| align | Sets the alignment of elements in the direction of the cross axis | reference [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items) | normal |  | × |
+| flex | flex CSS shorthand properties | reference [flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) | normal |  | × |
+| gap | Sets the gap between grids | `small` \| `middle` \| `large` \| string \| number | - |  | × |
+| component | Custom element type | Component | `div` |  | × |
+| rootClassName | Class name of the root element | string | - | 4.3.0 | × |

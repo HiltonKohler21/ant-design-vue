@@ -18,7 +18,7 @@ Update content with unique key, or use reactive data.
 
 <template>
   <contextHolder />
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-button type="primary" @click="openNotification">
       Open the notification box (update by key)
     </a-button>

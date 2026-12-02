@@ -16,7 +16,7 @@ Classic page layouts.
 
 </docs>
 <template>
-  <a-space direction="vertical" :style="{ width: '100%', maxWidth: '100%' }" :size="[0, 32]">
+  <a-space orientation="vertical" :style="{ width: '100%', maxWidth: '100%' }" :size="[0, 32]">
     <a-layout style="border-radius: 8px; overflow: hidden; max-width: 100%">
       <a-layout-header :style="headerStyle">Header</a-layout-header>
       <a-layout-content :style="contentStyle">Content</a-layout-content>

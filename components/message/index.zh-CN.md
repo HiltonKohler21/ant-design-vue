@@ -16,6 +16,8 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*fv7mQIWdUgcAAA
 
 ## API
 
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
+
 组件提供了一些静态方法，使用方式和参数如下：
 
 - `message.success(content, [duration], onClose)`
@@ -50,21 +52,21 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*fv7mQIWdUgcAAA
 
 `config` 对象属性如下：
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| class | 自定义 CSS class | string | - |  |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| content | 提示内容 | string\| VNode \| ()=> VNode | - |  |
-| duration | 自动关闭的延时，单位秒。设为 0 时不自动关闭。 | number | 3 |  |
-| icon | 自定义图标 | VNode \| () => VNode | - |  |
-| key | 当前提示的唯一标志 | string \| number | - |  |
-| pauseOnHover | 悬停时是否暂停计时器 | boolean | true | 4.3.0 |
-| style | 自定义内联样式 | CSSProperties | - |  |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| onClick | 点击 message 时触发的回调函数 | function | - |  |
-| onClose | 关闭时触发的回调函数 | function | - |  |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| class | 自定义 CSS class | string | - |  | 4.3.0 |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| content | 提示内容 | string\| VNode \| ()=> VNode | - |  | × |
+| duration | 自动关闭的延时，单位秒。设为 0 时不自动关闭。 | number | 3 |  | × |
+| icon | 自定义图标 | VNode \| () => VNode | - |  | × |
+| key | 当前提示的唯一标志 | string \| number | - |  | × |
+| pauseOnHover | 悬停时是否暂停计时器 | boolean | true | 4.3.0 | × |
+| style | 自定义内联样式 | CSSProperties | - |  | 4.3.0 |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| onClick | 点击 message 时触发的回调函数 | function | - |  | × |
+| onClose | 关闭时触发的回调函数 | function | - |  | × |
 
-> 语义化结构 `SemanticDOM` 支持：`root` \| `wrapper` \| `icon` \| `title`（别名 `content`） \| `list`。
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `wrapper` \| `icon` \| `title`（别名 `content`） \| `list` \| `listContent`。
 
 ### 全局方法
 

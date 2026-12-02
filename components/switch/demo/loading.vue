@@ -16,7 +16,7 @@ Mark a pending state of switch.
 
 </docs>
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-switch v-model:checked="state.checked1" loading />
     <a-switch v-model:checked="state.checked2" size="small" loading />
   </a-space>

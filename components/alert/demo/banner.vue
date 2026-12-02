@@ -17,7 +17,7 @@ Display Alert as a banner at top of page.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-alert message="Warning text" banner />
     <a-alert
       message="Very long warning text warning text text text text text text text"

@@ -16,26 +16,28 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*gOTISoMFZV0AAA
 
 ## API
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| action | 自定义操作项 | VueNode \| slot | - | 4.0.0（prop: 4.3.0） |
-| ~~afterClose~~ | 关闭动画结束后触发的回调函数，请使用 `closable.afterClose` 替代 | () => void | - |  |
-| banner | 是否用作顶部公告 | boolean | `false` |  |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| closable | 关闭按钮配置 | boolean \| [ClosableType](#closabletype) | `false` | 4.3.0 |
-| ~~closeIcon~~ | 自定义关闭 Icon，请使用 `closable.closeIcon` 替代 | VueNode \| slot | `<CloseOutlined />` | 3.0 |
-| ~~closeText~~ | 自定义关闭按钮，请使用 `closable.closeIcon` 替代 | string \| slot | - |  |
-| description | 警告提示的辅助性文字介绍 | VueNode \| slot | - |  |
-| icon | 自定义图标，`showIcon` 为 `true` 时有效 | VueNode \| slot | - |  |
-| ~~message~~ | 警告提示内容，请使用 `title` 替代 | VueNode \| slot | - |  |
-| rootClassName | 根节点类名 | string | - | 4.3.0 |
-| showIcon | 是否显示辅助图标 | boolean | `false`，`banner` 模式下默认值为 `true` |  |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| title | 警告提示内容 | VueNode \| slot | - | 4.3.0 |
-| type | 指定警告提示的样式，有四种选择 `success`、`info`、`warning`、`error` | `success` \| `info` \| `warning` \| `error` | `info`，`banner` 模式下默认值为 `warning` |  |
-| variant | 警告提示形态变体 | `outlined` \| `filled` | `outlined` | 4.3.0 |
+通用属性参考：[通用属性](/docs/vue/common-props-cn)
 
-> 语义化结构 `SemanticDOM` 支持：`root` \| `icon` \| `section` \| `title` \| `description` \| `actions` \| `close`。
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
+| --- | --- | --- | --- | --- | --- |
+| action | 自定义操作项 | VueNode \| slot | - | 4.0.0（prop: 4.3.0） | × |
+| ~~afterClose~~ | 关闭动画结束后触发的回调函数，请使用 `closable.afterClose` 替代 | () => void | - |  | × |
+| banner | 是否用作顶部公告 | boolean | `false` |  | × |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: AlertProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closable | 关闭按钮配置 | boolean \| [ClosableType](#closabletype) | `false` | 4.3.0 | 4.3.0 |
+| ~~closeIcon~~ | 自定义关闭 Icon，请使用 `closable.closeIcon` 替代 | VueNode \| slot | `<CloseOutlined />` | 3.0 | 4.3.0 |
+| ~~closeText~~ | 自定义关闭按钮，请使用 `closable.closeIcon` 替代 | string \| slot | - |  | × |
+| description | 警告提示的辅助性文字介绍 | VueNode \| slot | - |  | × |
+| icon | 自定义图标，`showIcon` 为 `true` 时有效 | VueNode \| slot | - |  | × |
+| ~~message~~ | 警告提示内容，请使用 `title` 替代 | VueNode \| slot | - |  | × |
+| rootClassName | 根节点类名 | string | - | 4.3.0 | × |
+| showIcon | 是否显示辅助图标 | boolean | `false`，`banner` 模式下默认值为 `true` |  | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: AlertProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | 警告提示内容 | VueNode \| slot | - | 4.3.0 | × |
+| type | 指定警告提示的样式，有四种选择 `success`、`info`、`warning`、`error` | `success` \| `info` \| `warning` \| `error` | `info`，`banner` 模式下默认值为 `warning` |  | × |
+| variant | 警告提示形态变体 | `outlined` \| `filled` | `outlined` | 4.3.0 | 4.3.0 |
+
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `icon` \| `section` \| `title` \| `description` \| `actions` \| `close`。
 
 ### ClosableType
 

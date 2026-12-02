@@ -21,6 +21,7 @@
     <menu-full />
     <render-panel />
     <icon-debug />
+    <component-token />
   </demo-sort>
 </template>
 
@@ -49,6 +50,7 @@ import StyleClass from './style-class.vue';
 import MenuFull from './menu-full.vue';
 import RenderPanel from './render-panel.vue';
 import IconDebug from './icon-debug.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   CN,
@@ -75,6 +77,7 @@ export default defineComponent({
     MenuFull,
     RenderPanel,
     IconDebug,
+    ComponentToken,
   },
 });
 </script>

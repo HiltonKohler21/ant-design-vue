@@ -17,7 +17,7 @@ Use `variant="filled"` to render borderless filled Alert styles.
 </docs>
 
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <a-alert title="Success Text" type="success" variant="filled" />
     <a-alert title="Info Text" type="info" variant="filled" />
     <a-alert title="Warning Text" type="warning" variant="filled" />

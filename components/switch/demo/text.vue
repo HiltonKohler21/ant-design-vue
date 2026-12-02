@@ -17,7 +17,7 @@ With text and icon.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-switch v-model:checked="state.checked1" checked-children="开" un-checked-children="关" />
     <a-switch v-model:checked="state.checked2" checked-children="1" un-checked-children="0" />
     <a-switch v-model:checked="state.checked3">

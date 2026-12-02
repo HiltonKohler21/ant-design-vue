@@ -18,7 +18,7 @@ You can customize the [semantic dom](#semantic-dom) style of the Dropdown by pas
 
 <template>
   <a-flex gap="middle" wrap="wrap">
-    <a-space direction="vertical" size="large">
+    <a-space orientation="vertical" size="large">
       <a-dropdown
         :menu="{ items }"
         placement="bottomLeft"

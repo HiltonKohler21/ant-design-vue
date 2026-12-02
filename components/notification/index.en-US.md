@@ -18,6 +18,8 @@ To display a notification message at any of the four corners of the viewport. Ty
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 - `notification.success(config)`
 - `notification.error(config)`
 - `notification.info(config)`
@@ -30,53 +32,53 @@ To display a notification message at any of the four corners of the viewport. Ty
 
 The properties of config are as follows:
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| actions | Customized button group | VNode \| () => VNode | - | 4.3.0 |
-| bottom | Distance from the bottom of the viewport, when `placement` is `bottom`, `bottomRight` or `bottomLeft` (unit: pixels) | string \| number | `24px` | - |
-| ~~btn~~ | Customized button group, please use `actions` instead | VNode \| () => VNode | - | - |
-| class | Customized CSS class | string | - | - |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| ((info: { props }) => Record<SemanticDOM, string>)` | - | 4.3.0 |
-| closable | Whether to show the close button or custom close button config | boolean \| [ClosableType](#closabletype) | `true` | 4.3.0 |
-| closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| () => VNode \| null \| false | - | `null` / `false`: 4.3.0 |
-| description | The content of notification box | string \| VNode \| () => VNode | - | - |
-| duration | Time in seconds before Notification is closed. When set to `0`, `null`, or `false`, it will never be closed automatically | number \| null \| false | `4.5` | `false`: 4.3.0 |
-| getContainer | Return the mount node for Notification | () => HTMLNode | () => document.body | - |
-| icon | Customized icon | VNode \| () => VNode | - | - |
-| key | The unique identifier of the Notification | string | - | - |
-| ~~message~~ | The title of notification box (deprecated), please use `title` instead | string \| VNode \| () => VNode | - | - |
-| pauseOnHover | Keep the timer running or not on hover | boolean | `true` | 4.3.0 |
-| placement | Position of Notification, can be one of `top` \| `topLeft` \| `topRight` \| `bottom` \| `bottomLeft` \| `bottomRight` | string | `topRight` | `top` `bottom` 3.3.0 |
-| props | An object that can contain `data-*`, `aria-*`, or `role` props, to be put on the notification `div` | Object | - | 4.3.0 |
-| role | The semantics of notification content recognized by screen readers. The default value is `alert`. When set as the default value, the screen reader will promptly interrupt any ongoing content reading and prioritize the notification content for immediate attention | `'alert' \| 'status'` | `'alert'` | 4.3.0 |
-| showProgress | Show progress bar for auto-closing notification | boolean | `false` | 4.3.0 |
-| style | Customized inline style | CSSProperties | - | - |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| ((info: { props }) => Record<SemanticDOM, CSSProperties>)` | - | 4.3.0 |
-| title | The title of notification box | string \| VNode \| () => VNode | - | 4.3.0 |
-| top | Distance from the top of the viewport, when `placement` is `top`, `topRight` or `topLeft` (unit: pixels) | string \| number | `24px` | - |
-| onClick | Specify a function that will be called when the notification is clicked | Function | - | - |
-| onClose | Trigger when notification closed | Function | - | - |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| actions | Customized button group | VNode \| () => VNode | - | 4.3.0 | × |
+| bottom | Distance from the bottom of the viewport, when `placement` is `bottom`, `bottomRight` or `bottomLeft` (unit: pixels) | string \| number | `24px` | - | × |
+| ~~btn~~ | Customized button group, please use `actions` instead | VNode \| () => VNode | - | - | × |
+| class | Customized CSS class | string | - | - | 4.3.0 |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closable | Whether to show the close button or custom close button config | boolean \| [ClosableType](#closabletype) | `true` | 4.3.0 | × |
+| closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| () => VNode \| null \| false | - | `null` / `false`: 4.3.0 | 4.3.0 |
+| description | The content of notification box | string \| VNode \| () => VNode | - | - | × |
+| duration | Time in seconds before Notification is closed. When set to `0`, `null`, or `false`, it will never be closed automatically | number \| null \| false | `4.5` | `false`: 4.3.0 | × |
+| getContainer | Return the mount node for Notification | () => HTMLNode | () => document.body | - | × |
+| icon | Customized icon | VNode \| () => VNode | - | - | × |
+| key | The unique identifier of the Notification | string | - | - | × |
+| ~~message~~ | The title of notification box (deprecated), please use `title` instead | string \| VNode \| () => VNode | - | - | × |
+| pauseOnHover | Keep the timer running or not on hover | boolean | `true` | 4.3.0 | × |
+| placement | Position of Notification, can be one of `top` \| `topLeft` \| `topRight` \| `bottom` \| `bottomLeft` \| `bottomRight` | string | `topRight` | `top` `bottom` 3.3.0 | × |
+| props | An object that can contain `data-*`, `aria-*`, or `role` props, to be put on the notification `div` | Object | - | 4.3.0 | × |
+| role | The semantics of notification content recognized by screen readers. The default value is `alert`. When set as the default value, the screen reader will promptly interrupt any ongoing content reading and prioritize the notification content for immediate attention | `'alert' \| 'status'` | `'alert'` | 4.3.0 | × |
+| showProgress | Show progress bar for auto-closing notification | boolean | `false` | 4.3.0 | × |
+| style | Customized inline style | CSSProperties | - | - | 4.3.0 |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | The title of notification box | string \| VNode \| () => VNode | - | 4.3.0 | × |
+| top | Distance from the top of the viewport, when `placement` is `top`, `topRight` or `topLeft` (unit: pixels) | string \| number | `24px` | - | × |
+| onClick | Specify a function that will be called when the notification is clicked | Function | - | - | × |
+| onClose | Trigger when notification closed | Function | - | - | × |
 
 - `notification.useNotification(config)`
 
 The properties of config are as follows:
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| bottom | Distance from the bottom of the viewport, when `placement` is `bottom`, `bottomRight` or `bottomLeft` (unit: pixels) | number \| string | `24` | - |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| ((info: { props }) => Record<SemanticDOM, string>)` | - | 4.3.0 |
-| closable | Whether to show the close button or custom close button config | boolean \| [ClosableType](#closabletype) | `true` | 4.3.0 |
-| closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| () => VNode \| null \| false | - | `null` / `false`: 4.3.0 |
-| duration | Time in seconds before Notification is closed. When set to `0`, `null`, or `false`, it will never be closed automatically | number \| null \| false | `4.5` | `false`: 4.3.0 |
-| getContainer | Return the mount node for Notification | () => HTMLNode | () => document.body | - |
-| maxCount | Max Notification show, drop oldest if exceed limit | number | - | 3.0 |
-| pauseOnHover | Keep the timer running or not on hover | boolean | `true` | 4.3.0 |
-| placement | Position of Notification, can be one of `top` \| `topLeft` \| `topRight` \| `bottom` \| `bottomLeft` \| `bottomRight` | string | `topRight` | - |
-| rtl | Whether to enable RTL mode | boolean | `false` | 3.0 |
-| showProgress | Show progress bar for auto-closing notification | boolean | `false` | 4.3.0 |
-| stack | Notifications will be stacked when amount reaches threshold, and expand on hover | boolean \| `{ threshold?: number }` | `{ threshold: 3 }` | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| ((info: { props }) => Record<SemanticDOM, CSSProperties>)` | - | 4.3.0 |
-| top | Distance from the top of the viewport, when `placement` is `top`, `topRight` or `topLeft` (unit: pixels) | number \| string | `24` | - |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| bottom | Distance from the bottom of the viewport, when `placement` is `bottom`, `bottomRight` or `bottomLeft` (unit: pixels) | number \| string | `24` | - | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closable | Whether to show the close button or custom close button config | boolean \| [ClosableType](#closabletype) | `true` | 4.3.0 | × |
+| closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| () => VNode \| null \| false | - | `null` / `false`: 4.3.0 | 4.3.0 |
+| duration | Time in seconds before Notification is closed. When set to `0`, `null`, or `false`, it will never be closed automatically | number \| null \| false | `4.5` | `false`: 4.3.0 | × |
+| getContainer | Return the mount node for Notification | () => HTMLNode | () => document.body | - | × |
+| maxCount | Max Notification show, drop oldest if exceed limit | number | - | 3.0 | × |
+| pauseOnHover | Keep the timer running or not on hover | boolean | `true` | 4.3.0 | × |
+| placement | Position of Notification, can be one of `top` \| `topLeft` \| `topRight` \| `bottom` \| `bottomLeft` \| `bottomRight` | string | `topRight` | - | × |
+| rtl | Whether to enable RTL mode | boolean | `false` | 3.0 | × |
+| showProgress | Show progress bar for auto-closing notification | boolean | `false` | 4.3.0 | × |
+| stack | Notifications will be stacked when amount reaches threshold, and expand on hover | boolean \| `{ threshold?: number }` | `{ threshold: 3 }` | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| top | Distance from the top of the viewport, when `placement` is `top`, `topRight` or `topLeft` (unit: pixels) | number \| string | `24` | - | × |
 
 ### ClosableType
 
@@ -120,20 +122,6 @@ notification.config({
 | showProgress | Show progress bar for auto-closing notification | boolean | `false` | 4.3.0 |
 | stack | Notifications will be stacked when count reaches threshold, and expand on hover | boolean \| `{ threshold?: number }` | `{ threshold: 3 }` | 4.3.0 |
 | top | Distance from the top of the viewport, when `placement` is `top`, `topRight` or `topLeft` (unit: pixels) | string \| number | `24px` | - |
-
-## Semantic DOM
-
-`classNames` and `styles` support both static objects and `(info: { props }) => ...` functions, and automatically merge with `ConfigProvider`'s `notification.classNames` / `notification.styles`. Supported semantic keys (4.3.0+):
-
-- `root`: Notice root element, set background color, border radius, shadow, padding and animation styles
-- `wrapper`: Wrapper element for icon and content with content layout styles
-- `icon`: Icon element, set positioning, font size, line height and status color styles
-- `section`: Content section element that contains title and description
-- `title`: Title element, set color, font size, line height and margin styles
-- `description`: Description element, set font size, color and margin styles
-- `actions`: Actions element, set float right, top margin and action button layout styles
-- `close`: Close button element, set position, size and interaction styles
-- `list`: Notification list container element (applied via `useNotification` / `ConfigProvider`)
 
 ## FAQ
 

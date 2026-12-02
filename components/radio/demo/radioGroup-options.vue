@@ -16,7 +16,7 @@ Render radios by configuring `options`.
 
 </docs>
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-radio-group v-model:value="value1" :options="plainOptions" />
     <a-radio-group v-model:value="value2" :options="optionsWithDisabled" />
     <a-radio-group v-model:value="value3" :options="plainOptions" disabled />

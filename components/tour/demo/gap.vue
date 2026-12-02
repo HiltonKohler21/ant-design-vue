@@ -22,7 +22,7 @@ Using `gap` to control the radius of highlight area and the offset between highl
 <template>
   <div ref="tourNodeRef">
     <a-button type="primary" @click="open = true">Begin Tour</a-button>
-    <a-space direction="vertical" :style="{ display: 'flex', marginTop: '12px' }">
+    <a-space orientation="vertical" :style="{ display: 'flex', marginTop: '12px' }">
       <a-row>
         <a-col :span="6">
           <a-typography-text>Radius:</a-typography-text>

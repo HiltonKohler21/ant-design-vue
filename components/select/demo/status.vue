@@ -18,7 +18,7 @@ Add status to Select with `status`, which could be `error` or `warning`.
 </docs>
 
 <template>
-  <a-space class="components-select-demo-status" direction="vertical" style="width: 100%">
+  <a-space class="components-select-demo-status" orientation="vertical" style="width: 100%">
     <a-select status="error" style="width: 100%" />
     <a-select status="warning" style="width: 100%" />
   </a-space>

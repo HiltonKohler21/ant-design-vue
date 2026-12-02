@@ -21,7 +21,7 @@ Replace the title,key and children fields in treeNode with the corresponding fie
     v-model:value="value"
     show-search
     style="width: 100%"
-    :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+    :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
     placeholder="Please select"
     allow-clear
     tree-default-expand-all

@@ -17,7 +17,7 @@ Replace panel with `components`.
 </docs>
 
 <template>
-  <a-space direction="vertical">
+  <a-space orientation="vertical">
     <a-date-picker :show-now="false" :components="{ date: MyDatePanel }" @change="onChange" />
   </a-space>
 </template>

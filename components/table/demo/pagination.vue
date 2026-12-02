@@ -17,7 +17,7 @@ Table pagination settings.
 
 <template>
   <div>
-    <a-space direction="vertical" :size="10" :style="{ width: '100%', marginBottom: '12px' }">
+    <a-space orientation="vertical" :size="10" :style="{ width: '100%', marginBottom: '12px' }">
       <a-radio-group
         v-model:value="top"
         :options="topOptions"

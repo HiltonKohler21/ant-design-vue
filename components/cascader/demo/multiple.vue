@@ -16,7 +16,7 @@ title:
 Select multiple options
 </docs>
 <template>
-  <a-space direction="vertical" style="width: 100%">
+  <a-space orientation="vertical" style="width: 100%">
     <h4>Cascader.SHOW_PARENT</h4>
     <a-cascader
       v-model:value="value"

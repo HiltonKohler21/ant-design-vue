@@ -28,13 +28,13 @@ You can manually specify the position of the popup via `placement`.
   <a-tree-select
     v-model:value="value"
     show-search
-    :dropdown-style="{ maxHeight: '400px', overflow: 'auto', minWidth: '300px' }"
+    :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto', minWidth: '300px' } } }"
     placeholder="Please select"
     allow-clear
     tree-default-expand-all
     :tree-data="treeData"
     :placement="placement"
-    :dropdown-match-select-width="false"
+    :popup-match-select-width="false"
     tree-node-filter-prop="label"
   >
     <template #title="{ value: val, label }">

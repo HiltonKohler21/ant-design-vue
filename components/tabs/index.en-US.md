@@ -19,36 +19,38 @@ Ant Design has 3 types of Tabs for different situations.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Tabs
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| activeKey(v-model) | Current TabPane's key | string \| number | - |  |
-| addIcon | Customize add icon, only works while `type="editable-card"` | VueNode | `<PlusOutlined />` | 4.3.0 |
-| animated | Whether to change tabs with animation. Only works while tabPosition=`"top"` \| `"bottom"` | boolean \| { inkBar: boolean, tabPane: boolean } | `true`, `false` when `type="card"` |  |
-| centered | Whether to display the labels in the center | boolean | false | 3.0 |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, string> \| (info: { props: TabsProps }) => Record<SemanticDOM, string> | - | 4.3.0 |
-| defaultActiveKey | Initial active TabPane's key, if `activeKey` is not set | string \| number | first panel's key | 4.3.0 |
-| ~~destroyInactiveTabPane~~ | Whether destroy inactive TabPane when change tab (deprecated, please use `destroyOnHidden`) | boolean | false |  |
-| destroyOnHidden | Whether destroy inactive TabPane when change tab | boolean | false | 4.3.0 |
-| hideAdd | Hide plus icon or not. Only works while `type="editable-card"` | boolean | `false` |  |
-| indicator | Customize indicator size and alignment | `{ size?: number \| ((origin: number) => number); align?: 'start' \| 'center' \| 'end' }` | - | 4.3.0 |
-| ~~indicatorSize~~ | Customize indicator size (deprecated, please use `indicator.size`) | `number \| ((origin: number) => number) \| 'small' \| 'large'` | - | 4.3.0 |
-| items | Configure tab content | [TabItemType](#tabitemtype)[] | [] | 4.3.0 |
-| more | Customize the collapse menu | [MoreProps](#moreprops) | `{ icon: <EllipsisOutlined />, trigger: ['hover'] }` | 4.3.0 |
-| ~~popupClassName~~ | ClassName for more dropdown (deprecated, please use `classNames.popup`) | string | - |  |
-| removeIcon | Customize remove icon, only works while `type="editable-card"` | VueNode | `<CloseOutlined />` | 4.3.0 |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
-| size | preset tab bar size | `large` \| `middle` \| `small` | `middle` |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, CSSProperties> \| (info: { props: TabsProps }) => Record<SemanticDOM, CSSProperties> | - | 4.3.0 |
-| tabBarExtraContent | Extra content in tab bar (deprecated, please use `leftExtra` / `rightExtra` slot) | VueNode \| slot | - |  |
-| tabBarGutter | The gap between tabs | number | - |  |
-| tabBarStyle | Tab bar style object | CSSProperties | - |  |
-| tabPlacement | Placement of tabs | `top` \| `right` \| `bottom` \| `left` \| `start` \| `end` | `top` | 4.3.0 |
-| ~~tabPosition~~ | Position of tabs (deprecated, please use `tabPlacement` instead) | `top` \| `right` \| `bottom` \| `left` | `top` |  |
-| type | Basic style of tabs | `line` \| `card` \| `editable-card` | `line` |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| activeKey(v-model) | Current TabPane's key | string \| number | - |  | × |
+| addIcon | Customize add icon, only works while `type="editable-card"` | VueNode | `<PlusOutlined />` | 4.3.0 | 4.3.0 |
+| animated | Whether to change tabs with animation. Only works while tabPosition=`"top"` \| `"bottom"` | boolean \| { inkBar: boolean, tabPane: boolean } | `true`, `false` when `type="card"` |  | × |
+| centered | Whether to display the labels in the center | boolean | false | 3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TabsProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| defaultActiveKey | Initial active TabPane's key, if `activeKey` is not set | string \| number | first panel's key | 4.3.0 | × |
+| ~~destroyInactiveTabPane~~ | Whether destroy inactive TabPane when change tab (deprecated, please use `destroyOnHidden`) | boolean | false |  | × |
+| destroyOnHidden | Whether destroy inactive TabPane when change tab | boolean | false | 4.3.0 | × |
+| hideAdd | Hide plus icon or not. Only works while `type="editable-card"` | boolean | `false` |  | × |
+| indicator | Customize indicator size and alignment | `{ size?: number \| ((origin: number) => number); align?: 'start' \| 'center' \| 'end' }` | - | 4.3.0 | 4.3.0 |
+| ~~indicatorSize~~ | Customize indicator size (deprecated, please use `indicator.size`) | `number \| ((origin: number) => number) \| 'small' \| 'large'` | - | 4.3.0 | 4.3.0 |
+| items | Configure tab content | [TabItemType](#tabitemtype)[] | [] | 4.3.0 | × |
+| more | Customize the collapse menu | [MoreProps](#moreprops) | `{ icon: <EllipsisOutlined />, trigger: ['hover'] }` | 4.3.0 | 4.3.0 |
+| ~~popupClassName~~ | ClassName for more dropdown (deprecated, please use `classNames.popup`) | string | - |  | × |
+| removeIcon | Customize remove icon, only works while `type="editable-card"` | VueNode | `<CloseOutlined />` | 4.3.0 | 4.3.0 |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
+| size | preset tab bar size | `large` \| `middle` \| `small` | `middle` |  | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: TabsProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| tabBarExtraContent | Extra content in tab bar (deprecated, please use `leftExtra` / `rightExtra` slot) | VueNode \| slot | - |  | × |
+| tabBarGutter | The gap between tabs | number | - |  | × |
+| tabBarStyle | Tab bar style object | CSSProperties | - |  | × |
+| tabPlacement | Placement of tabs | `top` \| `right` \| `bottom` \| `left` \| `start` \| `end` | `top` | 4.3.0 | × |
+| ~~tabPosition~~ | Position of tabs (deprecated, please use `tabPlacement` instead) | `top` \| `right` \| `bottom` \| `left` | `top` |  | × |
+| type | Basic style of tabs | `line` \| `card` \| `editable-card` | `line` |  | × |
 
-> `SemanticDOM` slots: `root` \| `header` \| `item` \| `remove` \| `indicator` \| `body` \| `content` \| `popup.root`.
+> [SemanticDOM](#semantic-dom) slots: `root` \| `header` \| `item` \| `remove` \| `indicator` \| `body` \| `content` \| `popup.root`.
 
 ### MoreProps
 

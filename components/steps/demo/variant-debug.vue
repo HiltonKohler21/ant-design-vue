@@ -104,7 +104,7 @@ const themeConfig: ConfigProviderProps['theme'] = {
     Steps: {
       descriptionMaxWidth: 140,
       customIconSize: 22,
-    } as Record<string, any>,
+    },
   },
 };
 </script>

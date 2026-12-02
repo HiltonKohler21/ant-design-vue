@@ -42,6 +42,8 @@ Some components use dynamic style to support wave effect. You can config `csp` p
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
 | ~~autoInsertSpaceInButton~~ | Deprecated, please use `button: { autoInsertSpace: false }` instead | boolean | `true` |  |

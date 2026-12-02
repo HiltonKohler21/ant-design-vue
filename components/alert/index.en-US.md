@@ -15,26 +15,28 @@ Alert component for feedback.
 
 ## API
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| action | The action of Alert | VueNode \| slot | - | 4.0.0 (prop: 4.3.0) |
-| ~~afterClose~~ | Called when close animation is finished, please use `closable.afterClose` instead | () => void | - |  |
-| banner | Whether to show as banner | boolean | `false` |  |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string>` | - | 4.3.0 |
-| closable | The config of closable | boolean \| [ClosableType](#closabletype) | `false` | 4.3.0 |
-| ~~closeIcon~~ | Custom close icon, please use `closable.closeIcon` instead | VueNode \| slot | `<CloseOutlined />` | 3.0 |
-| ~~closeText~~ | Close text to show, please use `closable.closeIcon` instead | string \| slot | - |  |
-| description | Additional content of Alert | VueNode \| slot | - |  |
-| icon | Custom icon, effective when `showIcon` is `true` | VueNode \| slot | - |  |
-| ~~message~~ | Content of Alert, please use `title` instead | VueNode \| slot | - |  |
-| rootClassName | Root element class name | string | - | 4.3.0 |
-| showIcon | Whether to show icon | boolean | `false`, in `banner` mode default is `true` |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function | `Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties>` | - | 4.3.0 |
-| title | Content of Alert | VueNode \| slot | - | 4.3.0 |
-| type | Type of Alert styles, options: `success`, `info`, `warning`, `error` | `success` \| `info` \| `warning` \| `error` | `info`, in `banner` mode default is `warning` |  |
-| variant | Variant of Alert style | `outlined` \| `filled` | `outlined` | 4.3.0 |
+Common props ref: [Common props](/docs/vue/common-props)
 
-> Supported `SemanticDOM` keys: `root` \| `icon` \| `section` \| `title` \| `description` \| `actions` \| `close`.
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| action | The action of Alert | VueNode \| slot | - | 4.0.0 (prop: 4.3.0) | × |
+| ~~afterClose~~ | Called when close animation is finished, please use `closable.afterClose` instead | () => void | - |  | × |
+| banner | Whether to show as banner | boolean | `false` |  | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: AlertProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| closable | The config of closable | boolean \| [ClosableType](#closabletype) | `false` | 4.3.0 | 4.3.0 |
+| ~~closeIcon~~ | Custom close icon, please use `closable.closeIcon` instead | VueNode \| slot | `<CloseOutlined />` | 3.0 | 4.3.0 |
+| ~~closeText~~ | Close text to show, please use `closable.closeIcon` instead | string \| slot | - |  | × |
+| description | Additional content of Alert | VueNode \| slot | - |  | × |
+| icon | Custom icon, effective when `showIcon` is `true` | VueNode \| slot | - |  | × |
+| ~~message~~ | Content of Alert, please use `title` instead | VueNode \| slot | - |  | × |
+| rootClassName | Root element class name | string | - | 4.3.0 | × |
+| showIcon | Whether to show icon | boolean | `false`, in `banner` mode default is `true` |  | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props: AlertProps }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| title | Content of Alert | VueNode \| slot | - | 4.3.0 | × |
+| type | Type of Alert styles, options: `success`, `info`, `warning`, `error` | `success` \| `info` \| `warning` \| `error` | `info`, in `banner` mode default is `warning` |  | × |
+| variant | Variant of Alert style | `outlined` \| `filled` | `outlined` | 4.3.0 | 4.3.0 |
+
+> Supported [SemanticDOM](#semantic-dom) keys: `root` \| `icon` \| `section` \| `title` \| `description` \| `actions` \| `close`.
 
 ### ClosableType
 

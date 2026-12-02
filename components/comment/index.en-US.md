@@ -14,10 +14,12 @@ Comments can be used to enable discussions on an entity such as a page, blog pos
 
 ## API
 
-| Property | Description | Type | Default |
-| --- | --- | --- | --- |
-| actions | List of action items rendered below the comment content | Array \| slot | - |
-| author | The element to display as the comment author | string \| slot | - |
-| avatar | The element to display as the comment avatar - generally an antd `Avatar` or src | string \| slot | - |
-| content | The main content of the comment | string \| slot | - |
-| datetime | A datetime element containing the time to be displayed | string \| slot | - |
+Common props ref: [Common props](/docs/vue/common-props)
+
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| actions | List of action items rendered below the comment content | Array \| slot | - |  | × |
+| author | The element to display as the comment author | string \| slot | - |  | × |
+| avatar | The element to display as the comment avatar - generally an antd `Avatar` or src | string \| slot | - |  | × |
+| content | The main content of the comment | string \| slot | - |  | × |
+| datetime | A datetime element containing the time to be displayed | string \| slot | - |  | × |

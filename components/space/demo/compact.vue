@@ -17,7 +17,7 @@ Compact Mode for form component.
 </docs>
 
 <template>
-  <a-space direction="vertical" size="middle" class="site-space-compact-wrapper">
+  <a-space orientation="vertical" size="middle" class="site-space-compact-wrapper">
     <a-space-compact block>
       <a-input :style="{ width: '20%' }" default-value="0571" />
       <a-input :style="{ width: '30%' }" default-value="26888888" />
@@ -175,7 +175,7 @@ Compact Mode for form component.
         show-search
         :style="{ width: '60%' }"
         value="leaf1"
-        :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+        :styles="{ popup: { root: { maxHeight: '400px', overflow: 'auto' } } }"
         placeholder="Please select"
         allow-clear
         tree-default-expand-all
@@ -189,7 +189,7 @@ Compact Mode for form component.
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { CopyOutlined } from '@ant-design/icons-vue';
-import { TreeSelectProps } from '@hiltonkohler21/ant-design-vue';
+import type { TreeSelectProps } from '@hiltonkohler21/ant-design-vue';
 
 const treeData = ref<TreeSelectProps['treeData']>([
   {

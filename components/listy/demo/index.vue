@@ -10,6 +10,7 @@
     <infinite />
     <style-class />
     <scroll-to />
+    <component-token />
   </demo-sort>
 </template>
 
@@ -27,6 +28,7 @@ import DragSorting from './drag-sorting.vue';
 import Infinite from './infinite.vue';
 import StyleClass from './style-class.vue';
 import ScrollTo from './scroll-to.vue';
+import ComponentToken from './component-token.vue';
 
 export default defineComponent({
   CN,
@@ -42,6 +44,7 @@ export default defineComponent({
     Infinite,
     StyleClass,
     ScrollTo,
+    ComponentToken,
   },
 });
 </script>

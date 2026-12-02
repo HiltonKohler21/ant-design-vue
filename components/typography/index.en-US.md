@@ -16,75 +16,77 @@ Basic text writing, including headings, body text, lists, and more.
 
 ## API
 
+Common props ref: [Common props](/docs/vue/common-props)
+
 ### Typography.Text
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| actions | Configure the operation bar | [actions](#actions) | - | 4.3.0 |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string> | - | 4.3.0 |
-| code | Code style | boolean | false |  |
-| content(v-model) | Content text when using ellipsis or editable (default slot is also supported) | string | - |  |
-| copyable | Whether to be copyable, customize it via setting an object | boolean \| [copyable](#copyable) | false |  |
-| delete | Deleted line style | boolean | false |  |
-| disabled | Disabled content | boolean | false |  |
-| editable | If editable. Can control edit state when is object | boolean \| [editable](#editable) | false |  |
-| ellipsis | Display ellipsis when text overflows, can't configure expandable, rows and onExpand by using object. Diff with Typography.Paragraph, Text does not have 100% width style which means it will fix width on the first ellipsis. If you want to have responsive ellipsis, please set width manually | boolean \| [Omit<ellipsis, 'expandable' \| 'rows' \| 'onExpand'>](#ellipsis) | false |  |
-| italic | Italic style | boolean | false |  |
-| keyboard | Keyboard style | boolean | false |  |
-| mark | Marked style | boolean | false |  |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
-| shimmer | Show a shimmer effect, customizable via an object | boolean \| [shimmer](#shimmer) | false | 4.3.0 |
-| strong | Bold style | boolean | false |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties> | - | 4.3.0 |
-| type | Content type | `secondary` \| `success` \| `warning` \| `danger` | - |  |
-| underline | Underlined style | boolean | false |  |
-| onClick | Set the handler to handle click event | (event) => void | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| actions | Configure the operation bar | [actions](#actions) | - | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| code | Code style | boolean | false |  | × |
+| content(v-model) | Content text when using ellipsis or editable (default slot is also supported) | string | - |  | × |
+| copyable | Whether to be copyable, customize it via setting an object | boolean \| [copyable](#copyable) | false |  | × |
+| delete | Deleted line style | boolean | false |  | × |
+| disabled | Disabled content | boolean | false |  | × |
+| editable | If editable. Can control edit state when is object | boolean \| [editable](#editable) | false |  | × |
+| ellipsis | Display ellipsis when text overflows, can't configure expandable, rows and onExpand by using object. Diff with Typography.Paragraph, Text does not have 100% width style which means it will fix width on the first ellipsis. If you want to have responsive ellipsis, please set width manually | boolean \| [Omit<ellipsis, 'expandable' \| 'rows' \| 'onExpand'>](#ellipsis) | false |  | × |
+| italic | Italic style | boolean | false |  | × |
+| keyboard | Keyboard style | boolean | false |  | × |
+| mark | Marked style | boolean | false |  | × |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
+| shimmer | Show a shimmer effect, customizable via an object | boolean \| [shimmer](#shimmer) | false | 4.3.0 | × |
+| strong | Bold style | boolean | false |  | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| type | Content type | `secondary` \| `success` \| `warning` \| `danger` | - |  | × |
+| underline | Underlined style | boolean | false |  | × |
+| onClick | Set the handler to handle click event | (event) => void | - |  | × |
 
 ### Typography.Title
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| actions | Configure the operation bar | [actions](#actions) | - | 4.3.0 |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string> | - | 4.3.0 |
-| code | Code style | boolean | false |  |
-| content(v-model) | Content text when using ellipsis or editable (default slot is also supported) | string | - |  |
-| copyable | Whether to be copyable, customize it via setting an object | boolean \| [copyable](#copyable) | false |  |
-| delete | Deleted line style | boolean | false |  |
-| disabled | Disabled content | boolean | false |  |
-| editable | If editable. Can control edit state when is object | boolean \| [editable](#editable) | false |  |
-| ellipsis | Display ellipsis when text overflows, can configure rows and expandable by using object | boolean \| [ellipsis](#ellipsis) | false |  |
-| italic | Italic style | boolean | false |  |
-| level | Set content importance. Match with `h1`, `h2`, `h3`, `h4`, `h5` | number: 1, 2, 3, 4, 5 | 1 |  |
-| mark | Marked style | boolean | false |  |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
-| shimmer | Show a shimmer effect, customizable via an object | boolean \| [shimmer](#shimmer) | false | 4.3.0 |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties> | - | 4.3.0 |
-| type | Content type | `secondary` \| `success` \| `warning` \| `danger` | - |  |
-| underline | Underlined style | boolean | false |  |
-| onClick | Set the handler to handle click event | (event) => void | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| actions | Configure the operation bar | [actions](#actions) | - | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| code | Code style | boolean | false |  | × |
+| content(v-model) | Content text when using ellipsis or editable (default slot is also supported) | string | - |  | × |
+| copyable | Whether to be copyable, customize it via setting an object | boolean \| [copyable](#copyable) | false |  | × |
+| delete | Deleted line style | boolean | false |  | × |
+| disabled | Disabled content | boolean | false |  | × |
+| editable | If editable. Can control edit state when is object | boolean \| [editable](#editable) | false |  | × |
+| ellipsis | Display ellipsis when text overflows, can configure rows and expandable by using object | boolean \| [ellipsis](#ellipsis) | false |  | × |
+| italic | Italic style | boolean | false |  | × |
+| level | Set content importance. Match with `h1`, `h2`, `h3`, `h4`, `h5` | number: 1, 2, 3, 4, 5 | 1 |  | × |
+| mark | Marked style | boolean | false |  | × |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
+| shimmer | Show a shimmer effect, customizable via an object | boolean \| [shimmer](#shimmer) | false | 4.3.0 | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| type | Content type | `secondary` \| `success` \| `warning` \| `danger` | - |  | × |
+| underline | Underlined style | boolean | false |  | × |
+| onClick | Set the handler to handle click event | (event) => void | - |  | × |
 
 ### Typography.Paragraph
 
-| Property | Description | Type | Default | Version |
-| --- | --- | --- | --- | --- |
-| actions | Configure the operation bar | [actions](#actions) | - | 4.3.0 |
-| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, string> \| (info: { props }) => Record<SemanticDOM, string> | - | 4.3.0 |
-| code | Code style | boolean | false |  |
-| content(v-model) | Content text when using ellipsis or editable (default slot is also supported) | string | - |  |
-| copyable | Whether to be copyable, customize it via setting an object | boolean \| [copyable](#copyable) | false |  |
-| delete | Deleted line style | boolean | false |  |
-| disabled | Disabled content | boolean | false |  |
-| editable | If editable. Can control edit state when is object | boolean \| [editable](#editable) | false |  |
-| ellipsis | Display ellipsis when text overflows, can configure rows and expandable by using object | boolean \| [ellipsis](#ellipsis) | false |  |
-| italic | Italic style | boolean | false |  |
-| mark | Marked style | boolean | false |  |
-| rootClassName | The class name of the root element | string | - | 4.3.0 |
-| shimmer | Show a shimmer effect, customizable via an object | boolean \| [shimmer](#shimmer) | false | 4.3.0 |
-| strong | Bold style | boolean | false |  |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<SemanticDOM, CSSProperties> \| (info: { props }) => Record<SemanticDOM, CSSProperties> | - | 4.3.0 |
-| type | Content type | `secondary` \| `success` \| `warning` \| `danger` | - |  |
-| underline | Underlined style | boolean | false |  |
-| onClick | Set the handler to handle click event | (event) => void | - |  |
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
+| --- | --- | --- | --- | --- | --- |
+| actions | Configure the operation bar | [actions](#actions) | - | 4.3.0 | × |
+| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
+| code | Code style | boolean | false |  | × |
+| content(v-model) | Content text when using ellipsis or editable (default slot is also supported) | string | - |  | × |
+| copyable | Whether to be copyable, customize it via setting an object | boolean \| [copyable](#copyable) | false |  | × |
+| delete | Deleted line style | boolean | false |  | × |
+| disabled | Disabled content | boolean | false |  | × |
+| editable | If editable. Can control edit state when is object | boolean \| [editable](#editable) | false |  | × |
+| ellipsis | Display ellipsis when text overflows, can configure rows and expandable by using object | boolean \| [ellipsis](#ellipsis) | false |  | × |
+| italic | Italic style | boolean | false |  | × |
+| mark | Marked style | boolean | false |  | × |
+| rootClassName | The class name of the root element | string | - | 4.3.0 | × |
+| shimmer | Show a shimmer effect, customizable via an object | boolean \| [shimmer](#shimmer) | false | 4.3.0 | × |
+| strong | Bold style | boolean | false |  | × |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 4.3.0 | 4.3.0 |
+| type | Content type | `secondary` \| `success` \| `warning` \| `danger` | - |  | × |
+| underline | Underlined style | boolean | false |  | × |
+| onClick | Set the handler to handle click event | (event) => void | - |  | × |
 
 ### slots
 
