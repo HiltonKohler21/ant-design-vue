@@ -99,7 +99,7 @@ app.use(Button).use(DatePicker).mount('#app');
 ## 4. Next Steps
 
 - [Use in Vite](/docs/vue/use-with-vite): Auto on-demand imports, Volar types, and dev optimization
-- [4.2.6 to 4.3.0 Migration Guide](/docs/vue/migration-v43): Default CSS Variables, `token` vs `realToken`, new components, and API upgrades
+- [4.2.6 to 4.3.x Migration Guide](/docs/vue/migration-v43): Default CSS Variables, `token` vs `realToken`, new components, and API upgrades
 - [Customize Theme](/docs/vue/customize-theme): Brand tokens, Dark Mode, Compact Mode, and `zeroRuntime`
 - [Common Props](/docs/vue/common-props): `rootClassName`, `classNames`/`styles`, `variant`, and `ConfigProvider` defaults
 - [SSR & Static Style Extraction](/docs/vue/ssr-extract-ssr): Nuxt 3 and Vite SSR integration

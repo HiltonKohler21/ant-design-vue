@@ -1,16 +1,16 @@
 # 从 4.2.6 升级到 4.3.x
 
-本手册将帮助你从 `ant-design-vue@4.2.6` 平滑升级到 `@hiltonkohler21/ant-design-vue@4.3.x`（当前最新稳定版 **`4.3.1`**，覆盖 `4.2.7`、`4.3.0` 与 `4.3.1` 全部演进，全面对齐 `antd@6.7.2`）。`4.3.x` 完整落地了 Ant Design v6 性能层（**默认开启原生 CSS Variables** 与**零运行时静态样式提取**），新增 **6 个顶级组件** 与 **6 个高频子组件**，在 **61 个组件**上统一了**函数式语义化 DOM（`classNames`/`styles`）**，接入全部 **72 项 `ConfigProvider` 组件默认配置**，同步 **74 套国际化语言包**，将 **Component Design Tokens 扩展至 600 项运行时 Token（632 项带中英文说明 Token + 209 项全局 Token）**，并全面完成向下兼容的 v6 API 升级。
+本手册将帮助你从 `ant-design-vue@4.2.6` 平滑升级到 `@hiltonkohler21/ant-design-vue@4.3.x`（当前最新稳定版 **`4.3.1`**，覆盖 `4.2.7`、`4.3.0` 与 `4.3.1` 全部演进，全面对齐 `antd@6.7.2`）。`4.3.x` 完整落地了 Ant Design v6 性能层（**默认开启原生 CSS Variables** 与**零运行时静态样式提取**），新增 **6 个顶级组件** 与 **6 个高频子组件**，在 **61 个组件**上统一了**函数式语义化 DOM（`classNames`/`styles`）**，接入全部 **72 项 `ConfigProvider` 组件默认配置**，同步 **74 套国际化语言包**，将 **Component Design Tokens 扩展至 681 项运行时 Token（覆盖 72 个组件，与 `antd@6.7.2` 零缺失；781 项带中英文说明组件 Token 覆盖 66 个组件 + 222 项全局 Token）**，并全面完成向下兼容的 v6 API 升级。
 
 > 如果你是从 `3.x` 升级，请先阅读 [从 V3 到 V4 升级指南](/docs/vue/migration-v4-cn)。
 >
-> **4.3.1 补丁更新要点**（零破坏性变更，推荐所有 `4.3.0` 用户直接升级）：全量补齐 600 项运行时组件 Token 与 209 项全局 Token 中英文元数据；`TimePicker` / `TimeRangePicker` 补齐 `ConfigProvider` 与函数式语义化支持；修复 `Anchor` 与 `Tabs` 溢出菜单滚动影响外层页面的问题；修复 `Steps` / `Badge` / `Pagination` / `Table` 视觉居中与面板间距细节；文档站补齐 13 个复合子组件交互式 Semantic DOM 舞台、17 个缺失示例、221 个示例 v6 现代化与全量 75 组件标准化 API 文档。完整记录详见 [更新日志](/docs/vue/changelog-cn)。
+> **4.3.1 补丁更新要点**（零破坏性变更，推荐所有 `4.3.0` 用户直接升级）：全量补齐 681 项运行时组件 Token（与 `antd@6.7.2` 零缺失）与 222 项全局 Token、781 项组件 Token 中英文元数据；`TimePicker` / `TimeRangePicker` 补齐 `ConfigProvider` 与函数式语义化支持；修复 `Anchor`、`Tabs` 溢出菜单与 `Table` `scrollIntoView` 滚动影响外层页面的问题；修复 `Steps` / `Badge` / `Pagination` / `Table` / `Timeline` 视觉居中与布局细节；文档站完成全站视觉打磨，补齐 13 个复合子组件交互式 Semantic DOM 舞台、20 个新增示例、244 个示例 v6 现代化与全量 75 组件标准化 API 文档。完整记录详见 [更新日志](/docs/vue/changelog-cn)。
 
 ## 兼容性保障
 
-从 `4.2.6` 升级到 `4.3.0` 坚持**渐进迁移、低风险上线**原则：
+从 `4.2.6` 升级到 `4.3.x` 坚持**渐进迁移、低风险上线**原则：
 
-- **组件 API 100% 向下兼容**：所有已标记废弃的旧属性（`visible`、`bordered`、`dropdownRender`、`dropdownClassName`、`dropdownMatchSelectWidth`、`destroyOnClose`、`bodyStyle`/`headStyle`/`maskStyle`、`Divider.type`、`Alert.message`/`closeText`/`closeIcon`、`Tag.bordered`、`Image.preview.visible`、`Slider.tooltipOpen`/`tipFormatter`/`onAfterChange`、`Space.direction`/`split`、`Steps.direction`/`labelPlacement`、`Tabs.tabPosition`、`Carousel.dotPosition`、`Collapse.expandIconPosition`、`Spin.tip`、`Transfer.operations`、`Listy.data`/`itemKey` 等）在 `4.3.0` 中均**完整保留并正常运行**（部分仅在开发环境输出弃用提示），你可以先升级依赖、再分模块逐步迁移至新 API。
+- **组件 API 100% 向下兼容**：所有已标记废弃的旧属性（`visible`、`bordered`、`dropdownRender`、`dropdownClassName`、`dropdownMatchSelectWidth`、`destroyOnClose`、`bodyStyle`/`headStyle`/`maskStyle`、`Divider.type`、`Alert.message`/`closeText`/`closeIcon`、`Tag.bordered`、`Image.preview.visible`、`Slider.tooltipOpen`/`tipFormatter`/`onAfterChange`、`Space.direction`/`split`、`Steps.direction`/`labelPlacement`、`Tabs.tabPosition`、`Carousel.dotPosition`、`Collapse.expandIconPosition`、`Spin.tip`、`Transfer.operations`、`Listy.data`/`itemKey` 等）在 `4.3.x` 中均**完整保留并正常运行**（部分仅在开发环境输出弃用提示），你可以先升级依赖、再分模块逐步迁移至新 API。
 - **唯一需要关注的行为变化 —— 默认开启 `cssVar: true`**：`4.3.0` 默认启用 CSS 变量模式后，`theme.useToken()` 返回的 `token` 值由原始数字/色值变为 CSS 变量引用（`var(--ant-*)`）。JS 数值计算、Canvas、SVG 或图表场景请解构使用 `realToken`；若需零改造平滑过渡，只需在根 `<a-config-provider>` 上添加 `:theme="{ cssVar: false }"` 即可**一行回退**至旧版 hash 模式。
 
 ---
@@ -63,7 +63,7 @@ npm install @ant-design/icons-vue@latest
 
 ### 关键避坑项：`token` 与 `realToken` 的区别
 
-> **上线前必查**：这是 `4.2.6 → 4.3.0` 最需要重点排查的行为变化。
+> **上线前必查**：这是 `4.2.6 → 4.3.x` 最需要重点排查的行为变化。
 
 在 `4.2.6` 的 hash 模式下，`theme.useToken()` 返回的 `token.value.borderRadius` 是数字 `6`、`token.value.padding` 是数字 `16`、`token.value.colorPrimary` 是色值 `'#1677ff'`。
 
@@ -422,7 +422,7 @@ const users = Array.from({ length: 200 }, (_, i) => ({
 
 ---
 
-## 4. 语义化 DOM、72 项 `ConfigProvider` 配置与 317+ 组件 Design Token
+## 4. 语义化 DOM、72 项 `ConfigProvider` 配置与 681 项组件 Design Token
 
 ### 函数式语义化 DOM（`classNames` / `styles`）
 
@@ -481,9 +481,9 @@ const holderRender = (children: any) => h(ConfigProvider, { prefixCls: 'ant' }, 
 </script>
 ```
 
-### 317+ 组件 Design Token
+### 681 项组件 Design Token 与 222 项全局 Token
 
-`4.3.0` 将运行时组件 Design Token 从 `112` 项大幅扩展至 **317+ 项**（`token-meta.json` 共收录 **61 个组件、341 项**带完整中英文注释的组件 Token，且 `ComponentTokenMap` 全部补齐强类型定义）。各组件文档页的 `#design-tokens` 表格现已支持中英文说明、实时搜索过滤、一键复制 Token 名称与 `@since` 版本标签：
+`4.3.x` 将运行时组件 Design Token 从 `112` 项大幅扩展至 **681 项**（覆盖 **72 个组件**，与 `antd@6.7.2` 零缺失；`token-meta.json` 共收录 **222 项全局 Token** 与 **66 个组件、781 项**带完整中英文注释的组件 Token，且 `ComponentTokenMap` 全部补齐强类型定义）。各组件文档页的 `#design-tokens` 表格现已支持中英文说明、实时搜索过滤、一键复制 Token 名称与 `@since` 版本标签：
 
 ```vue
 <template>
@@ -507,9 +507,9 @@ const holderRender = (children: any) => h(ConfigProvider, { prefixCls: 'ant' }, 
 
 ## 5. 向下兼容的 v6 API 升级与属性映射表
 
-下列旧属性在 `4.3.0` 中**100% 保持向下兼容**，可按业务节奏分批迁移至推荐的现代 API：
+下列旧属性在 `4.3.x` 中**100% 保持向下兼容**，可按业务节奏分批迁移至推荐的现代 API：
 
-| 涉及组件 | `4.2.6` 旧属性（仍兼容） | `4.3.0` 推荐 API | 说明 |
+| 涉及组件 | `4.2.6` 旧属性（仍兼容） | `4.3.x` 推荐 API | 说明 |
 | --- | --- | --- | --- |
 | Modal / Drawer / Tooltip / Popover / Dropdown / Popconfirm / Image | `v-model:visible` / `:visible` | `v-model:open` / `:open` | 全站弹层可见性统一为 `open`（`Image` 为 `preview.open` / `onOpenChange`） |
 | Modal / Drawer / Tabs / Dropdown / Tooltip / Collapse / Splitter.Panel | `destroyOnClose` / `destroyInactiveTabPane` / `destroyPopupOnHide` / `destroyTooltipOnHide` / `destroyInactivePanel` | `destroyOnHidden` | 统一隐藏后卸载子节点属性 |

@@ -1,6 +1,6 @@
 # Ant Design Vue (Compact Index for AI Agents)
 
-> Ant Design Vue 4.3.1 is the enterprise Vue 3 UI library (75 components + 6 new subcomponents) with Composition API, `<script setup>`, TypeScript, CSS-in-JS, native CSS Variables enabled by default, optional `zeroRuntime`, 600 runtime Component Design Tokens (632 documented + 209 global tokens), 72 `ConfigProvider` configs, and functional Semantic DOM (`classNames`/`styles`) across 61 components.
+> Ant Design Vue 4.3.1 is the enterprise Vue 3 UI library (75 components + 6 new subcomponents) with Composition API, `<script setup>`, TypeScript, CSS-in-JS, native CSS Variables enabled by default, optional `zeroRuntime`, 681 runtime Component Design Tokens across 72 components (781 documented across 66 components + 222 global tokens), 72 `ConfigProvider` configs, and functional Semantic DOM (`classNames`/`styles`) across 61 components.
 
 ## Essential AI Coding Rules
 1. **Script Setup**: Always `<script setup lang="ts">`.
@@ -9,7 +9,7 @@
 4. **Form Inputs**: Use `v-model:value` (never `v-model`). Supports `variant` (`outlined`/`filled`/`borderless`/`underlined`) inheritable from `<a-form variant="...">`.
 5. **Overlays**: Use `v-model:open` (and `preview.open` on `Image`), never `v-model:visible`. Use `destroyOnHidden` (not `destroyOnClose`).
 6. **Feedback & Context**: Wrap with `<a-app>` and use `const { message, modal, notification } = App.useApp()`.
-7. **Theming & `token` vs `realToken`**: `<a-config-provider :theme="{ token, components }">` supports 600 runtime Component Design Tokens. Under default `cssVar: true`, `theme.useToken().token` returns `var(--ant-*)` strings (with units already included) — never append `px` or do JS math on `token`; destructure `realToken` for numeric/Canvas/ECharts calculations.
+7. **Theming & `token` vs `realToken`**: `<a-config-provider :theme="{ token, components }">` supports 681 runtime Component Design Tokens. Under default `cssVar: true`, `theme.useToken().token` returns `var(--ant-*)` strings (with units already included) — never append `px` or do JS math on `token`; destructure `realToken` for numeric/Canvas/ECharts calculations.
 8. **Semantic DOM (`classNames` / `styles`)**: 61 components accept static object or functional `({ props }) => ({ ... })` `classNames` and `styles` (prefer over legacy `bodyStyle` / `headStyle` / `maskStyle`).
 
 ## Canonical Vue 3 Template

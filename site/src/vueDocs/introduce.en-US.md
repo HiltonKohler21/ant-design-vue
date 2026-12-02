@@ -102,7 +102,7 @@ app.use(DatePicker).mount('#app');
 
 - [Getting Started](/docs/vue/getting-started)
 - [Use in Vite](/docs/vue/use-with-vite)
-- [4.2.6 to 4.3.0 Migration Guide](/docs/vue/migration-v43)
+- [4.2.6 to 4.3.x Migration Guide](/docs/vue/migration-v43)
 - [Components Overview](/components/overview)
 - [Customize Theme](/docs/vue/customize-theme)
 - [Common Props](/docs/vue/common-props)

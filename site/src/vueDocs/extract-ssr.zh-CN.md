@@ -1,6 +1,6 @@
 # SSR 与静态样式导出
 
-在服务端渲染（SSR）场景中，`@hiltonkohler21/ant-design-vue@4.3.0` 提供两种样式输出方案，你可以根据项目的主题复杂度与缓存策略进行选择：
+在服务端渲染（SSR）场景中，`@hiltonkohler21/ant-design-vue@4.3.1` 提供两种样式输出方案，你可以根据项目的主题复杂度与缓存策略进行选择：
 
 - **按请求内联抽取（Inline SSR）**：在服务端通过 `StyleProvider` + `createCache` 收集当前页面实际渲染到的组件样式与 `:root` CSS 变量，随 HTML 一起下发。优点是零多余样式、天然支持动态多主题；缺点是 HTML 体积略增。
 - **构建期静态整体导出（Zero-Runtime / Static Extract）**：预先将组件样式与 `--ant-*` 变量烘焙为独立 `.css` 文件并开启 `zeroRuntime: true`。优点是可被 CDN 强缓存、客户端零 `<style>` 运行时注入开销；适合主题固定的应用。

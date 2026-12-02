@@ -102,7 +102,7 @@ app.use(DatePicker).mount('#app');
 
 - [快速上手](/docs/vue/getting-started-cn)
 - [在 Vite 中使用](/docs/vue/use-with-vite-cn)
-- [从 4.2.6 升级到 4.3.0](/docs/vue/migration-v43-cn)
+- [从 4.2.6 升级到 4.3.x](/docs/vue/migration-v43-cn)
 - [组件总览](/components/overview-cn)
 - [定制主题](/docs/vue/customize-theme-cn)
 - [通用属性](/docs/vue/common-props-cn)

@@ -1,6 +1,6 @@
 # Ant Design Vue Design Specification (DESIGN.md)
 
-> This document defines the core visual design language, token hierarchy (600 runtime Component Design Tokens / 632 documented + 209 global tokens), Semantic DOM styling architecture, and UI architectural rules of Ant Design Vue `4.3.1`. It serves as an authoritative specification for AI coding agents, design tools, and developers building user interfaces with `@hiltonkohler21/ant-design-vue`.
+> This document defines the core visual design language, token hierarchy (681 runtime Component Design Tokens across 72 components / 781 documented across 66 components + 222 global tokens), Semantic DOM styling architecture, and UI architectural rules of Ant Design Vue `4.3.1`. It serves as an authoritative specification for AI coding agents, design tools, and developers building user interfaces with `@hiltonkohler21/ant-design-vue`.
 
 ---
 
@@ -21,7 +21,7 @@ Ant Design Vue 4.x (with native `--ant-*` CSS Variables enabled by default and o
 
 ```
 Seed Token  --->  Map Token  --->  Alias Token  --->  Component Token
-(Atomic values)   (Theme gradients) (Semantic bindings) (600 component overrides)
+(Atomic values)   (Theme gradients) (Semantic bindings) (681 component overrides)
 ```
 
 ### 2.1 Seed Tokens (Base Units)
@@ -86,9 +86,9 @@ Ant Design Vue includes 13 preset color palettes accessible via theme tokens and
 - `gold`: `#faad14`
 - `lime`: `#a0d911`
 
-### 2.4 Component Design Tokens (600 Runtime Tokens) & Semantic DOM
+### 2.4 Component Design Tokens (681 Runtime Tokens) & Semantic DOM
 
-`@hiltonkohler21/ant-design-vue@4.3.1` exposes **600 runtime Component Design Tokens** across 72 components (632 documented across 66 components + 209 global tokens in `token-meta.json` with full `ComponentTokenMap` TypeScript types), allowing scoped component styling via `theme.components` without mutating global seed tokens. Every component documentation page includes a searchable `#design-tokens` table with bilingual descriptions and click-to-copy names.
+`@hiltonkohler21/ant-design-vue@4.3.1` exposes **681 runtime Component Design Tokens** across 72 components (0 missing vs `antd@6.7.2`, with **781** documented across 66 components + **222** global tokens in `token-meta.json` and full `ComponentTokenMap` TypeScript types), allowing scoped component styling via `theme.components` without mutating global seed tokens. Every component documentation page includes a searchable `#design-tokens` table with bilingual descriptions and click-to-copy names.
 
 For structural DOM customization beyond tokens, **61 components** expose unified **Semantic DOM (`classNames` & `styles`)** props supporting both static maps and dynamic functions `({ props }) => ({ ... })`, paired with interactive `#semantic-dom` previewers (including 13 compound subcomponent stages) on component pages and global merging via **72 `ConfigProvider` per-component configs**. See [Common Props & Semantic DOM](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/common-props).
 

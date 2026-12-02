@@ -1,6 +1,6 @@
 # Common Props
 
-`@hiltonkohler21/ant-design-vue@4.3.0` standardizes a shared set of cross-component props and customization protocols, covering root container classes, static & functional **Semantic DOM (`classNames` / `styles`)** styling across **61 components**, visual `variant` options, unified unmount-on-hide behavior, and **72 `ConfigProvider` per-component defaults**.
+`@hiltonkohler21/ant-design-vue@4.3.1` standardizes a shared set of cross-component props and customization protocols, covering root container classes, static & functional **Semantic DOM (`classNames` / `styles`)** styling across **61 components**, visual `variant` options, unified unmount-on-hide behavior, and **72 `ConfigProvider` per-component defaults**.
 
 > These props apply to most components. Check individual component API tables (and the interactive `#semantic-dom` previewer) for exceptions or component-specific semantic slot names.
 
@@ -226,4 +226,4 @@ In `4.3.0`, `ConfigProvider` supports **72 per-component default configs**. Glob
 </template>
 ```
 
-See [ConfigProvider](/components/config-provider) for the complete reference of all 72 component configs and [4.2.6 → 4.3.0 Migration Guide](/docs/vue/migration-v43) for upgrade patterns.
+See [ConfigProvider](/components/config-provider) for the complete reference of all 72 component configs and [4.2.6 → 4.3.x Migration Guide](/docs/vue/migration-v43) for upgrade patterns.

@@ -99,7 +99,7 @@ app.use(Button).use(DatePicker).mount('#app');
 ## 4. 下一步
 
 - [在 Vite 中使用](/docs/vue/use-with-vite-cn)：自动按需引入、Volar 类型配置与开发态优化
-- [从 4.2.6 升级到 4.3.0](/docs/vue/migration-v43-cn)：CSS 变量模式、`token` vs `realToken`、新组件与 API 迁移
+- [从 4.2.6 升级到 4.3.x](/docs/vue/migration-v43-cn)：CSS 变量模式、`token` vs `realToken`、新组件与 API 迁移
 - [定制主题](/docs/vue/customize-theme-cn)：品牌主色、暗黑模式、紧凑模式与零运行时静态样式
 - [通用属性](/docs/vue/common-props-cn)：`rootClassName`、`classNames`/`styles`、`variant` 与 `ConfigProvider` 默认配置
 - [SSR 与静态样式导出](/docs/vue/ssr-extract-ssr-cn)：Nuxt 3 与 Vite SSR 样式抽取方案

@@ -99,7 +99,7 @@ import { PlusOutlined } from '@ant-design/icons-vue';
 
 const { message } = App.useApp();
 const onClick = () => {
-  message.success('Vite + Ant Design Vue 4.3.0 已就绪！');
+  message.success('Vite + Ant Design Vue 4.3.1 已就绪！');
 };
 </script>
 ```
@@ -170,5 +170,5 @@ export default defineConfig({
 ## 6. 搭配 TailwindCSS v4 与生产优化
 
 - **搭配 TailwindCSS v4**：在全局样式顶部声明 `@layer theme, base, antd, components, utilities;` 并将 `reset.css` 放入 `layer(base)`，详见 [样式兼容](/docs/vue/compatible-style-cn)。
-- **零运行时静态样式（4.3.0+）**：如果应用主题固定且希望移除运行时 `<style>` 注入，可结合 `npm run static-style-extract` 与 `<a-config-provider :theme="{ cssVar: true, zeroRuntime: true }">`，详见 [从 4.2.6 升级到 4.3.0](/docs/vue/migration-v43-cn) 与 [SSR 与静态样式导出](/docs/vue/ssr-extract-ssr-cn)。
+- **零运行时静态样式（4.3.0+）**：如果应用主题固定且希望移除运行时 `<style>` 注入，可结合 `npm run static-style-extract` 与 `<a-config-provider :theme="{ cssVar: true, zeroRuntime: true }">`，详见 [从 4.2.6 升级到 4.3.x](/docs/vue/migration-v43-cn) 与 [SSR 与静态样式导出](/docs/vue/ssr-extract-ssr-cn)。
 - **定制主题**：参考 [定制主题](/docs/vue/customize-theme-cn) 配置品牌色、暗黑模式与紧凑模式。

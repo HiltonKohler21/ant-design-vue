@@ -1,6 +1,6 @@
 # SSR & Static Style Extraction
 
-`@hiltonkohler21/ant-design-vue@4.3.0` offers two SSR styling strategies depending on your theming needs and caching architecture:
+`@hiltonkohler21/ant-design-vue@4.3.1` offers two SSR styling strategies depending on your theming needs and caching architecture:
 
 - **Per-Request Inline Extraction (Inline SSR)**: Collect only the component rules and `:root` CSS variables used during each server render via `StyleProvider` + `createCache`, and inline them into `<head>`. Zero unused CSS and full dynamic multi-theme support, at the cost of slightly larger HTML payloads.
 - **Build-Time Static Extraction (Zero-Runtime)**: Pre-bake component styles and `--ant-*` variables into a static `.css` file and enable `zeroRuntime: true`. Cacheable by CDNs with zero runtime `<style>` injection overhead; ideal for apps with fixed themes.

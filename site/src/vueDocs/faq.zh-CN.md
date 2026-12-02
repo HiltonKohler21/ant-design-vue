@@ -1,6 +1,6 @@
 # 常见问题
 
-以下整理了 Ant Design Vue `4.3.0` 与 Vue 3 开发中的高频问题和官方建议，提问或提交 Issue 前建议先在此检索。
+以下整理了 Ant Design Vue `4.3.x` 与 Vue 3 开发中的高频问题和官方建议，提问或提交 Issue 前建议先在此检索。
 
 ## 升级 4.3.0 后，自定义样式里的 `token.value.borderRadius` 拼接 `px` 失效或变 `NaN`？
 
@@ -22,7 +22,7 @@
   const primaryHex = realToken.value.colorPrimary; // "#1677ff"
   ```
 
-如需临时回退旧行为，可在根组件传入 `<a-config-provider :theme="{ cssVar: false }">`。详见 [从 4.2.6 升级到 4.3.0](/docs/vue/migration-v43-cn)。
+如需临时回退旧行为，可在根组件传入 `<a-config-provider :theme="{ cssVar: false }">`。详见 [从 4.2.6 升级到 4.3.x](/docs/vue/migration-v43-cn)。
 
 ## 如何解决与 TailwindCSS v4 / v3 的样式优先级冲突？
 

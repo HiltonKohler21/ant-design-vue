@@ -4,7 +4,7 @@
     "antd": "6.7.2",
     "antdMasterCommit": "fdff100719297c25e079e4d0995918155663f348",
     "antNote": "全面对齐 antd 6.7.2 及 master 分支截至 2026-11-25 的公开 API、缺陷修复、国际化语言包与文档，同时保持 ant-design-vue 4.x 100% 向下兼容",
-    "localVersion": "4.3.0",
+    "localVersion": "4.3.1",
     "startedAt": "2026-11-19",
     "strategy": "保持 4.x API 向下兼容，持续追平 antd 6.x 公开 API、性能层、缺陷修复与国际化"
   },

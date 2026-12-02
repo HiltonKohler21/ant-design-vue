@@ -1,6 +1,6 @@
 # FAQ
 
-Here are the most frequently asked questions about Ant Design Vue `4.3.0` and Vue 3. Please check this page before opening a discussion or issue.
+Here are the most frequently asked questions about Ant Design Vue `4.3.x` and Vue 3. Please check this page before opening a discussion or issue.
 
 ## After upgrading to 4.3.0, why does appending `px` to `token.value.borderRadius` produce invalid CSS or `NaN`?
 
@@ -22,7 +22,7 @@ Starting in `4.3.0`, `<a-config-provider>` enables **CSS Variables mode (`cssVar
   const primaryHex = realToken.value.colorPrimary; // "#1677ff"
   ```
 
-To temporarily opt out and keep hashed mode, pass `<a-config-provider :theme="{ cssVar: false }">`. See [Migrating from 4.2.6 to 4.3.0](/docs/vue/migration-v43).
+To temporarily opt out and keep hashed mode, pass `<a-config-provider :theme="{ cssVar: false }">`. See [Migrating from 4.2.6 to 4.3.x](/docs/vue/migration-v43).
 
 ## How do I resolve style conflicts with TailwindCSS v4 / v3?
 

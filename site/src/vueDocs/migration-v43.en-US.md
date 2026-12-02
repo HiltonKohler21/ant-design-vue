@@ -1,16 +1,16 @@
 # Migrating from 4.2.6 to 4.3.x
 
-This handbook guides you through upgrading smoothly from `ant-design-vue@4.2.6` to `@hiltonkohler21/ant-design-vue@4.3.x` (latest stable **`4.3.1`**, covering all `4.2.7`, `4.3.0`, and `4.3.1` improvements aligned with `antd@6.7.2`). `4.3.x` brings the Ant Design v6 performance layer (**native CSS Variables enabled by default** and **zero-runtime static CSS extraction**), adds **6 new top-level components** and **6 new subcomponents**, introduces **functional Semantic DOM (`classNames`/`styles`)** across **61 components**, wires **72 `ConfigProvider` per-component defaults**, syncs **74 locale packs**, expands **Component Design Tokens to 600 runtime tokens (632 documented across 66 components + 209 global tokens)**, and modernizes component APIs across the entire library.
+This handbook guides you through upgrading smoothly from `ant-design-vue@4.2.6` to `@hiltonkohler21/ant-design-vue@4.3.x` (latest stable **`4.3.1`**, covering all `4.2.7`, `4.3.0`, and `4.3.1` improvements aligned with `antd@6.7.2`). `4.3.x` brings the Ant Design v6 performance layer (**native CSS Variables enabled by default** and **zero-runtime static CSS extraction**), adds **6 new top-level components** and **6 new subcomponents**, introduces **functional Semantic DOM (`classNames`/`styles`)** across **61 components**, wires **72 `ConfigProvider` per-component defaults**, syncs **74 locale packs**, expands **Component Design Tokens to 681 runtime tokens across 72 components (0 missing vs `antd@6.7.2`; 781 documented across 66 components + 222 global tokens)**, and modernizes component APIs across the entire library.
 
 > Upgrading from `3.x`? Please follow the [V3 to V4 Migration Guide](/docs/vue/migration-v4) first.
 >
-> **What's New in `4.3.1`** (non-breaking patch release recommended for all `4.3.0` users): expands runtime Component Design Tokens to 600 with complete bilingual metadata across 66 components & 209 global tokens; wires `TimePicker` / `TimeRangePicker` with `ConfigProvider` & functional Semantic DOM; fixes outer-page scroll side effects in `Anchor` and `Tabs` overflow menus; polishes `Steps` / `Badge` / `Pagination` / `Table` centering and panel spacing; upgrades the docs site with 13 compound subcomponent `SemanticPreview` stages, 17 new demos, 221 modernized demos, and 150 standardized component API docs. See the full [Change Log](/docs/vue/changelog).
+> **What's New in `4.3.1`** (non-breaking patch release recommended for all `4.3.0` users): expands runtime Component Design Tokens to 681 across 72 components (0 missing vs `antd@6.7.2`) with complete bilingual metadata for 222 global tokens & 781 component tokens across 66 components; wires `TimePicker` / `TimeRangePicker` with `ConfigProvider` & functional Semantic DOM; fixes outer-page scroll side effects in `Anchor`, `Tabs` overflow menus, and `Table` `scrollIntoView`; polishes `Steps` / `Badge` / `Pagination` / `Table` / `Timeline` centering and layouts; delivers site-wide visual polish along with 13 compound subcomponent `SemanticPreview` stages, 20 new demos, 244 modernized demos, and 150 standardized component API docs. See the full [Change Log](/docs/vue/changelog).
 
 ## Compatibility Guarantee
 
-Upgrading from `4.2.6` to `4.3.0` is designed to be **incremental and low-risk**:
+Upgrading from `4.2.6` to `4.3.x` is designed to be **incremental and low-risk**:
 
-- **100% Backwards-Compatible Component APIs**: Every deprecated component prop (`visible`, `bordered`, `dropdownRender`, `dropdownClassName`, `dropdownMatchSelectWidth`, `destroyOnClose`, `bodyStyle` / `headStyle` / `maskStyle`, `Divider.type`, `Alert.message` / `closeText` / `closeIcon`, `Tag.bordered`, `Image.preview.visible`, `Slider.tooltipOpen` / `tipFormatter` / `onAfterChange`, `Space.direction` / `split`, `Steps.direction` / `labelPlacement`, `Tabs.tabPosition`, `Carousel.dotPosition`, `Collapse.expandIconPosition`, `Spin.tip`, `Transfer.operations`, `Listy.data` / `itemKey`, etc.) **remains fully functional in `4.3.0`** (selected props log helpful development-mode deprecation notices). You can upgrade the package first and adopt modern APIs at your own pace.
+- **100% Backwards-Compatible Component APIs**: Every deprecated component prop (`visible`, `bordered`, `dropdownRender`, `dropdownClassName`, `dropdownMatchSelectWidth`, `destroyOnClose`, `bodyStyle` / `headStyle` / `maskStyle`, `Divider.type`, `Alert.message` / `closeText` / `closeIcon`, `Tag.bordered`, `Image.preview.visible`, `Slider.tooltipOpen` / `tipFormatter` / `onAfterChange`, `Space.direction` / `split`, `Steps.direction` / `labelPlacement`, `Tabs.tabPosition`, `Carousel.dotPosition`, `Collapse.expandIconPosition`, `Spin.tip`, `Transfer.operations`, `Listy.data` / `itemKey`, etc.) **remains fully functional in `4.3.x`** (selected props log helpful development-mode deprecation notices). You can upgrade the package first and adopt modern APIs at your own pace.
 - **Only Behavioral Watchpoint — Default `cssVar: true`**: In `4.3.0`, CSS Variables mode is enabled by default, so `theme.useToken()` returns CSS variable strings (`var(--ant-*)`) on `token` instead of raw numbers/colors. Use `realToken` for JS math, Canvas, SVG, or chart libraries — or pass `:theme="{ cssVar: false }"` on your root `<a-config-provider>` for an **instant one-line fallback** to legacy hashed mode while auditing custom token code.
 
 ---
@@ -61,7 +61,7 @@ Starting in `4.3.0`, `<a-config-provider>` enables **CSS Variables mode by defau
 
 ### Critical Watchpoint: `token` vs `realToken`
 
-> **Must-check before deploying**: This is the primary behavioral change when upgrading from `4.2.6` to `4.3.0`.
+> **Must-check before deploying**: This is the primary behavioral change when upgrading from `4.2.6` to `4.3.x`.
 
 In `4.2.6` (hashed mode), `theme.useToken()` returned raw values: `token.value.borderRadius` was `6` (number), `token.value.padding` was `16` (number), and `token.value.colorPrimary` was `'#1677ff'`.
 
@@ -420,7 +420,7 @@ const users = Array.from({ length: 200 }, (_, i) => ({
 
 ---
 
-## 4. Semantic DOM, 72 `ConfigProvider` Configs & 317+ Component Design Tokens
+## 4. Semantic DOM, 72 `ConfigProvider` Configs & 681 Component Design Tokens
 
 ### Functional Semantic DOM (`classNames` / `styles`)
 
@@ -479,9 +479,9 @@ const holderRender = (children: any) => h(ConfigProvider, { prefixCls: 'ant' }, 
 </script>
 ```
 
-### 317+ Component Design Tokens
+### 681 Component Design Tokens & 222 Global Tokens
 
-`4.3.0` expands runtime Component Design Tokens from `112` to **317+** (with **341** documented tokens across **61** components in `token-meta.json` and full TypeScript typing in `ComponentTokenMap`). Component documentation pages (`#design-tokens`) now feature bilingual token descriptions, real-time search/filtering, click-to-copy names, and `@since` badges:
+`4.3.x` expands runtime Component Design Tokens from `112` to **681** across **72** components (0 missing vs `antd@6.7.2`, with **222** global tokens and **781** documented component tokens across **66** components in `token-meta.json`, plus full TypeScript typing in `ComponentTokenMap`). Component documentation pages (`#design-tokens`) now feature bilingual token descriptions, real-time search/filtering, click-to-copy names, and `@since` badges:
 
 ```vue
 <template>
@@ -505,9 +505,9 @@ const holderRender = (children: any) => h(ConfigProvider, { prefixCls: 'ant' }, 
 
 ## 5. Backwards-Compatible v6 API Upgrades & Mapping Table
 
-All legacy `4.2.6` props below remain **100% backwards-compatible in `4.3.0`** so you can migrate incrementally:
+All legacy `4.2.6` props below remain **100% backwards-compatible in `4.3.x`** so you can migrate incrementally:
 
-| Components | Legacy `4.2.6` Prop (Still Works) | Recommended `4.3.0` API | Notes |
+| Components | Legacy `4.2.6` Prop (Still Works) | Recommended `4.3.x` API | Notes |
 | --- | --- | --- | --- |
 | Modal / Drawer / Tooltip / Popover / Dropdown / Popconfirm / Image | `v-model:visible` / `:visible` | `v-model:open` / `:open` | Unified overlay visibility prop (`Image`: `preview.open` / `onOpenChange`) |
 | Modal / Drawer / Tabs / Dropdown / Tooltip / Collapse / Splitter.Panel | `destroyOnClose` / `destroyInactiveTabPane` / `destroyPopupOnHide` / `destroyTooltipOnHide` / `destroyInactivePanel` | `destroyOnHidden` | Unified unmount-on-hide prop |

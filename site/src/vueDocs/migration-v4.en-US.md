@@ -1,4 +1,4 @@
-> Already on `4.x` and upgrading to `4.3.0`? See the [4.2.6 to 4.3.0 Migration Guide](/docs/vue/migration-v43).
+> Already on `4.x` and upgrading to `4.3.x`? See the [4.2.6 to 4.3.x Migration Guide](/docs/vue/migration-v43).
 
 This document will help you upgrade from ant-design-vue `3.x` version to ant-design-vue `4.x` version. If you are using `2.x` or older version, please refer to the previous [upgrade document](/docs/vue/migration-v3) to 3.x.
 

@@ -99,7 +99,7 @@ import { PlusOutlined } from '@ant-design/icons-vue';
 
 const { message } = App.useApp();
 const onClick = () => {
-  message.success('Vite + Ant Design Vue 4.3.0 is ready!');
+  message.success('Vite + Ant Design Vue 4.3.1 is ready!');
 };
 </script>
 ```
@@ -169,5 +169,5 @@ export default defineConfig({
 ## 6. Next Steps
 
 - **Using with TailwindCSS v4**: Declare `@layer theme, base, antd, components, utilities;` and load `reset.css` inside `layer(base)`. See [Compatible Style](/docs/vue/compatible-style).
-- **Zero-Runtime Static CSS (4.3.0+)**: For fixed-theme apps, pair `npm run static-style-extract` with `<a-config-provider :theme="{ cssVar: true, zeroRuntime: true }">`. See [Migrating from 4.2.6 to 4.3.0](/docs/vue/migration-v43) and [SSR & Static Style Extraction](/docs/vue/ssr-extract-ssr).
+- **Zero-Runtime Static CSS (4.3.0+)**: For fixed-theme apps, pair `npm run static-style-extract` with `<a-config-provider :theme="{ cssVar: true, zeroRuntime: true }">`. See [Migrating from 4.2.6 to 4.3.x](/docs/vue/migration-v43) and [SSR & Static Style Extraction](/docs/vue/ssr-extract-ssr).
 - **Theming**: Visit [Customize Theme](/docs/vue/customize-theme) to configure brand tokens, Dark Mode, and Compact Mode.

@@ -14,24 +14,34 @@
 
 `2026-12-02`
 
-`全面对齐 antd@6.7.2 细节体验：600 项运行时组件 Token、TimePicker 语义化、视觉居中修复、221 个示例现代化与 75 组件 API 文档标准化`
+`全面对齐 antd@6.7.2 细节体验：681 项运行时组件 Token（0 缺失）、222 项全局 Token（0 缺失）、TimePicker 语义化、Timeline 与站点视觉打磨、244 个示例现代化与 75 组件 API 文档标准化`
 
-- 🌟 全量补齐组件 Design Token 与中英文元数据（对齐 `antd@6.7.2`）：
-  - 对齐 `Menu`、`Tabs`、`Modal`、`Slider`、`ColorPicker`、`Collapse`、`Popover`、`Skeleton`、`Cascader`、`InputNumber`、`Steps`、`Anchor`、`Space` / `Space.Addon`、`Tree`、`Empty`、`Notification`、`Result`、`Avatar`、`Calendar`、`Flex`、`Pagination`、`Transfer`、`Radio`、`Badge`、`Descriptions`、`Drawer`、`Dropdown`、`Form`、`QRCode`、`Upload` 等组件的 `ComponentToken` 与 `prepareComponentToken` 默认值，并将 `Space.Addon` 与 `TreeComponentToken` 注册至 `ComponentTokenMap`。
-  - 运行时组件 Token 扩展至 **600 项**（`token.json` 覆盖 72 个组件，0 缺失 / 0 `NaN`），`token-meta.json` 补全全部 **209 个全局 Token** 与 **66 个组件 / 632 项组件 Token** 的完整中英文 `@desc` / `@descEN` 说明。
+- 🌟 全量补齐组件与全局 Design Token 及中英文元数据（与 `antd@6.7.2` 零缺失）：
+  - 对齐 `Select`（+23）、`DatePicker`（+32）、`Mentions`（+17）、`Button`（+6）以及 `Menu`、`Tabs`、`Modal`、`Slider`、`ColorPicker`、`Collapse`、`Popover`、`Skeleton`、`Cascader`、`InputNumber`、`Steps`、`Anchor`、`Space` / `Space.Addon`、`Tree`、`Empty`、`Notification`、`Result`、`Avatar`、`Calendar`、`Flex`、`Pagination`、`Transfer`、`Radio`、`Badge`、`Descriptions`、`Drawer`、`Dropdown`、`Form`、`QRCode`、`Upload` 等组件的 `ComponentToken` 与 `prepareComponentToken` 默认值，并将 `Space.Addon` 与 `TreeComponentToken` 注册至 `ComponentTokenMap`。
+  - 补齐 13 项全局 Design Token（`fontFamilyCode`、`motion`、`focusOutline`、`colorBgSolid` / `colorBgSolidHover` / `colorBgSolidActive`、`colorBgBlur`、`colorBorderDisabled`、`colorErrorBgFilledHover`、`colorErrorBgActive`、`colorErrorAffix`、`colorWarningAffix`、`lineWidthFocus`），完整对齐 `antd@6.7.2` 亮/暗色派生算法与 `motion: false` / `focusOutline: false` 归零逻辑。
+  - 运行时组件 Token 扩展至 **681 项**（`token.json` 覆盖 72 个组件，与 `antd@6.7.2` 0 缺失 / 0 `NaN`），`token-meta.json` 补全全部 **222 项全局 Token**（与 `antd@6.7.2` 0 缺失）与 **66 个组件 / 781 项组件 Token** 的完整中英文 `@desc` / `@descEN` 说明（0 空描述）。
   - 修复 `scripts/collect-token-statistic.js` 采集顺序（wireframe 优先、default 后置），确保默认主题 Token 数值不被 wireframe 覆盖。
 - 🌟 `TimePicker` / `TimeRangePicker` 完整接入 `useComponentConfig('timePicker' / 'rangePicker')` 与 `useMergeSemantic`，支持静态对象与函数式 `classNames` / `styles` 语义化配置及 `ConfigProvider` 全局默认配置合并。
-- 🐞 修复 `Anchor` 点击锚点时触发外层页面跟随滚动的问题（统一通过 `preventDefault()` + `history.pushState`/`replaceState` 保留 `history.state`），并将水平模式 `scrollIntoView` 限定在 `anchorRef` 容器边界内。
-- 🐞 修复 `Tabs` 溢出下拉菜单滚动时带动外层页面跳动的问题，改为使用 `scroll-into-view-if-needed` 限定在 `popupEle` 弹层边界内滚动。
-- 💄 修复多处组件视觉居中与间距对齐问题：
+- 🐞 修复多处组件滚动影响外层页面的问题：
+  - `Anchor` 点击锚点统一通过 `preventDefault()` + `history.pushState`/`replaceState` 保留 `history.state`，并将水平模式 `scrollIntoView` 限定在 `anchorRef` 容器边界内。
+  - `Tabs` 溢出下拉菜单改用 `scroll-into-view-if-needed` 限定在 `popupEle` 弹层边界内滚动。
+  - `Table` 回退分支 `scrollIntoView` 改用 `scroll-into-view-if-needed` 限定在表格滚动容器边界内，避免嵌套滚动场景下带动外层页面跳动。
+- 💄 修复多处组件视觉居中、图标与布局对齐问题：
+  - `Timeline` 重构自定义图标与 `pending` / `loading` 节点渲染（`.ant-timeline-item-head-custom-content` 居中与导轨遮罩、恢复 `LoadingOutlined` 默认字号与主色），优化水平布局盒模型（`box-sizing`）、换行策略与标题层级，`style-class.vue` 语义样式细化，并清理 3 个重复旧版示例（`right.vue`、`label.vue`、`color.vue`）。
   - `Steps` 修复步骤圆圈编号垂直居中、面板式步骤条（Panel Steps）首项左侧内边距与 Outlined 激活态主色、导航/垂直/进度条步骤条样式与全部 19 项组件 Token。
   - `Badge` 修复 `size="small"` 小尺寸徽标数字居中；`Pagination` 修复迷你/默认/大号分页页码数字垂直居中；`Table` 修复展开/折叠按钮 `+`/`-` 图标居中。
-- 📖 文档站与交互体验全面对齐 `ant.design`：
+- 📖 文档站全站视觉打磨与交互体验全面对齐 `ant.design`：
+  - 全站视觉与排版升级：增大 `DemoBox` 演示区呼吸感（`.code-box-demo` 内边距调整为 `42px 24px 50px`，优化 `.code-box-description` 行内代码排版）；将 `<SemanticPreview>` 与 `<ComponentTokenTable>` 从 `.markdown` 列表样式污染中彻底隔离；为 6 列 API 表格新增精细列宽分配；优化桌面端主内容区比例、收紧右侧 TOC 宽度并将 `component-meta` 轻量化且左对齐；同步升级文档站内部 `Spin`（`description`）与 `Tag`（`variant="filled"`）用法。
   - `SemanticPreview`（`#semantic-dom`）新增复合组件 `<a-segmented>` 切换与 **13 个子组件交互舞台**（`Input.TextArea` / `Search` / `Password` / `OTP`、`Badge.Ribbon`、`Card.Meta`、`Checkbox.Group`、`Radio.Group`、`FloatButton.Group`、`Skeleton.Element`、`Steps.StepItem`、`Tag.CheckableTagGroup`、`Timeline.TimelineItem`），并修复文档页 `#semantic-dom` 锚点路由跳转守卫。
-  - 新增并注册 **17 个**缺失及调试示例（`Transfer` 大数据示例、`Layout` / `List` / `Typography` 语义化 `style-class.vue` 示例，以及 `QRCode`、`FloatButton`、`Tooltip`、`Spin`、`Popconfirm`、`Dropdown`、`Affix`、`BackTop`、`InputNumber`、`Listy`、`Masonry`、`Splitter`、`Tour` 的 `component-token.vue` 示例），移除 3 个孤立旧版 `Steps` 示例，全仓库保持 0 未注册示例。
-  - 原地现代化改造 **221 个**组件示例并优化暗黑模式适配（统一迁移 `<a-space orientation="vertical">`、`variant="borderless"`、`styles.*` / `classNames.*`、`dotPlacement`、`tabPlacement`、`FloatButton.content`、`Timeline` `items`/`loading` 等 v6 API），优化 `Anchor`（单列）与 `Image`（双列）展示布局。
+  - 累计新增并注册 **20 个**缺失及调试示例（`Transfer` 大数据示例、`Layout` / `List` / `Typography` 语义化 `style-class.vue` 示例，以及 `QRCode`、`FloatButton`、`Tooltip`、`Spin`、`Popconfirm`、`Dropdown`、`Affix`、`BackTop`、`InputNumber`、`Listy`、`Masonry`、`Splitter`、`Tour`、`ColorPicker`、`Empty`、`Flex` 的 `component-token.vue` 示例），清理 3 个孤立旧版 `Steps` 示例与 3 个重复旧版 `Timeline` 示例，全仓库保持 0 未注册示例。
+  - 原地现代化改造 **244 个**组件示例（首批 221 个 + 追加 23 个涵盖 `Alert.title`、`Select`/`AutoComplete` `popup*`、`Image` `preview.open`/`onOpenChange`、`Slider` `tooltip`、`Collapse` `expandIconPlacement`、`Transfer` `actions` 等 v6 API）并优化暗黑模式适配，优化 `Anchor`（单列）与 `Image`（双列）展示布局。
   - 标准化全部 **75 个组件 / 150 份**中英文 API 文档：100% 补齐 `通用属性参考` 链接、74 个非 `ConfigProvider` 组件主 API 表补齐 `[全局配置]` 列、61 个语义化组件补齐可点击 `[SemanticDOM](#semantic-dom)` 链接并移除 18 个组件重复的静态 Semantic DOM 章节；移除 `ColorPicker` / `Splitter` 过时的 `tag: 4.3.0` 侧边栏标记并同步 `demoRoutes.js`。
-  - 优化站点顶栏 Header：修复版本选择器中无效自跳转的 `3x`/`2x`/`1x` 选项，替换为当前版本、更新日志、升级指南与 GitHub Releases，并升级为 `:popup-match-select-width="false"`；移动端菜单 `Popover` 迁移至 `:class-names` 与 `:arrow`；移除无引用的遗留文件 `site/src/components/surelyVue.vue`。
+  - 全面现代化 `README.md` / `README-zh_CN.md` 并同步 `vueDocs`、`llms.txt`、`llms-small.txt` 与 `design.md` 最新 Token 数据及链接；优化站点顶栏 Header（修复无效自跳转 `3x`/`2x`/`1x` 选项，迁移移动端 `Popover` 至 `:class-names` 与 `:arrow`，移除无引用的遗留文件 `site/src/components/surelyVue.vue`）。
+- 🛠 全面完善 TypeScript / Volar 类型定义与构建链路（`tsc --noEmit` 与 `vue-tsc --noEmit` 均达成 0 错误）：
+  - 修复 `someType` 与 `useMergeSemantic` 泛型定义，使全库函数式语义化 Prop（`classNames`/`styles`）及 `InputNumber.controls`、`Segmented.options[].icon`、`Splitter.collapsible.icon`、`Form.tooltip.icon` / `requiredMark`、`Message.PurePanel`、`Tree.scrollTo` 与 `ref<TableColumnsType>` 在 `vue-tsc` 下均准确推导。
+  - 在包顶层补全并修正 `AvatarGroupProps`、`AvatarSize`、`ColorPickerProps`、`FloatButtonGroupPlacement`、`MentionsOptionProps`、`TableRef`、`ExpandableConfig`、`TablePaginationPlacement` 与 `TimelineItemType` 类型导出。
+  - 深度优化文档站构建链路内存与产物体积：生产构建禁用 3 处无命中 `LRUCache`、`tsToJs` 切至原生 `esbuild`（保留 `@babel/core` 兜底）、移除文档模块死代码模板与冗余 `pageData.content` 并将示例源码高亮下沉至 `DemoBox` 展开时按需 Prism 渲染；构建峰值堆内存由 >8 GB 降至 **~2.3 GB**（`package.json` `build` 上限下调至 `4096` MB），站点产物总体积缩减 **66.5%**（48.1 MB → 16.1 MB）。
+  - 修复 `antd-tools` 中 `webpackbar` 与 Webpack 5 `ProgressPlugin` 的 schema 校验冲突及静默退出问题，保障 `compile`、`dist`、`static-style-extract` 与 `generator-webtypes` 全链路稳定产出。
 
 ## 4.3.0
 
