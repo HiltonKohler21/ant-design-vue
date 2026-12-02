@@ -1,5 +1,5 @@
 import { unit } from '../../_util/cssinjs';
-import type { InputToken } from '../../input/style';
+import type { ComponentToken as InputComponentToken, InputToken } from '../../input/style';
 import {
   genActiveStyle,
   genBasicInputStyle,
@@ -12,30 +12,58 @@ import {
   initInputToken,
 } from '../../input/style';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent, resetIcon } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 
-export interface ComponentToken {
+export interface ComponentToken extends InputComponentToken {
+  /**
+   * @desc 输入框宽度
+   * @descEN Width of input
+   */
   controlWidth: number;
+  /**
+   * @desc 操作按钮宽度
+   * @descEN Width of control button
+   */
   handleWidth: number;
+  /**
+   * @desc 操作按钮图标大小
+   * @descEN Icon size of control button
+   */
   handleFontSize: number;
-  /** Default `auto`. Set `true` will always show the handle */
+  /**
+   * Default `auto`. Set `true` will always show the handle
+   * @desc 操作按钮可见性
+   * @descEN Handle visible
+   */
   handleVisible: 'auto' | true;
-  handleBg?: string;
-  handleActiveBg?: string;
-  handleHoverColor?: string;
-  handleBorderColor?: string;
-  filledHandleBg?: string;
-  paddingBlock?: number;
-  paddingBlockSM?: number;
-  paddingBlockLG?: number;
-  paddingInline?: number;
-  paddingInlineSM?: number;
-  paddingInlineLG?: number;
-  inputFontSize?: number;
-  inputFontSizeLG?: number;
-  inputFontSizeSM?: number;
+  /**
+   * @desc 操作按钮背景色
+   * @descEN Background color of handle
+   */
+  handleBg: string;
+  /**
+   * @desc 操作按钮激活背景色
+   * @descEN Active background color of handle
+   */
+  handleActiveBg: string;
+  /**
+   * @desc 操作按钮悬浮颜色
+   * @descEN Hover color of handle
+   */
+  handleHoverColor: string;
+  /**
+   * @desc 操作按钮边框颜色
+   * @descEN Border color of handle
+   */
+  handleBorderColor: string;
+  /**
+   * @desc 面性变体操作按钮背景色
+   * @descEN Background color of handle in filled variant
+   */
+  filledHandleBg: string;
 }
 
 type InputNumberToken = InputToken<FullToken<'InputNumber'>>;
@@ -768,6 +796,25 @@ const genAffixWrapperStyles: GenerateStyle<InputNumberToken> = (token: InputNumb
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const shared = initInputComponentToken(token);
+  const handleWidth =
+    ((token as any)._realToken?.controlHeightSM ?? Number(token.controlHeightSM)) -
+    ((token as any)._realToken?.lineWidth ?? Number(token.lineWidth)) * 2;
+  return {
+    ...shared,
+    controlWidth: 90,
+    handleWidth,
+    handleFontSize: token.fontSize / 2,
+    handleVisible: 'auto',
+    handleBg: token.colorBgContainer,
+    handleActiveBg: token.colorFillAlter,
+    handleHoverColor: token.colorPrimary,
+    handleBorderColor: token.colorBorder,
+    filledHandleBg: token.colorFillSecondary,
+  };
+};
+
 export default genComponentStyleHook(
   'InputNumber',
   token => {
@@ -779,6 +826,8 @@ export default genComponentStyleHook(
       inputPaddingHorizontal: token.paddingInline ?? baseToken.inputPaddingHorizontal,
       inputPaddingHorizontalLG: token.paddingInlineLG ?? baseToken.inputPaddingHorizontalLG,
       inputPaddingHorizontalSM: token.paddingInlineSM ?? baseToken.inputPaddingHorizontalSM,
+      inputBorderHoverColor: token.hoverBorderColor,
+      inputBorderActiveColor: token.activeBorderColor,
       inputFontSize: token.inputFontSize ?? token.fontSize,
       inputFontSizeLG: token.inputFontSizeLG ?? token.fontSizeLG,
       inputFontSizeSM: token.inputFontSizeSM ?? token.fontSize,
@@ -792,21 +841,5 @@ export default genComponentStyleHook(
       genCompactItemStyle(inputNumberToken),
     ];
   },
-  token => {
-    const shared = initInputComponentToken(token);
-    return {
-      ...shared,
-      controlWidth: 90,
-      handleWidth:
-        ((token as any)._realToken?.controlHeightSM ?? Number(token.controlHeightSM)) -
-        ((token as any)._realToken?.lineWidth ?? Number(token.lineWidth)) * 2,
-      handleFontSize: token.fontSize / 2,
-      handleVisible: 'auto',
-      handleBg: token.colorBgContainer,
-      handleActiveBg: token.colorFillAlter,
-      handleHoverColor: token.colorPrimary,
-      handleBorderColor: token.colorBorder,
-      filledHandleBg: token.colorFillSecondary,
-    };
-  },
+  prepareComponentToken,
 );

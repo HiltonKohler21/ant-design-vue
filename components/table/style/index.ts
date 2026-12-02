@@ -187,13 +187,25 @@ export interface ComponentToken {
    * @descEN Border radius of sticky scrollbar
    */
   stickyScrollBarBorderRadius: number;
-  /** @internal */
+  /**
+   * @desc 展开图标上边距
+   * @descEN Top margin of expand icon
+   */
   expandIconMarginTop?: number;
-  /** @internal */
+  /**
+   * @desc 展开图标内部半宽
+   * @descEN Half inner size of expand icon
+   */
   expandIconHalfInner?: number;
-  /** @internal */
+  /**
+   * @desc 展开图标尺寸
+   * @descEN Size of expand icon
+   */
   expandIconSize?: number;
-  /** @internal */
+  /**
+   * @desc 展开图标缩放比例
+   * @descEN Scale ratio of expand icon
+   */
   expandIconScale?: number;
 }
 

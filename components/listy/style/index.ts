@@ -4,9 +4,15 @@ import { resetComponent } from '../../style';
 import { unit } from '../../_util/cssinjs';
 
 export interface ComponentToken {
-  /** 行上下内边距 */
+  /**
+   * @desc 列表项纵向内边距
+   * @descEN Vertical padding of list item
+   */
   itemPaddingBlock: number;
-  /** 行左右内边距 */
+  /**
+   * @desc 列表项横向内边距
+   * @descEN Horizontal padding of list item
+   */
   itemPaddingInline: number;
 }
 

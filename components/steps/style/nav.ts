@@ -19,20 +19,19 @@ const genStepsNavStyle: GenerateStyle<StepsToken, CSSObject> = token => {
 
       [`&${componentCls}-small`]: {
         [`${componentCls}-item`]: {
-          '&-container': {
-            marginInlineStart: token.calc(token.marginSM).mul(-1).equal(),
-          },
+          paddingInline: token.paddingXS,
         },
       },
 
       [`${componentCls}-item`]: {
         overflow: 'visible',
+        paddingInline: token.paddingSM,
         textAlign: 'center',
 
         '&-container': {
           display: 'inline-block',
           height: '100%',
-          marginInlineStart: token.calc(token.margin).mul(-1).equal(),
+          marginInlineStart: 0,
           paddingBottom: token.paddingSM,
           textAlign: 'start',
           transition: `opacity ${motionDurationSlow}`,

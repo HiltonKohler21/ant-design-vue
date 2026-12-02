@@ -7,12 +7,14 @@ import type { GenerateStyle } from '../../theme/internal';
 const getVerticalInlineStyle: GenerateStyle<MenuToken, CSSObject> = token => {
   const {
     componentCls,
-    menuItemHeight,
+    itemHeight,
     itemMarginInline,
     padding,
     menuArrowSize,
     marginXS,
-    marginXXS,
+    itemMarginBlock,
+    itemWidth,
+    itemPaddingInline,
   } = token;
 
   // 变量化 token 之间不能直接相加（会拼成 var(--x)10var(--y)），必须走 calc 链
@@ -24,15 +26,15 @@ const getVerticalInlineStyle: GenerateStyle<MenuToken, CSSObject> = token => {
     },
 
     [`${componentCls}-item, ${componentCls}-submenu-title`]: {
-      height: menuItemHeight,
-      lineHeight: `${unit(menuItemHeight)}`,
-      paddingInline: padding,
+      height: itemHeight,
+      lineHeight: `${unit(itemHeight)}`,
+      paddingInline: itemPaddingInline,
       overflow: 'hidden',
       textOverflow: 'ellipsis',
 
       marginInline: itemMarginInline,
-      marginBlock: marginXXS,
-      width: `calc(100% - ${unit(token.calc(itemMarginInline).mul(2).equal())})`,
+      marginBlock: itemMarginBlock,
+      width: itemWidth,
     },
 
     // disable margin collapsed
@@ -42,8 +44,8 @@ const getVerticalInlineStyle: GenerateStyle<MenuToken, CSSObject> = token => {
 
     [`> ${componentCls}-item,
             > ${componentCls}-submenu > ${componentCls}-submenu-title`]: {
-      height: menuItemHeight,
-      lineHeight: `${unit(menuItemHeight)}`,
+      height: itemHeight,
+      lineHeight: `${unit(itemHeight)}`,
     },
 
     [`${componentCls}-item-group-list ${componentCls}-submenu-title,
@@ -57,7 +59,7 @@ const getVerticalStyle: GenerateStyle<MenuToken> = token => {
   const {
     componentCls,
     iconCls,
-    menuItemHeight,
+    itemHeight,
     colorTextLightSolid,
     dropdownWidth,
     controlHeightLG,
@@ -69,11 +71,13 @@ const getVerticalStyle: GenerateStyle<MenuToken> = token => {
     motionDurationSlow,
     paddingXS,
     boxShadowSecondary,
+    collapsedWidth,
+    collapsedIconSize,
   } = token;
 
   const inlineItemStyle: CSSObject = {
-    height: menuItemHeight,
-    lineHeight: `${unit(menuItemHeight)}`,
+    height: itemHeight,
+    lineHeight: `${unit(itemHeight)}`,
     listStylePosition: 'inside',
     listStyleType: 'disc',
   };
@@ -167,7 +171,7 @@ const getVerticalStyle: GenerateStyle<MenuToken> = token => {
     // Inline Collapse Only
     {
       [`${componentCls}-inline-collapsed`]: {
-        width: token.calc(menuItemHeight).mul(2).equal(),
+        width: collapsedWidth,
 
         [`&${componentCls}-root`]: {
           [`${componentCls}-item, ${componentCls}-submenu ${componentCls}-submenu-title`]: {
@@ -183,7 +187,7 @@ const getVerticalStyle: GenerateStyle<MenuToken> = token => {
           > ${componentCls}-item-group > ${componentCls}-item-group-list > ${componentCls}-submenu > ${componentCls}-submenu-title,
           > ${componentCls}-submenu > ${componentCls}-submenu-title`]: {
           insetInlineStart: 0,
-          paddingInline: `calc(50% - ${unit(token.calc(fontSizeLG).div(2).equal())} - ${unit(
+          paddingInline: `calc(50% - ${unit(token.calc(collapsedIconSize).div(2).equal())} - ${unit(
             itemMarginInline,
           )})`,
           textOverflow: 'clip',
@@ -197,8 +201,8 @@ const getVerticalStyle: GenerateStyle<MenuToken> = token => {
 
           [`${componentCls}-item-icon, ${iconCls}`]: {
             margin: 0,
-            fontSize: fontSizeLG,
-            lineHeight: `${unit(menuItemHeight)}`,
+            fontSize: collapsedIconSize,
+            lineHeight: `${unit(itemHeight)}`,
 
             '+ span': {
               display: 'inline-block',

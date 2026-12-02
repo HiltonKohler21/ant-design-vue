@@ -8,6 +8,7 @@ import {
   reactive,
   ref,
   computed,
+  watch,
 } from 'vue';
 import scrollIntoView from 'scroll-into-view-if-needed';
 import classNames from '../_util/classNames';
@@ -123,7 +124,7 @@ export default defineComponent({
 
     if (process.env.NODE_ENV !== 'production') {
       devWarning(
-        props.items && typeof slots.default !== 'function',
+        typeof slots.default !== 'function',
         'Anchor',
         '`Anchor children` is deprecated. Please use `items` instead.',
       );
@@ -148,6 +149,7 @@ export default defineComponent({
       animating: false,
     });
     const activeLink = ref(null);
+    let rawActiveLink: string | null = null;
     const getContainer = computed(() => {
       const { getContainer } = props;
       return getContainer || getTargetContainer?.value || getDefaultContainer;
@@ -205,18 +207,24 @@ export default defineComponent({
       }
       return '';
     };
-    const setCurrentActiveLink = (link: string) => {
+    const setCurrentActiveLink = (link: string, forceTriggerChange = false) => {
+      rawActiveLink = link;
       const { getCurrentAnchor } = props;
-      if (activeLink.value === link) {
+      const newLink = typeof getCurrentAnchor === 'function' ? getCurrentAnchor(link) : link;
+      const isSameLink = activeLink.value === newLink;
+      if (isSameLink && !forceTriggerChange) {
         return;
       }
-      activeLink.value = typeof getCurrentAnchor === 'function' ? getCurrentAnchor(link) : link;
+      if (!isSameLink) {
+        activeLink.value = newLink;
+      }
       emit('change', link);
     };
     const handleScrollTo = (link: string, targetOffsetParams?: number) => {
       const { offsetTop, targetOffset } = props;
+      const previousRawActiveLink = rawActiveLink;
 
-      setCurrentActiveLink(link);
+      setCurrentActiveLink(link, previousRawActiveLink !== link);
       if (!link) {
         return;
       }
@@ -270,10 +278,12 @@ export default defineComponent({
         spanLinkNode.value.style.height = horizontalAnchor ? '' : `${linkNode.clientHeight}px`;
         spanLinkNode.value.style.left = horizontalAnchor ? `${linkNode.offsetLeft}px` : '';
         spanLinkNode.value.style.width = horizontalAnchor ? `${linkNode.clientWidth}px` : '';
-        if (horizontalAnchor) {
+        if (horizontalAnchor && anchorRef.value) {
           scrollIntoView(linkNode, {
             scrollMode: 'if-needed',
             block: 'nearest',
+            inline: 'nearest',
+            boundary: anchorRef.value,
           });
         }
       }
@@ -320,6 +330,22 @@ export default defineComponent({
         state.scrollEvent.remove();
       }
     });
+    watch(
+      () => props.getCurrentAnchor,
+      fn => {
+        if (typeof fn === 'function') {
+          setCurrentActiveLink(rawActiveLink || '');
+        }
+      },
+    );
+
+    watch([anchorDirection, () => props.targetOffset, () => props.offsetTop], () => {
+      nextTick(() => {
+        handleScroll();
+        updateInk();
+      });
+    });
+
     onUpdated(() => {
       if (state.scrollEvent) {
         const currentContainer = getContainer.value();

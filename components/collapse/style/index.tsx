@@ -1,6 +1,8 @@
+import type { CSSProperties } from 'vue';
 import { unit } from '../../_util/cssinjs';
 import { genCollapseMotion } from '../../style/motion';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent, resetIcon } from '../../style';
 
@@ -9,7 +11,17 @@ export interface ComponentToken {
    * @desc 折叠面板头部内边距
    * @descEN Padding of header
    */
-  headerPadding: string | number;
+  headerPadding: CSSProperties['padding'];
+  /**
+   * @desc 小号折叠面板头部内边距
+   * @descEN Padding of small header
+   */
+  headerPaddingSM: CSSProperties['padding'];
+  /**
+   * @desc 大号折叠面板头部内边距
+   * @descEN Padding of large header
+   */
+  headerPaddingLG: CSSProperties['padding'];
   /**
    * @desc 折叠面板头部背景
    * @descEN Background of header
@@ -19,18 +31,38 @@ export interface ComponentToken {
    * @desc 折叠面板内容内边距
    * @descEN Padding of content
    */
-  contentPadding: string | number;
+  contentPadding: CSSProperties['padding'];
+  /**
+   * @desc 小号折叠面板内容内边距
+   * @descEN Padding of small content
+   */
+  contentPaddingSM: CSSProperties['padding'];
+  /**
+   * @desc 大号折叠面板内容内边距
+   * @descEN Padding of large content
+   */
+  contentPaddingLG: CSSProperties['padding'];
   /**
    * @desc 折叠面板内容背景
    * @descEN Background of content
    */
   contentBg: string;
+  /**
+   * @desc 简约风格折叠面板的内容内边距
+   * @descEN Padding of content in borderless style
+   */
+  borderlessContentPadding: CSSProperties['padding'];
+  /**
+   * @desc 简约风格折叠面板的内容背景
+   * @descEN Background of content in borderless style
+   */
+  borderlessContentBg: string;
 }
 
 type CollapseToken = FullToken<'Collapse'> & {
   collapseContentBg: string;
   collapseHeaderBg: string;
-  collapseHeaderPadding: string | number;
+  collapseHeaderPadding: CSSProperties['padding'];
   collapsePanelBorderRadius: number;
   collapseContentPaddingHorizontal: number;
 };
@@ -42,7 +74,11 @@ export const genBaseStyle: GenerateStyle<CollapseToken> = token => {
     collapseHeaderBg,
     collapseHeaderPadding,
     collapsePanelBorderRadius,
+    headerPaddingSM,
+    headerPaddingLG,
     contentPadding,
+    contentPaddingSM,
+    contentPaddingLG,
 
     lineWidth,
     lineType,
@@ -70,36 +106,6 @@ export const genBaseStyle: GenerateStyle<CollapseToken> = token => {
 
       [`&-rtl`]: {
         direction: 'rtl',
-      },
-
-      '&-small': {
-        [`> ${componentCls}-item`]: {
-          [`> ${componentCls}-header`]: {
-            padding: `${unit(token.paddingXS)} ${unit(token.paddingSM)}`,
-            fontSize: token.fontSize,
-          },
-          [`> ${componentCls}-content > ${componentCls}-content-box`]: {
-            padding: token.paddingSM,
-          },
-        },
-      },
-
-      '&-large': {
-        [`> ${componentCls}-item`]: {
-          fontSize: token.fontSizeLG,
-          lineHeight: token.lineHeightLG,
-          [`> ${componentCls}-header`]: {
-            padding: `${unit(token.padding)} ${unit(token.paddingLG)}`,
-            fontSize: token.fontSizeLG,
-
-            [`> ${componentCls}-expand-icon`]: {
-              height: token.calc(token.fontSizeLG).mul(token.lineHeightLG).equal(),
-            },
-          },
-          [`> ${componentCls}-content > ${componentCls}-content-box`]: {
-            padding: token.paddingLG,
-          },
-        },
       },
 
       [`& > ${componentCls}-item`]: {
@@ -203,6 +209,36 @@ export const genBaseStyle: GenerateStyle<CollapseToken> = token => {
         },
       },
 
+      '&-small': {
+        [`> ${componentCls}-item`]: {
+          [`> ${componentCls}-header`]: {
+            padding: headerPaddingSM,
+            fontSize: token.fontSize,
+          },
+          [`> ${componentCls}-content > ${componentCls}-content-box`]: {
+            padding: contentPaddingSM,
+          },
+        },
+      },
+
+      '&-large': {
+        [`> ${componentCls}-item`]: {
+          fontSize: token.fontSizeLG,
+          lineHeight: token.lineHeightLG,
+          [`> ${componentCls}-header`]: {
+            padding: headerPaddingLG,
+            fontSize: token.fontSizeLG,
+
+            [`> ${componentCls}-expand-icon`]: {
+              height: token.calc(token.fontSizeLG).mul(token.lineHeightLG).equal(),
+            },
+          },
+          [`> ${componentCls}-content > ${componentCls}-content-box`]: {
+            padding: contentPaddingLG,
+          },
+        },
+      },
+
       [`${componentCls}-item:last-child`]: {
         [`> ${componentCls}-content`]: {
           borderRadius: `0 0 ${unit(collapsePanelBorderRadius)} ${unit(collapsePanelBorderRadius)}`,
@@ -253,7 +289,8 @@ const genBorderlessStyle: GenerateStyle<CollapseToken> = token => {
   const {
     componentCls,
     collapseHeaderBg,
-    paddingXXS,
+    borderlessContentPadding,
+    borderlessContentBg,
 
     colorBorder,
   } = token;
@@ -264,7 +301,7 @@ const genBorderlessStyle: GenerateStyle<CollapseToken> = token => {
       border: 0,
 
       [`> ${componentCls}-item`]: {
-        borderBottom: `1px solid ${colorBorder}`,
+        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${colorBorder}`,
       },
 
       [`
@@ -279,12 +316,12 @@ const genBorderlessStyle: GenerateStyle<CollapseToken> = token => {
       },
 
       [`> ${componentCls}-item > ${componentCls}-content`]: {
-        backgroundColor: 'transparent',
+        backgroundColor: borderlessContentBg,
         borderTop: 0,
       },
 
       [`> ${componentCls}-item > ${componentCls}-content > ${componentCls}-content-box`]: {
-        paddingTop: paddingXXS,
+        padding: borderlessContentPadding,
       },
     },
   };
@@ -311,6 +348,23 @@ const genGhostStyle: GenerateStyle<CollapseToken> = token => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  headerPadding: `${unit(token.paddingSM)} ${unit(token.padding)}`,
+  headerPaddingSM: `${unit(token.paddingXS)} ${unit(token.paddingSM)} ${unit(
+    token.paddingXS,
+  )} ${unit(token.paddingXS)}`,
+  headerPaddingLG: `${unit(token.padding)} ${unit(token.paddingLG)} ${unit(token.padding)} ${unit(
+    token.padding,
+  )}`,
+  headerBg: token.colorFillAlter,
+  contentPadding: `${unit(token.padding)} ${unit(16)}`, // Fixed Value
+  contentPaddingSM: token.paddingSM,
+  contentPaddingLG: token.paddingLG,
+  contentBg: token.colorBgContainer,
+  borderlessContentPadding: `${unit(token.paddingXXS)} ${unit(16)} ${unit(token.padding)}`,
+  borderlessContentBg: 'transparent',
+});
+
 export default genComponentStyleHook(
   'Collapse',
   token => {
@@ -330,10 +384,5 @@ export default genComponentStyleHook(
       genCollapseMotion(collapseToken),
     ];
   },
-  token => ({
-    headerPadding: `${token.paddingSM}px ${token.padding}px`,
-    headerBg: token.colorFillAlter,
-    contentPadding: `${token.padding}px 16px`,
-    contentBg: token.colorBgContainer,
-  }),
+  prepareComponentToken,
 );

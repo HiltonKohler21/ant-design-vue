@@ -25,10 +25,14 @@ export interface ComponentToken {
   titleMarginBottom: number | string;
   /**
    * @deprecated Use `titleMarginTop` instead
+   * @desc 标题上间距
+   * @descEN Margin top of title
    */
   sizeMarginHeadingVerticalStart?: number | string;
   /**
    * @deprecated Use `titleMarginBottom` instead
+   * @desc 标题下间距
+   * @descEN Margin bottom of title
    */
   sizeMarginHeadingVerticalEnd?: number | string;
 }

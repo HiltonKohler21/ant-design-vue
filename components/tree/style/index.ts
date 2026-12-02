@@ -3,8 +3,22 @@ import { Keyframes, unit } from '../../_util/cssinjs';
 import { genCollapseMotion } from '../../style/motion';
 import { getStyle as getCheckboxStyle } from '../../checkbox/style';
 import type { DerivativeToken } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { genFocusOutline, resetComponent } from '../../style';
+
+export interface ComponentToken {
+  /**
+   * @desc 目录树节点选中文字颜色
+   * @descEN Text color of selected directory tree node
+   */
+  directoryNodeSelectedColor: string;
+  /**
+   * @desc 目录树节点选中背景色
+   * @descEN Background color of selected directory tree node
+   */
+  directoryNodeSelectedBg: string;
+}
 
 // ============================ Keyframes =============================
 const treeNodeFX = new Keyframes('ant-tree-node-fx-do-not-use', {
@@ -55,12 +69,13 @@ const getDropIndicatorStyle = (prefixCls: string, token: DerivativeToken) => ({
 });
 
 // =============================== Base ===============================
-type TreeToken = DerivativeToken & {
-  treeCls: string;
-  treeNodeCls: string;
-  treeNodePadding: number;
-  treeTitleHeight: number;
-};
+type TreeToken = DerivativeToken &
+  ComponentToken & {
+    treeCls: string;
+    treeNodeCls: string;
+    treeNodePadding: number;
+    treeTitleHeight: number;
+  };
 
 export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => {
   const { treeCls, treeNodeCls, treeNodePadding, treeTitleHeight } = token;
@@ -421,7 +436,7 @@ export const genDirectoryStyle = (token: TreeToken): CSSObject => {
           },
 
           [`&${treeCls}-node-selected`]: {
-            color: token.colorTextLightSolid,
+            color: token.directoryNodeSelectedColor,
             background: 'transparent',
           },
         },
@@ -432,17 +447,17 @@ export const genDirectoryStyle = (token: TreeToken): CSSObject => {
             &:hover::before,
             &::before
           `]: {
-            background: token.colorPrimary,
+            background: token.directoryNodeSelectedBg,
           },
 
           // >>> Switcher
           [`${treeCls}-switcher`]: {
-            color: token.colorTextLightSolid,
+            color: token.directoryNodeSelectedColor,
           },
 
           // >>> Title
           [`${treeCls}-node-content-wrapper`]: {
-            color: token.colorTextLightSolid,
+            color: token.directoryNodeSelectedColor,
             background: 'transparent',
           },
         },
@@ -452,7 +467,10 @@ export const genDirectoryStyle = (token: TreeToken): CSSObject => {
 };
 
 // ============================== Merged ==============================
-export const genTreeStyle = (prefixCls: string, token: DerivativeToken): CSSInterpolation => {
+export const genTreeStyle = (
+  prefixCls: string,
+  token: DerivativeToken & Partial<ComponentToken>,
+): CSSInterpolation => {
   const treeCls = `.${prefixCls}`;
   const treeNodeCls = `${treeCls}-treenode`;
 
@@ -466,6 +484,8 @@ export const genTreeStyle = (prefixCls: string, token: DerivativeToken): CSSInte
     treeNodeCls,
     treeNodePadding,
     treeTitleHeight,
+    directoryNodeSelectedColor: token.directoryNodeSelectedColor ?? token.colorTextLightSolid,
+    directoryNodeSelectedBg: token.directoryNodeSelectedBg ?? token.colorPrimary,
   });
 
   return [
@@ -477,10 +497,19 @@ export const genTreeStyle = (prefixCls: string, token: DerivativeToken): CSSInte
 };
 
 // ============================== Export ==============================
-export default genComponentStyleHook('Tree', (token, { prefixCls }) => [
-  {
-    [token.componentCls]: getCheckboxStyle(`${prefixCls}-checkbox`, token),
-  },
-  genTreeStyle(prefixCls, token),
-  genCollapseMotion(token),
-]);
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  directoryNodeSelectedColor: token.colorTextLightSolid,
+  directoryNodeSelectedBg: token.colorPrimary,
+});
+
+export default genComponentStyleHook(
+  'Tree',
+  (token, { prefixCls }) => [
+    {
+      [token.componentCls]: getCheckboxStyle(`${prefixCls}-checkbox`, token),
+    },
+    genTreeStyle(prefixCls, token),
+    genCollapseMotion(token),
+  ],
+  prepareComponentToken,
+);

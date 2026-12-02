@@ -1,6 +1,7 @@
 import { Keyframes, unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { genPresetColor, resetComponent } from '../../style';
 
@@ -45,6 +46,11 @@ export interface ComponentToken {
    * @descEN Size of status badge
    */
   statusSize: number;
+  /**
+   * @desc 徽标横向内边距
+   * @descEN Horizontal padding of badge
+   */
+  paddingInline: number;
 }
 
 interface BadgeToken extends FullToken<'Badge'> {
@@ -175,7 +181,7 @@ const genSharedBadgeStyle: GenerateStyle<BadgeToken> = (token: BadgeToken): CSSO
       },
 
       [`${componentCls}-multiple-words`]: {
-        padding: `0 ${unit(token.paddingXS)}`,
+        padding: `0 ${unit(token.paddingInline)}`,
       },
 
       [`${componentCls}-dot`]: {
@@ -303,6 +309,7 @@ const genSharedBadgeStyle: GenerateStyle<BadgeToken> = (token: BadgeToken): CSSO
           position: 'relative',
           display: 'inline-block',
           height: token.badgeHeight,
+          verticalAlign: 'top',
           transition: `all ${token.motionDurationSlow} ${token.motionEaseOutBack}`,
           WebkitTransformStyle: 'preserve-3d',
           WebkitBackfaceVisibility: 'hidden',
@@ -311,6 +318,14 @@ const genSharedBadgeStyle: GenerateStyle<BadgeToken> = (token: BadgeToken): CSSO
             margin: 0,
             WebkitTransformStyle: 'preserve-3d',
             WebkitBackfaceVisibility: 'hidden',
+          },
+        },
+        [`&${componentCls}-count-sm`]: {
+          [`${numberPrefixCls}-only`]: {
+            height: badgeHeightSm,
+            [`> p${numberPrefixCls}-only-unit`]: {
+              height: badgeHeightSm,
+            },
           },
         },
         [`${numberPrefixCls}-symbol`]: { verticalAlign: 'top' },
@@ -377,6 +392,21 @@ const genSharedBadgeStyle: GenerateStyle<BadgeToken> = (token: BadgeToken): CSSO
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const { fontSize, lineHeight, fontSizeSM, lineWidth, paddingXS } = token;
+  return {
+    indicatorZIndex: 'auto',
+    indicatorHeight: Math.round(fontSize * lineHeight) - 2 * lineWidth,
+    indicatorHeightSM: fontSize,
+    dotSize: fontSizeSM / 2,
+    textFontSize: fontSizeSM,
+    textFontSizeSM: fontSizeSM,
+    textFontWeight: 'normal',
+    statusSize: fontSizeSM / 2,
+    paddingInline: paddingXS,
+  };
+};
+
 export default genComponentStyleHook(
   'Badge',
   token => {
@@ -415,19 +445,7 @@ export default genComponentStyleHook(
 
     return [genSharedBadgeStyle(badgeToken)];
   },
-  token => {
-    const { fontSize, lineHeight, fontSizeSM, lineWidth } = token;
-    return {
-      indicatorZIndex: 'auto',
-      indicatorHeight: Math.round(fontSize * lineHeight) - 2 * lineWidth,
-      indicatorHeightSM: fontSize,
-      dotSize: fontSizeSM / 2,
-      textFontSize: fontSizeSM,
-      textFontSizeSM: fontSizeSM,
-      textFontWeight: 'normal',
-      statusSize: fontSizeSM / 2,
-    };
-  },
+  prepareComponentToken,
   {
     unitless: {
       indicatorZIndex: true,

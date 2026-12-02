@@ -3,6 +3,7 @@ import type { CSSObject } from '../../_util/cssinjs';
 import type { CSSProperties } from 'vue';
 import { TinyColor } from '@ctrl/tinycolor';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
@@ -13,14 +14,96 @@ import { resetComponent } from '../../style';
 // horizontal: full (水平时，水平方向命名为 full)
 
 export interface ComponentToken {
+  /**
+   * @desc 滑动输入高度
+   * @descEN Height of slider
+   */
   controlSize: number;
+  /**
+   * @desc 轨道高度
+   * @descEN Height of rail
+   */
   railSize: number;
+  /**
+   * @desc 滑块尺寸
+   * @descEN Size of handle
+   */
   handleSize: number;
+  /**
+   * @desc 滑块尺寸（悬浮态）
+   * @descEN Size of handle when hover
+   */
   handleSizeHover: number;
-  handleLineWidth: number;
-  handleLineWidthHover: number;
+  /**
+   * @desc 滑块边框宽度
+   * @descEN Border width of handle
+   */
+  handleLineWidth: number | string;
+  /**
+   * @desc 滑块边框宽度（悬浮态）
+   * @descEN Border width of handle when hover
+   */
+  handleLineWidthHover: number | string;
+  /**
+   * @desc 滑块圆点尺寸
+   * @descEN Size of dot
+   */
   dotSize: number;
-  handleColorDisabled?: string;
+  /**
+   * @desc 轨道背景色
+   * @descEN Background color of rail
+   */
+  railBg: string;
+  /**
+   * @desc 轨道背景色（悬浮态）
+   * @descEN Background color of rail when hover
+   */
+  railHoverBg: string;
+  /**
+   * @desc 轨道已覆盖部分背景色
+   * @descEN Background color of track
+   */
+  trackBg: string;
+  /**
+   * @desc 轨道已覆盖部分背景色（悬浮态）
+   * @descEN Background color of track when hover
+   */
+  trackHoverBg: string;
+  /**
+   * @desc 轨道禁用态背景色
+   * @descEN Background color of track when disabled
+   */
+  trackBgDisabled: string;
+  /**
+   * @desc 滑块颜色
+   * @descEN Color of handle
+   */
+  handleColor: string;
+  /**
+   * @desc 滑块激活态边框色
+   * @descEN Border color of handle when active
+   */
+  handleActiveColor: string;
+  /**
+   * @desc 滑块激活态外框色
+   * @descEN Outline color of handle when active
+   */
+  handleActiveOutlineColor: string;
+  /**
+   * @desc 滑块禁用颜色
+   * @descEN Color of handle when disabled
+   */
+  handleColorDisabled: string;
+  /**
+   * @desc 圆点边框颜色
+   * @descEN Border color of dot
+   */
+  dotBorderColor: string;
+  /**
+   * @desc 圆点激活态边框颜色
+   * @descEN Border color of dot when active
+   */
+  dotActiveBorderColor: string;
 }
 
 interface SliderToken extends FullToken<'Slider'> {
@@ -39,6 +122,8 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
     marginFull,
     marginPart,
     colorFillContentHover,
+    handleActiveColor,
+    handleActiveOutlineColor,
   } = token;
 
   return {
@@ -58,14 +143,14 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
 
       [`${componentCls}-rail`]: {
         position: 'absolute',
-        backgroundColor: token.colorFillTertiary,
+        backgroundColor: token.railBg,
         borderRadius: token.borderRadiusXS,
         transition: `background-color ${token.motionDurationMid}`,
       },
 
       [`${componentCls}-track`]: {
         position: 'absolute',
-        backgroundColor: token.colorPrimaryBorder,
+        backgroundColor: token.trackBg,
         borderRadius: token.borderRadiusXS,
         transition: `background-color ${token.motionDurationMid}`,
       },
@@ -79,11 +164,11 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
 
       '&:hover': {
         [`${componentCls}-rail`]: {
-          backgroundColor: token.colorFillSecondary,
+          backgroundColor: token.railHoverBg,
         },
 
         [`${componentCls}-track`]: {
-          backgroundColor: token.colorPrimaryBorderHover,
+          backgroundColor: token.trackHoverBg,
         },
 
         [`${componentCls}-dot`]: {
@@ -95,7 +180,7 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
         },
 
         [`${componentCls}-dot-active`]: {
-          borderColor: token.colorPrimary,
+          borderColor: token.dotActiveBorderColor,
         },
       },
 
@@ -146,7 +231,8 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
           width: token.handleSize,
           height: token.handleSize,
           backgroundColor: token.colorBgElevated,
-          boxShadow: `0 0 0 ${unit(token.handleLineWidth)} ${token.colorPrimaryBorder}`,
+          boxShadow: `0 0 0 ${unit(token.handleLineWidth)} ${token.handleColor}`,
+          outline: '0px solid transparent',
           borderRadius: '50%',
           cursor: 'pointer',
           transition: `
@@ -154,7 +240,8 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
             inset-block-start ${token.motionDurationMid},
             width ${token.motionDurationMid},
             height ${token.motionDurationMid},
-            box-shadow ${token.motionDurationMid}
+            box-shadow ${token.motionDurationMid},
+            outline ${token.motionDurationMid}
           `,
         },
 
@@ -185,7 +272,8 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
           },
 
           '&::after': {
-            boxShadow: `0 0 0 ${unit(token.handleLineWidthHover)} ${token.colorPrimary}`,
+            boxShadow: `0 0 0 ${unit(token.handleLineWidthHover)} ${handleActiveColor}`,
+            outline: `6px solid ${handleActiveOutlineColor}`,
             width: token.handleSizeHover,
             height: token.handleSizeHover,
             insetInlineStart: token
@@ -228,14 +316,14 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
         width: dotSize,
         height: dotSize,
         backgroundColor: token.colorBgElevated,
-        border: `${unit(token.handleLineWidth)} solid ${token.colorBorderSecondary}`,
+        border: `${unit(token.handleLineWidth)} solid ${token.dotBorderColor}`,
         borderRadius: '50%',
         cursor: 'pointer',
         transition: `border-color ${token.motionDurationSlow}`,
         pointerEvents: 'auto',
 
         '&-active': {
-          borderColor: token.colorPrimaryBorder,
+          borderColor: token.dotActiveBorderColor,
         },
       },
 
@@ -243,18 +331,18 @@ const genBaseStyle: GenerateStyle<SliderToken> = token => {
         cursor: 'not-allowed',
 
         [`${componentCls}-rail`]: {
-          backgroundColor: `${token.colorFillSecondary} !important`,
+          backgroundColor: `${token.railBg} !important`,
         },
 
         [`${componentCls}-track`]: {
-          backgroundColor: `${token.colorTextDisabled} !important`,
+          backgroundColor: `${token.trackBgDisabled} !important`,
         },
 
         [`
           ${componentCls}-dot
         `]: {
           backgroundColor: token.colorBgElevated,
-          borderColor: token.colorTextDisabled,
+          borderColor: token.trackBgDisabled,
           boxShadow: 'none',
           cursor: 'not-allowed',
         },
@@ -340,6 +428,7 @@ const genDirectionStyle = (token: SliderToken, horizontal: boolean): CSSObject =
     },
   };
 };
+
 // ============================ Horizontal ============================
 const genHorizontalStyle: GenerateStyle<SliderToken> = token => {
   const { componentCls, marginPartWithMark } = token;
@@ -367,6 +456,41 @@ const genVerticalStyle: GenerateStyle<SliderToken> = token => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  // Handle line width is always width-er 1px
+  const increaseHandleWidth = 1;
+  const controlSize = token.controlHeightLG / 4;
+  const controlSizeHover = token.controlHeightSM / 2;
+  const handleLineWidth = token.lineWidth + increaseHandleWidth;
+  const handleLineWidthHover = token.lineWidth + increaseHandleWidth * 3;
+  const handleActiveColor = token.colorPrimary;
+  const handleActiveOutlineColor = new TinyColor(handleActiveColor).setAlpha(0.2).toRgbString();
+  const { colorTextDisabled, colorBgContainer } = token;
+
+  return {
+    controlSize,
+    railSize: 4,
+    handleSize: controlSize,
+    handleSizeHover: controlSizeHover,
+    dotSize: 8,
+    handleLineWidth,
+    handleLineWidthHover,
+    railBg: token.colorFillTertiary,
+    railHoverBg: token.colorFillSecondary,
+    trackBg: token.colorPrimaryBorder,
+    trackHoverBg: token.colorPrimaryBorderHover,
+    trackBgDisabled: token.colorBgContainerDisabled,
+    handleColor: token.colorPrimaryBorder,
+    handleActiveColor,
+    handleActiveOutlineColor,
+    handleColorDisabled: new TinyColor(colorTextDisabled)
+      .onBackground(colorBgContainer)
+      .toHexString(),
+    dotBorderColor: token.colorBorderSecondary,
+    dotActiveBorderColor: token.colorPrimaryBorder,
+  };
+};
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Slider',
@@ -382,25 +506,5 @@ export default genComponentStyleHook(
       genVerticalStyle(sliderToken),
     ];
   },
-  token => {
-    // Handle line width is always width-er 1px
-    const increaseHandleWidth = 1;
-    const controlSize = token.controlHeightLG / 4;
-    const controlSizeHover = token.controlHeightSM / 2;
-    const handleLineWidth = token.lineWidth + increaseHandleWidth;
-    const handleLineWidthHover = token.lineWidth + increaseHandleWidth * 3;
-    const { colorTextDisabled, colorBgContainer } = token;
-    return {
-      controlSize,
-      railSize: 4,
-      handleSize: controlSize,
-      handleSizeHover: controlSizeHover,
-      dotSize: 8,
-      handleLineWidth,
-      handleLineWidthHover,
-      handleColorDisabled: new TinyColor(colorTextDisabled)
-        .onBackground(colorBgContainer)
-        .toHexString(),
-    };
-  },
+  prepareComponentToken,
 );

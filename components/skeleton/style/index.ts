@@ -1,12 +1,53 @@
 import type { CSSObject } from '../../_util/cssinjs';
-import { Keyframes } from '../../_util/cssinjs';
+import { Keyframes, unit } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 
-export type ComponentToken = {
+export interface ComponentToken {
+  /**
+   * @deprecated Please use `gradientFromColor` instead
+   * @desc 骨架屏颜色（已废弃，请使用 gradientFromColor）
+   * @descEN Color of skeleton (deprecated, use gradientFromColor instead)
+   */
   color: string;
+  /**
+   * @deprecated Please use `gradientToColor` instead
+   * @desc 骨架屏渐变终点颜色（已废弃，请使用 gradientToColor）
+   * @descEN Gradient end color of skeleton (deprecated, use gradientToColor instead)
+   */
   colorGradientEnd: string;
-};
+  /**
+   * @desc 渐变色起点颜色
+   * @descEN Start color of gradient
+   */
+  gradientFromColor: string;
+  /**
+   * @desc 渐变色终点颜色
+   * @descEN End color of gradient
+   */
+  gradientToColor: string;
+  /**
+   * @desc 标题骨架屏高度
+   * @descEN Height of title skeleton
+   */
+  titleHeight: number | string;
+  /**
+   * @desc 骨架屏圆角
+   * @descEN Border radius of skeleton
+   */
+  blockRadius: number;
+  /**
+   * @desc 段落骨架屏上间距
+   * @descEN Margin top of paragraph skeleton
+   */
+  paragraphMarginTop: number;
+  /**
+   * @desc 段落骨架屏单行高度
+   * @descEN Line height of paragraph skeleton
+   */
+  paragraphLiHeight: number;
+}
 
 const skeletonClsLoading = new Keyframes(`ant-skeleton-loading`, {
   '0%': {
@@ -24,24 +65,20 @@ interface SkeletonToken extends FullToken<'Skeleton'> {
   skeletonButtonCls: string;
   skeletonInputCls: string;
   skeletonImageCls: string;
-  imageSizeBase: number;
-  skeletonTitleHeight: number;
-  skeletonBlockRadius: number;
-  skeletonParagraphLineHeight: number;
-  skeletonParagraphMarginTop: number;
+  imageSizeBase: number | string;
   skeletonLoadingBackground: string;
   skeletonLoadingMotionDuration: string;
   borderRadius: number;
 }
 
-const genSkeletonElementCommonSize = (token: SkeletonToken, size: number): CSSObject => ({
+const genSkeletonElementCommonSize = (size: number | string): CSSObject => ({
   height: size,
-  lineHeight: token.calc(size).div(1).equal(),
+  lineHeight: unit(size),
 });
 
-const genSkeletonElementAvatarSize = (token: SkeletonToken, size: number): CSSObject => ({
+const genSkeletonElementAvatarSize = (size: number | string): CSSObject => ({
   width: size,
-  ...genSkeletonElementCommonSize(token, size),
+  ...genSkeletonElementCommonSize(size),
 });
 
 const genSkeletonColor = (token: SkeletonToken): CSSObject => ({
@@ -71,26 +108,27 @@ const genSkeletonElementInputSize = (token: SkeletonToken, size: number): CSSObj
   // cssVar 下 size 是 var() 字符串，倍数必须走 calc
   width: token.calc(size).mul(5).equal(),
   minWidth: token.calc(size).mul(5).equal(),
-  ...genSkeletonElementCommonSize(token, size),
+  ...genSkeletonElementCommonSize(size),
 });
 
 const genSkeletonElementAvatar = (token: SkeletonToken): CSSObject => {
-  const { skeletonAvatarCls, color, controlHeight, controlHeightLG, controlHeightSM } = token;
+  const { skeletonAvatarCls, gradientFromColor, controlHeight, controlHeightLG, controlHeightSM } =
+    token;
   return {
     [`${skeletonAvatarCls}`]: {
       display: 'inline-block',
       verticalAlign: 'top',
-      background: color,
-      ...genSkeletonElementAvatarSize(token, controlHeight),
+      background: gradientFromColor,
+      ...genSkeletonElementAvatarSize(controlHeight),
     },
     [`${skeletonAvatarCls}${skeletonAvatarCls}-circle`]: {
       borderRadius: '50%',
     },
     [`${skeletonAvatarCls}${skeletonAvatarCls}-lg`]: {
-      ...genSkeletonElementAvatarSize(token, controlHeightLG),
+      ...genSkeletonElementAvatarSize(controlHeightLG),
     },
     [`${skeletonAvatarCls}${skeletonAvatarCls}-sm`]: {
-      ...genSkeletonElementAvatarSize(token, controlHeightSM),
+      ...genSkeletonElementAvatarSize(controlHeightSM),
     },
   };
 };
@@ -102,13 +140,13 @@ const genSkeletonElementInput = (token: SkeletonToken): CSSObject => {
     skeletonInputCls,
     controlHeightLG,
     controlHeightSM,
-    color,
+    gradientFromColor,
   } = token;
   return {
     [`${skeletonInputCls}`]: {
       display: 'inline-block',
       verticalAlign: 'top',
-      background: color,
+      background: gradientFromColor,
       borderRadius: borderRadiusSM,
       ...genSkeletonElementInputSize(token, controlHeight),
     },
@@ -123,32 +161,29 @@ const genSkeletonElementInput = (token: SkeletonToken): CSSObject => {
   };
 };
 
-const genSkeletonElementImageSize = (token: SkeletonToken, size: number): CSSObject => ({
+const genSkeletonElementImageSize = (size: number | string): CSSObject => ({
   width: size,
-  ...genSkeletonElementCommonSize(token, size),
+  ...genSkeletonElementCommonSize(size),
 });
 
 const genSkeletonElementImage = (token: SkeletonToken): CSSObject => {
-  const { skeletonImageCls, imageSizeBase, color, borderRadiusSM } = token;
+  const { skeletonImageCls, imageSizeBase, gradientFromColor, borderRadiusSM } = token;
   return {
     [`${skeletonImageCls}`]: {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       verticalAlign: 'top',
-      background: color,
+      background: gradientFromColor,
       borderRadius: borderRadiusSM,
-      ...genSkeletonElementImageSize(
-        token,
-        token.calc(imageSizeBase).mul(2).equal() as unknown as number,
-      ),
+      ...genSkeletonElementImageSize(token.calc(imageSizeBase).mul(2).equal()),
       [`${skeletonImageCls}-path`]: {
         fill: '#bfbfbf',
       },
       [`${skeletonImageCls}-svg`]: {
-        ...genSkeletonElementImageSize(token, imageSizeBase),
-        maxWidth: imageSizeBase * 4,
-        maxHeight: imageSizeBase * 4,
+        ...genSkeletonElementImageSize(imageSizeBase),
+        maxWidth: token.calc(imageSizeBase).mul(4).equal(),
+        maxHeight: token.calc(imageSizeBase).mul(4).equal(),
       },
       [`${skeletonImageCls}-svg${skeletonImageCls}-svg-circle`]: {
         borderRadius: '50%',
@@ -162,12 +197,9 @@ const genSkeletonElementImage = (token: SkeletonToken): CSSObject => {
       alignItems: 'center',
       justifyContent: 'center',
       verticalAlign: 'top',
-      background: color,
+      background: gradientFromColor,
       borderRadius: borderRadiusSM,
-      ...genSkeletonElementImageSize(
-        token,
-        token.calc(imageSizeBase).mul(2).equal() as unknown as number,
-      ),
+      ...genSkeletonElementImageSize(token.calc(imageSizeBase).mul(2).equal()),
     },
   };
 };
@@ -192,7 +224,7 @@ const genSkeletonElementButtonShape = (
 const genSkeletonElementButtonSize = (token: SkeletonToken, size: number): CSSObject => ({
   width: token.calc(size).mul(2).equal(),
   minWidth: token.calc(size).mul(2).equal(),
-  ...genSkeletonElementCommonSize(token, size),
+  ...genSkeletonElementCommonSize(size),
 });
 
 const genSkeletonElementButton = (token: SkeletonToken): CSSObject => {
@@ -202,13 +234,13 @@ const genSkeletonElementButton = (token: SkeletonToken): CSSObject => {
     controlHeight,
     controlHeightLG,
     controlHeightSM,
-    color,
+    gradientFromColor,
   } = token;
   return {
     [`${skeletonButtonCls}`]: {
       display: 'inline-block',
       verticalAlign: 'top',
-      background: color,
+      background: gradientFromColor,
       borderRadius: borderRadiusSM,
       ...genSkeletonElementButtonSize(token, controlHeight),
     },
@@ -239,15 +271,15 @@ const genBaseStyle: GenerateStyle<SkeletonToken> = (token: SkeletonToken) => {
     controlHeight,
     controlHeightLG,
     controlHeightSM,
-    color,
+    gradientFromColor,
     padding,
     marginSM,
     borderRadius,
-    skeletonTitleHeight,
-    skeletonBlockRadius,
-    skeletonParagraphLineHeight,
+    titleHeight,
+    blockRadius,
+    paragraphLiHeight,
     controlHeightXS,
-    skeletonParagraphMarginTop,
+    paragraphMarginTop,
   } = token;
 
   return {
@@ -264,17 +296,17 @@ const genBaseStyle: GenerateStyle<SkeletonToken> = (token: SkeletonToken) => {
         [`${skeletonAvatarCls}`]: {
           display: 'inline-block',
           verticalAlign: 'top',
-          background: color,
-          ...genSkeletonElementAvatarSize(token, controlHeight),
+          background: gradientFromColor,
+          ...genSkeletonElementAvatarSize(controlHeight),
         },
         [`${skeletonAvatarCls}-circle`]: {
           borderRadius: '50%',
         },
         [`${skeletonAvatarCls}-lg`]: {
-          ...genSkeletonElementAvatarSize(token, controlHeightLG),
+          ...genSkeletonElementAvatarSize(controlHeightLG),
         },
         [`${skeletonAvatarCls}-sm`]: {
-          ...genSkeletonElementAvatarSize(token, controlHeightSM),
+          ...genSkeletonElementAvatarSize(controlHeightSM),
         },
       },
       [`${componentCls}-content`]: {
@@ -285,9 +317,9 @@ const genBaseStyle: GenerateStyle<SkeletonToken> = (token: SkeletonToken) => {
         // Title
         [`${skeletonTitleCls}`]: {
           width: '100%',
-          height: skeletonTitleHeight,
-          background: color,
-          borderRadius: skeletonBlockRadius,
+          height: titleHeight,
+          background: gradientFromColor,
+          borderRadius: blockRadius,
           [`+ ${skeletonParagraphCls}`]: {
             marginBlockStart: controlHeightSM,
           },
@@ -298,10 +330,10 @@ const genBaseStyle: GenerateStyle<SkeletonToken> = (token: SkeletonToken) => {
           padding: 0,
           '> li': {
             width: '100%',
-            height: skeletonParagraphLineHeight,
+            height: paragraphLiHeight,
             listStyle: 'none',
-            background: color,
-            borderRadius: skeletonBlockRadius,
+            background: gradientFromColor,
+            borderRadius: blockRadius,
             '+ li': {
               marginBlockStart: controlHeightXS,
             },
@@ -325,7 +357,7 @@ const genBaseStyle: GenerateStyle<SkeletonToken> = (token: SkeletonToken) => {
         marginBlockStart: marginSM,
 
         [`+ ${skeletonParagraphCls}`]: {
-          marginBlockStart: skeletonParagraphMarginTop,
+          marginBlockStart: paragraphMarginTop,
         },
       },
     },
@@ -369,13 +401,28 @@ const genBaseStyle: GenerateStyle<SkeletonToken> = (token: SkeletonToken) => {
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const { colorFillContent, colorFill } = token;
+  const gradientFromColor = colorFillContent;
+  const gradientToColor = colorFill;
+
+  return {
+    color: gradientFromColor,
+    colorGradientEnd: gradientToColor,
+    gradientFromColor,
+    gradientToColor,
+    titleHeight: token.controlHeight / 2,
+    blockRadius: token.borderRadiusSM,
+    paragraphMarginTop: token.marginLG + token.marginXXS,
+    paragraphLiHeight: token.controlHeight / 2,
+  };
+};
+
 export default genComponentStyleHook(
   'Skeleton',
   token => {
     const { componentCls } = token;
 
-    // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
-    const rawToken: any = (token as any)._realToken ?? token;
     const skeletonToken = mergeToken<SkeletonToken>(token, {
       skeletonAvatarCls: `${componentCls}-avatar`,
       skeletonTitleCls: `${componentCls}-title`,
@@ -383,23 +430,12 @@ export default genComponentStyleHook(
       skeletonButtonCls: `${componentCls}-button`,
       skeletonInputCls: `${componentCls}-input`,
       skeletonImageCls: `${componentCls}-image`,
-      imageSizeBase: rawToken.controlHeight * 1.5,
-      skeletonTitleHeight: rawToken.controlHeight / 2,
-      skeletonBlockRadius: token.borderRadiusSM,
-      skeletonParagraphLineHeight: rawToken.controlHeight / 2,
-      skeletonParagraphMarginTop: rawToken.marginLG + rawToken.marginXXS,
+      imageSizeBase: token.calc(token.controlHeight).mul(1.5).equal(),
       borderRadius: 100, // Large number to make capsule shape
-      skeletonLoadingBackground: `linear-gradient(90deg, ${token.color} 25%, ${token.colorGradientEnd} 37%, ${token.color} 63%)`,
+      skeletonLoadingBackground: `linear-gradient(90deg, ${token.gradientFromColor} 25%, ${token.gradientToColor} 37%, ${token.gradientFromColor} 63%)`,
       skeletonLoadingMotionDuration: '1.4s',
     });
     return [genBaseStyle(skeletonToken)];
   },
-  token => {
-    const { colorFillContent, colorFill } = token;
-
-    return {
-      color: colorFillContent,
-      colorGradientEnd: colorFill,
-    };
-  },
+  prepareComponentToken,
 );

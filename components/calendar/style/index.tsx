@@ -6,11 +6,39 @@ import { genPanelStyle, initPickerPanelToken } from '../../date-picker/style';
 import type { InputToken } from '../../input/style';
 import { initInputToken } from '../../input/style';
 import type { FullToken } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 
 export interface ComponentToken {
+  /**
+   * @desc 展示态背景色
+   * @descEN Background color of full calendar
+   */
+  fullBg: string;
+  /**
+   * @desc 展示态面板背景色
+   * @descEN Background color of full calendar panel
+   */
+  fullPanelBg: string;
+  /**
+   * @desc 日期项选中背景色
+   * @descEN Background color of selected calendar item
+   */
+  itemActiveBg: string;
+  /**
+   * @desc 年份选择控件宽度
+   * @descEN Width of year control
+   */
   yearControlWidth: number;
+  /**
+   * @desc 月份选择控件宽度
+   * @descEN Width of month control
+   */
   monthControlWidth: number;
+  /**
+   * @desc 迷你模式内容区域高度
+   * @descEN Height of mini calendar content
+   */
   miniContentHeight: number;
 }
 
@@ -189,6 +217,15 @@ export const genCalendarStyles = (token: CalendarToken): CSSObject => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  fullBg: token.colorBgContainer,
+  fullPanelBg: token.colorBgContainer,
+  itemActiveBg: token.controlItemBgActive,
+  yearControlWidth: 80,
+  monthControlWidth: 70,
+  miniContentHeight: 256,
+});
+
 export default genComponentStyleHook(
   'Calendar',
   token => {
@@ -201,21 +238,18 @@ export default genComponentStyleHook(
       {
         calendarCls,
         pickerCellInnerCls: `${token.componentCls}-cell-inner`,
-        calendarFullBg: token.colorBgContainer,
-        calendarFullPanelBg: token.colorBgContainer,
-        calendarItemActiveBg: token.controlItemBgActive,
+        calendarFullBg: token.fullBg,
+        calendarFullPanelBg: token.fullPanelBg,
+        calendarItemActiveBg: token.itemActiveBg,
         dateValueHeight: token.controlHeightSM,
         weekHeight: rawToken.controlHeightSM * 0.75,
         dateContentHeight:
-          (rawToken.fontSizeSM * rawToken.lineHeightSM + rawToken.marginXS) * 3 + rawToken.lineWidth * 2,
+          (rawToken.fontSizeSM * rawToken.lineHeightSM + rawToken.marginXS) * 3 +
+          rawToken.lineWidth * 2,
       },
     );
 
     return [genCalendarStyles(calendarToken)];
   },
-  {
-    yearControlWidth: 80,
-    monthControlWidth: 70,
-    miniContentHeight: 256,
-  },
+  prepareComponentToken,
 );

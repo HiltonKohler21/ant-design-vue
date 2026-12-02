@@ -1,7 +1,8 @@
 import { TinyColor } from '@ctrl/tinycolor';
 import { unit } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
-import { mergeToken, genComponentStyleHook } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
+import { genComponentStyleHook } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
 export interface ComponentToken {
@@ -10,11 +11,14 @@ export interface ComponentToken {
    * @descEN Cover background color of QRCode
    */
   QRCodeCoverBackgroundColor: string;
-}
-
-interface QRCodeToken extends FullToken<'QRCode'> {
+  /**
+   * @desc QRCode 遮罩文字颜色
+   * @descEN Text color of QRCode mask
+   */
   QRCodeTextColor: string;
 }
+
+type QRCodeToken = FullToken<'QRCode'>;
 
 const genQRCodeStyle: GenerateStyle<QRCodeToken> = token => {
   const { componentCls } = token;
@@ -62,15 +66,13 @@ const genQRCodeStyle: GenerateStyle<QRCodeToken> = token => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  QRCodeCoverBackgroundColor: new TinyColor(token.colorBgContainer).setAlpha(0.96).toRgbString(),
+  QRCodeTextColor: token.colorText,
+});
+
 export default genComponentStyleHook<'QRCode'>(
   'QRCode',
-  token =>
-    genQRCodeStyle(
-      mergeToken<QRCodeToken>(token, {
-        QRCodeTextColor: 'rgba(0, 0, 0, 0.88)',
-      }),
-    ),
-  token => ({
-    QRCodeCoverBackgroundColor: new TinyColor(token.colorBgContainer).setAlpha(0.96).toRgbString(),
-  }),
+  token => genQRCodeStyle(token),
+  prepareComponentToken,
 );

@@ -1,4 +1,3 @@
-import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { StepsToken } from '.';
 import type { GenerateStyle } from '../../theme/internal';
@@ -14,10 +13,13 @@ const genStepsCustomIconStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         border: 0,
         [`> ${componentCls}-icon`]: {
           top: stepsIconCustomTop,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           width: stepsIconCustomSize,
           height: stepsIconCustomSize,
           fontSize: stepsIconCustomFontSize,
-          lineHeight: `${unit(stepsIconCustomSize)}`,
+          lineHeight: 1,
         },
       },
     },

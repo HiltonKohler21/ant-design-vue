@@ -2,13 +2,41 @@ import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent, resetIcon, textEllipsis } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 列表宽度
+   * @descEN Width of list
+   */
   listWidth: number;
+  /**
+   * @desc 大号列表宽度
+   * @descEN Width of large list
+   */
   listWidthLG: number;
+  /**
+   * @desc 列表高度
+   * @descEN Height of list
+   */
   listHeight: number;
+  /**
+   * @desc 列表项高度
+   * @descEN Height of list item
+   */
+  itemHeight: number;
+  /**
+   * @desc 列表项纵向内边距
+   * @descEN Vertical padding of list item
+   */
+  itemPaddingBlock: number;
+  /**
+   * @desc 顶部高度
+   * @descEN Height of header
+   */
+  headerHeight: number;
 }
 
 interface TransferToken extends FullToken<'Transfer'> {
@@ -133,9 +161,9 @@ const genTransferListStyle: GenerateStyle<TransferToken> = (token: TransferToken
       alignItems: 'center',
       height: transferHeaderHeight,
       // border-top is on the transfer dom. We should minus 1px for this
-      padding: `${unit(
-        token.calc(transferHeaderVerticalPadding).sub(lineWidth).equal(),
-      )} ${unit(paddingSM)} ${unit(transferHeaderVerticalPadding)}`,
+      padding: `${unit(token.calc(transferHeaderVerticalPadding).sub(lineWidth).equal())} ${unit(
+        paddingSM,
+      )} ${unit(transferHeaderVerticalPadding)}`,
       color: token.colorText,
       background: token.colorBgContainer,
       borderBottom: `${unit(lineWidth)} ${lineType} ${colorSplit}`,
@@ -340,20 +368,34 @@ const genTransferRTLStyle: GenerateStyle<TransferToken> = (token: TransferToken)
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const { fontSize, lineHeight, controlHeight, controlHeightLG } = token;
+  const fontHeight = Math.round(fontSize * lineHeight);
+  return {
+    listWidth: 180,
+    listHeight: 200,
+    listWidthLG: 250,
+    headerHeight: controlHeightLG,
+    itemHeight: controlHeight,
+    itemPaddingBlock: (controlHeight - fontHeight) / 2,
+  };
+};
+
 export default genComponentStyleHook(
   'Transfer',
   token => {
     // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
     const rawToken: any = (token as any)._realToken ?? token;
     const fontHeight = Math.round(rawToken.fontSize * rawToken.lineHeight);
-    const transferHeaderHeight = rawToken.controlHeightLG;
-    const transferItemHeight = rawToken.controlHeight;
+    const rawHeaderHeight = rawToken.headerHeight ?? rawToken.controlHeightLG;
 
     const transferToken = mergeToken<TransferToken>(token, {
-      transferItemHeight,
-      transferHeaderHeight,
-      transferHeaderVerticalPadding: Math.ceil((transferHeaderHeight - rawToken.lineWidth - fontHeight) / 2),
-      transferItemPaddingVertical: (transferItemHeight - fontHeight) / 2,
+      transferItemHeight: token.itemHeight,
+      transferHeaderHeight: token.headerHeight,
+      transferHeaderVerticalPadding: Math.ceil(
+        (rawHeaderHeight - rawToken.lineWidth - fontHeight) / 2,
+      ),
+      transferItemPaddingVertical: token.itemPaddingBlock,
     });
 
     return [
@@ -363,9 +405,5 @@ export default genComponentStyleHook(
       genTransferRTLStyle(transferToken),
     ];
   },
-  {
-    listWidth: 180,
-    listHeight: 200,
-    listWidthLG: 250,
-  },
+  prepareComponentToken,
 );

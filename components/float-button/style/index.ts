@@ -10,6 +10,10 @@ import getOffset from '../util';
 
 /** Component only token. Which will handle additional calculation of alias token */
 export interface ComponentToken {
+  /**
+   * @desc 悬浮按钮 z-index
+   * @descEN z-index of FloatButton
+   */
   zIndexPopup: number;
 }
 

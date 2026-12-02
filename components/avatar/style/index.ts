@@ -1,13 +1,14 @@
 import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
 export interface ComponentToken {
   /**
-   * @desc 头像背景色
-   * @descEN Background color of Avatar
+   * @desc 头像尺寸
+   * @descEN Size of Avatar
    */
   containerSize: number;
   /**
@@ -35,6 +36,21 @@ export interface ComponentToken {
    * @descEN Font size of small Avatar
    */
   textFontSizeSM: number;
+  /**
+   * @desc 头像图标大小
+   * @descEN Icon font size of Avatar
+   */
+  iconFontSize: number;
+  /**
+   * @desc 大号头像图标大小
+   * @descEN Icon font size of large Avatar
+   */
+  iconFontSizeLG: number;
+  /**
+   * @desc 小号头像图标大小
+   * @descEN Icon font size of small Avatar
+   */
+  iconFontSizeSM: number;
   /**
    * @desc 头像组间距
    * @descEN Spacing between avatars in a group
@@ -71,6 +87,9 @@ const genBaseStyle: GenerateStyle<AvatarToken> = token => {
     textFontSize,
     textFontSizeLG,
     textFontSizeSM,
+    iconFontSize,
+    iconFontSizeLG,
+    iconFontSizeSM,
     borderRadius,
     borderRadiusLG,
     borderRadiusSM,
@@ -79,12 +98,18 @@ const genBaseStyle: GenerateStyle<AvatarToken> = token => {
   } = token;
 
   // Avatar size style
-  const avatarSizeStyle = (size: number, fontSize: number, radius: number): CSSObject => ({
+  const avatarSizeStyle = (
+    size: number,
+    fontSize: number,
+    radius: number,
+    iconSize: number,
+  ): CSSObject => ({
     width: size,
     height: size,
     // cssVar 模式下 size 是 var() 字符串，算术需走 calc 链
     lineHeight: token.calc(size).sub(token.calc(lineWidth).mul(2).equal()).equal(),
     borderRadius: '50%',
+    fontSize,
 
     [`&${componentCls}-square`]: {
       borderRadius: radius,
@@ -100,7 +125,7 @@ const genBaseStyle: GenerateStyle<AvatarToken> = token => {
     },
 
     [`&${componentCls}-icon`]: {
-      fontSize,
+      fontSize: iconSize,
       [`> ${iconCls}`]: {
         margin: 0,
       },
@@ -128,14 +153,14 @@ const genBaseStyle: GenerateStyle<AvatarToken> = token => {
         display: 'block',
       },
 
-      ...avatarSizeStyle(containerSize, textFontSize, borderRadius),
+      ...avatarSizeStyle(containerSize, textFontSize, borderRadius, iconFontSize),
 
       [`&-lg`]: {
-        ...avatarSizeStyle(containerSizeLG, textFontSizeLG, borderRadiusLG),
+        ...avatarSizeStyle(containerSizeLG, textFontSizeLG, borderRadiusLG, iconFontSizeLG),
       },
 
       [`&-sm`]: {
-        ...avatarSizeStyle(containerSizeSM, textFontSizeSM, borderRadiusSM),
+        ...avatarSizeStyle(containerSizeSM, textFontSizeSM, borderRadiusSM, iconFontSizeSM),
       },
 
       '> img': {
@@ -171,6 +196,40 @@ const genGroupStyle: GenerateStyle<AvatarToken> = token => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const {
+    controlHeight,
+    controlHeightLG,
+    controlHeightSM,
+
+    fontSize,
+    fontSizeLG,
+    fontSizeXL,
+    fontSizeHeading3,
+
+    marginXS,
+    marginXXS,
+    colorBorderBg,
+  } = token;
+  return {
+    containerSize: controlHeight,
+    containerSizeLG: controlHeightLG,
+    containerSizeSM: controlHeightSM,
+
+    textFontSize: fontSize,
+    textFontSizeLG: fontSize,
+    textFontSizeSM: fontSize,
+
+    iconFontSize: Math.round((fontSizeLG + fontSizeXL) / 2),
+    iconFontSizeLG: fontSizeHeading3,
+    iconFontSizeSM: fontSize,
+
+    groupSpace: marginXXS,
+    groupOverlapping: -marginXS,
+    groupBorderColor: colorBorderBg,
+  };
+};
+
 export default genComponentStyleHook(
   'Avatar',
   token => {
@@ -181,33 +240,5 @@ export default genComponentStyleHook(
     });
     return [genBaseStyle(avatarToken), genGroupStyle(avatarToken)];
   },
-  token => {
-    const {
-      controlHeight,
-      controlHeightLG,
-      controlHeightSM,
-
-      fontSize,
-      fontSizeLG,
-      fontSizeXL,
-      fontSizeHeading3,
-
-      marginXS,
-      marginXXS,
-      colorBorderBg,
-    } = token;
-    return {
-      containerSize: controlHeight,
-      containerSizeLG: controlHeightLG,
-      containerSizeSM: controlHeightSM,
-
-      textFontSize: Math.round((fontSizeLG + fontSizeXL) / 2),
-      textFontSizeLG: fontSizeHeading3,
-      textFontSizeSM: fontSize,
-
-      groupSpace: marginXXS,
-      groupOverlapping: -marginXS,
-      groupBorderColor: colorBorderBg,
-    };
-  },
+  prepareComponentToken,
 );

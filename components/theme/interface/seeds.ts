@@ -69,6 +69,7 @@ export interface SeedToken extends PresetColorType {
    * @nameZH 字体
    * @nameEN FontFamily
    * @desc Ant Design 的字体家族中优先使用系统默认的界面字体，同时提供了一套利于屏显的备用字体库，来维护在不同平台以及浏览器的显示下，字体始终保持良好的易读性和可读性，体现了友好、稳定和专业的特性。
+   * @descEN The font family of Ant Design prioritizes the default interface font of the system, and provides a set of alternative font libraries suitable for screen display to maintain good readability and legibility across different platforms and browsers, reflecting friendly, stable, and professional characteristics.
    */
   fontFamily: string;
 
@@ -76,6 +77,7 @@ export interface SeedToken extends PresetColorType {
    * @nameZH 默认字号
    * @nameEN Default Font Size
    * @desc 设计系统中使用最广泛的字体大小，文本梯度也将基于该字号进行派生。
+   * @descEN The most widely used font size in the design system, from which the text size gradient will be derived.
    * @default 14
    */
   fontSize: number;
@@ -130,6 +132,10 @@ export interface SeedToken extends PresetColorType {
 
   /**
    * @nameZH 组件箭头尺寸
+   * @nameEN Popup Arrow Size
+   * @desc 控制弹出层组件（如 Tooltip、Popover、Dropdown 等）箭头的尺寸大小
+   * @descEN Controls the size of arrows in popup components such as Tooltip, Popover, and Dropdown.
+   * @default 16
    */
   sizePopupArrow: number;
 
@@ -167,7 +173,10 @@ export interface SeedToken extends PresetColorType {
 
   /**
    * @nameZH 图片不透明度
-   * @nameEN Define default Image opacity. Useful when in dark-like theme
+   * @nameEN Image Opacity
+   * @desc 定义默认的图片不透明度，在暗色主题等场景下非常有用
+   * @descEN Define default image opacity. Useful when in dark-like themes.
+   * @default 1
    */
   opacityImage: number;
 
@@ -185,23 +194,83 @@ export interface SeedToken extends PresetColorType {
 
   /**
    * @nameZH 动画基础时长
+   * @nameEN Animation Base Duration
+   * @desc 用于控制动画的基础时长，结合动画时长变化单位派生出快、中、慢三档动画时长
+   * @descEN The base duration of animation, combined with motionUnit to derive fast, mid, and slow motion durations.
+   * @default 0
    */
   motionBase: number;
 
+  /**
+   * @nameZH 圆形缓出曲线
+   * @nameEN Circular Ease-Out Curve
+   * @desc 圆形缓出动画曲线，用于快速开始并平滑减速的动效场景
+   * @descEN Circular ease-out timing function, used for animations that start fast and decelerate smoothly.
+   * @default cubic-bezier(0.08, 0.82, 0.17, 1)
+   */
   motionEaseOutCirc: string;
 
+  /**
+   * @nameZH 圆形缓入缓出曲线
+   * @nameEN Circular Ease-In-Out Curve
+   * @desc 圆形缓入缓出动画曲线，用于两端缓慢、中间快速的平滑过渡动效
+   * @descEN Circular ease-in-out timing function, used for smooth transitions that start and end slowly with a fast middle.
+   * @default cubic-bezier(0.78, 0.14, 0.15, 0.86)
+   */
   motionEaseInOutCirc: string;
 
+  /**
+   * @nameZH 标准缓入缓出曲线
+   * @nameEN Ease-In-Out Curve
+   * @desc 标准缓入缓出动画曲线，常用于元素的平滑移动或状态切换
+   * @descEN Standard ease-in-out timing function, commonly used for smooth movement or state transitions.
+   * @default cubic-bezier(0.645, 0.045, 0.355, 1)
+   */
   motionEaseInOut: string;
 
+  /**
+   * @nameZH 回弹缓出曲线
+   * @nameEN Back Ease-Out Curve
+   * @desc 带轻微回弹效果的缓出动画曲线，常用于弹窗、浮层等的入场动效
+   * @descEN Ease-out timing function with a slight overshoot bounce, commonly used for popups and overlays entering.
+   * @default cubic-bezier(0.12, 0.4, 0.29, 1.46)
+   */
   motionEaseOutBack: string;
 
+  /**
+   * @nameZH 回弹缓入曲线
+   * @nameEN Back Ease-In Curve
+   * @desc 带轻微回拉效果的缓入动画曲线，常用于弹窗、浮层等的退场动效
+   * @descEN Ease-in timing function with a slight pullback effect, commonly used for popups and overlays exiting.
+   * @default cubic-bezier(0.71, -0.46, 0.88, 0.6)
+   */
   motionEaseInBack: string;
 
+  /**
+   * @nameZH 五次方缓入曲线
+   * @nameEN Quintic Ease-In Curve
+   * @desc 五次方缓入动画曲线，初始极慢随后急剧加速，常用于元素快速退场
+   * @descEN Quintic ease-in timing function that starts very slowly and accelerates rapidly, commonly used for quick exits.
+   * @default cubic-bezier(0.755, 0.05, 0.855, 0.06)
+   */
   motionEaseInQuint: string;
 
+  /**
+   * @nameZH 五次方缓出曲线
+   * @nameEN Quintic Ease-Out Curve
+   * @desc 五次方缓出动画曲线，初始极快随后柔和减速，常用于抽屉、菜单等入场动效
+   * @descEN Quintic ease-out timing function that starts very fast and decelerates gently, commonly used for drawers and menus entering.
+   * @default cubic-bezier(0.23, 1, 0.32, 1)
+   */
   motionEaseOutQuint: string;
 
+  /**
+   * @nameZH 标准缓出曲线
+   * @nameEN Ease-Out Curve
+   * @desc 标准缓出动画曲线，常用于常规组件的展开、显示等过渡动效
+   * @descEN Standard ease-out timing function, commonly used for general component expand and show transitions.
+   * @default cubic-bezier(0.215, 0.61, 0.355, 1)
+   */
   motionEaseOut: string;
 
   //  ----------   Style   ---------- //
@@ -210,6 +279,7 @@ export interface SeedToken extends PresetColorType {
    * @nameZH 线框风格
    * @nameEN Wireframe Style
    * @desc 用于将组件的视觉效果变为线框化，如果需要使用 V4 的效果，需要开启配置项
+   * @descEN Used to render components in wireframe style. Enable this option if you want the Ant Design v4 visual style.
    * @default false
    */
   wireframe: boolean;

@@ -59,6 +59,11 @@ export interface ComponentToken {
    * @descEN Vertical layout label margin
    */
   verticalLabelMargin: CSSProperties['margin'];
+  /**
+   * @desc 垂直布局标签高度
+   * @descEN Vertical layout label height
+   */
+  verticalLabelHeight: CSSProperties['height'];
 }
 
 export interface FormToken extends FullToken<'Form'>, ComponentToken {
@@ -516,7 +521,7 @@ const genVerticalStyle: GenerateStyle<FormToken> = token => {
       },
 
       [`${formItemCls}-label > label`]: {
-        height: 'auto',
+        height: token.verticalLabelHeight,
       },
 
       [`${formItemCls}-control`]: {
@@ -571,6 +576,7 @@ export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
   inlineItemMarginBottom: 0,
   verticalLabelPadding: `0 0 ${token.paddingXS}px`,
   verticalLabelMargin: 0,
+  verticalLabelHeight: 'auto',
 });
 
 export default genComponentStyleHook(

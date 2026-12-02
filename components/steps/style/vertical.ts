@@ -32,14 +32,23 @@ const genStepsVerticalStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         [`${componentCls}-item-description`]: {
           paddingBottom: token.paddingSM,
         },
+        [`&:last-child ${componentCls}-item-description`]: {
+          paddingBottom: 0,
+        },
       },
       [`> ${componentCls}-item > ${componentCls}-item-container > ${componentCls}-item-tail`]: {
         position: 'absolute',
         top: 0,
-        insetInlineStart: token.calc(token.calc(token.stepsIconSize).div(2).equal()).sub(token.lineWidth).equal(),
+        insetInlineStart: token
+          .calc(token.stepsIconSize)
+          .div(2)
+          .sub(token.calc(token.lineWidth).div(2).equal())
+          .equal(),
         width: token.lineWidth,
         height: '100%',
-        padding: `${unit(token.calc(stepsIconSize).add(token.calc(token.marginXXS).mul(1.5).equal()).equal())} 0 ${unit(token.calc(token.marginXXS).mul(1.5).equal())}`,
+        padding: `${unit(
+          token.calc(stepsIconSize).add(token.calc(token.marginXXS).mul(1.5).equal()).equal(),
+        )} 0 ${unit(token.calc(token.marginXXS).mul(1.5).equal())}`,
 
         '&::after': {
           width: token.lineWidth,
@@ -60,8 +69,17 @@ const genStepsVerticalStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         [`${componentCls}-item-tail`]: {
           position: 'absolute',
           top: 0,
-          insetInlineStart: token.calc(token.calc(token.stepsSmallIconSize).div(2).equal()).sub(token.lineWidth).equal(),
-          padding: `${unit(token.calc(stepsSmallIconSize).add(token.calc(token.marginXXS).mul(1.5).equal()).equal())} 0 ${unit(token.calc(token.marginXXS).mul(1.5).equal())}`,
+          insetInlineStart: token
+            .calc(token.stepsSmallIconSize)
+            .div(2)
+            .sub(token.calc(token.lineWidth).div(2).equal())
+            .equal(),
+          padding: `${unit(
+            token
+              .calc(stepsSmallIconSize)
+              .add(token.calc(token.marginXXS).mul(1.5).equal())
+              .equal(),
+          )} 0 ${unit(token.calc(token.marginXXS).mul(1.5).equal())}`,
         },
         [`${componentCls}-item-title`]: {
           lineHeight: `${unit(stepsSmallIconSize)}`,

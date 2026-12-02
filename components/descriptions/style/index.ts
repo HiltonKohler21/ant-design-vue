@@ -12,6 +12,11 @@ export interface ComponentToken {
    */
   labelBg: string;
   /**
+   * @desc 标签文字颜色
+   * @descEN Text color of label
+   */
+  labelColor: string;
+  /**
    * @desc 标题文字颜色
    * @descEN Text color of title
    */
@@ -165,7 +170,7 @@ const genDescriptionStyles: GenerateStyle<DescriptionsToken> = (token: Descripti
         },
       },
       [`${componentCls}-item-label`]: {
-        color: token.colorText,
+        color: token.labelColor,
         fontWeight: 'normal',
         fontSize: token.fontSize,
         lineHeight: token.lineHeight,
@@ -232,6 +237,7 @@ const genDescriptionStyles: GenerateStyle<DescriptionsToken> = (token: Descripti
 
 export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
   labelBg: token.colorFillAlter,
+  labelColor: token.colorTextTertiary,
   titleColor: token.colorText,
   titleMarginBottom: token.fontSizeSM * token.lineHeightSM,
   itemPaddingBottom: token.padding,

@@ -1,17 +1,56 @@
+import type { CSSProperties } from 'vue';
 import { unit } from '../../_util/cssinjs';
 import { getStyle as getCheckboxStyle } from '../../checkbox/style';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook } from '../../theme/internal';
 import { resetComponent, textEllipsis } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 
 export interface ComponentToken {
-  controlWidth: number;
-  controlItemWidth: number;
-  dropdownHeight: number;
+  /**
+   * @desc 选择器宽度
+   * @descEN Width of Cascader
+   */
+  controlWidth: number | string;
+  /**
+   * @desc 选项宽度
+   * @descEN Width of item
+   */
+  controlItemWidth: number | string;
+  /**
+   * @desc 下拉菜单高度
+   * @descEN Height of dropdown
+   */
+  dropdownHeight: number | string;
+  /**
+   * @desc 选项选中时背景色
+   * @descEN Background color of selected item
+   */
+  optionSelectedBg: string;
+  /**
+   * @desc 选项选中时文本颜色
+   * @descEN Text color when option is selected
+   */
+  optionSelectedColor: string;
+  /**
+   * @desc 选项选中时字重
+   * @descEN Font weight of selected item
+   */
+  optionSelectedFontWeight: CSSProperties['fontWeight'];
+  /**
+   * @desc 选项内间距
+   * @descEN Padding of menu item
+   */
+  optionPadding: CSSProperties['padding'];
+  /**
+   * @desc 选项菜单（单列）内间距
+   * @descEN Padding of menu item (single column)
+   */
+  menuPadding: CSSProperties['padding'];
 }
 
-type CascaderToken = FullToken<'Cascader'>;
+export type CascaderToken = FullToken<'Cascader'>;
 
 // =============================== Base ===============================
 const genBaseStyle: GenerateStyle<CascaderToken> = token => {
@@ -21,12 +60,6 @@ const genBaseStyle: GenerateStyle<CascaderToken> = token => {
     &${cascaderMenuItemCls}-expand ${cascaderMenuItemCls}-expand-icon,
     ${cascaderMenuItemCls}-loading-icon
   `;
-
-  // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
-  const rawToken: any = (token as any)._realToken ?? token;
-  const itemPaddingVertical = Math.round(
-    (rawToken.controlHeight - rawToken.fontSize * rawToken.lineHeight) / 2,
-  );
 
   return [
     // =====================================================
@@ -77,7 +110,7 @@ const genBaseStyle: GenerateStyle<CascaderToken> = token => {
               minWidth: token.controlItemWidth,
               height: token.dropdownHeight,
               margin: 0,
-              padding: token.paddingXXS,
+              padding: token.menuPadding,
               overflow: 'auto',
               verticalAlign: 'top',
               listStyle: 'none',
@@ -93,7 +126,7 @@ const genBaseStyle: GenerateStyle<CascaderToken> = token => {
                 maxWidth: 400,
                 flexWrap: 'nowrap',
                 alignItems: 'center',
-                padding: `${unit(itemPaddingVertical)} ${unit(token.paddingSM)}`,
+                padding: token.optionPadding,
                 lineHeight: token.lineHeight,
                 cursor: 'pointer',
                 transition: `all ${token.motionDurationMid}`,
@@ -117,8 +150,9 @@ const genBaseStyle: GenerateStyle<CascaderToken> = token => {
 
                 [`&-active:not(${cascaderMenuItemCls}-disabled)`]: {
                   [`&, &:hover`]: {
-                    fontWeight: token.fontWeightStrong,
-                    backgroundColor: token.controlItemBgActive,
+                    color: token.optionSelectedColor,
+                    fontWeight: token.optionSelectedFontWeight,
+                    backgroundColor: token.optionSelectedBg,
                   },
                 },
 
@@ -191,8 +225,30 @@ const genBaseStyle: GenerateStyle<CascaderToken> = token => {
 };
 
 // ============================== Export ==============================
-export default genComponentStyleHook('Cascader', token => [genBaseStyle(token)], {
-  controlWidth: 184,
-  controlItemWidth: 111,
-  dropdownHeight: 180,
-});
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const itemPaddingVertical = Math.round(
+    (token.controlHeight - token.fontSize * token.lineHeight) / 2,
+  );
+
+  return {
+    controlWidth: 184,
+    controlItemWidth: 111,
+    dropdownHeight: 180,
+    optionSelectedBg: token.controlItemBgActive,
+    optionSelectedFontWeight: token.fontWeightStrong,
+    optionPadding: `${itemPaddingVertical}px ${token.paddingSM}px`,
+    menuPadding: token.paddingXXS,
+    optionSelectedColor: token.colorText,
+  };
+};
+
+export default genComponentStyleHook(
+  'Cascader',
+  token => [genBaseStyle(token)],
+  prepareComponentToken,
+  {
+    unitless: {
+      optionSelectedFontWeight: true,
+    },
+  },
+);

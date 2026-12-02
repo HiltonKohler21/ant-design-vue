@@ -23,6 +23,16 @@ export interface ComponentToken {
    * @descEN Color of disabled Radio dot
    */
   dotColorDisabled: string;
+  /**
+   * @desc 单选框选中态图标颜色
+   * @descEN Color of checked Radio dot
+   */
+  radioColor: string;
+  /**
+   * @desc 单选框选中态背景颜色
+   * @descEN Background color of checked Radio
+   */
+  radioBgColor: string;
 
   // Radio buttons
   /**
@@ -218,9 +228,9 @@ const getRadioBasicStyle: GenerateStyle<RadioToken> = token => {
     colorTextDisabled,
     paddingXS,
     dotColorDisabled,
+    radioColor,
+    radioBgColor,
     lineType,
-    wireframe,
-    colorWhite,
   } = token;
   const radioInnerPrefixCls = `${componentCls}-inner`;
 
@@ -310,7 +320,7 @@ const getRadioBasicStyle: GenerateStyle<RadioToken> = token => {
           height: radioSize,
           marginBlockStart: token.calc(radioSize).div(-2).equal(),
           marginInlineStart: token.calc(radioSize).div(-2).equal(),
-          backgroundColor: wireframe ? colorPrimary : colorWhite,
+          backgroundColor: radioColor,
           borderBlockStart: 0,
           borderInlineStart: 0,
           borderRadius: radioSize,
@@ -350,7 +360,7 @@ const getRadioBasicStyle: GenerateStyle<RadioToken> = token => {
       [`${componentCls}-checked`]: {
         [radioInnerPrefixCls]: {
           borderColor: colorPrimary,
-          backgroundColor: wireframe ? colorBgContainer : colorPrimary,
+          backgroundColor: radioBgColor,
 
           '&::after': {
             transform: `scale(${radioRatio})`,
@@ -712,6 +722,7 @@ export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
     colorPrimary,
     colorPrimaryHover,
     colorPrimaryActive,
+    colorWhite,
   } = token;
 
   const dotPadding = 4; // Fixed value
@@ -725,6 +736,8 @@ export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
     radioSize,
     dotSize: radioDotSize,
     dotColorDisabled: colorTextDisabled,
+    radioColor: wireframe ? colorPrimary : colorWhite,
+    radioBgColor: wireframe ? colorBgContainer : colorPrimary,
 
     // Radio buttons
     buttonSolidCheckedColor: colorTextLightSolid,

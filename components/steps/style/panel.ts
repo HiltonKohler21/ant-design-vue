@@ -22,9 +22,9 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
     colorPrimaryBg,
     colorError,
     colorErrorBg,
+    colorErrorHover,
     colorText,
     colorTextLightSolid,
-    colorTextDescription,
   } = token;
 
   const itemCls = `${componentCls}-item`;
@@ -104,11 +104,13 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
       },
 
       [itemCls]: {
+        display: 'flex',
+        alignItems: 'stretch',
         flex: 1,
         overflow: 'visible',
         position: 'relative',
         margin: 0,
-        padding: paddingSM,
+        padding: 0,
         background: colorFillTertiary,
         borderBlock: `${unit(lineWidthBold)} ${lineType} ${colorBgContainer}`,
         transition: `background-color ${motionDurationMid}, border-color ${motionDurationMid}`,
@@ -121,18 +123,18 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         },
 
         '&:first-child': {
-          paddingInlineStart: paddingSM,
           borderInlineStart: `${unit(lineWidthBold)} ${lineType} ${colorBgContainer}`,
           borderStartStartRadius: borderRadius,
           borderEndStartRadius: borderRadius,
         },
 
-        '&:not(:first-child)': {
-          paddingInlineStart: token.calc(paddingSM).add(arrowWidth).equal(),
+        [`> ${itemCls}-container`]: {
+          width: '100%',
+          padding: paddingSM,
         },
 
-        [`${itemCls}-container`]: {
-          width: '100%',
+        [`&:not(:first-child) > ${itemCls}-container`]: {
+          paddingInlineStart: token.calc(paddingSM).add(arrowWidth).equal(),
         },
 
         [`${itemCls}-content`]: {
@@ -148,6 +150,12 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         [`${itemCls}-description`]: {
           maxWidth: 'none',
           whiteSpace: 'normal',
+        },
+      },
+
+      [`${itemCls}-error:not(${itemCls}-active) > ${itemCls}-container[role='button']:hover`]: {
+        [`${itemCls}-title, ${itemCls}-subtitle, ${itemCls}-description`]: {
+          color: colorErrorHover,
         },
       },
 
@@ -203,12 +211,6 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         [itemCls]: {
           background: colorBgContainer,
           borderColor: colorBorder,
-          '&:first-child': {
-            borderInlineStartColor: colorBorder,
-          },
-          '&:last-child': {
-            borderInlineEndColor: colorBorder,
-          },
         },
 
         [`${componentCls}-panel-arrow`]: {
@@ -230,7 +232,7 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
           colorPrimary,
           colorPrimaryBg,
           colorPrimary,
-          colorText,
+          colorPrimary,
         ),
         ...genPanelStatusColors(
           'process',
@@ -238,7 +240,7 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
           colorPrimary,
           colorPrimaryBg,
           colorPrimary,
-          colorText,
+          colorPrimary,
         ),
         ...genPanelStatusColors(
           'error',
@@ -248,15 +250,6 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
           colorError,
           colorError,
         ),
-
-        [`${itemCls}-active > ${itemCls}-container > ${itemCls}-content > ${itemCls}-description`]:
-          {
-            color: colorTextDescription,
-          },
-        [`${itemCls}-error${itemCls}-active > ${itemCls}-container > ${itemCls}-content > ${itemCls}-description`]:
-          {
-            color: colorError,
-          },
       },
 
       // Small size panel
@@ -265,9 +258,8 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
           width: arrowWidthSM,
         },
         [itemCls]: {
-          padding: paddingXS,
+          padding: 0,
           '&:first-child': {
-            paddingInlineStart: paddingXS,
             borderStartStartRadius: borderRadiusSM,
             borderEndStartRadius: borderRadiusSM,
           },
@@ -275,8 +267,14 @@ const genStepsPanelStyle: GenerateStyle<StepsToken, CSSObject> = token => {
             borderStartEndRadius: borderRadiusSM,
             borderEndEndRadius: borderRadiusSM,
           },
-          '&:not(:first-child)': {
+          [`> ${itemCls}-container`]: {
+            padding: paddingXS,
+          },
+          [`&:not(:first-child) > ${itemCls}-container`]: {
             paddingInlineStart: token.calc(paddingXS).add(arrowWidthSM).equal(),
+          },
+          [`${itemCls}-title`]: {
+            lineHeight: token.lineHeight,
           },
         },
         [`&:not(${componentCls}-outlined) ${itemCls}:not(:first-child)`]: {

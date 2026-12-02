@@ -8,6 +8,7 @@ import KeyCode from '../../../_util/KeyCode';
 import type { CSSProperties, ExtractPropTypes, PropType } from 'vue';
 import classNames from '../../../_util/classNames';
 import { defineComponent, watch, computed, onMounted } from 'vue';
+import scrollIntoView from 'scroll-into-view-if-needed';
 import PropTypes from '../../../_util/vue-types';
 import useState from '../../../_util/hooks/useState';
 import EllipsisOutlined from '@ant-design/icons-vue/EllipsisOutlined';
@@ -120,9 +121,21 @@ export default defineComponent({
       watch(
         selectedKey,
         () => {
+          if (!selectedItemId.value) {
+            return;
+          }
           const ele = document.getElementById(selectedItemId.value);
-          if (ele && ele.scrollIntoView) {
-            ele.scrollIntoView(false);
+          if (ele) {
+            const popupEle = document.getElementById(popupId.value);
+            const boundary = popupEle && popupEle.contains(ele) ? popupEle : ele.parentElement;
+            if (boundary) {
+              scrollIntoView(ele, {
+                scrollMode: 'if-needed',
+                block: 'nearest',
+                inline: 'nearest',
+                boundary,
+              });
+            }
           }
         },
         { flush: 'post', immediate: true },

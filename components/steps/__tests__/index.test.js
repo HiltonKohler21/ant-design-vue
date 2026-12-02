@@ -249,6 +249,11 @@ describe('Steps', () => {
       .map(s => s.innerHTML)
       .join('\n');
     expect(css).toContain('ant-steps-panel');
+    expect(css).toContain('display:inline-flex');
+    expect(css).toContain('align-items:center');
+    expect(css).toContain('justify-content:center');
+    expect(css).toContain(':not(.ant-steps-panel):not(.ant-steps-navigation)');
+    expect(css).toMatch(/\.ant-steps-item\s*>\s*\.ant-steps-item-container\{width:100%;padding:/);
     expect(css).not.toContain('NaN');
     expect(css).not.toContain('undefined');
   });
@@ -322,5 +327,53 @@ describe('Steps', () => {
     });
     expect(iconWrapper.find('.custom-render-0-false').exists()).toBe(true);
     expect(iconWrapper.find('.custom-render-1-true').exists()).toBe(true);
+  });
+
+  it('supports Steps ComponentTokens in cssVar mode without illegal CSS', async () => {
+    document.head.innerHTML = '';
+    const wrapper = mount(ConfigProvider, {
+      props: {
+        theme: {
+          cssVar: true,
+          components: {
+            Steps: {
+              iconSize: 28,
+              iconSizeSM: 20,
+              dotSize: 10,
+              dotCurrentSize: 14,
+              navArrowColor: '#163cff',
+              navContentMaxWidth: 120,
+              descriptionMaxWidth: 160,
+            },
+          },
+        },
+      },
+      slots: {
+        default: () => (
+          <Steps
+            responsive={false}
+            current={1}
+            items={[
+              { title: 'Step 1', content: 'Content 1' },
+              { title: 'Step 2', content: 'Content 2' },
+            ]}
+          />
+        ),
+      },
+    });
+    await nextTick();
+    const css = Array.from(document.querySelectorAll('style'))
+      .map(s => s.innerHTML)
+      .join('\n');
+    expect(css).toContain('--ant-steps-icon-size:28px');
+    expect(css).toContain('--ant-steps-icon-size-sm:20px');
+    expect(css).toContain('--ant-steps-dot-size:10px');
+    expect(css).toContain('--ant-steps-dot-current-size:14px');
+    expect(css).toContain('--ant-steps-nav-arrow-color:#163cff');
+    expect(css).toContain('--ant-steps-nav-content-max-width:120px');
+    expect(css).toContain('--ant-steps-description-max-width:160px');
+    expect(css).not.toContain('NaN');
+    expect(css).not.toContain('undefined');
+    wrapper.unmount();
   });
 });

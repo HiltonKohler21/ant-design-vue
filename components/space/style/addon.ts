@@ -4,14 +4,16 @@ import { genCompactItemStyle } from '../../style/compact-item';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
 import { genComponentStyleHook } from '../../theme/internal';
 
-/** Component only token. Which will handle additional calculation of alias token */
+/**
+ * @desc Space.Addon 组件的 Token
+ * @descEN Token for Space.Addon component
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface ComponentToken {
   // Component token here
 }
 
-interface AddonToken extends FullToken<'Space'> {
-  // Custom token here
-}
+type AddonToken = FullToken<'Addon'>;
 
 const genSpaceAddonStyle: GenerateStyle<AddonToken, CSSObject> = token => {
   const {
@@ -144,7 +146,10 @@ const genSpaceAddonStyle: GenerateStyle<AddonToken, CSSObject> = token => {
 };
 
 // ============================== Export ==============================
-export default genComponentStyleHook('Space', token => [
-  genSpaceAddonStyle(token),
-  genCompactItemStyle(token, { focus: false }),
-]);
+export const prepareComponentToken = (): ComponentToken => ({});
+
+export default genComponentStyleHook(
+  'Addon',
+  token => [genSpaceAddonStyle(token), genCompactItemStyle(token, { focus: false })],
+  prepareComponentToken,
+);

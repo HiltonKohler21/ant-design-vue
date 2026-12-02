@@ -3,7 +3,7 @@
 exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
 <div>
   <div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal">
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -13,11 +13,11 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
           <div class="ant-steps-item-title">Step 1
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-wait">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -27,11 +27,11 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
           <div class="ant-steps-item-title">Step 2
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-wait">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -41,7 +41,7 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
           <div class="ant-steps-item-title">Step 3
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
@@ -50,7 +50,7 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
     <!---->
   </div>
   <div class="ant-steps ant-steps-vertical">
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -60,11 +60,11 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
           <div class="ant-steps-item-title">Step 1
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-wait">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -74,11 +74,11 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
           <div class="ant-steps-item-title">Step 2
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-wait">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -88,7 +88,7 @@ exports[`renders ./components/steps/demo/clickable.vue correctly 1`] = `
           <div class="ant-steps-item-title">Step 3
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
@@ -403,7 +403,7 @@ exports[`renders ./components/steps/demo/customized-progress-dot.vue correctly 1
 
 exports[`renders ./components/steps/demo/error.vue correctly 1`] = `
 <div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal">
-  <div class="ant-steps-item ant-steps-item-finish ant-steps-next-error">
+  <div content="This is a content." class="ant-steps-item ant-steps-item-finish ant-steps-next-error">
     <div role="button" tabindex="0" class="ant-steps-item-container">
       <div class="ant-steps-item-tail">
         <!---->
@@ -413,11 +413,11 @@ exports[`renders ./components/steps/demo/error.vue correctly 1`] = `
         <div class="ant-steps-item-title">Finished
           <!---->
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+        <div class="ant-steps-item-description">This is a content.</div>
       </div>
     </div>
   </div>
-  <div class="ant-steps-item ant-steps-item-error ant-steps-item-active">
+  <div content="This is a content." class="ant-steps-item ant-steps-item-error ant-steps-item-active">
     <div role="button" tabindex="0" class="ant-steps-item-container">
       <div class="ant-steps-item-tail">
         <!---->
@@ -427,11 +427,11 @@ exports[`renders ./components/steps/demo/error.vue correctly 1`] = `
         <div class="ant-steps-item-title">In Process
           <!---->
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+        <div class="ant-steps-item-description">This is a content.</div>
       </div>
     </div>
   </div>
-  <div class="ant-steps-item ant-steps-item-wait">
+  <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
     <div role="button" tabindex="0" class="ant-steps-item-container">
       <div class="ant-steps-item-tail">
         <!---->
@@ -441,7 +441,7 @@ exports[`renders ./components/steps/demo/error.vue correctly 1`] = `
         <div class="ant-steps-item-title">Waiting
           <!---->
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+        <div class="ant-steps-item-description">This is a content.</div>
       </div>
     </div>
   </div>
@@ -526,7 +526,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
             </div>
           </div>
           <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-dot ant-steps-inline" style="margin-top: 8px;">
-            <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+            <div content="This is Step 1" class="ant-steps-item ant-steps-item-process ant-steps-item-active">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -536,12 +536,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 1
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 1.</div>
+                  <div class="ant-steps-item-description">This is Step 1</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-wait">
+            <div content="This is Step 2" class="ant-steps-item ant-steps-item-wait">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -551,12 +551,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 2
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 2.</div>
+                  <div class="ant-steps-item-description">This is Step 2</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-wait">
+            <div content="This is Step 3" class="ant-steps-item ant-steps-item-wait">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -566,7 +566,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 3
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 3.</div>
+                  <div class="ant-steps-item-description">This is Step 3</div>
                 </div>
               </div>
             </div>
@@ -584,7 +584,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
             </div>
           </div>
           <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-dot ant-steps-inline" style="margin-top: 8px;">
-            <div class="ant-steps-item ant-steps-item-finish ant-steps-next-error">
+            <div content="This is Step 1" class="ant-steps-item ant-steps-item-finish ant-steps-next-error">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -594,12 +594,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 1
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 1.</div>
+                  <div class="ant-steps-item-description">This is Step 1</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-error ant-steps-item-active">
+            <div content="This is Step 2" class="ant-steps-item ant-steps-item-error ant-steps-item-active">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -609,12 +609,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 2
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 2.</div>
+                  <div class="ant-steps-item-description">This is Step 2</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-wait">
+            <div content="This is Step 3" class="ant-steps-item ant-steps-item-wait">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -624,7 +624,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 3
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 3.</div>
+                  <div class="ant-steps-item-description">This is Step 3</div>
                 </div>
               </div>
             </div>
@@ -642,7 +642,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
             </div>
           </div>
           <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-dot ant-steps-inline" style="margin-top: 8px;">
-            <div class="ant-steps-item ant-steps-item-finish">
+            <div content="This is Step 1" class="ant-steps-item ant-steps-item-finish">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -652,12 +652,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 1
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 1.</div>
+                  <div class="ant-steps-item-description">This is Step 1</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-finish">
+            <div content="This is Step 2" class="ant-steps-item ant-steps-item-finish">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -667,12 +667,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 2
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 2.</div>
+                  <div class="ant-steps-item-description">This is Step 2</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+            <div content="This is Step 3" class="ant-steps-item ant-steps-item-process ant-steps-item-active">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -682,7 +682,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 3
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 3.</div>
+                  <div class="ant-steps-item-description">This is Step 3</div>
                 </div>
               </div>
             </div>
@@ -700,7 +700,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
             </div>
           </div>
           <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-dot ant-steps-inline" style="margin-top: 8px;">
-            <div class="ant-steps-item ant-steps-item-finish">
+            <div content="This is Step 1" class="ant-steps-item ant-steps-item-finish">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -710,12 +710,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 1
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 1.</div>
+                  <div class="ant-steps-item-description">This is Step 1</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+            <div content="This is Step 2" class="ant-steps-item ant-steps-item-process ant-steps-item-active">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -725,12 +725,12 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 2
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 2.</div>
+                  <div class="ant-steps-item-description">This is Step 2</div>
                 </div>
               </div>
             </div>
             <!---->
-            <div class="ant-steps-item ant-steps-item-wait">
+            <div content="This is Step 3" class="ant-steps-item ant-steps-item-wait">
               <div role="button" tabindex="0" class="ant-steps-item-container">
                 <div class="ant-steps-item-tail">
                   <!---->
@@ -740,7 +740,7 @@ exports[`renders ./components/steps/demo/inline.vue correctly 1`] = `
                   <div class="ant-steps-item-title">Step 3
                     <!---->
                   </div>
-                  <div class="ant-steps-item-description">This is a Step 3.</div>
+                  <div class="ant-steps-item-description">This is Step 3</div>
                 </div>
               </div>
             </div>
@@ -963,160 +963,6 @@ exports[`renders ./components/steps/demo/inline-variant.vue correctly 1`] = `
 </div>
 `;
 
-exports[`renders ./components/steps/demo/label-placement.vue correctly 1`] = `
-<div>
-  <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical">
-    <div class="ant-steps-item ant-steps-item-finish">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Finished
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">In Progress
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-wait">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Waiting
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-  </div><br>
-  <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-with-progress">
-    <div class="ant-steps-item ant-steps-item-finish">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Finished
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon">
-          <div class="ant-steps-progress-icon">
-            <div role="progressbar" class="ant-progress ant-progress-circle ant-progress-status-normal ant-progress-show-info ant-progress-40">
-              <div class="ant-progress-inner" style="width: 40px; height: 40px; font-size: 12px;"><svg class="ant-progress-circle" viewBox="0 0 100 100">
-                  <!---->
-                  <path d="M 50,50 m 0,-48
-   a 48,48 0 1 1 0,96
-   a 48,48 0 1 1 0,-96" stroke-linecap="round" stroke-width="4" fill-opacity="0" class="ant-progress-circle-trail" style="stroke-dasharray: 301.59289474462014px 301.59289474462014px; stroke-dashoffset: -0px; transition: stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s, stroke-width .06s ease .3s, opacity .3s ease 0s;"></path>
-                  <path d="M 50,50 m 0,-48
-   a 48,48 0 1 1 0,96
-   a 48,48 0 1 1 0,-96" stroke="" stroke-linecap="round" stroke-width="4" opacity="1" fill-opacity="0" class="ant-progress-circle-path" style="stroke-dasharray: 180.95573684677208px 301.59289474462014px; stroke-dashoffset: -0px; transition: stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s, stroke-width .06s ease .3s, opacity .3s ease 0s;"></path>
-                  <path d="M 50,50 m 0,-48
-   a 48,48 0 1 1 0,96
-   a 48,48 0 1 1 0,-96" stroke="" stroke-linecap="round" stroke-width="4" opacity="0" fill-opacity="0" class="ant-progress-circle-path" style="stroke: #52C41A; stroke-dasharray: 0px 301.59289474462014px; stroke-dashoffset: -0px; transition: stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s, stroke-width .06s ease .3s, opacity .3s ease 0s;"></path>
-                </svg><span class="ant-progress-text"><!----></span></div>
-            </div><span class="ant-steps-icon">2</span>
-          </div>
-        </div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">In Progress
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-wait">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Waiting
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-  </div><br>
-  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-vertical">
-    <div class="ant-steps-item ant-steps-item-finish">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Finished
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">In Progress
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-wait">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Waiting
-            <!---->
-          </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
 exports[`renders ./components/steps/demo/max-count.vue correctly 1`] = `
 <div class="ant-flex ant-flex-align-stretch ant-flex-gap-middle ant-flex-vertical">
   <h5 class="ant-typography" style="margin: 0px;">
@@ -1224,22 +1070,20 @@ exports[`renders ./components/steps/demo/max-count.vue correctly 1`] = `
     </div>
   </div>
   <div class="ant-flex ant-flex-align-center ant-flex-gap-small" style="align-self: center;"><button class="ant-btn ant-btn-default ant-btn-icon-only" type="button"><span role="img" aria-label="left" class="anticon anticon-left"><svg focusable="false" data-icon="left" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"></path></svg><!----></span></button>
-    <div class="ant-input-number ant-input-number-mode-input" style="width: 120px;">
-      <div class="ant-input-number-handler-wrap ant-input-number-actions"><span unselectable="on" role="button" aria-label="Increase Value" aria-disabled="true" class="ant-input-number-handler ant-input-number-handler-up ant-input-number-action ant-input-number-action-up ant-input-number-handler-up-disabled ant-input-number-action-up-disabled"><span role="img" aria-label="up" class="anticon anticon-up ant-input-number-handler-up-inner"><svg focusable="false" data-icon="up" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M890.5 755.3L537.9 269.2c-12.8-17.6-39-17.6-51.7 0L133.5 755.3A8 8 0 00140 768h75c5.1 0 9.9-2.5 12.9-6.6L512 369.8l284.1 391.6c3 4.1 7.8 6.6 12.9 6.6h75c6.5 0 10.3-7.4 6.5-12.7z"></path></svg><!----></span></span><span unselectable="on" role="button" aria-label="Decrease Value" aria-disabled="false" class="ant-input-number-handler ant-input-number-handler-down ant-input-number-action ant-input-number-action-down"><span role="img" aria-label="down" class="anticon anticon-down ant-input-number-handler-down-inner"><svg focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg><!----></span></span></div>
-      <!---->
+    <div class="ant-input-number ant-input-number-mode-spinner" style="width: 120px;">
+      <!----><span unselectable="on" role="button" aria-label="Decrease Value" class="ant-input-number-action ant-input-number-action-down ant-input-number-handler ant-input-number-handler-down"><span role="img" aria-label="minus" class="anticon anticon-minus ant-input-number-handler-down-inner"><svg focusable="false" data-icon="minus" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M872 474H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h720c4.4 0 8-3.6 8-8v-60c0-4.4-3.6-8-8-8z"></path></svg><!----></span></span>
       <!---->
       <div class="ant-input-number-input-wrap"><input autocomplete="off" role="spinbutton" aria-valuemin="3" aria-valuemax="7" aria-valuenow="7" step="1" aria-label="Number of Steps" class="ant-input-number-input" value="7"></div>
-      <!---->
-      <!---->
+      <!----><span unselectable="on" role="button" aria-label="Increase Value" aria-disabled="true" class="ant-input-number-action ant-input-number-action-up ant-input-number-handler ant-input-number-handler-up ant-input-number-action-up-disabled ant-input-number-handler-up-disabled"><span role="img" aria-label="plus" class="anticon anticon-plus ant-input-number-handler-up-inner"><svg focusable="false" data-icon="plus" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z"></path><path d="M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"></path></svg><!----></span></span>
     </div><button class="ant-btn ant-btn-default ant-btn-icon-only" type="button"><span role="img" aria-label="right" class="anticon anticon-right"><svg focusable="false" data-icon="right" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"></path></svg><!----></span></button>
   </div>
 </div>
 `;
 
 exports[`renders ./components/steps/demo/nav.vue correctly 1`] = `
-<div>
-  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal ant-steps-navigation" style="margin-bottom: 60px; box-shadow: 0px -1px 0 0 #e8e8e8 inset;">
-    <div class="ant-steps-item ant-steps-item-finish ant-steps-item-active">
+<div class="ant-flex ant-flex-align-stretch ant-flex-gap-large ant-flex-vertical">
+  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal ant-steps-navigation">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish ant-steps-item-active">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -1248,11 +1092,11 @@ exports[`renders ./components/steps/demo/nav.vue correctly 1`] = `
         <div class="ant-steps-item-content">
           <div class="ant-steps-item-title">Step 1<div title="00:00:05" class="ant-steps-item-subtitle">00:00:05</div>
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-process">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -1261,11 +1105,11 @@ exports[`renders ./components/steps/demo/nav.vue correctly 1`] = `
         <div class="ant-steps-item-content">
           <div class="ant-steps-item-title">Step 2<div title="00:01:02" class="ant-steps-item-subtitle">00:01:02</div>
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-wait">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -1274,12 +1118,12 @@ exports[`renders ./components/steps/demo/nav.vue correctly 1`] = `
         <div class="ant-steps-item-content">
           <div class="ant-steps-item-title">Step 3<div title="waiting for longlong time" class="ant-steps-item-subtitle">waiting for longlong time</div>
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
   </div>
-  <div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal ant-steps-navigation" style="margin-bottom: 60px; box-shadow: 0px -1px 0 0 #e8e8e8 inset;">
+  <div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal ant-steps-navigation">
     <div class="ant-steps-item ant-steps-item-finish ant-steps-item-active">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
@@ -1337,7 +1181,7 @@ exports[`renders ./components/steps/demo/nav.vue correctly 1`] = `
       </div>
     </div>
   </div>
-  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal ant-steps-navigation" style="margin-bottom: 60px; box-shadow: 0px -1px 0 0 #e8e8e8 inset;">
+  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal ant-steps-navigation">
     <div class="ant-steps-item ant-steps-item-finish ant-steps-item-active">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
@@ -1901,9 +1745,9 @@ exports[`renders ./components/steps/demo/progress-debug.vue correctly 1`] = `
 `;
 
 exports[`renders ./components/steps/demo/progress-dot.vue correctly 1`] = `
-<div>
+<div class="ant-flex ant-flex-align-stretch ant-flex-gap-middle ant-flex-vertical">
   <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-dot">
-    <div class="ant-steps-item ant-steps-item-finish">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -1913,11 +1757,11 @@ exports[`renders ./components/steps/demo/progress-dot.vue correctly 1`] = `
           <div class="ant-steps-item-title">Finished
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -1927,11 +1771,11 @@ exports[`renders ./components/steps/demo/progress-dot.vue correctly 1`] = `
           <div class="ant-steps-item-title">In Progress
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-wait">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
       <div role="button" tabindex="0" class="ant-steps-item-container">
         <div class="ant-steps-item-tail">
           <!---->
@@ -1941,7 +1785,51 @@ exports[`renders ./components/steps/demo/progress-dot.vue correctly 1`] = `
           <div class="ant-steps-item-title">Waiting
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ant-steps ant-steps-horizontal ant-steps-label-vertical ant-steps-dot ant-steps-outlined">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Finished
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">In Progress
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Waiting
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
         </div>
       </div>
     </div>
@@ -1949,74 +1837,92 @@ exports[`renders ./components/steps/demo/progress-dot.vue correctly 1`] = `
   <div class="ant-divider ant-divider-horizontal" role="separator">
     <!---->
   </div>
-  <div class="ant-steps ant-steps-vertical ant-steps-dot">
-    <div class="ant-steps-item ant-steps-item-finish">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Finished
+  <div class="ant-flex ant-flex-gap-middle">
+    <div class="ant-steps ant-steps-vertical ant-steps-dot" style="flex-basis: auto;">
+      <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description. This is a description.</div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Finished
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
+        </div>
+      </div>
+      <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">In Progress
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
+        </div>
+      </div>
+      <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Waiting
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Finished
+    <div class="ant-steps ant-steps-vertical ant-steps-dot ant-steps-outlined" style="flex-basis: auto;">
+      <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description. This is a description.</div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Finished
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-wait">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">In Progress
+      <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description. This is a description.</div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">In Progress
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-wait">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Waiting
+      <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
             <!---->
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
-        </div>
-      </div>
-    </div>
-    <div class="ant-steps-item ant-steps-item-wait">
-      <div role="button" tabindex="0" class="ant-steps-item-container">
-        <div class="ant-steps-item-tail">
-          <!---->
-        </div>
-        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
-        <div class="ant-steps-item-content">
-          <div class="ant-steps-item-title">Waiting
-            <!---->
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span class="ant-steps-icon-dot"></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Waiting
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
           </div>
-          <div class="ant-steps-item-description">This is a description.</div>
         </div>
       </div>
     </div>
@@ -2025,92 +1931,176 @@ exports[`renders ./components/steps/demo/progress-dot.vue correctly 1`] = `
 `;
 
 exports[`renders ./components/steps/demo/simple.vue correctly 1`] = `
-<div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal">
-  <div class="ant-steps-item ant-steps-item-finish">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Finished
+<div class="ant-flex ant-flex-align-stretch ant-flex-gap-large ant-flex-vertical">
+  <div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
           <!---->
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Finished
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">In Progress<div title="Left 00:00:08" class="ant-steps-item-subtitle">Left 00:00:08</div>
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Waiting
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">In Progress<div title="Left 00:00:08" class="ant-steps-item-subtitle">Left 00:00:08</div>
+  <div class="ant-steps ant-steps-horizontal ant-steps-label-horizontal ant-steps-outlined">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Finished
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">In Progress<div title="Left 00:00:08" class="ant-steps-item-subtitle">Left 00:00:08</div>
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Waiting
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="ant-steps-item ant-steps-item-wait">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Waiting
+  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
           <!---->
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Finished
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">In Progress<div title="Left 00:00:08" class="ant-steps-item-subtitle">Left 00:00:08</div>
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
+      </div>
+    </div>
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
+          <!---->
+        </div>
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Waiting
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
       </div>
     </div>
   </div>
-</div>
-`;
-
-exports[`renders ./components/steps/demo/small-size.vue correctly 1`] = `
-<div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal">
-  <div class="ant-steps-item ant-steps-item-finish">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Finished
+  <div class="ant-steps ant-steps-horizontal ant-steps-small ant-steps-label-horizontal ant-steps-outlined">
+    <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
           <!---->
         </div>
-        <!---->
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Finished
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">In Progress
+    <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
           <!---->
         </div>
-        <!---->
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">In Progress<div title="Left 00:00:08" class="ant-steps-item-subtitle">Left 00:00:08</div>
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="ant-steps-item ant-steps-item-wait">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Waiting
+    <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+      <div role="button" tabindex="0" class="ant-steps-item-container">
+        <div class="ant-steps-item-tail">
           <!---->
         </div>
-        <!---->
+        <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
+        <div class="ant-steps-item-content">
+          <div class="ant-steps-item-title">Waiting
+            <!---->
+          </div>
+          <div class="ant-steps-item-description">This is a content.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -3223,93 +3213,96 @@ exports[`renders ./components/steps/demo/variant-debug.vue correctly 1`] = `
 `;
 
 exports[`renders ./components/steps/demo/vertical.vue correctly 1`] = `
-<div class="ant-steps ant-steps-vertical">
-  <div class="ant-steps-item ant-steps-item-finish">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Finished
-          <!---->
+<div class="ant-flex">
+  <div style="flex: 1;">
+    <div class="ant-steps ant-steps-vertical">
+      <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Finished
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
+      </div>
+      <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">In Progress
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
+        </div>
+      </div>
+      <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Waiting
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">In Progress
-          <!---->
+  <div style="flex: 1;">
+    <div class="ant-steps ant-steps-vertical ant-steps-small">
+      <div content="This is a content." class="ant-steps-item ant-steps-item-finish">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Finished
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
       </div>
-    </div>
-  </div>
-  <div class="ant-steps-item ant-steps-item-wait">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Waiting
-          <!---->
+      <div content="This is a content." class="ant-steps-item ant-steps-item-process ant-steps-item-active">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">In Progress
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
       </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/steps/demo/vertical-small.vue correctly 1`] = `
-<div class="ant-steps ant-steps-vertical ant-steps-small">
-  <div class="ant-steps-item ant-steps-item-finish">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon"><span role="img" aria-label="check" class="anticon anticon-check ant-steps-finish-icon"><svg focusable="false" data-icon="check" width="1em" height="1em" fill="currentColor" aria-hidden="true" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></svg><!----></span></span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Finished
-          <!---->
+      <div content="This is a content." class="ant-steps-item ant-steps-item-wait">
+        <div role="button" tabindex="0" class="ant-steps-item-container">
+          <div class="ant-steps-item-tail">
+            <!---->
+          </div>
+          <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
+          <div class="ant-steps-item-content">
+            <div class="ant-steps-item-title">Waiting
+              <!---->
+            </div>
+            <div class="ant-steps-item-description">This is a content.</div>
+          </div>
         </div>
-        <div class="ant-steps-item-description">This is a description.</div>
-      </div>
-    </div>
-  </div>
-  <div class="ant-steps-item ant-steps-item-process ant-steps-item-active">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">2</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">In Progress
-          <!---->
-        </div>
-        <div class="ant-steps-item-description">This is a description.</div>
-      </div>
-    </div>
-  </div>
-  <div class="ant-steps-item ant-steps-item-wait">
-    <div role="button" tabindex="0" class="ant-steps-item-container">
-      <div class="ant-steps-item-tail">
-        <!---->
-      </div>
-      <div class="ant-steps-item-icon"><span class="ant-steps-icon">3</span></div>
-      <div class="ant-steps-item-content">
-        <div class="ant-steps-item-title">Waiting
-          <!---->
-        </div>
-        <div class="ant-steps-item-description">This is a description.</div>
       </div>
     </div>
   </div>

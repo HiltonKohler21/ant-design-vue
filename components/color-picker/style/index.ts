@@ -1,14 +1,58 @@
 import { unit } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
-import { mergeToken, genComponentStyleHook } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
+import { genComponentStyleHook } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
-export interface ComponentToken {}
-
-interface ColorPickerToken extends FullToken<'ColorPicker'> {
+export interface ComponentToken {
+  /**
+   * @desc ColorPicker 宽度
+   * @descEN Width of ColorPicker
+   */
   colorPickerWidth: number;
+  /**
+   * @desc ColorPicker 内嵌阴影
+   * @descEN Inset shadow of ColorPicker
+   */
+  colorPickerInsetShadow: string;
+  /**
+   * @desc ColorPicker 处理器尺寸
+   * @descEN Handler size of ColorPicker
+   */
+  colorPickerHandlerSize: number;
+  /**
+   * @desc ColorPicker 小号处理器尺寸
+   * @descEN Small handler size of ColorPicker
+   */
+  colorPickerHandlerSizeSM: number;
+  /**
+   * @desc ColorPicker 滑块高度
+   * @descEN Slider height of ColorPicker
+   */
   colorPickerSliderHeight: number;
+  /**
+   * @desc ColorPicker 预览尺寸
+   * @descEN Preview size of ColorPicker
+   */
+  colorPickerPreviewSize: number;
+  /**
+   * @desc ColorPicker Alpha 输入宽度
+   * @descEN Alpha input width of ColorPicker
+   */
+  colorPickerAlphaInputWidth: number;
+  /**
+   * @desc ColorPicker 输入数字处理器宽度
+   * @descEN Input number handle width of ColorPicker
+   */
+  colorPickerInputNumberHandleWidth: number;
+  /**
+   * @desc ColorPicker 预设颜色尺寸
+   * @descEN Preset color size of ColorPicker
+   */
+  colorPickerPresetColorSize: number;
 }
+
+type ColorPickerToken = FullToken<'ColorPicker'>;
 
 const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
   const { componentCls } = token;
@@ -56,6 +100,7 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
           borderRadius: token.borderRadiusXS,
           overflow: 'hidden',
           boxSizing: 'border-box',
+          boxShadow: token.colorPickerInsetShadow,
           backgroundImage: `conic-gradient(rgba(0, 0, 0, 0.08) 0 25%, transparent 0 50%, rgba(0, 0, 0, 0.08) 0 75%, transparent 0)`,
           backgroundSize: '8px 8px',
 
@@ -63,7 +108,7 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
             width: '100%',
             height: '100%',
             borderRadius: 'inherit',
-            boxShadow: 'inset 0 0 0 1px rgba(0, 0, 0, 0.08)',
+            boxShadow: `inset 0 0 0 ${unit(token.lineWidth)} ${token.colorFillSecondary}`,
           },
 
           [`${componentCls}-clear`]: {
@@ -202,15 +247,17 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
           position: 'absolute',
           inset: 0,
           borderRadius: token.borderRadiusSM,
+          boxShadow: token.colorPickerInsetShadow,
         },
         [`${panelCls}-sat-thumb`]: {
           position: 'absolute',
-          width: 14,
-          height: 14,
-          margin: '-7px 0 0 -7px',
-          border: '2px solid #fff',
+          width: token.colorPickerHandlerSize,
+          height: token.colorPickerHandlerSize,
+          boxSizing: 'border-box',
+          transform: 'translate(-50%, -50%)',
+          border: `${unit(token.lineWidthBold)} solid ${token.colorBgElevated}`,
           borderRadius: '50%',
-          boxShadow: '0 0 2px 1px rgba(0,0,0,0.4)',
+          boxShadow: `${token.colorPickerInsetShadow}, 0 0 2px 1px rgba(0, 0, 0, 0.4)`,
           pointerEvents: 'none',
         },
       },
@@ -227,7 +274,7 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
       [`${panelCls}-hue, ${panelCls}-alpha`]: {
         position: 'relative',
         height: token.colorPickerSliderHeight,
-        borderRadius: token.borderRadiusXS,
+        borderRadius: token.calc(token.colorPickerSliderHeight).div(2).equal(),
         cursor: 'pointer',
         userSelect: 'none',
       },
@@ -240,19 +287,30 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
       [`${panelCls}-hue-fill, ${panelCls}-alpha-fill`]: {
         position: 'absolute',
         inset: 0,
-        borderRadius: token.borderRadiusXS,
+        borderRadius: token.calc(token.colorPickerSliderHeight).div(2).equal(),
+        boxShadow: token.colorPickerInsetShadow,
       },
 
       [`${panelCls}-hue-thumb, ${panelCls}-alpha-thumb`]: {
         position: 'absolute',
         top: '50%',
-        width: 14,
-        height: 14,
-        margin: '-7px 0 0 -7px',
-        border: '2px solid #fff',
+        width: token.colorPickerHandlerSizeSM,
+        height: token.colorPickerHandlerSizeSM,
+        boxSizing: 'border-box',
+        transform: 'translate(-50%, -50%)',
+        border: `${unit(token.lineWidthBold)} solid ${token.colorBgElevated}`,
         borderRadius: '50%',
-        boxShadow: '0 0 2px 1px rgba(0,0,0,0.4)',
+        boxShadow: `${token.colorPickerInsetShadow}, 0 0 2px 1px rgba(0, 0, 0, 0.4)`,
         pointerEvents: 'none',
+      },
+
+      // Preview block inside panel
+      [`${componentCls}-color-block, ${panelCls}-preview`]: {
+        width: token.colorPickerPreviewSize,
+        height: token.colorPickerPreviewSize,
+        borderRadius: token.borderRadiusSM,
+        boxShadow: token.colorPickerInsetShadow,
+        flex: 'none',
       },
 
       // Segmented mode
@@ -268,19 +326,21 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
 
         [`${panelCls}-gradient-slider-bg`]: {
           position: 'relative',
-          height: 16,
+          height: token.calc(token.colorPickerSliderHeight).mul(2).equal(),
           borderRadius: token.borderRadiusXS,
+          boxShadow: token.colorPickerInsetShadow,
           cursor: 'crosshair',
         },
         [`${panelCls}-gradient-slider-handle`]: {
           position: 'absolute',
           top: '50%',
-          width: 14,
-          height: 14,
-          margin: '-7px 0 0 -7px',
-          border: '2px solid #fff',
+          width: token.colorPickerHandlerSizeSM,
+          height: token.colorPickerHandlerSizeSM,
+          boxSizing: 'border-box',
+          transform: 'translate(-50%, -50%)',
+          border: `${unit(token.lineWidthBold)} solid ${token.colorBgElevated}`,
           borderRadius: '50%',
-          boxShadow: '0 0 2px 1px rgba(0,0,0,0.4)',
+          boxShadow: `${token.colorPickerInsetShadow}, 0 0 2px 1px rgba(0, 0, 0, 0.4)`,
           cursor: 'pointer',
           [`&-active`]: {
             boxShadow: `0 0 0 2px ${token.colorPrimary}`,
@@ -317,6 +377,15 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
             boxShadow: `0 0 0 2px ${token.controlOutline}`,
           },
         },
+        [`${componentCls}-alpha-input, ${panelCls}-alpha-input`]: {
+          flex: `0 0 ${unit(token.colorPickerAlphaInputWidth)}`,
+          width: token.colorPickerAlphaInputWidth,
+        },
+        [`${componentCls}-steppers${token.antCls}-input-number`]: {
+          [`${token.antCls}-input-number-handler-wrap, ${token.antCls}-input-number-actions`]: {
+            width: token.colorPickerInputNumberHandleWidth,
+          },
+        },
       },
 
       // Presets
@@ -337,8 +406,8 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
           gap: token.marginXXS,
         },
         [`${panelCls}-presets-color`]: {
-          width: 20,
-          height: 20,
+          width: token.colorPickerPresetColorSize,
+          height: token.colorPickerPresetColorSize,
           borderRadius: token.borderRadiusXS,
           border: `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`,
           cursor: 'pointer',
@@ -356,11 +425,24 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
   };
 };
 
-export default genComponentStyleHook<'ColorPicker'>('ColorPicker', token =>
-  genColorPickerStyle(
-    mergeToken<ColorPickerToken>(token, {
-      colorPickerWidth: 256,
-      colorPickerSliderHeight: 12,
-    }),
-  ),
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const colorPickerSliderHeight = 8;
+
+  return {
+    colorPickerWidth: 234,
+    colorPickerHandlerSize: 16,
+    colorPickerHandlerSizeSM: 12,
+    colorPickerAlphaInputWidth: 44,
+    colorPickerInputNumberHandleWidth: 16,
+    colorPickerPresetColorSize: 24,
+    colorPickerInsetShadow: `inset 0 0 1px 0 ${token.colorTextQuaternary}`,
+    colorPickerSliderHeight,
+    colorPickerPreviewSize: colorPickerSliderHeight * 2 + token.marginSM,
+  };
+};
+
+export default genComponentStyleHook<'ColorPicker'>(
+  'ColorPicker',
+  token => genColorPickerStyle(token),
+  prepareComponentToken,
 );

@@ -1,5 +1,7 @@
 import { mount } from '@vue/test-utils';
+import { nextTick } from 'vue';
 import Badge from '../index';
+import ConfigProvider from '../../config-provider';
 import mountTest from '../../../tests/shared/mountTest';
 
 import { asyncExpect } from '../../../tests/utils';
@@ -146,6 +148,58 @@ describe('Badge', () => {
     });
 
     expect(wrapper.html()).toMatchSnapshot();
+  });
+
+  it('centers small badge ScrollNumber units cleanly in cssVar and hash modes', async () => {
+    const collectCss = () =>
+      Array.from(document.querySelectorAll('style'))
+        .map(s => s.innerHTML)
+        .join('\n');
+
+    document.head.innerHTML = '';
+    const cssVarWrapper = mount({
+      render() {
+        return (
+          <ConfigProvider theme={{ cssVar: true }}>
+            <Badge count={5} size="small">
+              <span>box</span>
+            </Badge>
+          </ConfigProvider>
+        );
+      },
+    });
+    await nextTick();
+    const cssVarStyles = collectCss();
+    expect(cssVarStyles).toMatch(/\.ant-scroll-number-only\{[^}]*vertical-align:top;/);
+    expect(cssVarStyles).toMatch(
+      /\.ant-scroll-number\.ant-badge-count-sm \.ant-scroll-number-only\{height:var\(--ant-badge-indicator-height-sm\);}/,
+    );
+    expect(cssVarStyles).toMatch(
+      /\.ant-scroll-number\.ant-badge-count-sm \.ant-scroll-number-only >p\.ant-scroll-number-only-unit\{height:var\(--ant-badge-indicator-height-sm\);}/,
+    );
+    cssVarWrapper.unmount();
+
+    document.head.innerHTML = '';
+    const hashWrapper = mount({
+      render() {
+        return (
+          <ConfigProvider theme={{ cssVar: false }}>
+            <Badge count={5} size="small">
+              <span>box</span>
+            </Badge>
+          </ConfigProvider>
+        );
+      },
+    });
+    await nextTick();
+    const hashStyles = collectCss();
+    expect(hashStyles).toMatch(
+      /\.ant-scroll-number\.ant-badge-count-sm \.ant-scroll-number-only\{height:14px;}/,
+    );
+    expect(hashStyles).toMatch(
+      /\.ant-scroll-number\.ant-badge-count-sm \.ant-scroll-number-only >p\.ant-scroll-number-only-unit\{height:14px;}/,
+    );
+    hashWrapper.unmount();
   });
 });
 

@@ -1,4 +1,5 @@
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import genDraggerStyle from './dragger';
 import genListStyle from './list';
@@ -14,6 +15,11 @@ export interface ComponentToken {
    * @descEN Action button color
    */
   actionsColor: string;
+  /**
+   * @desc 照片墙尺寸
+   * @descEN Size of picture card
+   */
+  pictureCardSize: number;
 }
 
 export interface UploadToken extends FullToken<'Upload'> {
@@ -49,6 +55,11 @@ const genBaseStyle: GenerateStyle<UploadToken> = token => {
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  actionsColor: token.colorTextDescription,
+  pictureCardSize: token.controlHeightLG * 2.55,
+});
+
 export default genComponentStyleHook(
   'Upload',
   token => {
@@ -59,7 +70,7 @@ export default genComponentStyleHook(
     const uploadToken = mergeToken<UploadToken>(token, {
       uploadThumbnailSize: rawUploadToken.fontSizeHeading3 * 2,
       uploadProgressOffset: listItemHeightSM / 2 + rawUploadToken.lineWidth,
-      uploadPicCardSize: rawUploadToken.controlHeightLG * 2.55,
+      uploadPicCardSize: token.pictureCardSize,
     });
 
     return [
@@ -73,7 +84,5 @@ export default genComponentStyleHook(
       genCollapseMotion(uploadToken),
     ];
   },
-  token => ({
-    actionsColor: token.colorTextDescription,
-  }),
+  prepareComponentToken,
 );

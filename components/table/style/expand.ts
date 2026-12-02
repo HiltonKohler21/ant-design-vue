@@ -22,12 +22,12 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = token => {
     paddingXXS,
     expandIconMarginTop,
     expandIconSize,
-    expandIconHalfInner,
     expandIconScale,
     calc,
   } = token;
   const tableBorder = `${unit(lineWidth)} ${lineType} ${tableBorderColor}`;
   const expandIconLineOffset = calc(paddingXXS).sub(lineWidth).equal();
+  const expandIconLineCenterOffset = calc(lineWidth).div(2).mul(-1).equal();
 
   return {
     [`${componentCls}-wrapper`]: {
@@ -43,6 +43,8 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = token => {
 
         [`${componentCls}-row-expand-icon`]: {
           display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           float: 'none',
           verticalAlign: 'sub',
         },
@@ -62,7 +64,7 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = token => {
         height: expandIconSize,
         padding: 0,
         color: 'inherit',
-        lineHeight: unit(expandIconSize!),
+        lineHeight: 1,
         background: tableExpandIconBg,
         border: tableBorder,
         borderRadius,
@@ -82,17 +84,19 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = token => {
         },
 
         '&::before': {
-          top: expandIconHalfInner,
+          top: '50%',
           insetInlineEnd: expandIconLineOffset,
           insetInlineStart: expandIconLineOffset,
           height: lineWidth,
+          marginTop: expandIconLineCenterOffset,
         },
 
         '&::after': {
           top: expandIconLineOffset,
           bottom: expandIconLineOffset,
-          insetInlineStart: expandIconHalfInner,
+          insetInlineStart: '50%',
           width: lineWidth,
+          marginInlineStart: expandIconLineCenterOffset,
           transform: 'rotate(90deg)',
         },
 

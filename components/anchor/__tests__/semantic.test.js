@@ -118,8 +118,54 @@ describe('Anchor.Semantic & v6 features', () => {
     });
 
     await wrapper.find('a[href="#part-2"]').trigger('click');
-    expect(replaceStateSpy).toHaveBeenCalledWith(null, '', '#part-2');
+    expect(replaceStateSpy).toHaveBeenCalledWith(window.history.state, '', '#part-2');
     replaceStateSpy.mockRestore();
+    wrapper.unmount();
+  });
+
+  it('supports Anchor ComponentToken linkPaddingBlock and linkPaddingInlineStart', () => {
+    const wrapper = mount({
+      render() {
+        return (
+          <ConfigProvider
+            theme={{
+              components: {
+                Anchor: {
+                  linkPaddingBlock: 24,
+                  linkPaddingInlineStart: 36,
+                },
+              },
+            }}
+          >
+            <Anchor affix={false} items={items} />
+          </ConfigProvider>
+        );
+      },
+    });
+
+    const styleTags = Array.from(document.head.querySelectorAll('style'))
+      .map(el => el.textContent || '')
+      .join('\n');
+    expect(styleTags).toContain('--ant-anchor-link-padding-block:24px');
+    expect(styleTags).toContain('--ant-anchor-link-padding-inline-start:36px');
+    wrapper.unmount();
+  });
+
+  it('does not render nested AnchorLink children in horizontal mode', () => {
+    const wrapper = mount({
+      render() {
+        return (
+          <Anchor affix={false} direction="horizontal">
+            <Anchor.Link href="#part-1" title="Part 1">
+              <Anchor.Link href="#nested" title="Nested" />
+            </Anchor.Link>
+          </Anchor>
+        );
+      },
+    });
+
+    expect(wrapper.find('a[href="#part-1"]').exists()).toBe(true);
+    expect(wrapper.find('a[href="#nested"]').exists()).toBe(false);
     wrapper.unmount();
   });
 });

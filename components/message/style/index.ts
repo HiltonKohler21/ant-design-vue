@@ -9,7 +9,15 @@ import { resetComponent } from '../../style';
 /** Component only token. Which will handle additional calculation of alias token */
 export interface ComponentToken {
   // Component token here
+  /**
+   * @desc 提示框最大高度
+   * @descEN Maximum height of Message
+   */
   height: number;
+  /**
+   * @desc 提示框 z-index
+   * @descEN z-index of Message
+   */
   zIndexPopup: number;
   /**
    * @desc 提示框背景色

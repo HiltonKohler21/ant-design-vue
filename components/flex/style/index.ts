@@ -1,15 +1,12 @@
 import type { CSSInterpolation } from '../../_util/cssinjs';
 
 import type { FullToken, GenerateStyle } from '../../theme/internal';
-import { genComponentStyleHook, mergeToken } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
+import { genComponentStyleHook } from '../../theme/internal';
 import { alignItemsValues, flexWrapValues, justifyContentValues } from '../utils';
 
 /** Component only token. Which will handle additional calculation of alias token */
 export interface ComponentToken {
-  // Component token here
-}
-
-export interface FlexToken extends FullToken<'Flex'> {
   /**
    * @nameZH 小间隙
    * @nameEN Small Gap
@@ -32,6 +29,8 @@ export interface FlexToken extends FullToken<'Flex'> {
    */
   flexGapLG: number;
 }
+
+export type FlexToken = FullToken<'Flex'>;
 
 const genFlexStyle: GenerateStyle<FlexToken> = token => {
   const { componentCls } = token;
@@ -95,17 +94,20 @@ const genJustifyContentStyle: GenerateStyle<FlexToken> = token => {
   return justifyStyle;
 };
 
-export default genComponentStyleHook<'Flex'>('Flex', token => {
-  const flexToken = mergeToken<FlexToken>(token, {
-    flexGapSM: token.paddingXS,
-    flexGap: token.padding,
-    flexGapLG: token.paddingLG,
-  });
-  return [
-    genFlexStyle(flexToken),
-    genFlexGapStyle(flexToken),
-    genFlexWrapStyle(flexToken),
-    genAlignItemsStyle(flexToken),
-    genJustifyContentStyle(flexToken),
-  ];
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  flexGapSM: token.paddingXS,
+  flexGap: token.padding,
+  flexGapLG: token.paddingLG,
 });
+
+export default genComponentStyleHook<'Flex'>(
+  'Flex',
+  token => [
+    genFlexStyle(token),
+    genFlexGapStyle(token),
+    genFlexWrapStyle(token),
+    genAlignItemsStyle(token),
+    genJustifyContentStyle(token),
+  ],
+  prepareComponentToken,
+);

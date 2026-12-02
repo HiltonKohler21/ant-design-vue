@@ -1,20 +1,44 @@
+import type { CSSProperties } from 'vue';
 import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 
 export interface ComponentToken {
+  /**
+   * @desc 标题字体大小
+   * @descEN Font size of title
+   */
+  titleFontSize: number;
+  /**
+   * @desc 副标题字体大小
+   * @descEN Font size of subtitle
+   */
+  subtitleFontSize: number;
+  /**
+   * @desc 图标大小
+   * @descEN Size of icon
+   */
+  iconFontSize: number;
+  /**
+   * @desc 操作区域外边距
+   * @descEN Margin of extra area
+   */
+  extraMargin: CSSProperties['margin'];
+  /**
+   * @desc 插画宽度
+   * @descEN Width of image
+   */
   imageWidth: number;
+  /**
+   * @desc 插画高度
+   * @descEN Height of image
+   */
   imageHeight: number;
 }
 
 interface ResultToken extends FullToken<'Result'> {
-  resultTitleFontSize: number;
-  resultSubtitleFontSize: number;
-  resultIconFontSize: number;
-
-  resultExtraMargin: string;
-
   resultInfoIconColor: string;
   resultSuccessIconColor: string;
   resultWarningIconColor: string;
@@ -58,13 +82,13 @@ const genBaseStyle: GenerateStyle<ResultToken> = (token): CSSObject => {
       textAlign: 'center',
 
       [`& > ${iconCls}`]: {
-        fontSize: token.resultIconFontSize,
+        fontSize: token.iconFontSize,
       },
     },
 
     [`${componentCls} ${componentCls}-title`]: {
       color: token.colorTextHeading,
-      fontSize: token.resultTitleFontSize,
+      fontSize: token.titleFontSize,
       lineHeight: lineHeightHeading3,
       marginBlock: marginXS,
       textAlign: 'center',
@@ -72,7 +96,7 @@ const genBaseStyle: GenerateStyle<ResultToken> = (token): CSSObject => {
 
     [`${componentCls} ${componentCls}-subtitle`]: {
       color: token.colorTextDescription,
-      fontSize: token.resultSubtitleFontSize,
+      fontSize: token.subtitleFontSize,
       lineHeight,
       textAlign: 'center',
     },
@@ -84,7 +108,7 @@ const genBaseStyle: GenerateStyle<ResultToken> = (token): CSSObject => {
     },
 
     [`${componentCls} ${componentCls}-extra`]: {
-      margin: token.resultExtraMargin,
+      margin: token.extraMargin,
       textAlign: 'center',
 
       '& > *': {
@@ -125,26 +149,24 @@ const genResultStyle: GenerateStyle<ResultToken> = token => [
 // ============================== Export ==============================
 const getStyle: GenerateStyle<ResultToken> = token => genResultStyle(token);
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  titleFontSize: token.fontSizeHeading3,
+  subtitleFontSize: token.fontSize,
+  iconFontSize: token.fontSizeHeading3 * 3,
+  extraMargin: `${token.paddingLG}px 0 0 0`,
+  imageWidth: 250,
+  imageHeight: 295,
+});
+
 export default genComponentStyleHook(
   'Result',
   token => {
-    const { paddingLG, fontSizeHeading3 } = token;
-    // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
-    const rawToken: any = (token as any)._realToken ?? token;
-
-    const resultSubtitleFontSize = token.fontSize;
-    const resultExtraMargin = `${unit(paddingLG)} 0 0 0`;
-
     const resultInfoIconColor = token.colorInfo;
     const resultErrorIconColor = token.colorError;
     const resultSuccessIconColor = token.colorSuccess;
     const resultWarningIconColor = token.colorWarning;
 
     const resultToken = mergeToken<ResultToken>(token, {
-      resultTitleFontSize: fontSizeHeading3,
-      resultSubtitleFontSize,
-      resultIconFontSize: rawToken.fontSizeHeading3 * 3,
-      resultExtraMargin,
       resultInfoIconColor,
       resultErrorIconColor,
       resultSuccessIconColor,
@@ -153,8 +175,5 @@ export default genComponentStyleHook(
 
     return [getStyle(resultToken)];
   },
-  {
-    imageWidth: 250,
-    imageHeight: 295,
-  },
+  prepareComponentToken,
 );

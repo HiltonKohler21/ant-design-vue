@@ -484,4 +484,55 @@ describe('Table v6 parity: semantics, column defaults, expandAll, placement, Con
       document.body.innerHTML = '';
     }
   });
+
+  it('centers expand icon +/- lines in both cssVar and hash modes', async () => {
+    const collectCss = () =>
+      Array.from(document.querySelectorAll('style'))
+        .map(s => s.innerHTML)
+        .join('\n');
+
+    const renderTable = cssVar =>
+      mount({
+        render() {
+          return (
+            <ConfigProvider theme={{ cssVar }}>
+              <Table
+                columns={[{ title: 'Name', dataIndex: 'name' }]}
+                dataSource={[{ key: '1', name: 'Row 1' }]}
+                pagination={false}
+                expandable={{
+                  expandedRowRender: ({ record }) => <span>{record.name}</span>,
+                }}
+              />
+            </ConfigProvider>
+          );
+        },
+      });
+
+    document.head.innerHTML = '';
+    const cssVarWrapper = renderTable(true);
+    await nextTick();
+    const cssVarStyles = collectCss();
+    expect(cssVarStyles).toMatch(/\.ant-table-row-expand-icon\{[^}]*line-height:1;/);
+    expect(cssVarStyles).toMatch(
+      /\.ant-table-row-expand-icon::before\{top:50%;[^}]*height:var\(--ant-line-width\);margin-top:calc\(var\(--ant-line-width\) \/ 2 \* -1\);}/,
+    );
+    expect(cssVarStyles).toMatch(
+      /\.ant-table-row-expand-icon::after\{[^}]*inset-inline-start:50%;width:var\(--ant-line-width\);margin-inline-start:calc\(var\(--ant-line-width\) \/ 2 \* -1\);transform:rotate\(90deg\);}/,
+    );
+    cssVarWrapper.unmount();
+
+    document.head.innerHTML = '';
+    const hashWrapper = renderTable(false);
+    await nextTick();
+    const hashStyles = collectCss();
+    expect(hashStyles).toMatch(/\.ant-table-row-expand-icon\{[^}]*line-height:1;/);
+    expect(hashStyles).toMatch(
+      /\.ant-table-row-expand-icon::before\{top:50%;[^}]*height:1px;margin-top:-0\.5px;}/,
+    );
+    expect(hashStyles).toMatch(
+      /\.ant-table-row-expand-icon::after\{[^}]*inset-inline-start:50%;width:1px;margin-inline-start:-0\.5px;transform:rotate\(90deg\);}/,
+    );
+    hashWrapper.unmount();
+  });
 });

@@ -1,5 +1,6 @@
 import { unit } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import genMotionStyle from './motion';
 
@@ -19,6 +20,11 @@ export interface ComponentToken {
    * @descEN Horizontal padding of footer
    */
   footerPaddingInline?: number;
+  /**
+   * @desc 拖拽调整大小手柄尺寸
+   * @descEN Size of resize dragger
+   */
+  draggerSize: number;
 }
 
 export interface DrawerToken extends FullToken<'Drawer'> {
@@ -312,20 +318,23 @@ const genDrawerStyle: GenerateStyle<DrawerToken> = (token: DrawerToken) => {
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  zIndexPopup: token.zIndexPopupBase,
+  footerPaddingBlock: token.paddingXS,
+  footerPaddingInline: token.padding,
+  draggerSize: 4,
+});
+
 export default genComponentStyleHook(
   'Drawer',
   token => {
     const drawerToken = mergeToken<DrawerToken>(token, {
       drawerFooterPaddingVertical: token.footerPaddingBlock ?? token.paddingXS,
       drawerFooterPaddingHorizontal: token.footerPaddingInline ?? token.padding,
-      drawerDraggerSize: 4,
+      drawerDraggerSize: token.draggerSize,
     });
 
     return [genDrawerStyle(drawerToken), genMotionStyle(drawerToken)];
   },
-  token => ({
-    zIndexPopup: token.zIndexPopupBase,
-    footerPaddingBlock: token.paddingXS,
-    footerPaddingInline: token.padding,
-  }),
+  prepareComponentToken,
 );

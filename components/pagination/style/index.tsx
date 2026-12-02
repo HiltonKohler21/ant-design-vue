@@ -7,6 +7,7 @@ import {
   type InputToken,
 } from '../../input/style';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { genFocusOutline, genFocusStyle, resetComponent } from '../../style';
 
@@ -27,10 +28,25 @@ export interface ComponentToken {
    */
   itemSizeSM: number;
   /**
+   * @desc 大号页码尺寸
+   * @descEN Size of large Pagination item
+   */
+  itemSizeLG: number;
+  /**
    * @desc 页码激活态背景色
    * @descEN Background color of active Pagination item
    */
   itemActiveBg: string;
+  /**
+   * @desc 页码激活态文字颜色
+   * @descEN Text color of active Pagination item
+   */
+  itemActiveColor: string;
+  /**
+   * @desc 页码激活态悬浮文字颜色
+   * @descEN Text color of active Pagination item when hover
+   */
+  itemActiveColorHover: string;
   /**
    * @desc 页码链接背景色
    * @descEN Background color of Pagination item link
@@ -65,6 +81,7 @@ interface PaginationToken extends InputToken<FullToken<'Pagination'>> {
   paginationItemBgActive: string;
   paginationFontWeightActive: number;
   paginationItemSizeSM: number;
+  paginationItemSizeLG: number;
   paginationItemInputBg: string;
   paginationMiniOptionsSizeChangerTop: number;
   paginationItemDisabledBgActive: string;
@@ -198,7 +215,9 @@ const genPaginationMiniStyle: GenerateStyle<PaginationToken, CSSObject> = token 
       minWidth: token.paginationItemSizeSM,
       height: token.paginationItemSizeSM,
       margin: 0,
-      lineHeight: `${unit(token.calc(token.paginationItemSizeSM).sub(2).equal())}`,
+      lineHeight: `${unit(
+        token.calc(token.paginationItemSizeSM).sub(token.calc(token.lineWidth).mul(2)).equal(),
+      )}`,
     },
 
     [`&${componentCls}-mini ${componentCls}-item:not(${componentCls}-item-active)`]: {
@@ -243,6 +262,7 @@ const genPaginationMiniStyle: GenerateStyle<PaginationToken, CSSObject> = token 
 
     [`&${componentCls}-mini ${componentCls}-jump-prev, &${componentCls}-mini ${componentCls}-jump-next`]:
       {
+        minWidth: token.paginationItemSizeSM,
         height: token.paginationItemSizeSM,
         marginInlineEnd: 0,
         lineHeight: `${unit(token.paginationItemSizeSM)}`,
@@ -345,8 +365,19 @@ const genPaginationJumpStyle: GenerateStyle<PaginationToken, CSSObject> = token 
     [`${componentCls}-jump-prev, ${componentCls}-jump-next`]: {
       outline: 0,
 
+      [`${componentCls}-item-link`]: {
+        display: 'block',
+        width: '100%',
+        height: '100%',
+      },
+
       [`${componentCls}-item-container`]: {
         position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%',
+        height: '100%',
 
         [`${componentCls}-item-link-icon`]: {
           color: token.colorPrimary,
@@ -369,7 +400,9 @@ const genPaginationJumpStyle: GenerateStyle<PaginationToken, CSSObject> = token 
           insetInlineEnd: 0,
           bottom: 0,
           insetInlineStart: 0,
-          display: 'block',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           margin: 'auto',
           color: token.colorTextDisabled,
           fontFamily: 'Arial, Helvetica, sans-serif',
@@ -415,7 +448,9 @@ const genPaginationJumpStyle: GenerateStyle<PaginationToken, CSSObject> = token 
     ${componentCls}-jump-prev,
     ${componentCls}-jump-next
     `]: {
-      display: 'inline-block',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
       minWidth: token.paginationItemSize,
       height: token.paginationItemSize,
       color: token.colorText,
@@ -440,11 +475,14 @@ const genPaginationJumpStyle: GenerateStyle<PaginationToken, CSSObject> = token 
       },
 
       [`${componentCls}-item-link`]: {
-        display: 'block',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         width: '100%',
         height: '100%',
         padding: 0,
         fontSize: token.fontSizeSM,
+        lineHeight: 1,
         textAlign: 'center',
         backgroundColor: 'transparent',
         border: `${unit(token.lineWidth)} ${token.lineType} transparent`,
@@ -514,12 +552,16 @@ const genPaginationItemStyle: GenerateStyle<PaginationToken, CSSObject> = token 
 
   return {
     [`${componentCls}-item`]: {
-      display: 'inline-block',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
       minWidth: token.paginationItemSize,
       height: token.paginationItemSize,
       marginInlineEnd: token.marginXS,
       fontFamily: token.paginationFontFamily,
-      lineHeight: `${unit(token.calc(token.paginationItemSize).sub(2).equal())}`,
+      lineHeight: `${unit(
+        token.calc(token.paginationItemSize).sub(token.calc(token.lineWidth).mul(2)).equal(),
+      )}`,
       textAlign: 'center',
       verticalAlign: 'middle',
       listStyle: 'none',
@@ -531,9 +573,15 @@ const genPaginationItemStyle: GenerateStyle<PaginationToken, CSSObject> = token 
       userSelect: 'none',
 
       a: {
-        display: 'block',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        boxSizing: 'border-box',
+        flex: 1,
+        height: '100%',
         padding: `0 ${unit(token.paginationItemPaddingInline)}`,
         color: token.colorText,
+        lineHeight: 1,
         transition: 'none',
 
         '&:hover': {
@@ -559,18 +607,18 @@ const genPaginationItemStyle: GenerateStyle<PaginationToken, CSSObject> = token 
       '&-active': {
         fontWeight: token.paginationFontWeightActive,
         backgroundColor: token.paginationItemBgActive,
-        borderColor: token.colorPrimary,
+        borderColor: token.itemActiveColor,
 
         a: {
-          color: token.colorPrimary,
+          color: token.itemActiveColor,
         },
 
         '&:hover': {
-          borderColor: token.colorPrimaryHover,
+          borderColor: token.itemActiveColorHover,
         },
 
         '&:hover a': {
-          color: token.colorPrimaryHover,
+          color: token.itemActiveColorHover,
         },
       },
     },
@@ -712,6 +760,29 @@ const genPaginationStyle: GenerateStyle<PaginationToken, CSSObject> = token => {
       // mini style
       ...genPaginationMiniStyle(token),
 
+      // large style
+      [`&${componentCls}-lg`]: {
+        [`${componentCls}-total-text, ${componentCls}-simple-pager`]: {
+          height: token.paginationItemSizeLG,
+          lineHeight: `${unit(token.paginationItemSizeLG)}`,
+        },
+
+        [`${componentCls}-item`]: {
+          minWidth: token.paginationItemSizeLG,
+          height: token.paginationItemSizeLG,
+          lineHeight: `${unit(
+            token.calc(token.paginationItemSizeLG).sub(token.calc(token.lineWidth).mul(2)).equal(),
+          )}`,
+        },
+
+        [`${componentCls}-prev, ${componentCls}-next, ${componentCls}-jump-prev, ${componentCls}-jump-next`]:
+          {
+            minWidth: token.paginationItemSizeLG,
+            height: token.paginationItemSizeLG,
+            lineHeight: `${unit(token.paginationItemSizeLG)}`,
+          },
+      },
+
       // disabled style
       ...genPaginationDisabledStyle(token),
 
@@ -827,7 +898,7 @@ const genBorderedStyle: GenerateStyle<PaginationToken> = token => {
         },
 
         '&-active': {
-          borderColor: token.colorPrimary,
+          borderColor: token.itemActiveColor,
         },
       },
     },
@@ -835,6 +906,21 @@ const genBorderedStyle: GenerateStyle<PaginationToken> = token => {
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  itemBg: token.colorBgContainer,
+  itemSize: token.controlHeight,
+  itemSizeSM: token.controlHeightSM,
+  itemSizeLG: token.controlHeightLG,
+  itemActiveBg: token.colorBgContainer,
+  itemActiveColor: token.colorPrimary,
+  itemActiveColorHover: token.colorPrimaryHover,
+  itemLinkBg: token.colorBgContainer,
+  itemActiveColorDisabled: token.colorTextDisabled,
+  itemActiveBgDisabled: token.controlItemBgActiveDisabled,
+  itemInputBg: token.colorBgContainer,
+  miniOptionsSizeChangerTop: 0,
+});
+
 export default genComponentStyleHook(
   'Pagination',
   token => {
@@ -849,6 +935,7 @@ export default genComponentStyleHook(
         paginationItemBgActive: token.itemActiveBg,
         paginationFontWeightActive: token.fontWeightStrong,
         paginationItemSizeSM: token.itemSizeSM,
+        paginationItemSizeLG: token.itemSizeLG,
         paginationItemInputBg: token.itemInputBg,
         paginationMiniOptionsSizeChangerTop: token.miniOptionsSizeChangerTop,
         paginationItemDisabledBgActive: token.itemActiveBgDisabled,
@@ -870,15 +957,5 @@ export default genComponentStyleHook(
       token.wireframe && genBorderedStyle(paginationToken),
     ];
   },
-  token => ({
-    itemBg: token.colorBgContainer,
-    itemSize: token.controlHeight,
-    itemSizeSM: token.controlHeightSM,
-    itemActiveBg: token.colorBgContainer,
-    itemLinkBg: token.colorBgContainer,
-    itemActiveColorDisabled: token.colorTextDisabled,
-    itemActiveBgDisabled: token.controlItemBgActiveDisabled,
-    itemInputBg: token.colorBgContainer,
-    miniOptionsSizeChangerTop: 0,
-  }),
+  prepareComponentToken,
 );

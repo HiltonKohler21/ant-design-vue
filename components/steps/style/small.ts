@@ -15,12 +15,13 @@ const genStepsSmallStyle: GenerateStyle<StepsToken, CSSObject> = token => {
 
   return {
     [`&${componentCls}-small`]: {
-      [`&${componentCls}-horizontal:not(${componentCls}-label-vertical) ${componentCls}-item`]: {
-        paddingInlineStart: token.paddingSM,
-        '&:first-child': {
-          paddingInlineStart: 0,
+      [`&${componentCls}-horizontal:not(${componentCls}-label-vertical):not(${componentCls}-panel):not(${componentCls}-navigation) ${componentCls}-item`]:
+        {
+          paddingInlineStart: token.paddingSM,
+          '&:first-child': {
+            paddingInlineStart: 0,
+          },
         },
-      },
 
       [`${componentCls}-item-icon`]: {
         width: stepsSmallIconSize,
@@ -30,7 +31,7 @@ const genStepsSmallStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         marginBottom: 0,
         marginInline: `0 ${unit(token.marginXS)}`,
         fontSize: fontSizeSM,
-        lineHeight: `${unit(stepsSmallIconSize)}`,
+        lineHeight: 1,
         textAlign: 'center',
         borderRadius: stepsSmallIconSize,
       },
@@ -48,7 +49,10 @@ const genStepsSmallStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         fontSize,
       },
       [`${componentCls}-item-tail`]: {
-        top: token.calc(token.calc(token.stepsSmallIconSize).div(2).equal()).sub(token.paddingXXS).equal(),
+        top: token
+          .calc(token.calc(token.stepsSmallIconSize).div(2).equal())
+          .sub(token.paddingXXS)
+          .equal(),
       },
       [`${componentCls}-item-custom ${componentCls}-item-icon`]: {
         width: 'inherit',
@@ -59,7 +63,7 @@ const genStepsSmallStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         borderRadius: 0,
         [`> ${componentCls}-icon`]: {
           fontSize: stepsSmallIconSize,
-          lineHeight: `${unit(stepsSmallIconSize)}`,
+          lineHeight: 1,
           transform: 'none',
         },
       },

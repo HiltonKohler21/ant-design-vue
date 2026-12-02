@@ -20,8 +20,20 @@ import { genComponentStyleHook } from '../../theme/internal';
 import { resetComponent, textEllipsis } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 弹层 z-index
+   * @descEN z-index of popup
+   */
   zIndexPopup: number;
+  /**
+   * @desc 弹层高度
+   * @descEN Height of dropdown
+   */
   dropdownHeight: number;
+  /**
+   * @desc 菜单项最小宽度
+   * @descEN Minimum width of menu item
+   */
   controlItemWidth: number;
 }
 

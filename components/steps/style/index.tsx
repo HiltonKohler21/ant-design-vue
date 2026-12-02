@@ -1,6 +1,7 @@
 import { unit } from '../../_util/cssinjs';
 import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import genStepsCustomIconStyle from './custom-icon';
 import genStepsLabelPlacementStyle from './label-placement';
@@ -15,20 +16,101 @@ import genStepsPanelStyle from './panel';
 import { resetComponent, textEllipsis } from '../../style';
 
 export interface ComponentToken {
-  descriptionWidth: number;
+  /**
+   * @desc 描述区域最大宽度
+   * @descEN Max width of description area
+   */
   descriptionMaxWidth?: number;
-  titleLineHeight?: number;
-  customIconSize?: number;
-  customIconTop?: number;
-  customIconFontSize?: number;
-  iconSize?: number;
-  iconTop?: number;
-  iconFontSize?: number;
-  iconSizeSM?: number;
-  dotSize?: number;
-  dotCurrentSize?: number;
-  navArrowColor?: string;
-  navContentMaxWidth?: number | string;
+  /**
+   * @desc 描述区域宽度（兼容旧版，建议使用 descriptionMaxWidth）
+   * @descEN Width of description area (legacy alias for descriptionMaxWidth)
+   */
+  descriptionWidth: number;
+  /**
+   * @desc 标题行高
+   * @descEN Line height of title
+   */
+  titleLineHeight: number;
+  /**
+   * @desc 自定义图标容器尺寸
+   * @descEN Size of custom icon container
+   */
+  customIconSize: number;
+  /**
+   * @desc 自定义图标 top
+   * @descEN Top of custom icon
+   */
+  customIconTop: number;
+  /**
+   * @desc 自定义图标大小
+   * @descEN Font size of custom icon
+   */
+  customIconFontSize: number;
+  /**
+   * @desc 图标容器尺寸
+   * @descEN Size of icon container
+   */
+  iconSize: number;
+  /**
+   * @desc 图标 top
+   * @descEN Top of icon
+   */
+  iconTop: number;
+  /**
+   * @desc 图标大小
+   * @descEN Font size of icon
+   */
+  iconFontSize: number;
+  /**
+   * @desc 小号步骤条图标大小
+   * @descEN Size of small steps icon
+   */
+  iconSizeSM: number;
+  /**
+   * @desc 点状步骤点大小
+   * @descEN Size of dot
+   */
+  dotSize: number;
+  /**
+   * @desc 点状步骤点当前大小
+   * @descEN Current size of dot
+   */
+  dotCurrentSize: number;
+  /**
+   * @desc 可跳转步骤条箭头颜色
+   * @descEN Color of arrow in nav
+   */
+  navArrowColor: string;
+  /**
+   * @desc 可跳转步骤条内容最大宽度
+   * @descEN Max width of nav content
+   */
+  navContentMaxWidth: number | string;
+  /**
+   * @desc 等待状态图标颜色
+   * @descEN Icon color of wait status
+   */
+  waitIconColor: string;
+  /**
+   * @desc 等待状态图标背景色
+   * @descEN Icon background color of wait status
+   */
+  waitIconBgColor: string;
+  /**
+   * @desc 等待状态图标边框色
+   * @descEN Icon border color of wait status
+   */
+  waitIconBorderColor: string;
+  /**
+   * @desc 完成状态图标背景色
+   * @descEN Icon background color of finish status
+   */
+  finishIconBgColor: string;
+  /**
+   * @desc 完成状态图标边框色
+   * @descEN Icon border color of finish status
+   */
+  finishIconBorderColor: string;
 }
 
 export interface StepsToken extends FullToken<'Steps'> {
@@ -152,11 +234,15 @@ const genStepsItemStyle: GenerateStyle<StepsToken, CSSObject> = token => {
     [`${stepsItemCls}-container`]: {
       outline: 'none',
     },
-    [`${stepsItemCls}-icon, ${stepsItemCls}-content`]: {
+    [`${stepsItemCls}-content`]: {
       display: 'inline-block',
       verticalAlign: 'top',
     },
     [`${stepsItemCls}-icon`]: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      verticalAlign: 'top',
       width: token.stepsIconSize,
       height: token.stepsIconSize,
       marginTop: 0,
@@ -165,14 +251,17 @@ const genStepsItemStyle: GenerateStyle<StepsToken, CSSObject> = token => {
       marginInlineEnd: token.marginXS,
       fontSize: token.stepsIconFontSize,
       fontFamily: token.fontFamily,
-      lineHeight: `${unit(token.stepsIconSize)}`,
+      lineHeight: 1,
       textAlign: 'center',
       borderRadius: token.stepsIconSize,
       border: `${unit(token.lineWidth)} ${token.lineType} transparent`,
       transition: `background-color ${motionDurationSlow}, border-color ${motionDurationSlow}`,
       [`${componentCls}-icon`]: {
         position: 'relative',
-        top: token.stepsIconTop,
+        top: 0,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         color: token.colorPrimary,
         lineHeight: 1,
       },
@@ -278,26 +367,27 @@ const genStepsClickableStyle: GenerateStyle<StepsToken, CSSObject> = token => {
         },
       },
     },
-    [`&${componentCls}-horizontal:not(${componentCls}-label-vertical)`]: {
-      [`${componentCls}-item`]: {
-        paddingInlineStart: token.padding,
-        whiteSpace: 'nowrap',
+    [`&${componentCls}-horizontal:not(${componentCls}-label-vertical):not(${componentCls}-panel):not(${componentCls}-navigation)`]:
+      {
+        [`${componentCls}-item`]: {
+          paddingInlineStart: token.padding,
+          whiteSpace: 'nowrap',
 
-        '&:first-child': {
-          paddingInlineStart: 0,
-        },
-        [`&:last-child ${componentCls}-item-title`]: {
-          paddingInlineEnd: 0,
-        },
-        '&-tail': {
-          display: 'none',
-        },
-        '&-description': {
-          maxWidth: token.descriptionWidth,
-          whiteSpace: 'normal',
+          '&:first-child': {
+            paddingInlineStart: 0,
+          },
+          [`&:last-child ${componentCls}-item-title`]: {
+            paddingInlineEnd: 0,
+          },
+          '&-tail': {
+            display: 'none',
+          },
+          '&-description': {
+            maxWidth: token.descriptionWidth,
+            whiteSpace: 'normal',
+          },
         },
       },
-    },
   };
 };
 
@@ -313,7 +403,7 @@ const genStepsOutlinedStyle: GenerateStyle<StepsToken, CSSObject> = token => {
     colorError,
     colorErrorBg,
     colorErrorHover,
-    lineWidth,
+    lineWidthBold,
     lineType,
   } = token;
   const itemCls = `${componentCls}-item`;
@@ -385,16 +475,16 @@ const genStepsOutlinedStyle: GenerateStyle<StepsToken, CSSObject> = token => {
       [`&${componentCls}-dot`]: {
         [`${itemCls}-wait ${itemCls}-icon > ${componentCls}-icon ${componentCls}-icon-dot`]: {
           background: 'transparent',
-          border: `${unit(lineWidth)} ${lineType} ${colorTextDisabled}`,
+          border: `${unit(lineWidthBold)} ${lineType} ${colorTextDisabled}`,
         },
         [`${itemCls}-process ${itemCls}-icon > ${componentCls}-icon ${componentCls}-icon-dot, ${itemCls}-finish ${itemCls}-icon > ${componentCls}-icon ${componentCls}-icon-dot`]:
           {
             background: 'transparent',
-            border: `${unit(lineWidth)} ${lineType} ${colorPrimary}`,
+            border: `${unit(lineWidthBold)} ${lineType} ${colorPrimary}`,
           },
         [`${itemCls}-error ${itemCls}-icon > ${componentCls}-icon ${componentCls}-icon-dot`]: {
           background: 'transparent',
-          border: `${unit(lineWidth)} ${lineType} ${colorError}`,
+          border: `${unit(lineWidthBold)} ${lineType} ${colorError}`,
         },
       },
     },
@@ -472,53 +562,67 @@ const genStepsStyle: GenerateStyle<StepsToken, CSSObject> = token => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  descriptionWidth: 140,
+  descriptionMaxWidth: 140,
+  titleLineHeight: token.controlHeight,
+  customIconSize: token.controlHeight,
+  customIconTop: 0,
+  customIconFontSize: token.controlHeightSM,
+  iconSize: token.controlHeight,
+  iconTop: -0.5, // magic for ui experience
+  iconFontSize: token.fontSize,
+  iconSizeSM: token.fontSizeHeading3,
+  dotSize: token.controlHeight / 4,
+  dotCurrentSize: token.controlHeightLG / 4,
+  navArrowColor: token.colorTextDisabled,
+  navContentMaxWidth: 'auto',
+  waitIconColor: token.wireframe ? token.colorTextDisabled : token.colorTextLabel,
+  waitIconBgColor: token.wireframe ? token.colorBgContainer : token.colorFillContent,
+  waitIconBorderColor: token.wireframe ? token.colorTextDisabled : 'transparent',
+  finishIconBgColor: token.wireframe ? token.colorBgContainer : token.controlItemBgActive,
+  finishIconBorderColor: token.wireframe ? token.colorPrimary : token.controlItemBgActive,
+});
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Steps',
-  token => {
+  (token, info) => {
     const {
-      wireframe,
       colorTextDisabled,
-      fontSizeHeading3,
-      fontSize,
-      controlHeight,
       controlHeightLG,
       colorTextLightSolid,
       colorText,
       colorPrimary,
-      colorTextLabel,
       colorTextDescription,
       colorTextQuaternary,
-      colorFillContent,
-      controlItemBgActive,
       colorError,
-      colorBgContainer,
       colorBorderSecondary,
     } = token;
 
-    // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
-    const rawToken: any = (token as any)._realToken ?? token;
-    const stepsIconSize = token.iconSize ?? token.controlHeight;
+    const stepsIconSize = token.iconSize;
     const processTailColor = token.colorSplit;
-    const descriptionWidth = token.descriptionMaxWidth ?? token.descriptionWidth;
+    const descriptionWidth =
+      info.overrideComponentToken?.descriptionMaxWidth !== undefined
+        ? token.descriptionMaxWidth!
+        : token.descriptionWidth;
 
     const stepsToken = mergeToken<StepsToken>(token, {
       descriptionWidth,
       // Steps variable default.less
       processTailColor,
-      stepsNavArrowColor: token.navArrowColor ?? colorTextDisabled,
+      stepsNavArrowColor: token.navArrowColor,
       stepsIconSize,
-      stepsIconCustomSize: token.customIconSize ?? stepsIconSize,
-      stepsIconCustomTop: token.customIconTop ?? 0,
-      stepsIconCustomFontSize: token.customIconFontSize ?? rawToken.controlHeightLG / 2,
-      stepsIconTop: token.iconTop ?? -0.5, // magic for ui experience
-      stepsIconFontSize: token.iconFontSize ?? fontSize,
-      stepsTitleLineHeight: token.titleLineHeight ?? controlHeight,
-      stepsSmallIconSize: token.iconSizeSM ?? fontSizeHeading3,
-      stepsDotSize: token.dotSize ?? rawToken.controlHeight / 4,
-      stepsCurrentDotSize: token.dotCurrentSize ?? rawToken.controlHeightLG / 4,
-      stepsNavContentMaxWidth:
-        token.navContentMaxWidth !== undefined ? unit(token.navContentMaxWidth) : 'auto',
+      stepsIconCustomSize: token.customIconSize,
+      stepsIconCustomTop: token.customIconTop,
+      stepsIconCustomFontSize: token.customIconFontSize,
+      stepsIconTop: token.iconTop,
+      stepsIconFontSize: token.iconFontSize,
+      stepsTitleLineHeight: token.titleLineHeight,
+      stepsSmallIconSize: token.iconSizeSM,
+      stepsDotSize: token.dotSize,
+      stepsCurrentDotSize: token.dotCurrentSize,
+      stepsNavContentMaxWidth: unit(token.navContentMaxWidth),
       // Steps component less variable
       processIconColor: colorTextLightSolid,
       processTitleColor: colorText,
@@ -526,19 +630,19 @@ export default genComponentStyleHook(
       processIconBgColor: colorPrimary,
       processIconBorderColor: colorPrimary,
       processDotColor: colorPrimary,
-      waitIconColor: wireframe ? colorTextDisabled : colorTextLabel,
+      waitIconColor: token.waitIconColor,
       waitTitleColor: colorTextDescription,
       waitDescriptionColor: colorTextDescription,
       waitTailColor: processTailColor,
-      waitIconBgColor: wireframe ? colorBgContainer : colorFillContent,
-      waitIconBorderColor: wireframe ? colorTextDisabled : 'transparent',
+      waitIconBgColor: token.waitIconBgColor,
+      waitIconBorderColor: token.waitIconBorderColor,
       waitDotColor: colorTextDisabled,
       finishIconColor: colorPrimary,
       finishTitleColor: colorText,
       finishDescriptionColor: colorTextDescription,
       finishTailColor: colorPrimary,
-      finishIconBgColor: wireframe ? colorBgContainer : controlItemBgActive,
-      finishIconBorderColor: wireframe ? colorPrimary : controlItemBgActive,
+      finishIconBgColor: token.finishIconBgColor,
+      finishIconBorderColor: token.finishIconBorderColor,
       finishDotColor: colorPrimary,
       errorIconColor: colorTextLightSolid,
       errorTitleColor: colorError,
@@ -557,7 +661,5 @@ export default genComponentStyleHook(
 
     return [genStepsStyle(stepsToken)];
   },
-  {
-    descriptionWidth: 140,
-  },
+  prepareComponentToken,
 );

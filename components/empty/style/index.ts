@@ -1,15 +1,29 @@
 import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 
 /** Component only token. Which will handle additional calculation of alias token */
-export interface ComponentToken {}
+export interface ComponentToken {
+  /**
+   * @desc 默认空状态图片高度
+   * @descEN Height of default empty image
+   */
+  emptyImgHeight: number;
+  /**
+   * @desc 小号空状态图片高度
+   * @descEN Height of small empty image
+   */
+  emptyImgHeightSM: number;
+  /**
+   * @desc 中号空状态图片高度
+   * @descEN Height of medium empty image
+   */
+  emptyImgHeightMD: number;
+}
 
 interface EmptyToken extends FullToken<'Empty'> {
   emptyImgCls: string;
-  emptyImgHeight: number;
-  emptyImgHeightSM: number;
-  emptyImgHeightMD: number;
 }
 
 // ============================== Shared ==============================
@@ -66,17 +80,22 @@ const genSharedEmptyStyle: GenerateStyle<EmptyToken> = (token): CSSObject => {
 };
 
 // ============================== Export ==============================
-export default genComponentStyleHook('Empty', token => {
-  // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
-  const rawToken: any = (token as any)._realToken ?? token;
-  const { componentCls, controlHeightLG } = token;
-
-  const emptyToken: EmptyToken = mergeToken<EmptyToken>(token, {
-    emptyImgCls: `${componentCls}-img`,
-    emptyImgHeight: rawToken.controlHeightLG * 2.5,
-    emptyImgHeightMD: controlHeightLG,
-    emptyImgHeightSM: rawToken.controlHeightLG * 0.875,
-  });
-
-  return [genSharedEmptyStyle(emptyToken)];
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  emptyImgHeight: token.controlHeightLG * 2.5,
+  emptyImgHeightMD: token.controlHeightLG,
+  emptyImgHeightSM: token.controlHeightLG * 0.875,
 });
+
+export default genComponentStyleHook(
+  'Empty',
+  token => {
+    const { componentCls } = token;
+
+    const emptyToken: EmptyToken = mergeToken<EmptyToken>(token, {
+      emptyImgCls: `${componentCls}-img`,
+    });
+
+    return [genSharedEmptyStyle(emptyToken)];
+  },
+  prepareComponentToken,
+);

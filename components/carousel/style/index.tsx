@@ -4,14 +4,46 @@ import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 指示点宽度
+   * @descEN Width of dot
+   */
   dotWidth: number | string;
+  /**
+   * @desc 指示点高度
+   * @descEN Height of dot
+   */
   dotHeight: number | string;
+  /**
+   * @desc 指示点之间的间距
+   * @descEN Gap between dots
+   */
   dotGap: number;
+  /**
+   * @desc 指示点距离边缘的距离
+   * @descEN Distance between dots and edge
+   */
   dotOffset: number;
-  /** @deprecated Use `dotActiveWidth` instead. */
+  /**
+   * @deprecated Use `dotActiveWidth` instead.
+   * @desc 激活态指示点宽度
+   * @descEN Width of active dot
+   */
   dotWidthActive: number;
+  /**
+   * @desc 激活态指示点宽度
+   * @descEN Width of active dot
+   */
   dotActiveWidth: number | string;
+  /**
+   * @desc 切换箭头大小
+   * @descEN Size of arrows
+   */
   arrowSize: number;
+  /**
+   * @desc 切换箭头距离边缘的距离
+   * @descEN Distance between arrows and edge
+   */
   arrowOffset: number;
 }
 

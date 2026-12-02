@@ -1,37 +1,110 @@
+import type { CSSProperties } from 'vue';
+import type { CSSInterpolation } from '../../_util/cssinjs';
 import { unit } from '../../_util/cssinjs';
 import { initZoomMotion } from '../../style/motion';
 import type { FullToken, GenerateStyle, PresetColorType } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken, PresetColors } from '../../theme/internal';
 import { resetComponent } from '../../style';
 import getArrowStyle from '../../style/placementArrow';
 
 export interface ComponentToken {
+  /**
+   * @deprecated Please use `titleMinWidth` instead
+   * @desc 气泡卡片宽度
+   * @descEN Width of Popover
+   */
+  width?: number | string;
+  /**
+   * @deprecated Please use `titleMinWidth` instead
+   * @desc 气泡卡片最小宽度
+   * @descEN Min width of Popover
+   */
+  minWidth?: number | string;
+  /**
+   * @desc 气泡卡片标题最小宽度
+   * @descEN Min width of Popover title
+   */
+  titleMinWidth: number | string;
+  /**
+   * @desc 气泡卡片 z-index
+   * @descEN z-index of Popover
+   */
   zIndexPopup: number;
-  width: number;
-  titleMinWidth?: number;
+  /**
+   * @desc 气泡卡片容器内边距
+   * @descEN Inner padding of Popover
+   */
+  innerPadding: CSSProperties['padding'];
+  /**
+   * @desc 气泡卡片标题内边距
+   * @descEN Padding of Popover title
+   */
+  titlePadding: CSSProperties['padding'];
+  /**
+   * @desc 气泡卡片标题下边距
+   * @descEN Margin bottom of Popover title
+   */
+  titleMarginBottom: number;
+  /**
+   * @desc 气泡卡片标题下边框
+   * @descEN Border bottom of Popover title
+   */
+  titleBorderBottom: string;
+  /**
+   * @desc 气泡卡片内容区域内边距
+   * @descEN Padding of Popover inner content
+   */
+  innerContentPadding: CSSProperties['padding'];
 }
 
+/**
+ * @desc Popover 组件的 Token
+ * @descEN Token for Popover component
+ */
 export type PopoverToken = FullToken<'Popover'> & {
+  /**
+   * @desc 气泡卡片背景色
+   * @descEN Background color of Popover
+   */
   popoverBg: string;
+  /**
+   * @desc 气泡卡片文字颜色
+   * @descEN Text color of Popover
+   */
   popoverColor: string;
-  popoverPadding: number | string;
 };
 
-const genBaseStyle: GenerateStyle<PopoverToken> = token => {
+const genBaseStyle = (
+  token: PopoverToken,
+  overrideComponentToken?: Partial<ComponentToken>,
+): CSSInterpolation => {
   const {
     componentCls,
     popoverBg,
     popoverColor,
     width,
+    minWidth,
+    titleMinWidth,
     fontWeightStrong,
-    popoverPadding,
+    innerPadding,
+    titlePadding,
+    titleMarginBottom,
+    titleBorderBottom,
+    innerContentPadding,
     boxShadowSecondary,
     colorTextHeading,
     borderRadiusLG: borderRadius,
     zIndexPopup,
-    marginXS,
     colorBgElevated,
   } = token;
+
+  const resolvedTitleMinWidth =
+    overrideComponentToken?.minWidth !== undefined
+      ? minWidth
+      : overrideComponentToken?.width !== undefined
+      ? width
+      : titleMinWidth;
 
   return [
     {
@@ -71,18 +144,21 @@ const genBaseStyle: GenerateStyle<PopoverToken> = token => {
           backgroundClip: 'padding-box',
           borderRadius,
           boxShadow: boxShadowSecondary,
-          padding: popoverPadding,
+          padding: innerPadding,
         },
 
         [`${componentCls}-title`]: {
-          minWidth: token.titleMinWidth ?? width,
-          marginBottom: marginXS,
+          minWidth: resolvedTitleMinWidth,
+          marginBottom: titleMarginBottom,
           color: colorTextHeading,
           fontWeight: fontWeightStrong,
+          borderBottom: titleBorderBottom,
+          padding: titlePadding,
         },
 
         [`${componentCls}-inner-content`]: {
           color: popoverColor,
+          padding: innerContentPadding,
         },
       },
     },
@@ -129,74 +205,59 @@ const genColorStyle: GenerateStyle<PopoverToken> = token => {
   };
 };
 
-const genWireframeStyle: GenerateStyle<PopoverToken> = token => {
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
   const {
-    componentCls,
     lineWidth,
-    lineType,
-    colorSplit,
-    paddingSM,
     controlHeight,
     fontSize,
     lineHeight,
     padding,
+    wireframe,
+    zIndexPopupBase,
+    marginXS,
+    lineType,
+    colorSplit,
+    paddingSM,
   } = token;
 
-  const titlePaddingBlockDist = token
-    .calc(controlHeight)
-    .sub(token.calc(fontSize).mul(lineHeight).equal())
-    .equal();
-  const popoverTitlePaddingBlockTop = token.calc(titlePaddingBlockDist).div(2).equal();
-  const popoverTitlePaddingBlockBottom = token
-    .calc(titlePaddingBlockDist)
-    .div(2)
-    .sub(lineWidth)
-    .equal();
+  const fontHeight = Math.round(fontSize * lineHeight);
+  const titlePaddingBlockDist = controlHeight - fontHeight;
+  const popoverTitlePaddingBlockTop = titlePaddingBlockDist / 2;
+  const popoverTitlePaddingBlockBottom = titlePaddingBlockDist / 2 - lineWidth;
   const popoverPaddingHorizontal = padding;
 
   return {
-    [componentCls]: {
-      [`${componentCls}-inner`]: {
-        padding: 0,
-      },
-
-      [`${componentCls}-title`]: {
-        margin: 0,
-        padding: `${unit(popoverTitlePaddingBlockTop)} ${unit(popoverPaddingHorizontal)} ${unit(
+    width: 177,
+    minWidth: 177,
+    titleMinWidth: 177,
+    zIndexPopup: zIndexPopupBase + 30,
+    innerPadding: wireframe ? 0 : 12,
+    titleMarginBottom: wireframe ? 0 : marginXS,
+    titlePadding: wireframe
+      ? `${unit(popoverTitlePaddingBlockTop)} ${unit(popoverPaddingHorizontal)} ${unit(
           popoverTitlePaddingBlockBottom,
-        )}`,
-        borderBottom: `${unit(lineWidth)} ${lineType} ${colorSplit}`,
-      },
-
-      [`${componentCls}-inner-content`]: {
-        padding: `${unit(paddingSM)} ${unit(popoverPaddingHorizontal)}`,
-      },
-    },
+        )}`
+      : 0,
+    titleBorderBottom: wireframe ? `${unit(lineWidth)} ${lineType} ${colorSplit}` : 'none',
+    innerContentPadding: wireframe ? `${unit(paddingSM)} ${unit(popoverPaddingHorizontal)}` : 0,
   };
 };
 
 export default genComponentStyleHook(
   'Popover',
-  token => {
+  (token, { overrideComponentToken }) => {
     const { colorBgElevated, colorText } = token;
-    const wireframe = (token as any)._realToken?.wireframe ?? token.wireframe;
 
     const popoverToken = mergeToken<PopoverToken>(token, {
       popoverBg: colorBgElevated,
       popoverColor: colorText,
-      popoverPadding: 12, // Fixed Value
     });
 
     return [
-      genBaseStyle(popoverToken),
+      genBaseStyle(popoverToken, overrideComponentToken),
       genColorStyle(popoverToken),
-      wireframe && genWireframeStyle(popoverToken),
       initZoomMotion(popoverToken, 'zoom-big'),
     ];
   },
-  ({ zIndexPopupBase }) => ({
-    zIndexPopup: zIndexPopupBase + 30,
-    width: 177,
-    titleMinWidth: 177,
-  }),
+  prepareComponentToken,
 );

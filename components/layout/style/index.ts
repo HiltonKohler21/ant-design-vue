@@ -6,28 +6,104 @@ import { genComponentStyleHook } from '../../theme/internal';
 import genLayoutLightStyle from './light';
 
 export interface ComponentToken {
-  /** @deprecated Use headerBg instead */
+  /**
+   * @deprecated Use headerBg instead
+   * @desc 顶部背景色
+   * @descEN Background color of header
+   */
   colorBgHeader: string;
-  /** @deprecated Use bodyBg instead */
+  /**
+   * @deprecated Use bodyBg instead
+   * @desc 主体部分背景色
+   * @descEN Background color of body
+   */
   colorBgBody: string;
-  /** @deprecated Use triggerBg instead */
+  /**
+   * @deprecated Use triggerBg instead
+   * @desc 侧边栏触发器背景色
+   * @descEN Background color of sider trigger
+   */
   colorBgTrigger: string;
 
+  /**
+   * @desc 主体部分背景色
+   * @descEN Background color of body
+   */
   bodyBg: string;
+  /**
+   * @desc 顶部背景色
+   * @descEN Background color of header
+   */
   headerBg: string;
+  /**
+   * @desc 顶部高度
+   * @descEN Height of header
+   */
   headerHeight: number | string;
+  /**
+   * @desc 顶部内边距
+   * @descEN Padding of header
+   */
   headerPadding: CSSProperties['padding'];
+  /**
+   * @desc 顶部文字颜色
+   * @descEN Text color of header
+   */
   headerColor: string;
+  /**
+   * @desc 页脚内边距
+   * @descEN Padding of footer
+   */
   footerPadding: CSSProperties['padding'];
+  /**
+   * @desc 页脚背景色
+   * @descEN Background color of footer
+   */
   footerBg: string;
+  /**
+   * @desc 侧边栏背景色
+   * @descEN Background color of sider
+   */
   siderBg: string;
+  /**
+   * @desc 侧边栏触发器高度
+   * @descEN Height of sider trigger
+   */
   triggerHeight: number | string;
+  /**
+   * @desc 侧边栏触发器背景色
+   * @descEN Background color of sider trigger
+   */
   triggerBg: string;
+  /**
+   * @desc 侧边栏触发器颜色
+   * @descEN Color of sider trigger
+   */
   triggerColor: string;
+  /**
+   * @desc collapse 为 0 时出现的特殊 trigger 宽度
+   * @descEN Width of the special trigger that appears when collapsedWidth is 0
+   */
   zeroTriggerWidth: number;
+  /**
+   * @desc collapse 为 0 时出现的特殊 trigger 高度
+   * @descEN Height of the special trigger that appears when collapsedWidth is 0
+   */
   zeroTriggerHeight: number;
+  /**
+   * @desc 亮色主题侧边栏背景色
+   * @descEN Background color of sider in light theme
+   */
   lightSiderBg: string;
+  /**
+   * @desc 亮色主题侧边栏触发器背景色
+   * @descEN Background color of sider trigger in light theme
+   */
   lightTriggerBg: string;
+  /**
+   * @desc 亮色主题侧边栏触发器颜色
+   * @descEN Color of sider trigger in light theme
+   */
   lightTriggerColor: string;
 }
 

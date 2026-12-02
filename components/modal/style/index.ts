@@ -1,6 +1,7 @@
 import { initFadeMotion, initZoomMotion } from '../../style/motion';
 import { unit } from '../../_util/cssinjs';
 import type { AliasToken, FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import type { TokenWithCommonCls } from '../../theme/util/genComponentStyleHook';
 import { clearFix, genFocusStyle, resetComponent } from '../../style';
@@ -43,6 +44,66 @@ export interface ComponentToken {
    * @descEN Hover background color of close button
    */
   closeBtnHoverBg: string;
+  /**
+   * @desc 内容区域内间距
+   * @descEN Padding of content
+   */
+  contentPadding: string | number;
+  /**
+   * @desc 头部内间距
+   * @descEN Padding of header
+   */
+  headerPadding: string | number;
+  /**
+   * @desc 头部下边框
+   * @descEN Bottom border of header
+   */
+  headerBorderBottom: string;
+  /**
+   * @desc 头部下外间距
+   * @descEN Bottom margin of header
+   */
+  headerMarginBottom: number;
+  /**
+   * @desc 主体内容内间距
+   * @descEN Padding of body
+   */
+  bodyPadding: string | number;
+  /**
+   * @desc 底部内间距
+   * @descEN Padding of footer
+   */
+  footerPadding: string | number;
+  /**
+   * @desc 底部上边框
+   * @descEN Top border of footer
+   */
+  footerBorderTop: string;
+  /**
+   * @desc 底部圆角
+   * @descEN Border radius of footer
+   */
+  footerBorderRadius: string | number;
+  /**
+   * @desc 底部上外间距
+   * @descEN Top margin of footer
+   */
+  footerMarginTop: number;
+  /**
+   * @desc 确认框主体内间距
+   * @descEN Padding of confirm modal body
+   */
+  confirmBodyPadding: string | number;
+  /**
+   * @desc 确认框图标右侧外间距
+   * @descEN Inline-end margin of confirm modal icon
+   */
+  confirmIconMarginInlineEnd: number;
+  /**
+   * @desc 确认框按钮组上外间距
+   * @descEN Top margin of confirm modal buttons
+   */
+  confirmBtnsMarginTop: number;
 }
 
 export interface ModalToken extends FullToken<'Modal'> {
@@ -206,7 +267,7 @@ const genModalStyle: GenerateStyle<ModalToken> = token => {
           borderRadius: token.borderRadiusLG,
           boxShadow: token.boxShadowSecondary,
           pointerEvents: 'auto',
-          padding: `${unit(token.paddingMD)} ${unit(token.paddingContentHorizontalLG)}`,
+          padding: token.contentPadding,
         },
 
         [`${componentCls}-close`]: {
@@ -265,13 +326,16 @@ const genModalStyle: GenerateStyle<ModalToken> = token => {
           color: token.colorText,
           background: token.modalHeaderBg,
           borderRadius: `${unit(token.borderRadiusLG)} ${unit(token.borderRadiusLG)} 0 0`,
-          marginBottom: token.marginXS,
+          marginBottom: token.headerMarginBottom,
+          padding: token.headerPadding,
+          borderBottom: token.headerBorderBottom,
         },
 
         [`${componentCls}-body`]: {
           fontSize: token.fontSize,
           lineHeight: token.lineHeight,
           wordWrap: 'break-word',
+          padding: token.bodyPadding,
 
           [`${componentCls}-body-skeleton`]: {
             width: '100%',
@@ -286,7 +350,10 @@ const genModalStyle: GenerateStyle<ModalToken> = token => {
         [`${componentCls}-footer`]: {
           textAlign: 'end',
           background: token.modalFooterBg,
-          marginTop: token.marginSM,
+          marginTop: token.footerMarginTop,
+          padding: token.footerPadding,
+          borderTop: token.footerBorderTop,
+          borderRadius: token.footerBorderRadius,
 
           [`${token.antCls}-btn + ${token.antCls}-btn:not(${token.antCls}-dropdown-trigger)`]: {
             marginBottom: 0,
@@ -339,6 +406,9 @@ const genModalConfirmStyle: GenerateStyle<ModalToken> = token => {
       [`${confirmComponentCls}-body-wrapper`]: {
         ...clearFix(),
       },
+      [`&${componentCls} ${componentCls}-body`]: {
+        padding: token.confirmBodyPadding,
+      },
       [`${confirmComponentCls}-body`]: {
         display: 'flex',
         flexWrap: 'wrap',
@@ -359,7 +429,7 @@ const genModalConfirmStyle: GenerateStyle<ModalToken> = token => {
             marginBlockStart: token.marginXS,
             flexBasis: '100%',
             maxWidth: `calc(100% - ${unit(
-              token.calc(token.modalConfirmIconSize).add(token.marginSM).equal(),
+              token.calc(token.modalConfirmIconSize).add(token.confirmIconMarginInlineEnd).equal(),
             )})`,
           },
         },
@@ -371,7 +441,7 @@ const genModalConfirmStyle: GenerateStyle<ModalToken> = token => {
 
         [`> ${token.iconCls}`]: {
           flex: 'none',
-          marginInlineEnd: token.marginSM,
+          marginInlineEnd: token.confirmIconMarginInlineEnd,
           fontSize: token.modalConfirmIconSize,
 
           [`+ ${confirmComponentCls}-title`]: {
@@ -380,13 +450,16 @@ const genModalConfirmStyle: GenerateStyle<ModalToken> = token => {
 
           // `content` after `icon` should set marginLeft
           [`+ ${confirmComponentCls}-title + ${confirmComponentCls}-content`]: {
-            marginInlineStart: token.calc(token.modalConfirmIconSize).add(token.marginSM).equal(),
+            marginInlineStart: token
+              .calc(token.modalConfirmIconSize)
+              .add(token.confirmIconMarginInlineEnd)
+              .equal(),
           },
         },
       },
       [`${confirmComponentCls}-btns`]: {
         textAlign: 'end',
-        marginTop: token.marginSM,
+        marginTop: token.confirmBtnsMarginTop,
 
         [`${token.antCls}-btn + ${token.antCls}-btn`]: {
           marginBottom: 0,
@@ -434,63 +507,6 @@ const genRTLStyle: GenerateStyle<ModalToken> = token => {
   };
 };
 
-const genWireframeStyle: GenerateStyle<ModalToken> = token => {
-  const { componentCls, antCls } = token;
-  const confirmComponentCls = `${componentCls}-confirm`;
-
-  return {
-    [componentCls]: {
-      [`${componentCls}-content`]: {
-        padding: 0,
-      },
-
-      [`${componentCls}-header`]: {
-        padding: token.modalHeaderPadding,
-        borderBottom: `${unit(token.modalHeaderBorderWidth)} ${token.modalHeaderBorderStyle} ${
-          token.modalHeaderBorderColorSplit
-        }`,
-        marginBottom: 0,
-      },
-
-      [`${componentCls}-body`]: {
-        padding: token.modalBodyPadding,
-      },
-
-      [`${componentCls}-footer`]: {
-        padding: `${unit(token.modalFooterPaddingVertical)} ${unit(
-          token.modalFooterPaddingHorizontal,
-        )}`,
-        borderTop: `${unit(token.modalFooterBorderWidth)} ${token.modalFooterBorderStyle} ${
-          token.modalFooterBorderColorSplit
-        }`,
-        borderRadius: `0 0 ${unit(token.borderRadiusLG)} ${unit(token.borderRadiusLG)}`,
-        marginTop: 0,
-      },
-    },
-
-    [confirmComponentCls]: {
-      [`${antCls}-modal-body`]: {
-        padding: `${unit(token.calc(token.padding).mul(2).equal())} ${unit(
-          token.calc(token.padding).mul(2).equal(),
-        )} ${unit(token.paddingLG)}`,
-      },
-      [`${confirmComponentCls}-body`]: {
-        [`> ${token.iconCls}`]: {
-          marginInlineEnd: token.margin,
-
-          // `content` after `icon` should set marginLeft
-          [`+ ${confirmComponentCls}-title + ${confirmComponentCls}-content`]: {
-            marginInlineStart: token.calc(token.modalConfirmIconSize).add(token.margin).equal(),
-          },
-        },
-      },
-      [`${confirmComponentCls}-btns`]: {
-        marginTop: token.marginLG,
-      },
-    },
-  };
-};
-
 const genResponsiveWidthStyle: GenerateStyle<ModalToken> = token => {
   const { componentCls } = token;
   const rawToken: any = (token as any)._realToken ?? token;
@@ -533,6 +549,38 @@ const genResponsiveWidthStyle: GenerateStyle<ModalToken> = token => {
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  headerBg: token.colorBgElevated,
+  titleLineHeight: token.lineHeightHeading5,
+  titleFontSize: token.fontSizeHeading5,
+  titleColor: token.colorTextHeading,
+  contentBg: token.colorBgElevated,
+  footerBg: 'transparent',
+  closeBtnHoverBg: token.wireframe ? 'transparent' : token.colorFillContent,
+  contentPadding: token.wireframe
+    ? 0
+    : `${unit(token.paddingMD)} ${unit(token.paddingContentHorizontalLG)}`,
+  headerPadding: token.wireframe ? `${unit(token.padding)} ${unit(token.paddingLG)}` : 0,
+  headerBorderBottom: token.wireframe
+    ? `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`
+    : 'none',
+  headerMarginBottom: token.wireframe ? 0 : token.marginXS,
+  bodyPadding: token.wireframe ? token.paddingLG : 0,
+  footerPadding: token.wireframe ? `${unit(token.paddingXS)} ${unit(token.padding)}` : 0,
+  footerBorderTop: token.wireframe
+    ? `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`
+    : 'none',
+  footerBorderRadius: token.wireframe
+    ? `0 0 ${unit(token.borderRadiusLG)} ${unit(token.borderRadiusLG)}`
+    : 0,
+  footerMarginTop: token.wireframe ? 0 : token.marginSM,
+  confirmBodyPadding: token.wireframe
+    ? `${unit(token.padding * 2)} ${unit(token.padding * 2)} ${unit(token.paddingLG)}`
+    : 0,
+  confirmIconMarginInlineEnd: token.wireframe ? token.margin : token.marginSM,
+  confirmBtnsMarginTop: token.wireframe ? token.marginLG : token.marginSM,
+});
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Modal',
@@ -572,20 +620,11 @@ export default genComponentStyleHook(
       genModalConfirmStyle(modalToken),
       genRTLStyle(modalToken),
       genModalMaskStyle(modalToken),
-      token.wireframe && genWireframeStyle(modalToken),
       initZoomMotion(modalToken, 'zoom'),
       genResponsiveWidthStyle(modalToken),
     ];
   },
-  token => ({
-    headerBg: token.colorBgElevated,
-    titleLineHeight: token.lineHeightHeading5,
-    titleFontSize: token.fontSizeHeading5,
-    titleColor: token.colorTextHeading,
-    contentBg: token.colorBgElevated,
-    footerBg: 'transparent',
-    closeBtnHoverBg: token.wireframe ? 'transparent' : token.colorFillContent,
-  }),
+  prepareComponentToken,
   {
     unitless: {
       titleLineHeight: true,

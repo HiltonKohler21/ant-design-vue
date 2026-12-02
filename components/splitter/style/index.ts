@@ -5,9 +5,25 @@ import { mergeToken, genComponentStyleHook } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 拖拽元素显示大小
+   * @descEN Display size of split bar
+   */
   splitBarSize: number;
+  /**
+   * @desc 拖拽元素可响应大小
+   * @descEN Trigger size of split bar
+   */
   splitTriggerSize: number;
+  /**
+   * @desc 拖拽手柄大小
+   * @descEN Draggable handle size of split bar
+   */
   splitBarDraggableSize: number;
+  /**
+   * @desc 拖拽手柄默认大小
+   * @descEN Default size of resize handle
+   */
   resizeSpinnerSize: number;
 }
 

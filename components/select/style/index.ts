@@ -10,6 +10,10 @@ import { genCompactItemStyle } from '../../style/compact-item';
 import { genSelectVariantsStyle } from './variants';
 
 export interface ComponentToken {
+  /**
+   * @desc 下拉菜单 z-index
+   * @descEN z-index of dropdown
+   */
   zIndexPopup: number;
 }
 

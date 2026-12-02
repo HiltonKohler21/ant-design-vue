@@ -60,7 +60,7 @@ describe('Anchor Render', () => {
     expect(currentActiveLink.value).toBe('http://www.example.com/#api');
   });
 
-  it('AnchorLink guards undefined href and avoids pushState on hash links when replace is false', async () => {
+  it('AnchorLink guards undefined href, prevents default native jump, and uses pushState when replace is false', async () => {
     const pushStateSpy = jest.spyOn(window.history, 'pushState').mockImplementation(() => {});
     const wrapper = mount({
       render() {
@@ -74,8 +74,92 @@ describe('Anchor Render', () => {
     });
     await sleep();
     expect(() => wrapper.findAll('a')[0].trigger('click')).not.toThrow();
-    await wrapper.find('a[href="#section-1"]').trigger('click');
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    wrapper.find('a[href="#section-1"]').element.dispatchEvent(clickEvent);
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(pushStateSpy).toHaveBeenCalledWith(window.history.state, '', '#section-1');
+    pushStateSpy.mockRestore();
+  });
+
+  it('AnchorLink skips history update when onClick calls preventDefault', async () => {
+    const pushStateSpy = jest.spyOn(window.history, 'pushState').mockImplementation(() => {});
+    const wrapper = mount({
+      render() {
+        return (
+          <Anchor onClick={e => e.preventDefault()}>
+            <Link href="#section-2" title="Section 2" />
+          </Anchor>
+        );
+      },
+    });
+    await sleep();
+    await wrapper.find('a[href="#section-2"]').trigger('click');
     expect(pushStateSpy).not.toHaveBeenCalled();
+    pushStateSpy.mockRestore();
+  });
+
+  it('clicking a link with custom getContainer scrolls only the container without scrolling window', async () => {
+    const pushStateSpy = jest.spyOn(window.history, 'pushState').mockImplementation(() => {});
+    const windowScrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const containerRef = ref(null);
+    const wrapper = mount(
+      {
+        render() {
+          return (
+            <div ref={containerRef} style={{ height: '200px', overflowY: 'auto' }}>
+              <div id="isolated-part-1" style={{ height: '200px' }}>
+                Part 1
+              </div>
+              <div id="isolated-part-2" style={{ height: '200px' }}>
+                Part 2
+              </div>
+              <Anchor
+                affix={false}
+                getContainer={() => containerRef.value || window}
+                items={[
+                  { key: 'p1', href: '#isolated-part-1', title: 'Part 1' },
+                  { key: 'p2', href: '#isolated-part-2', title: 'Part 2' },
+                ]}
+              />
+            </div>
+          );
+        },
+      },
+      { attachTo: document.body },
+    );
+    await sleep();
+
+    const container = containerRef.value;
+    const part2 = document.getElementById('isolated-part-2');
+    jest.spyOn(container, 'getBoundingClientRect').mockReturnValue({
+      top: 100,
+      bottom: 300,
+      left: 0,
+      right: 300,
+      width: 300,
+      height: 200,
+    });
+    jest.spyOn(part2, 'getClientRects').mockReturnValue([{ length: 1 }]);
+    jest.spyOn(part2, 'getBoundingClientRect').mockReturnValue({
+      top: 300,
+      bottom: 500,
+      left: 0,
+      right: 300,
+      width: 300,
+      height: 200,
+    });
+
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    wrapper.find('a[href="#isolated-part-2"]').element.dispatchEvent(clickEvent);
+
+    expect(clickEvent.defaultPrevented).toBe(true);
+    await sleep(500);
+    expect(windowScrollToSpy).not.toHaveBeenCalled();
+    expect(container.scrollTop).toBe(200);
+    expect(pushStateSpy).toHaveBeenCalledWith(window.history.state, '', '#isolated-part-2');
+
+    wrapper.unmount();
+    windowScrollToSpy.mockRestore();
     pushStateSpy.mockRestore();
   });
   /*

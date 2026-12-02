@@ -24,12 +24,40 @@ import { resetComponent, roundedArrow, textEllipsis } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 
 export interface ComponentToken {
+  /**
+   * @desc 预设区域宽度
+   * @descEN Width of presets area
+   */
   presetsWidth: number;
+  /**
+   * @desc 预设区域最大宽度
+   * @descEN Max width of presets area
+   */
   presetsMaxWidth: number;
+  /**
+   * @desc 弹窗 z-index
+   * @descEN z-index of popup
+   */
   zIndexPopup: number;
+  /**
+   * @desc 选取范围内的单元格悬浮态背景色
+   * @descEN Background color of hovered cell in range
+   */
   cellHoverWithRangeBg?: string;
+  /**
+   * @desc 选取范围内的单元格边框色
+   * @descEN Border color of cell in range
+   */
   cellRangeBorderColor?: string;
+  /**
+   * @desc 时间选择列激活态背景色
+   * @descEN Background color of active time column
+   */
   timeColumnActiveBg?: string;
+  /**
+   * @desc 选中周行的周数文字颜色
+   * @descEN Text color of week number cell in selected week row
+   */
   cellWeekSelectedColor?: string;
 }
 

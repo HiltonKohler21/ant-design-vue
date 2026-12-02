@@ -1,19 +1,56 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`renders ./components/anchor/demo/basic.vue correctly 1`] = `
-<div>
-  <!---->
-  <div class="">
-    <div class="ant-anchor-wrapper" style="max-height: 100vh;">
-      <div class="ant-anchor"><span class="ant-anchor-ink"></span>
-        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#part-1" title=""><span style="color: red;">Part 1</span></a>
-          <!---->
+<div style="height: 200px; overflow-y: auto;">
+  <div class="ant-row">
+    <div class="ant-col ant-col-16">
+      <div id="basic-part-1" style="height: 200px; background: rgba(255, 0, 0, 0.04); padding: 8px 12px;"> Part 1 </div>
+      <div id="basic-part-2" style="height: 200px; background: rgba(0, 255, 0, 0.04); padding: 8px 12px;"> Part 2 </div>
+      <div id="basic-part-3" style="height: 200px; background: rgba(0, 0, 255, 0.04); padding: 8px 12px;"> Part 3 </div>
+    </div>
+    <div class="ant-col ant-col-8">
+      <div style="position: sticky; top: 0px; padding: 8px;">
+        <div class="ant-anchor-wrapper" style="max-height: 100vh;">
+          <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#basic-part-1" title="Part 1">Part 1</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#basic-part-2" title="Part 2">Part 2</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#basic-part-3" title="Part 3">Part 3</a>
+              <!---->
+            </div>
+          </div>
         </div>
-        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#part-2" title="Part 2">Part 2</a>
-          <!---->
-        </div>
-        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#part-3" title="Part 3">Part 3</a>
-          <!---->
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders ./components/anchor/demo/component-token.vue correctly 1`] = `
+<div style="height: 400px; overflow-y: auto;">
+  <div class="ant-row">
+    <div class="ant-col ant-col-16">
+      <div id="token-part-1" style="height: 400px; background: rgba(255, 0, 0, 0.04); padding: 8px 12px;"> Part 1 </div>
+      <div id="token-part-2" style="height: 400px; background: rgba(0, 255, 0, 0.04); padding: 8px 12px;"> Part 2 </div>
+      <div id="token-part-3" style="height: 400px; background: rgba(0, 0, 255, 0.04); padding: 8px 12px;"> Part 3 </div>
+    </div>
+    <div class="ant-col ant-col-8">
+      <div style="position: sticky; top: 0px;">
+        <div class="ant-anchor-wrapper" style="max-height: 100vh;">
+          <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#token-part-1" title="Part 1">Part 1</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#token-part-2" title="Part 2">Part 2</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#token-part-3" title="Part 3">Part 3</a>
+              <!---->
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -43,31 +80,45 @@ exports[`renders ./components/anchor/demo/customizeHighlight.vue correctly 1`] =
 `;
 
 exports[`renders ./components/anchor/demo/horizontal.vue correctly 1`] = `
-<div>
-  <div>
-    <!---->
-    <div class="">
-      <div class="ant-anchor-wrapper ant-anchor-wrapper-horizontal" style="max-height: 100vh;">
-        <div class="ant-anchor"><span class="ant-anchor-ink"></span>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontally-part-1" title="Part 1">Part 1</a>
-            <!---->
-          </div>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontally-part-2" title="Part 2">Part 2</a>
-            <!---->
-          </div>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontally-part-3" title="Part 3">Part 3</a>
-            <!---->
-          </div>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontally-part-4" title="Part 4">Part 4</a>
-            <!---->
-          </div>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontally-part-5" title="Part 5">Part 5</a>
-            <!---->
-          </div>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontally-part-6" title="Part 6">Part 6</a>
-            <!---->
-          </div>
+<div style="height: 200px; overflow-y: auto; position: relative;">
+  <div style="position: sticky; top: 0px; z-index: 1; padding: 12px 20px 4px;">
+    <div class="ant-anchor-wrapper ant-anchor-wrapper-horizontal" style="max-height: 100vh;">
+      <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontal-part-1" title="Part 1">Part 1</a>
+          <!---->
         </div>
+        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontal-part-2" title="Part 2">Part 2</a>
+          <!---->
+        </div>
+        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#horizontal-part-3" title="Part 3">Part 3</a>
+          <!---->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div id="horizontal-part-1" style="height: 200px; text-align: center; padding-top: 16px; background: rgba(0, 255, 0, 0.04);"> Part 1 </div>
+    <div id="horizontal-part-2" style="height: 200px; text-align: center; padding-top: 16px; background: rgba(0, 0, 255, 0.04);"> Part 2 </div>
+    <div id="horizontal-part-3" style="height: 200px; text-align: center; padding-top: 16px; background: rgba(250, 173, 20, 0.08);"> Part 3 </div>
+  </div>
+</div>
+`;
+
+exports[`renders ./components/anchor/demo/legacy-anchor.vue correctly 1`] = `
+<div class="ant-anchor-wrapper" style="max-height: 100vh;">
+  <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+    <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#components-anchor-demo-basic" title="Basic demo">Basic demo</a>
+      <!---->
+    </div>
+    <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#components-anchor-demo-static" title="Static demo">Static demo</a>
+      <!---->
+    </div>
+    <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#api" title="API">API</a>
+      <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#anchor-props" title="Anchor Props">Anchor Props</a>
+        <!---->
+      </div>
+      <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#link-props" title="Link Props">Link Props</a>
+        <!---->
       </div>
     </div>
   </div>
@@ -116,6 +167,35 @@ exports[`renders ./components/anchor/demo/onClick.vue correctly 1`] = `
 </div>
 `;
 
+exports[`renders ./components/anchor/demo/replace.vue correctly 1`] = `
+<div style="height: 200px; overflow-y: auto;">
+  <div class="ant-row">
+    <div class="ant-col ant-col-16">
+      <div id="replace-part-1" style="height: 200px; background: rgba(255, 0, 0, 0.04); padding: 8px 12px;"> Part 1 </div>
+      <div id="replace-part-2" style="height: 200px; background: rgba(0, 255, 0, 0.04); padding: 8px 12px;"> Part 2 </div>
+      <div id="replace-part-3" style="height: 200px; background: rgba(0, 0, 255, 0.04); padding: 8px 12px;"> Part 3 </div>
+    </div>
+    <div class="ant-col ant-col-8">
+      <div style="position: sticky; top: 0px; padding: 8px;">
+        <div class="ant-anchor-wrapper" style="max-height: 100vh;">
+          <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#replace-part-1" title="Part 1">Part 1</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#replace-part-2" title="Part 2">Part 2</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#replace-part-3" title="Part 3">Part 3</a>
+              <!---->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`renders ./components/anchor/demo/static.vue correctly 1`] = `
 <div class="ant-anchor-wrapper" style="max-height: 100vh;">
   <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
@@ -137,24 +217,93 @@ exports[`renders ./components/anchor/demo/static.vue correctly 1`] = `
 </div>
 `;
 
-exports[`renders ./components/anchor/demo/targetOffset.vue correctly 1`] = `
-<div>
-  <!---->
-  <div class="">
-    <div class="ant-anchor-wrapper" style="max-height: 100vh;">
-      <div class="ant-anchor"><span class="ant-anchor-ink"></span>
-        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#components-anchor-demo-basic" title="Basic demo">Basic demo</a>
-          <!---->
-        </div>
-        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#components-anchor-demo-static" title="Static demo">Static demo</a>
-          <!---->
-        </div>
-        <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#api" title="API">API</a>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#anchor-props" title="Anchor Props">Anchor Props</a>
-            <!---->
+exports[`renders ./components/anchor/demo/style-class.vue correctly 1`] = `
+<div style="height: 200px; overflow-y: auto;">
+  <div class="ant-row">
+    <div class="ant-col ant-col-16">
+      <div id="semantic-part-1" style="height: 200px; background: rgba(255, 0, 0, 0.08); padding: 8px 12px;"> Part 1 </div>
+      <div id="semantic-part-2" style="height: 200px; background: rgba(0, 255, 0, 0.08); padding: 8px 12px;"> Part 2 </div>
+      <div id="semantic-part-3" style="height: 200px; background: rgba(0, 0, 255, 0.08); padding: 8px 12px;"> Part 3 </div>
+    </div>
+    <div class="ant-col ant-col-8">
+      <div style="position: sticky; top: 0px; padding: 8px;">
+        <div class="demo-anchor-root ant-anchor-wrapper" style="max-height: 100vh; background-color: rgba(255, 251, 230, 0.5); padding: 8px; border-radius: 6px;">
+          <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink demo-anchor-indicator"></span>
+            <div class="ant-anchor-link demo-anchor-item"><a class="ant-anchor-link-title demo-anchor-title" style="font-weight: 500;" href="#semantic-part-1" title="Part 1">Part 1</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link demo-anchor-item"><a class="ant-anchor-link-title demo-anchor-title" style="font-weight: 500;" href="#semantic-part-2" title="Part 2">Part 2</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link demo-anchor-item"><a class="ant-anchor-link-title demo-anchor-title" style="font-weight: 500;" href="#semantic-part-3" title="Part 3">Part 3</a>
+              <!---->
+            </div>
           </div>
-          <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#link-props" title="Link Props">Link Props</a>
-            <!---->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders ./components/anchor/demo/targetOffset.vue correctly 1`] = `
+<div style="height: 200px; overflow-y: auto; position: relative;">
+  <div class="ant-row">
+    <div class="ant-col ant-col-18">
+      <div style="height: 60px; background-color: rgba(0, 0, 0, 0.85); position: sticky; top: 0px; z-index: 1; color: rgb(255, 255, 255); padding: 8px 12px; font-size: 12px;">
+        <div>Fixed Top Block</div>
+      </div>
+      <div id="offset-part-1" style="height: 200px; background: rgba(255, 0, 0, 0.04); padding: 8px 12px;"> Part 1 </div>
+      <div id="offset-part-2" style="height: 200px; background: rgba(0, 255, 0, 0.04); padding: 8px 12px;"> Part 2 </div>
+      <div id="offset-part-3" style="height: 200px; background: rgba(0, 0, 255, 0.04); padding: 8px 12px;"> Part 3 </div>
+    </div>
+    <div class="ant-col ant-col-6">
+      <div style="position: sticky; top: 0px; padding: 8px;">
+        <div class="ant-anchor-wrapper" style="max-height: 100vh;">
+          <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#offset-part-1" title="Part 1">Part 1</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#offset-part-2" title="Part 2">Part 2</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#offset-part-3" title="Part 3">Part 3</a>
+              <!---->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders ./components/anchor/demo/targetOffset-per-link.vue correctly 1`] = `
+<div style="height: 200px; overflow-y: auto; position: relative;">
+  <div class="ant-row">
+    <div class="ant-col ant-col-14">
+      <div style="height: 20px; line-height: 20px; background-color: rgba(0, 0, 0, 0.85); position: sticky; top: 0px; z-index: 1; color: rgb(255, 255, 255); padding-inline: 8px; font-size: 12px;">Fixed Top Block</div>
+      <div id="per-link-part-1" style="height: 180px; background: rgba(255, 0, 0, 0.2); padding: 8px;"> Part 1 </div>
+      <div id="per-link-part-2" style="height: 180px; background: rgba(0, 255, 0, 0.2); padding: 8px;"> Part 2 </div>
+      <div id="per-link-part-3" style="height: 180px; background: rgba(0, 0, 255, 0.2); padding: 8px;"> Part 3 </div>
+      <div id="per-link-part-4" style="height: 180px; background: rgba(0, 255, 229, 0.2); padding: 8px;"> Part 4 </div>
+    </div>
+    <div class="ant-col ant-col-10">
+      <div style="position: sticky; top: 0px; padding: 8px;">
+        <div class="ant-anchor-wrapper" style="max-height: 100vh;">
+          <div class="ant-anchor ant-anchor-fixed"><span class="ant-anchor-ink"></span>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#per-link-part-1" title="Part 1">Part 1</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#per-link-part-2" title="Part 2 (targetOffset: 50)">Part 2 (targetOffset: 50)</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#per-link-part-3" title="Part 3 (targetOffset: 50)">Part 3 (targetOffset: 50)</a>
+              <!---->
+            </div>
+            <div class="ant-anchor-link"><a class="ant-anchor-link-title" href="#per-link-part-4" title="Part 4 (global: 20)">Part 4 (global: 20)</a>
+              <!---->
+            </div>
           </div>
         </div>
       </div>

@@ -4,6 +4,10 @@ import { mergeToken, genComponentStyleHook } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 回到顶部按钮 z-index
+   * @descEN z-index of BackTop
+   */
   zIndexPopup: number;
 }
 

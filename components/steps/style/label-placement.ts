@@ -12,19 +12,30 @@ const genStepsLabelPlacementStyle: GenerateStyle<StepsToken, CSSObject> = token 
         overflow: 'visible',
 
         '&-tail': {
-          marginInlineStart: token.calc(token.calc(token.stepsIconSize).div(2).equal()).add(token.controlHeightLG).equal(),
+          marginInlineStart: token
+            .calc(token.calc(token.stepsIconSize).div(2).equal())
+            .add(token.controlHeightLG)
+            .equal(),
           padding: `${unit(token.paddingXXS)} ${unit(token.paddingLG)}`,
         },
 
         '&-content': {
           display: 'block',
-          width: token.calc(token.calc(token.calc(token.stepsIconSize).div(2).equal()).add(token.controlHeightLG).equal()).mul(2).equal(),
+          width: token
+            .calc(
+              token
+                .calc(token.calc(token.stepsIconSize).div(2).equal())
+                .add(token.controlHeightLG)
+                .equal(),
+            )
+            .mul(2)
+            .equal(),
           marginTop: token.marginSM,
           textAlign: 'center',
         },
 
         '&-icon': {
-          display: 'inline-block',
+          display: 'inline-flex',
           marginInlineStart: token.controlHeightLG,
         },
 
@@ -47,7 +58,15 @@ const genStepsLabelPlacementStyle: GenerateStyle<StepsToken, CSSObject> = token 
       [`&${componentCls}-small:not(${componentCls}-dot)`]: {
         [`${componentCls}-item`]: {
           '&-icon': {
-            marginInlineStart: token.calc(token.controlHeightLG).add(token.calc(token.calc(token.stepsIconSize).sub(token.stepsSmallIconSize).equal()).div(2).equal()).equal(),
+            marginInlineStart: token
+              .calc(token.controlHeightLG)
+              .add(
+                token
+                  .calc(token.calc(token.stepsIconSize).sub(token.stepsSmallIconSize).equal())
+                  .div(2)
+                  .equal(),
+              )
+              .equal(),
           },
         },
       },

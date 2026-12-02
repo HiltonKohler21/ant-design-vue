@@ -6,16 +6,60 @@ import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { resetComponent } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 内容宽度
+   * @descEN Width of List content
+   */
   contentWidth: number | string;
+  /**
+   * @desc 大号列表项内边距
+   * @descEN Padding of large List item
+   */
   itemPaddingLG: string;
+  /**
+   * @desc 小号列表项内边距
+   * @descEN Padding of small List item
+   */
   itemPaddingSM: string;
+  /**
+   * @desc 列表项内边距
+   * @descEN Padding of List item
+   */
   itemPadding: string;
+  /**
+   * @desc 列表头部区域背景色
+   * @descEN Background color of List header
+   */
   headerBg: string;
+  /**
+   * @desc 列表底部区域背景色
+   * @descEN Background color of List footer
+   */
   footerBg: string;
+  /**
+   * @desc 空文本内边距
+   * @descEN Padding of empty text
+   */
   emptyTextPadding: CSSProperties['padding'];
+  /**
+   * @desc 列表元素下间距
+   * @descEN Bottom margin of List item meta
+   */
   metaMarginBottom: CSSProperties['marginBottom'];
+  /**
+   * @desc 头像右间距
+   * @descEN Right margin of avatar
+   */
   avatarMarginRight: CSSProperties['marginRight'];
+  /**
+   * @desc 标题下间距
+   * @descEN Bottom margin of title
+   */
   titleMarginBottom: CSSProperties['marginBottom'];
+  /**
+   * @desc 描述文字大小
+   * @descEN Font size of description
+   */
   descriptionFontSize: number;
 }
 

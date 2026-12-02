@@ -147,6 +147,7 @@ describe('cssVar 组件 token 变量链路', () => {
     let css = collectCss();
     expect(css).not.toContain('--ant-wireframe');
     expect(css).not.toContain('--ant-motion:');
+    expect(effectiveVar('--ant-modal-content-padding')).toBe('20px 24px');
 
     // Toggle wireframe: false -> true
     await wrapper.setProps({
@@ -162,8 +163,12 @@ describe('cssVar 组件 token 变量链路', () => {
     css = collectCss();
     expect(css).not.toContain('--ant-wireframe');
     expect(css).not.toContain('--ant-motion:');
-    // Modal wireframe rule sets .ant-modal-content { padding: 0 } scoped to wfHash
-    expect(css).toContain(`:where(.${wfHash}).ant-modal .ant-modal-content{padding:0;}`);
+    // Modal wireframe aligns with antd 6.7.2: contentPadding switches via CSS var (--ant-modal-content-padding: 0px)
+    expect(css).toContain(`:where(.${wfHash}).ant-modal .ant-modal-content{`);
+    expect(css).toContain('padding:var(--ant-modal-content-padding);');
+    expect(effectiveVar('--ant-modal-content-padding')).toBe('0px');
+    expect(effectiveVar('--ant-modal-body-padding')).toBe('24px');
+    expect(effectiveVar('--ant-modal-header-border-bottom')).toContain('1px solid');
 
     // Toggle back wireframe: true -> false
     await wrapper.setProps({

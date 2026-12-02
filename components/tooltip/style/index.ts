@@ -7,8 +7,20 @@ import getArrowStyle, { MAX_VERTICAL_CONTENT_RADIUS } from '../../style/placemen
 import type { Ref } from 'vue';
 
 export interface ComponentToken {
+  /**
+   * @desc 文字提示 z-index
+   * @descEN z-index of Tooltip
+   */
   zIndexPopup: number;
+  /**
+   * @desc 文字提示默认背景色
+   * @descEN Default background color of Tooltip
+   */
   colorBgDefault: string;
+  /**
+   * @desc 文字提示最大宽度
+   * @descEN Maximum width of Tooltip
+   */
   maxWidth?: number;
 }
 

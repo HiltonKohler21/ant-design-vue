@@ -49,6 +49,7 @@ export default defineComponent({
       unregisterLink,
       registerLink,
       activeLink,
+      direction,
       classNames: mergedClassNames,
       styles: mergedStyles,
     } = useInjectAnchor();
@@ -70,10 +71,10 @@ export default defineComponent({
         }
         return;
       }
-      if (replace) {
-        e.preventDefault();
-        window.history.replaceState(null, '', href);
-      }
+      // Handling internal anchor link: prevent native browser scroll jump on outer window
+      e.preventDefault();
+      const historyMethod = replace ? 'replaceState' : 'pushState';
+      window.history[historyMethod](window.history.state, '', href);
     };
 
     watch([() => props.href, () => props.targetOffset], ([val, nextOffset], [oldVal]) => {
@@ -125,7 +126,7 @@ export default defineComponent({
           >
             {slots.customTitle ? slots.customTitle(customTitleProps) : mergedTitle}
           </a>
-          {slots.default?.()}
+          {direction?.value !== 'horizontal' ? slots.default?.() : null}
         </div>
       );
     };

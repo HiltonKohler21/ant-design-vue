@@ -1,14 +1,146 @@
-import { CSSObject, unit } from '../../_util/cssinjs';
+import { unit } from '../../_util/cssinjs';
+import type { CSSObject } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import { genFocusStyle, resetComponent, textEllipsis } from '../../style';
 import genMotionStyle from './motion';
 
 export interface ComponentToken {
+  /**
+   * @desc 下拉菜单 z-index
+   * @descEN z-index of dropdown menu
+   */
   zIndexPopup: number;
+  /**
+   * @desc 卡片标签页背景色
+   * @descEN Background color of card tab
+   */
+  cardBg: string;
+  /**
+   * @desc 卡片标签页高度
+   * @descEN Height of card tab
+   */
+  cardHeight: number;
+  /**
+   * @desc 小尺寸卡片标签页高度
+   * @descEN Height of small card tab
+   */
+  cardHeightSM: number;
+  /**
+   * @desc 大尺寸卡片标签页高度
+   * @descEN Height of large card tab
+   */
+  cardHeightLG: number;
+  /**
+   * @desc 卡片标签页内间距
+   * @descEN Padding of card tab
+   */
+  cardPadding: string;
+  /**
+   * @desc 小号卡片标签页内间距
+   * @descEN Padding of small card tab
+   */
+  cardPaddingSM: string;
+  /**
+   * @desc 大号卡片标签页内间距
+   * @descEN Padding of large card tab
+   */
+  cardPaddingLG: string;
+  /**
+   * @desc 卡片标签间距
+   * @descEN Gutter of card tab
+   */
+  cardGutter: number;
+  /**
+   * @desc 标签页标题文本大小
+   * @descEN Font size of title
+   */
+  titleFontSize: number;
+  /**
+   * @desc 大号标签页标题文本大小
+   * @descEN Font size of large title
+   */
+  titleFontSizeLG: number;
+  /**
+   * @desc 小号标签页标题文本大小
+   * @descEN Font size of small title
+   */
+  titleFontSizeSM: number;
+  /**
+   * @desc 指示条颜色
+   * @descEN Color of indicator
+   */
+  inkBarColor: string;
+  /**
+   * @desc 横向标签页外间距
+   * @descEN Horizontal margin of horizontal tab
+   */
+  horizontalMargin: string;
+  /**
+   * @desc 横向标签页标签间距
+   * @descEN Horizontal gutter of horizontal tab
+   */
+  horizontalItemGutter: number;
+  /**
+   * @desc 横向标签页标签外间距
+   * @descEN Horizontal margin of horizontal tab item
+   */
+  horizontalItemMargin: string;
+  /**
+   * @desc 横向标签页标签外间距（RTL）
+   * @descEN Horizontal margin of horizontal tab item (RTL)
+   */
+  horizontalItemMarginRTL: string;
+  /**
+   * @desc 横向标签页标签内间距
+   * @descEN Horizontal padding of horizontal tab item
+   */
+  horizontalItemPadding: string;
+  /**
+   * @desc 大号横向标签页标签内间距
+   * @descEN Horizontal padding of large horizontal tab item
+   */
+  horizontalItemPaddingLG: string;
+  /**
+   * @desc 小号横向标签页标签内间距
+   * @descEN Horizontal padding of small horizontal tab item
+   */
+  horizontalItemPaddingSM: string;
+  /**
+   * @desc 纵向标签页标签内间距
+   * @descEN Vertical padding of vertical tab item
+   */
+  verticalItemPadding: string;
+  /**
+   * @desc 纵向标签页标签外间距
+   * @descEN Vertical margin of vertical tab item
+   */
+  verticalItemMargin: string;
+  /**
+   * @desc 标签文本颜色
+   * @descEN Text color of tab
+   */
+  itemColor: string;
+  /**
+   * @desc 标签激活态文本颜色
+   * @descEN Text color of active tab
+   */
+  itemActiveColor: string;
+  /**
+   * @desc 标签悬浮态文本颜色
+   * @descEN Text color of hover tab
+   */
+  itemHoverColor: string;
+  /**
+   * @desc 标签选中态文本颜色
+   * @descEN Text color of selected tab
+   */
+  itemSelectedColor: string;
 }
 
 export interface TabsToken extends FullToken<'Tabs'> {
+  tabsCardPadding: string;
   tabsCardHorizontalPadding: string;
   tabsCardHeight: number;
   tabsCardGutter: number;
@@ -21,23 +153,20 @@ export interface TabsToken extends FullToken<'Tabs'> {
   tabsActiveTextShadow: string;
   tabsDropdownHeight: number;
   tabsDropdownWidth: number;
+  tabsHorizontalItemMargin: string;
+  tabsHorizontalItemMarginRTL: string;
 }
 
 const genCardStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => {
-  const {
-    componentCls,
-    tabsCardHorizontalPadding,
-    tabsCardHeadBackground,
-    tabsCardGutter,
-    colorSplit,
-  } = token;
+  const { componentCls, tabsCardPadding, cardBg, cardGutter, colorSplit, itemSelectedColor } =
+    token;
   return {
     [`${componentCls}-card`]: {
       [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
         [`${componentCls}-tab`]: {
           margin: 0,
-          padding: tabsCardHorizontalPadding,
-          background: tabsCardHeadBackground,
+          padding: tabsCardPadding,
+          background: cardBg,
           border: `${unit(token.lineWidth)} ${token.lineType} ${colorSplit}`,
           transition: ['color', 'background-color', 'border-color']
             .map(prop => `${prop} ${token.motionDurationSlow} ${token.motionEaseInOut}`)
@@ -45,7 +174,7 @@ const genCardStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
         },
 
         [`${componentCls}-tab-active`]: {
-          color: token.colorPrimary,
+          color: itemSelectedColor,
           background: token.colorBgContainer,
         },
 
@@ -60,7 +189,7 @@ const genCardStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
           [`${componentCls}-tab + ${componentCls}-tab`]: {
             marginLeft: {
               _skip_check_: true,
-              value: `${unit(tabsCardGutter)}`,
+              value: `${unit(cardGutter)}`,
             },
           },
         },
@@ -94,7 +223,7 @@ const genCardStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
       [`&${componentCls}-left, &${componentCls}-right`]: {
         [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
           [`${componentCls}-tab + ${componentCls}-tab`]: {
-            marginTop: `${unit(tabsCardGutter)}`,
+            marginTop: `${unit(cardGutter)}`,
           },
         },
       },
@@ -139,7 +268,7 @@ const genCardStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
 };
 
 const genDropdownStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => {
-  const { componentCls, tabsHoverColor, dropdownEdgeChildVerticalPadding } = token;
+  const { componentCls, itemHoverColor, dropdownEdgeChildVerticalPadding } = token;
   return {
     [`${componentCls}-dropdown`]: {
       ...resetComponent(token),
@@ -206,7 +335,7 @@ const genDropdownStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject
             cursor: 'pointer',
 
             '&:hover': {
-              color: tabsHoverColor,
+              color: itemHoverColor,
             },
           },
 
@@ -228,14 +357,21 @@ const genDropdownStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject
 };
 
 const genPositionStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => {
-  const { componentCls, margin, colorSplit } = token;
+  const {
+    componentCls,
+    margin,
+    colorSplit,
+    horizontalMargin,
+    verticalItemPadding,
+    verticalItemMargin,
+  } = token;
   return {
     // ========================== Top & Bottom ==========================
     [`${componentCls}-top, ${componentCls}-bottom`]: {
       flexDirection: 'column',
 
       [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
-        margin: `0 0 ${unit(margin)} 0`,
+        margin: horizontalMargin,
 
         '&::before': {
           position: 'absolute',
@@ -334,12 +470,12 @@ const genPositionStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject
 
         // >>>>>>>>>>> Tab
         [`${componentCls}-tab`]: {
-          padding: `${unit(token.paddingXS)} ${unit(token.paddingLG)}`,
+          padding: verticalItemPadding,
           textAlign: 'center',
         },
 
         [`${componentCls}-tab + ${componentCls}-tab`]: {
-          margin: `${unit(token.margin)} 0 0 0`,
+          margin: verticalItemMargin,
         },
 
         // >>>>>>>>>>> Nav
@@ -457,14 +593,22 @@ const genPositionStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject
 };
 
 const genSizeStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => {
-  const { componentCls, padding } = token;
+  const {
+    componentCls,
+    cardPaddingSM,
+    cardPaddingLG,
+    cardHeightSM,
+    cardHeightLG,
+    horizontalItemPaddingSM,
+    horizontalItemPaddingLG,
+  } = token;
   return {
     [componentCls]: {
       '&-small': {
         [`> ${componentCls}-nav`]: {
           [`${componentCls}-tab`]: {
-            padding: `${unit(token.paddingXS)} 0`,
-            fontSize: token.fontSize,
+            padding: horizontalItemPaddingSM,
+            fontSize: token.titleFontSizeSM,
           },
         },
       },
@@ -472,8 +616,9 @@ const genSizeStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
       '&-large': {
         [`> ${componentCls}-nav`]: {
           [`${componentCls}-tab`]: {
-            padding: `${unit(padding)} 0`,
-            fontSize: token.fontSizeLG,
+            padding: horizontalItemPaddingLG,
+            fontSize: token.titleFontSizeLG,
+            lineHeight: token.lineHeightLG,
           },
         },
       },
@@ -483,7 +628,11 @@ const genSizeStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
       [`&${componentCls}-small`]: {
         [`> ${componentCls}-nav`]: {
           [`${componentCls}-tab`]: {
-            padding: `${unit(token.calc(token.paddingXXS).mul(1.5).equal())} ${unit(padding)}`,
+            padding: cardPaddingSM,
+          },
+          [`${componentCls}-nav-add`]: {
+            minWidth: cardHeightSM,
+            minHeight: cardHeightSM,
           },
         },
         [`&${componentCls}-bottom`]: {
@@ -517,9 +666,11 @@ const genSizeStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
       [`&${componentCls}-large`]: {
         [`> ${componentCls}-nav`]: {
           [`${componentCls}-tab`]: {
-            padding: `${unit(token.paddingXS)} ${unit(padding)} ${unit(
-              token.calc(token.paddingXXS).mul(1.5).equal(),
-            )}`,
+            padding: cardPaddingLG,
+          },
+          [`${componentCls}-nav-add`]: {
+            minWidth: cardHeightLG,
+            minHeight: cardHeightLG,
           },
         },
       },
@@ -528,7 +679,16 @@ const genSizeStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
 };
 
 const genTabStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
-  const { componentCls, tabsActiveColor, tabsHoverColor, iconCls, tabsHorizontalGutter } = token;
+  const {
+    componentCls,
+    itemActiveColor,
+    itemHoverColor,
+    itemSelectedColor,
+    itemColor,
+    iconCls,
+    tabsHorizontalItemMargin,
+    horizontalItemPadding,
+  } = token;
 
   const tabCls = `${componentCls}-tab`;
 
@@ -537,15 +697,16 @@ const genTabStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
       position: 'relative',
       display: 'inline-flex',
       alignItems: 'center',
-      padding: `${unit(token.paddingSM)} 0`,
-      fontSize: `${unit(token.fontSize)}`,
+      padding: horizontalItemPadding,
+      fontSize: `${unit(token.titleFontSize)}`,
       background: 'transparent',
       border: 0,
       outline: 'none',
       cursor: 'pointer',
+      color: itemColor,
       '&-btn, &-remove': {
         '&:focus:not(:focus-visible), &:active': {
-          color: tabsActiveColor,
+          color: itemActiveColor,
         },
         ...genFocusStyle(token),
       },
@@ -578,11 +739,11 @@ const genTabStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
         },
       },
       '&:hover': {
-        color: tabsHoverColor,
+        color: itemHoverColor,
       },
 
       [`&${tabCls}-active ${tabCls}-btn`]: {
-        color: token.colorPrimary,
+        color: itemSelectedColor,
         textShadow: token.tabsActiveTextShadow,
       },
 
@@ -609,14 +770,14 @@ const genTabStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
     [`${tabCls} + ${tabCls}`]: {
       margin: {
         _skip_check_: true,
-        value: `0 0 0 ${unit(tabsHorizontalGutter)}`,
+        value: tabsHorizontalItemMargin,
       },
     },
   };
 };
 
 const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
-  const { componentCls, tabsHorizontalGutter, iconCls, tabsCardGutter } = token;
+  const { componentCls, tabsHorizontalItemMarginRTL, iconCls, cardGutter } = token;
   const rtlCls = `${componentCls}-rtl`;
   return {
     [rtlCls]: {
@@ -626,7 +787,7 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
         [`${componentCls}-tab`]: {
           margin: {
             _skip_check_: true,
-            value: `0 0 0 ${unit(tabsHorizontalGutter)}`,
+            value: tabsHorizontalItemMarginRTL,
           },
 
           [`${componentCls}-tab:last-of-type`]: {
@@ -690,7 +851,7 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
           [`${componentCls}-tab + ${componentCls}-tab`]: {
             marginRight: {
               _skip_check_: true,
-              value: `${unit(tabsCardGutter)}`,
+              value: `${unit(cardGutter)}`,
             },
             marginLeft: { _skip_check_: true, value: 0 },
           },
@@ -716,11 +877,11 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
 const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => {
   const {
     componentCls,
-    tabsCardHorizontalPadding,
-    tabsCardHeight,
-    tabsCardGutter,
-    tabsHoverColor,
-    tabsActiveColor,
+    tabsCardPadding,
+    cardHeight,
+    cardGutter,
+    itemHoverColor,
+    itemActiveColor,
     colorSplit,
   } = token;
 
@@ -776,7 +937,7 @@ const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
 
         [`${componentCls}-nav-more`]: {
           position: 'relative',
-          padding: tabsCardHorizontalPadding,
+          padding: tabsCardPadding,
           background: 'transparent',
           border: 0,
 
@@ -798,10 +959,11 @@ const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
         },
 
         [`${componentCls}-nav-add`]: {
-          minWidth: `${unit(tabsCardHeight)}`,
+          minWidth: `${unit(cardHeight)}`,
+          minHeight: `${unit(cardHeight)}`,
           marginLeft: {
             _skip_check_: true,
-            value: `${unit(tabsCardGutter)}`,
+            value: `${unit(cardGutter)}`,
           },
           padding: `0 ${unit(token.paddingXS)}`,
           background: 'transparent',
@@ -813,11 +975,11 @@ const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
           transition: `all ${token.motionDurationSlow} ${token.motionEaseInOut}`,
 
           '&:hover': {
-            color: tabsHoverColor,
+            color: itemHoverColor,
           },
 
           '&:active, &:focus:not(:focus-visible)': {
-            color: tabsActiveColor,
+            color: itemActiveColor,
           },
 
           ...genFocusStyle(token),
@@ -831,7 +993,7 @@ const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
       // ============================ InkBar ============================
       [`${componentCls}-ink-bar`]: {
         position: 'absolute',
-        background: token.colorPrimary,
+        background: token.inkBarColor,
         pointerEvents: 'none',
       },
 
@@ -896,30 +1058,74 @@ const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
   };
 };
 
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
+  const { controlHeight, controlHeightLG } = token;
+  const fontHeight = Math.round(token.fontSize * token.lineHeight);
+  const fontHeightLG = Math.round(token.fontSizeLG * token.lineHeightLG);
+
+  const cardHeight = controlHeightLG;
+  const cardHeightSM = controlHeight;
+  // `controlHeight` missing XL variable, so we directly write it here:
+  const cardHeightLG = controlHeightLG + 8;
+
+  return {
+    zIndexPopup: token.zIndexPopupBase + 50,
+    cardBg: token.colorFillAlter,
+    cardHeight,
+    cardHeightSM,
+    cardHeightLG,
+    cardPadding: `${(cardHeight - fontHeight) / 2 - token.lineWidth}px ${token.padding}px`,
+    cardPaddingSM: `${(cardHeightSM - fontHeight) / 2 - token.lineWidth}px ${token.paddingXS}px`,
+    cardPaddingLG: `${(cardHeightLG - fontHeightLG) / 2 - token.lineWidth}px ${token.padding}px`,
+    cardGutter: token.marginXXS / 2,
+    titleFontSize: token.fontSize,
+    titleFontSizeLG: token.fontSizeLG,
+    titleFontSizeSM: token.fontSize,
+    inkBarColor: token.colorPrimary,
+    horizontalMargin: `0 0 ${token.margin}px 0`,
+    horizontalItemGutter: 32, // Fixed Value
+    // Initialize with empty string, because horizontalItemMargin will be calculated with horizontalItemGutter by default.
+    horizontalItemMargin: '',
+    horizontalItemMarginRTL: '',
+    horizontalItemPadding: `${token.paddingSM}px 0`,
+    horizontalItemPaddingSM: `${token.paddingXS}px 0`,
+    horizontalItemPaddingLG: `${token.padding}px 0`,
+    verticalItemPadding: `${token.paddingXS}px ${token.paddingLG}px`,
+    verticalItemMargin: `${token.margin}px 0 0 0`,
+    itemColor: token.colorText,
+    itemSelectedColor: token.colorPrimary,
+    itemHoverColor: token.colorPrimaryHover,
+    itemActiveColor: token.colorPrimaryActive,
+  };
+};
+
 // ============================== Export ==============================
 export default genComponentStyleHook(
   'Tabs',
   token => {
-    const tabsCardHeight = token.controlHeightLG;
-
-    // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
     const rawToken: any = (token as any)._realToken ?? token;
-    const tabsToken = mergeToken<TabsToken>(token, {
-      tabsHoverColor: token.colorPrimaryHover,
-      tabsActiveColor: token.colorPrimaryActive,
+    const tabsHorizontalItemMargin = rawToken.horizontalItemMargin
+      ? token.horizontalItemMargin
+      : `0 0 0 ${unit(token.horizontalItemGutter)}`;
+    const tabsHorizontalItemMarginRTL = rawToken.horizontalItemMarginRTL
+      ? token.horizontalItemMarginRTL
+      : `0 0 0 ${unit(token.horizontalItemGutter)}`;
 
-      tabsCardHorizontalPadding: `${unit(
-        (rawToken.controlHeightLG - Math.round(rawToken.fontSize * rawToken.lineHeight)) / 2 -
-          rawToken.lineWidth,
-      )} ${unit(token.padding)}`,
-      tabsCardHeight,
-      tabsCardGutter: rawToken.marginXXS / 2,
-      tabsHorizontalGutter: 32, // Fixed Value
-      tabsCardHeadBackground: token.colorFillAlter,
+    const tabsToken = mergeToken<TabsToken>(token, {
+      tabsCardPadding: token.cardPadding,
+      tabsCardHorizontalPadding: token.cardPadding,
+      tabsCardHeight: token.cardHeight,
+      tabsCardGutter: token.cardGutter,
+      tabsHoverColor: token.itemHoverColor,
+      tabsActiveColor: token.itemActiveColor,
+      tabsHorizontalGutter: token.horizontalItemGutter,
+      tabsCardHeadBackground: token.cardBg,
       dropdownEdgeChildVerticalPadding: token.paddingXXS,
       tabsActiveTextShadow: '0 0 0.25px currentcolor',
       tabsDropdownHeight: 200,
       tabsDropdownWidth: 120,
+      tabsHorizontalItemMargin,
+      tabsHorizontalItemMarginRTL,
     });
 
     return [
@@ -932,7 +1138,5 @@ export default genComponentStyleHook(
       genMotionStyle(tabsToken),
     ];
   },
-  token => ({
-    zIndexPopup: token.zIndexPopupBase + 50,
-  }),
+  prepareComponentToken,
 );

@@ -14,20 +14,30 @@ import {
   slideUpOut,
 } from '../../style/motion';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import genButtonStyle from './button';
 import genStatusStyle from './status';
 import { genFocusStyle, resetComponent, roundedArrow } from '../../style';
 
 export interface ComponentToken {
+  /**
+   * @desc 下拉菜单 z-index
+   * @descEN z-index of dropdown
+   */
   zIndexPopup: number;
+  /**
+   * @desc 下拉菜单选项纵向内边距
+   * @descEN Vertical padding of dropdown item
+   */
+  paddingBlock: number | string;
 }
 
 export interface DropdownToken extends FullToken<'Dropdown'> {
   rootPrefixCls: string;
   dropdownArrowDistance: number;
   dropdownArrowOffset: number;
-  dropdownPaddingVertical: number;
+  dropdownPaddingVertical: number | string;
   dropdownEdgeChildPadding: number;
   menuCls: string;
 }
@@ -553,6 +563,11 @@ const genBaseStyle: GenerateStyle<DropdownToken> = token => {
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  zIndexPopup: token.zIndexPopupBase + 50,
+  paddingBlock: (token.controlHeight - token.fontSize * token.lineHeight) / 2,
+});
+
 export default genComponentStyleHook(
   'Dropdown',
   (token, { rootPrefixCls }) => {
@@ -560,8 +575,6 @@ export default genComponentStyleHook(
 
     // 尺寸派生使用真实数值 token（cssVar 下 token 值是 var() 字符串）
     const rawToken: any = (token as any)._realToken ?? token;
-    const dropdownPaddingVertical =
-      (rawToken.controlHeight - rawToken.fontSize * rawToken.lineHeight) / 2;
     const { dropdownArrowOffset } = getArrowOffset({
       sizePopupArrow: rawToken.sizePopupArrow,
       contentRadius: rawToken.borderRadiusLG,
@@ -573,7 +586,7 @@ export default genComponentStyleHook(
       rootPrefixCls,
       dropdownArrowDistance: rawToken.sizePopupArrow / 2 + rawToken.marginXXS,
       dropdownArrowOffset,
-      dropdownPaddingVertical,
+      dropdownPaddingVertical: token.paddingBlock,
       dropdownEdgeChildPadding: paddingXXS,
     });
     return [
@@ -582,7 +595,5 @@ export default genComponentStyleHook(
       genStatusStyle(dropdownToken),
     ];
   },
-  token => ({
-    zIndexPopup: token.zIndexPopupBase + 50,
-  }),
+  prepareComponentToken,
 );

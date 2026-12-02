@@ -48,6 +48,9 @@ const genStepsInlineStyle: GenerateStyle<StepsToken, CSSObject> = token => {
           height: inlineDotSize,
           marginInlineStart: `calc(50% - ${unit(token.calc(token.inlineDotSize).div(2).equal())})`,
           [`> ${componentCls}-icon`]: {
+            display: 'block',
+            width: '100%',
+            height: '100%',
             top: 0,
           },
           [`${componentCls}-icon-dot`]: {

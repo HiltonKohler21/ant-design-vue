@@ -1,5 +1,6 @@
 import { Keyframes, unit } from '../../_util/cssinjs';
 import type { FullToken, GenerateStyle } from '../../theme/internal';
+import type { GlobalToken } from '../../theme/interface';
 import { genComponentStyleHook, mergeToken } from '../../theme/internal';
 import genNotificationPlacementStyle from './placement';
 import { resetComponent } from '../../style';
@@ -81,11 +82,6 @@ const genNotificationStyle: GenerateStyle<NotificationToken> = token => {
   } = token;
 
   const noticeCls = `${componentCls}-notice`;
-  const cssVarMatch =
-    typeof token.progressBg === 'string'
-      ? /^var\(--(.+)-notification-progress-bg\)$/.exec(token.progressBg)
-      : null;
-  const cssVarPrefix = cssVarMatch?.[1];
 
   const notificationFadeIn = new Keyframes('antNotificationFadeIn', {
     '0%': {
@@ -252,24 +248,16 @@ const genNotificationStyle: GenerateStyle<NotificationToken> = token => {
 
         // Type background tokens (v6 ComponentToken)
         '&-success': {
-          background: cssVarPrefix
-            ? `var(--${cssVarPrefix}-notification-color-success-bg, ${notificationBg})`
-            : token.colorSuccessBg || notificationBg,
+          background: token.colorSuccessBg || notificationBg,
         },
         '&-error': {
-          background: cssVarPrefix
-            ? `var(--${cssVarPrefix}-notification-color-error-bg, ${notificationBg})`
-            : token.colorErrorBg || notificationBg,
+          background: token.colorErrorBg || notificationBg,
         },
         '&-info': {
-          background: cssVarPrefix
-            ? `var(--${cssVarPrefix}-notification-color-info-bg, ${notificationBg})`
-            : token.colorInfoBg || notificationBg,
+          background: token.colorInfoBg || notificationBg,
         },
         '&-warning': {
-          background: cssVarPrefix
-            ? `var(--${cssVarPrefix}-notification-color-warning-bg, ${notificationBg})`
-            : token.colorWarningBg || notificationBg,
+          background: token.colorWarningBg || notificationBg,
         },
 
         [`${componentCls}-close-icon`]: {
@@ -423,6 +411,16 @@ const genNotificationStyle: GenerateStyle<NotificationToken> = token => {
 };
 
 // ============================== Export ==============================
+export const prepareComponentToken = (token: GlobalToken): ComponentToken => ({
+  zIndexPopup: token.zIndexPopupBase + 50,
+  width: 384,
+  progressBg: `linear-gradient(90deg, ${token.colorPrimaryBorderHover}, ${token.colorPrimary})`,
+  colorSuccessBg: token.colorBgElevated,
+  colorErrorBg: token.colorBgElevated,
+  colorInfoBg: token.colorBgElevated,
+  colorWarningBg: token.colorBgElevated,
+});
+
 export default genComponentStyleHook(
   'Notification',
   token => {
@@ -448,13 +446,5 @@ export default genComponentStyleHook(
 
     return [genNotificationStyle(notificationToken)];
   },
-  token => ({
-    zIndexPopup: token.zIndexPopupBase + 50,
-    width: 384,
-    progressBg: `linear-gradient(90deg, ${token.colorPrimaryBorderHover}, ${token.colorPrimary})`,
-    colorSuccessBg: undefined,
-    colorErrorBg: undefined,
-    colorInfoBg: undefined,
-    colorWarningBg: undefined,
-  }),
+  prepareComponentToken,
 );
