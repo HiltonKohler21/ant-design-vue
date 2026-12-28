@@ -25,7 +25,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*y92yRYhObU8AAA
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: SplitterProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | collapsible | `motion` 是否开启折叠动画，`icon` 自定义折叠图标 | `{ motion?: boolean; icon?: { start?: VueNode; end?: VueNode } }` | - | 4.3.0 | × |
 | ~~collapsibleIcon~~ | （已废弃，请使用 `collapsible.icon`）自定义折叠图标 | `{ start?: VueNode; end?: VueNode }` | - | 4.3.0 | × |
-| destroyOnHidden | 折叠时（size 为 0）销毁面板内容，应用于所有面板，可在单个面板上覆盖 | boolean | false | 4.3.0 | × |
+| destroyOnHidden | 折叠时（size 为 0）销毁面板内容，应用于所有面板，可在单个面板上覆盖 | boolean | false | 4.3.0 | 4.3.2 |
 | draggerClassName | 自定义拖拽条类名 | `string \| { default?: string; active?: string }` | - | 4.3.0 | × |
 | draggerIcon | 自定义拖拽图标，传 `null` 隐藏默认图标 | `VueNode` | - | 4.3.0 | × |
 | draggerStyle | 自定义拖拽条样式 | `CSSProperties \| { default?: CSSProperties; active?: CSSProperties }` | - | 4.3.0 | × |

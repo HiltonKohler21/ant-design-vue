@@ -10,6 +10,37 @@
 
 ---
 
+## 4.3.2
+
+`2026-12-29`
+
+`全面对齐 antd@6.7.3–6.7.5 + master (af3842d) 及 6.8.0 预览特性：Table 树形全部展开、ConfigProvider 全局 destroyOnHidden 与 pagination.align、ColorPicker 键盘调色与无障碍标签、Breadcrumb 导航地标、多项 O(N²) 性能优化与 74 套语言包同步`
+
+- 🌟 全面对齐 `antd@6.7.3`–`6.7.5`、`master`（`af3842d`）及 `6.8.0` 核心预览特性（100% 保持 4.x 向下兼容）：
+  - `Table`：`expandable.showExpandAll` 扩展支持树形数据（`children`），自动递归收集并切换当前页全部可展开层级（遵循 `rowExpandable` 子树判定），并在目标叶子表头单元格渲染全部展开图标（与 `expandIconColumnIndex`/`rowSelection` 对齐），支持 Enter 键与排序热键隔离及 `@media (forced-colors: active)` 高对比度显示（#60283、#60432）。
+  - `ConfigProvider`：新增 10 个组件的全局 `destroyOnHidden` 默认配置（`modal`、`drawer`、`dropdown`、`tooltip`、`popover`、`popconfirm`、`colorPicker`、`tabs`、`collapse`、`splitter`，按 `destroyOnHidden` > 旧版销毁属性 > `ConfigProvider.<comp>.destroyOnHidden` > `false` 生效，且 `Popover`/`Popconfirm`/`ColorPicker` 配置互相隔离）（#59950–#59959）；新增 `pagination.align` 全局分页对齐配置（#60236）。
+  - `ColorPicker`：SV 调色板、色相/透明度滑块及 `GradientColorBar` 新增键盘方向键无障碍调色、ARIA `slider` 语义与 `:focus-visible` 焦点轮廓（#59897）；清除按钮接入多语言 `aria-label`（`ColorPicker.clear`）（#59206）。
+  - `Breadcrumb`：外层 `<nav>` 接入多语言 `aria-label`（`Locale.Breadcrumb.label`，支持通过 `aria-label`/`aria-labelledby` 覆盖），并为末项自动添加 `aria-current="page"`（覆盖 `items`/`routes`/子元素写法）（#59910）。
+  - `Select` / `Cascader` / `TreeSelect`：语义化 `classNames` / `styles` 新增 `clear` 槽位，支持精准定制 `.ant-select-clear` 清除按钮（#60165）。
+  - `ConfigProvider` / `useMergeSemantic`：升级深层嵌套语义化 `classNames` / `styles` 合并逻辑（保留 `{ color: undefined }` 等显式样式重置及 `{ root: undefined }` 时的外层槽位继承），并支持可选 `SemanticSchema` 合并（#59223）。
+  - `Theme` / `Layout.Sider`：新增 `screenXXXL: 1920` 全局断点 Token 及 `Layout.Sider` `xxxl: '1919.98px'` 断点支持（#60092）。
+- ⚡ 多项 O(N²) 性能瓶颈治理与按需订阅优化：
+  - `Table`：未启用 `rowSelection` 时跳过 `flattedData` 与 `checkboxPropsMap` 构建，将 `flattenData` 优化为 O(N)，有可选键时跳过 `allDisabledData` 遍历（#60155）；消除 `flattenKeys` 的 O(N²) 展开拷贝并将其提升至逐行筛选判定之外（#60268）。
+  - `Transfer`：全面改用 `Set` 优化 `selectedKeys` 分组、`ListBody` 勾选判定、`getNewSelectKeys` 与 `oneWay` 批量移除（#59762、#60156、#60157、#60202）；关闭 `showSearch` 时跳过冗余过滤计算（#60395）。
+  - `Grid.Row` / `Avatar` / `Pagination`：`useBreakpoint` 新增响应式 `enabled` 开关并修复 `responsiveObserve` `xxxl` 媒体查询括号与监听器清理，`Row`、`Avatar`、`Pagination` 仅在实际使用响应式属性时才订阅断点监听（#60200、#60267、#60246）。
+  - `Checkbox.Group`：通过 `optionIndexMap` 与 `Set` 实现 O(1) 选中态查询与高效选项排序（#60229）。
+  - `List`：分页切分改用 `dataSource.slice(...)` 直接切片，避免构造多余分页数组（#59989）。
+  - `Theme`（暗黑主题）：`generateDarkPalette` 对预设主色直接复用 `@ant-design/colors` 内置 `presetDarkPalettes`，减少重复色板计算（#59979）。
+  - `Spin`：延迟显示逻辑由 `throttle-debounce` 切换为原生 `setTimeout` / `clearTimeout`（#60093）。
+- 🐞 全量同步上游缺陷修复与原生属性增强：
+  - `Image`：透传原生 `<img>` 属性 `loading`、`referrerpolicy`（`referrerPolicy`）与 `fetchpriority`（`fetchPriority`）（与 `decoding` 一致直达底层 `<img>` 元素）。
+  - `ConfigProvider`：从 `mergedTheme` 派生 `zeroRuntime`，修复嵌套 `ConfigProvider`（含 `inherit: false` 场景）丢失父级 `zeroRuntime` 的问题（#60040）。
+  - `Upload`（6 项修复）：目录上传与 `file2Obj` 保留 `webkitRelativePath` 与 `lastModified`（#60034）；修复 `maxCount=1` 多选时的数量上限校验与替换文件跳过逻辑（#59925）；为 `handleRemove` 补齐异步 `.catch()` 防未捕获异常（#60213）；加固 `previewImage`（`!ctx` 保护、`img.onerror`、`FileReader` `error`/`abort`/GIF 处理及 Canvas/ObjectURL 资源回收）（#59969、#60324）；`onPreviewKeyDown` 忽略长按 `e.repeat` 事件（#60430）。
+  - `Table` / `Transfer` / `Checkbox` / `Radio` / `Tag`：`Table` 支持 `summary` 返回数字 `0`（#60045）；`checkStrictly: false` + `preserveSelectedRowKeys: true` 保留未加载选中键且不输出 `undefined` 记录（#59856）；修复 Shift 连选区间补全（#59967）；规范化非自定义 `defaultFilteredValue` 并保留筛选值原始类型与 `FilterDropdown` 显隐同步（#59926）；`getColumnKey` 正确识别 `dataIndex === 0`（#60191）；排序列变更属性前先浅拷贝 `customHeaderCell` 返回值（#60272）；`Transfer` 内部 `Checkbox` 传入 `skipGroup`（#59971）、RTL 下保持源/目标列表逻辑 `direction` 与 `notFoundContent` 不被反转（#60085）、语义化 `info.props` 注入 `status`（#60301）；`Checkbox.Group` / `Radio.Group` 通过类型前缀避免数字与字符串键冲突（`1` vs `'1'`）（#60018、#60035）；`Tag.CheckableTagGroup` 安全兼容单选/多选模式动态切换（#59290）。
+  - `Form` 与数据录入组件：`Form.Item` 未传 `htmlFor` 时自动关联单一子元素的显式 `id`（#59991）；支持显式传入 `status=""` 覆盖 `Form.Item` 上下文校验状态（#60001）；`Form.Item` `tooltip` 支持数组渲染（#60000）；`help={false}` 不再渲染空错误容器同时保留 `help={0}`（#60120）；`scrollToFirstError` 按真实 DOM 顺序定位首个校验失败字段（#60269）；`Input.Search`/`Password`/`OTP` 与 `AutoComplete` 将继承的 `size`/`disabled`/`status`/`variant` 同步至语义化 `info.props`（#60239、#60256）；无边框 `Input`/`InputNumber`/`Mentions` 改用 `borderColor: transparent` 消除布局抖动与暗色闪烁（#60261）；纯 `<textarea>` 在 RTL 下补齐 `-rtl` 类名（#60366）；`InputNumber` 对齐 `addonBefore`/`addonAfter` 尺寸与 `SizeContext`（#60355）、禁用/只读态阻止步进回调（#60045）；`Input` 清理定时器并修复 `vc-input` 双层 `.input` 引用问题（#60388）；`Select`/`Cascader` 聚焦时重置 `blurRef` 并保留 `notFoundContent`/`menuItemSelectedIcon`/`OptGroup.label` 中的数字 `0`（#59984）；`TreeSelect` 对齐 `treePrefixCls`、暗色滚动条与 CSSVar 组件 Token 合并（#60027）；`Switch` 方向键无状态变更时不再重复触发 `change`（#60045）；`Slider` 触摸事件先校验 `e.cancelable` 且 `formatter` 返回 `null` 时隐藏提示（#59984、#60365）。
+  - 浮层、反馈与展示组件：`Modal.confirm`/`Popconfirm` 的 `ActionButton` 在 `actionFn` 同步抛出异常时重置点击锁（#59730）；`Tour` 修复静态样式提取中的 `&-placement-*` 选择器嵌套（#60026）并支持数字 `closeIcon={0}` 与步骤级覆盖（#59973）；`Popconfirm` `icon={0}` 与 `Spin` `description={0}` 正常渲染（#59133）；`Alert` 关闭按钮与 `Collapse` 展开图标补齐多语言 `aria-label` 与 `aria-hidden` 无障碍属性（#60104、#59132）；修复 `Tabs` RTL 水平与卡片模式边距（#60412）；修复 `Layout.Sider` 右侧定位边框与 `::after` 圆角继承（#60379）；`Steps`/`Progress` 限制百分比范围 `[0, 100]`、补齐 `role="progressbar"` 的 `aria-value*` 属性、保护省略步骤 `-1` 索引并修复步骤进度条取整（#60134、#60219、#60390）；`scrollTo` 改用 `window.scrollX` 并保护 `duration <= 0`（#59482）；`Statistic` 使用函数替换避免 `groupSeparator` 触发正则 `$` 转义（#60198）；`Badge` 修复数字未变时 `prevCount` 同步并透传独立状态点 `title`（#59931、#60371）；`Menu` 保留 `icon={0}` / `expandIcon={0}`（#59973）并修复暗色菜单 `TinyColor` Token 引用；`Typography` 优化编辑/复制/折叠 `aria-label` 与数组型 `tooltip`（#60172、#60334、#60392）；`Card` 合并 `tabProps` 类名并兜底 `tabBarExtraContent`（#59688）；`Skeleton` 合并子元素自身类名/样式与语义化样式（#60302）。
+- 🌐 74 套国际化语言包同步（对齐 `antd@6.7.5` + `master` + `6.8.0`）：全量补齐 `global.clear`、`Input.otpCell`、`ColorPicker.clear` 与 `Breadcrumb.label` 键名，并修复 `ar_EG`、`az_AZ`、`bn_BD`、`fi_FI`、`hi_IN`、`id_ID`、`ms_MY`、`pt_BR`、`ru_RU`、`tr_TR` 等 10 余套语言包的文案翻译，完整保留 `ant-design-vue` 4.x 专有键名。
+
 ## 4.3.1
 
 `2026-12-02`

@@ -25,7 +25,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*WM86SrBC8TsAAA
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn/#api) |
 | --- | --- | --- | --- | --- | --- |
-| align | 对齐方式 | `start` \| `center` \| `end` | - | 4.3.0 | × |
+| align | 对齐方式 | `start` \| `center` \| `end` | - | 4.3.0 | 4.3.2 |
 | classNames | 自定义组件内部各语义化结构的类名，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: PaginationProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | components | 自定义内部组件 | { sizeChanger?: Component } | - | 4.3.0 | × |
 | current(v-model) | 当前页数 | number | - |  | × |

@@ -1,6 +1,6 @@
 # Common Props
 
-`@hiltonkohler21/ant-design-vue@4.3.1` standardizes a shared set of cross-component props and customization protocols, covering root container classes, static & functional **Semantic DOM (`classNames` / `styles`)** styling across **61 components**, visual `variant` options, unified unmount-on-hide behavior, and **72 `ConfigProvider` per-component defaults**.
+`@hiltonkohler21/ant-design-vue@4.3.2` standardizes a shared set of cross-component props and customization protocols, covering root container classes, static & functional **Semantic DOM (`classNames` / `styles`)** styling across **61 components**, visual `variant` options, unified unmount-on-hide behavior (with `ConfigProvider` defaults across 10 components), and **72 `ConfigProvider` per-component defaults**.
 
 > These props apply to most components. Check individual component API tables (and the interactive `#semantic-dom` previewer) for exceptions or component-specific semantic slot names.
 
@@ -14,7 +14,7 @@
 | `classNames` | Semantic class name map (or dynamic function) for styling internal sub-elements | `Record<SemanticName, string> \| ((info: { props }) => Record<SemanticName, string>)` | - | `4.2.7` / `4.3.0` |
 | `styles` | Semantic inline style map (or dynamic function) replacing legacy props (`bodyStyle`, `headStyle`, etc.) | `Record<SemanticName, CSSProperties> \| ((info: { props }) => Record<SemanticName, CSSProperties>)` | - | `4.2.7` / `4.3.0` |
 | `variant` | Visual style variant replacing legacy boolean `bordered` / `dashed` props | See [Visual `variant`](#visual-variant) | `outlined` | `4.2.7` / `4.3.0` |
-| `destroyOnHidden` | Unmount child DOM nodes when hidden/closed (replaces `destroyOnClose`, `destroyInactiveTabPane`, etc.) | `boolean` | `false` | `4.2.7` |
+| `destroyOnHidden` | Unmount child DOM nodes when hidden/closed (replaces `destroyOnClose`, `destroyInactiveTabPane`, etc.; configurable globally via `ConfigProvider` across 10 components since `4.3.2`) | `boolean` | `false` | `4.2.7` / `4.3.2` |
 | `prefixCls` | Custom CSS class prefix (usually configured globally via `ConfigProvider`) | `string` | `ant-<component>` | - |
 
 ## `rootClassName` vs `class`

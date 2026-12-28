@@ -71,7 +71,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | value(v-model) | Selected value | string\[] \| number\[] | - |  | × |
 | variant | Variants of selector | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
 
-> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `suffix` \| `popup.root`.
+> [SemanticDOM](#semantic-dom) slots: `root` \| `prefix` \| `suffix` \| `clear` (`4.3.2`) \| `popup.root`.
 
 ### showSearch
 

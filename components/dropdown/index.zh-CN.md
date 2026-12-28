@@ -28,7 +28,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*k619RJ_7bKEAAA
 | arrow | 下拉框箭头是否显示 | boolean \| { pointAtCenter: boolean } | false | 3.3.0 | × |
 | autoAdjustOverflow | 下拉框被遮挡时自动调整位置 | boolean \| { adjustX?: 0 \| 1; adjustY?: 0 \| 1 } | true | 4.3.0 | × |
 | classNames | 用于自定义 Dropdown 组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: DropdownProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
-| destroyOnHidden | 关闭后是否销毁 Dropdown（替代 `destroyPopupOnHide`） | boolean | false | 4.3.0 | × |
+| destroyOnHidden | 关闭后是否销毁 Dropdown（替代 `destroyPopupOnHide`） | boolean | false | 4.3.0 | 4.3.2 |
 | ~~destroyPopupOnHide~~ | 关闭后是否销毁 Dropdown（已废弃，请使用 `destroyOnHidden`） | boolean | false | 3.0 | × |
 | disabled | 菜单是否禁用 | boolean | - |  | × |
 | ~~dropdownRender~~ | 自定义下拉框内容（已废弃，请使用 `popupRender`） | `(menus: VNode) => VNode` | - |  | × |

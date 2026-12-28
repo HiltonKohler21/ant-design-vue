@@ -27,7 +27,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: ColorPickerProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | defaultFormat | Default color format | `'hex' \| 'rgb' \| 'hsb'` | `'hex'` | 4.3.0 | × |
 | defaultValue | The default color value | [ColorType](#colortype) | `#1677ff` | 4.3.0 | × |
-| destroyOnHidden | Whether destroy DOM when closed | boolean | false | 4.3.0 | × |
+| destroyOnHidden | Whether destroy DOM when closed | boolean | false | 4.3.0 | 4.3.2 |
 | ~~destroyTooltipOnHide~~ | Whether destroy DOM when closed, please use `destroyOnHidden` instead | boolean | false | 4.3.0 | × |
 | disabled | Whether disabled | boolean | false | 4.3.0 | × |
 | disabledAlpha | Disable alpha channel adjustment | boolean | false | 4.3.0 | × |

@@ -52,11 +52,11 @@ Subscribe to new releases via Atom feed: <https://github.com/HiltonKohler21/ant-
 **We recommend installing via a package manager** to take advantage of modern bundlers like Vite, ES module tree shaking, and full TypeScript tooling.
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.1
+npm install @hiltonkohler21/ant-design-vue@4.3.2
 # or
-yarn add @hiltonkohler21/ant-design-vue@4.3.1
+yarn add @hiltonkohler21/ant-design-vue@4.3.2
 # or
-pnpm add @hiltonkohler21/ant-design-vue@4.3.1
+pnpm add @hiltonkohler21/ant-design-vue@4.3.2
 ```
 
 For Vite setup and automatic on-demand imports, see [Use in Vite](/docs/vue/use-with-vite).

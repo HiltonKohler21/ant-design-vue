@@ -34,7 +34,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*r29rQ51bNdwAAA
 | closeIcon | 自定义关闭图标 | VueNode \| slot | `<CloseOutlined />` | 3.0.0 | 4.3.0 |
 | ~~contentWrapperStyle~~ | 可用于设置 Drawer 包裹内容部分的样式（已废弃，请使用 `styles.wrapper`） | CSSProperties | - | 3.0.0 | × |
 | ~~destroyOnClose~~ | 关闭时销毁 Drawer 里的子元素（已废弃，请使用 `destroyOnHidden`） | boolean | `false` |  | × |
-| destroyOnHidden | 关闭时销毁 Drawer 里的子元素 | boolean | `false` | 4.3.0 | × |
+| destroyOnHidden | 关闭时销毁 Drawer 里的子元素 | boolean | `false` | 4.3.0 | 4.3.2 |
 | drawerRender | 自定义渲染抽屉面板 | `(node: VueNode) => VueNode` | - | 4.3.0 | × |
 | ~~drawerStyle~~ | 可用于设置 Drawer 弹出层样式（已废弃，请使用 `styles.section`） | CSSProperties | - |  | × |
 | extra | 抽屉右上角的操作区域 | VueNode \| slot | - | 3.0.0 | × |

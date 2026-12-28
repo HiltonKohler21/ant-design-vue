@@ -24,7 +24,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | arrow | Whether the dropdown arrow should be visible | boolean \| { pointAtCenter: boolean } | false | 3.3.0 | × |
 | autoAdjustOverflow | Whether to adjust dropdown placement automatically when dropdown is off screen | boolean \| { adjustX?: 0 \| 1; adjustY?: 0 \| 1 } | true | 4.3.0 | × |
 | classNames | Customize class for each semantic structure inside the Dropdown component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: DropdownProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
-| destroyOnHidden | Whether destroy dropdown when hidden (replaces `destroyPopupOnHide`) | boolean | false | 4.3.0 | × |
+| destroyOnHidden | Whether destroy dropdown when hidden (replaces `destroyPopupOnHide`) | boolean | false | 4.3.0 | 4.3.2 |
 | ~~destroyPopupOnHide~~ | Whether destroy dropdown when hidden (deprecated, please use `destroyOnHidden` instead) | boolean | false | 3.0 | × |
 | disabled | Whether the dropdown menu is disabled | boolean | - |  | × |
 | ~~dropdownRender~~ | Customize dropdown content (deprecated, please use `popupRender` instead) | `(menus: VNode) => VNode` | - |  | × |

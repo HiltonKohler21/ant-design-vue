@@ -109,7 +109,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | rowKey | Row's unique key, could be a string or function that returns a string | string\|Function(record, index):string | `key` |  | 4.3.0 |
 | rowSelection | Row selection [config](#rowselection) | object | null |  | × |
 | scroll | Whether the table can be scrollable, [config](#scroll) | object | - |  | 4.3.0 |
-| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | `false` | 4.3.0 | × |
+| showExpandAll | Show an expand-all control for expandable rows on the current page. Supports both `expandedRowRender` and tree data (`children`) | boolean | `false` | 4.3.0, tree data: 4.3.2 | × |
 | showExpandColumn | Show expand column | boolean | true | 3.0 | × |
 | showHeader | Whether to show table header | boolean | `true` |  | × |
 | showSorterTooltip | The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object | boolean \| [Tooltip props](/components/tooltip/#api) & `{ target?: 'full-header' \| 'sorter-icon' }` | true | 3.0, target: 4.3.0 | × |
@@ -255,7 +255,7 @@ Properties for expandable.
 | fixed | Whether the expansion icon is fixed. Optional `true` `'start'` `'end'` `'left'` `'right'` | boolean \| string | false |  |
 | indentSize | Indent size in pixels of tree data | number | 15 |  |
 | rowExpandable | Enable row can be expandable | (record) => boolean | - |  |
-| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | false | 4.3.0 |
+| showExpandAll | Show an expand-all control for expandable rows on the current page. Supports both `expandedRowRender` and tree data (`children`) | boolean | false | 4.3.0, tree data: 4.3.2 |
 | showExpandColumn | Show expand column | boolean | true |  |
 | onExpand | Callback executed when the row expand icon is clicked | Function(expanded, record) | - |  |
 | onExpandAll | Callback executed when the expand-all icon is clicked | (expanded: boolean) => void | - | 4.3.0 |

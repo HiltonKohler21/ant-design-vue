@@ -32,7 +32,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*WtgsSLPa1Z4AAA
 | closeIcon | 自定义关闭图标。设置为 `null` 或 `false` 时隐藏关闭按钮 | VNode \| slot | &lt;CloseOutlined /> |  | 4.3.0 |
 | confirmLoading | 确定按钮 loading | boolean | false |  | × |
 | ~~destroyOnClose~~ | 关闭时销毁 Modal 里的子元素。请使用 `destroyOnHidden` 替代 | boolean | false |  | × |
-| destroyOnHidden | 关闭时销毁 Modal 里的子元素 | boolean | false | 4.3.0 | × |
+| destroyOnHidden | 关闭时销毁 Modal 里的子元素 | boolean | false | 4.3.0 | 4.3.2 |
 | focusable | 对话框内焦点管理的配置 | `{ trap?: boolean; focusTriggerAfterClose?: boolean }` | - | 4.3.0 | 4.3.0 |
 | ~~focusTriggerAfterClose~~ | 对话框关闭后是否需要聚焦触发元素。请使用 `focusable.focusTriggerAfterClose` 替代 | boolean | true |  | × |
 | footer | 底部内容，当不需要默认底部按钮时，可以设为 `:footer="null"` | string \| VNode \| slot \| (originNode: VueNode, extra: { OkBtn, CancelBtn }) => VueNode | (确定取消按钮) | renderFunction: 4.3.0 | × |

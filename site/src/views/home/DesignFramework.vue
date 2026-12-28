@@ -61,7 +61,7 @@
             <div class="home-framework-card-content">
               <div class="home-framework-title-row">
                 <h3>{{ isZhCN ? '4.3.x 升级指南' : '4.3.x Migration Guide' }}</h3>
-                <a-tag color="blue" :bordered="false">v4.3.1</a-tag>
+                <a-tag color="blue" :bordered="false">v4.3.2</a-tag>
               </div>
               <p>
                 {{

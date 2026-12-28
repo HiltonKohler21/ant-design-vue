@@ -1,10 +1,12 @@
 # Migrating from 4.2.6 to 4.3.x
 
-This handbook guides you through upgrading smoothly from `ant-design-vue@4.2.6` to `@hiltonkohler21/ant-design-vue@4.3.x` (latest stable **`4.3.1`**, covering all `4.2.7`, `4.3.0`, and `4.3.1` improvements aligned with `antd@6.7.2`). `4.3.x` brings the Ant Design v6 performance layer (**native CSS Variables enabled by default** and **zero-runtime static CSS extraction**), adds **6 new top-level components** and **6 new subcomponents**, introduces **functional Semantic DOM (`classNames`/`styles`)** across **61 components**, wires **72 `ConfigProvider` per-component defaults**, syncs **74 locale packs**, expands **Component Design Tokens to 681 runtime tokens across 72 components (0 missing vs `antd@6.7.2`; 781 documented across 66 components + 222 global tokens)**, and modernizes component APIs across the entire library.
+This handbook guides you through upgrading smoothly from `ant-design-vue@4.2.6` to `@hiltonkohler21/ant-design-vue@4.3.x` (latest stable **`4.3.2`**, covering all `4.2.7`, `4.3.0`, `4.3.1`, and `4.3.2` improvements aligned with `antd@6.7.5` + `master` & `6.8.0` preview features). `4.3.x` brings the Ant Design v6 performance layer (**native CSS Variables enabled by default** and **zero-runtime static CSS extraction**), adds **6 new top-level components** and **6 new subcomponents**, introduces **functional Semantic DOM (`classNames`/`styles`)** across **61 components**, wires **72 `ConfigProvider` per-component defaults**, syncs **74 locale packs**, expands **Component Design Tokens to 681 runtime tokens across 72 components (0 missing vs `antd@6.7.5`; 781 documented across 66 components + 222 global tokens)**, and modernizes component APIs across the entire library.
 
 > Upgrading from `3.x`? Please follow the [V3 to V4 Migration Guide](/docs/vue/migration-v4) first.
 >
-> **What's New in `4.3.1`** (non-breaking patch release recommended for all `4.3.0` users): expands runtime Component Design Tokens to 681 across 72 components (0 missing vs `antd@6.7.2`) with complete bilingual metadata for 222 global tokens & 781 component tokens across 66 components; wires `TimePicker` / `TimeRangePicker` with `ConfigProvider` & functional Semantic DOM; fixes outer-page scroll side effects in `Anchor`, `Tabs` overflow menus, and `Table` `scrollIntoView`; polishes `Steps` / `Badge` / `Pagination` / `Table` / `Timeline` centering and layouts; delivers site-wide visual polish along with 13 compound subcomponent `SemanticPreview` stages, 20 new demos, 244 modernized demos, and 150 standardized component API docs. See the full [Change Log](/docs/vue/changelog).
+> **What's New in `4.3.2`** (non-breaking patch release recommended for all `4.3.x` users): syncs `antd@6.7.3`–`6.7.5`, `master` (`af3842d`), and selected `6.8.0` preview features (`Table` tree `expandable.showExpandAll`, `ConfigProvider` global `destroyOnHidden` across 10 components & `pagination.align`, `ColorPicker` keyboard arrow-key adjustment & localized clear `aria-label`, `Breadcrumb` `<nav aria-label>` & `aria-current="page"`, `Select`/`Cascader`/`TreeSelect` `clear` semantic slot, and `screenXXXL: 1920`); eliminates major O(N²) bottlenecks across `Table`, `Transfer`, `Row`/`Avatar`/`Pagination` breakpoint observers, `Checkbox.Group`, `List`, dark theme preset reuse, and `Spin`; delivers broad bug fixes across `Upload` (6 fixes), `Form`, `Input`/`InputNumber`/`Select`/`TreeSelect`/`Slider`/`Switch`, `Modal`/`Popconfirm`/`Tour`/`Tabs`/`Alert`/`Collapse`/`Steps`/`Progress`/`Typography`/`Card`/`Skeleton`/`ConfigProvider`, native `Image` attributes (`loading`/`referrerpolicy`/`fetchpriority`), and 74-locale updates.
+>
+> **Earlier in `4.3.1`**: expanded runtime Component Design Tokens to 681 across 72 components with complete bilingual metadata for 222 global tokens & 781 component tokens; wired `TimePicker` / `TimeRangePicker` with `ConfigProvider` & functional Semantic DOM; fixed outer-page scroll side effects in `Anchor`, `Tabs`, and `Table`; polished `Steps` / `Badge` / `Pagination` / `Table` / `Timeline`; and modernized the docs site with 13 compound `SemanticPreview` stages, 20 new demos, 244 modernized demos, and 150 standardized component API docs. See the full [Change Log](/docs/vue/changelog).
 
 ## Compatibility Guarantee
 
@@ -24,17 +26,17 @@ Upgrading from `4.2.6` to `4.3.x` is designed to be **incremental and low-risk**
 - **Node.js**: `>= 18`
 - **Browsers**: Last 2 versions of modern browsers (native CSS Custom Properties and `calc()` are used by default; for older browsers see [Compatible Style](/docs/vue/compatible-style))
 
-### Install `4.3.1`
+### Install `4.3.2`
 
 ```bash
 # npm
-npm install @hiltonkohler21/ant-design-vue@4.3.1
+npm install @hiltonkohler21/ant-design-vue@4.3.2
 
 # yarn
-yarn add @hiltonkohler21/ant-design-vue@4.3.1
+yarn add @hiltonkohler21/ant-design-vue@4.3.2
 
 # pnpm
-pnpm add @hiltonkohler21/ant-design-vue@4.3.1
+pnpm add @hiltonkohler21/ant-design-vue@4.3.2
 ```
 
 If your project uses Ant Design icons, update `@ant-design/icons-vue` to the latest 7.x release as well:
@@ -481,7 +483,7 @@ const holderRender = (children: any) => h(ConfigProvider, { prefixCls: 'ant' }, 
 
 ### 681 Component Design Tokens & 222 Global Tokens
 
-`4.3.x` expands runtime Component Design Tokens from `112` to **681** across **72** components (0 missing vs `antd@6.7.2`, with **222** global tokens and **781** documented component tokens across **66** components in `token-meta.json`, plus full TypeScript typing in `ComponentTokenMap`). Component documentation pages (`#design-tokens`) now feature bilingual token descriptions, real-time search/filtering, click-to-copy names, and `@since` badges:
+`4.3.x` expands runtime Component Design Tokens from `112` to **681** across **72** components (0 missing vs `antd@6.7.5`, with **222** global tokens including `screenXXXL: 1920` and **781** documented component tokens across **66** components in `token-meta.json`, plus full TypeScript typing in `ComponentTokenMap`). Component documentation pages (`#design-tokens`) now feature bilingual token descriptions, real-time search/filtering, click-to-copy names, and `@since` badges:
 
 ```vue
 <template>

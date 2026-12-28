@@ -35,7 +35,7 @@ Ant Design 依次提供了三级选项卡，分别用于不同的场景。
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TabsProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | defaultActiveKey | 初始化选中面板的 key，如果没有设置 `activeKey` | string \| number | 第一个面板的 key | 4.3.0 | × |
 | ~~destroyInactiveTabPane~~ | 被隐藏时是否销毁 DOM 结构（已废弃，请使用 `destroyOnHidden`） | boolean | false |  | × |
-| destroyOnHidden | 被隐藏时是否销毁 DOM 结构 | boolean | false | 4.3.0 | × |
+| destroyOnHidden | 被隐藏时是否销毁 DOM 结构 | boolean | false | 4.3.0 | 4.3.2 |
 | hideAdd | 是否隐藏加号图标，在 `type="editable-card"` 时有效 | boolean | false |  | × |
 | indicator | 自定义指示条的大小和对齐方式 | `{ size?: number \| ((origin: number) => number); align?: 'start' \| 'center' \| 'end' }` | - | 4.3.0 | 4.3.0 |
 | ~~indicatorSize~~ | 自定义指示条的长度（已废弃，请使用 `indicator.size`） | `number \| ((origin: number) => number) \| 'small' \| 'large'` | - | 4.3.0 | 4.3.0 |

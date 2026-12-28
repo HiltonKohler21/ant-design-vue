@@ -1,10 +1,12 @@
 # 从 4.2.6 升级到 4.3.x
 
-本手册将帮助你从 `ant-design-vue@4.2.6` 平滑升级到 `@hiltonkohler21/ant-design-vue@4.3.x`（当前最新稳定版 **`4.3.1`**，覆盖 `4.2.7`、`4.3.0` 与 `4.3.1` 全部演进，全面对齐 `antd@6.7.2`）。`4.3.x` 完整落地了 Ant Design v6 性能层（**默认开启原生 CSS Variables** 与**零运行时静态样式提取**），新增 **6 个顶级组件** 与 **6 个高频子组件**，在 **61 个组件**上统一了**函数式语义化 DOM（`classNames`/`styles`）**，接入全部 **72 项 `ConfigProvider` 组件默认配置**，同步 **74 套国际化语言包**，将 **Component Design Tokens 扩展至 681 项运行时 Token（覆盖 72 个组件，与 `antd@6.7.2` 零缺失；781 项带中英文说明组件 Token 覆盖 66 个组件 + 222 项全局 Token）**，并全面完成向下兼容的 v6 API 升级。
+本手册将帮助你从 `ant-design-vue@4.2.6` 平滑升级到 `@hiltonkohler21/ant-design-vue@4.3.x`（当前最新稳定版 **`4.3.2`**，覆盖 `4.2.7`、`4.3.0`、`4.3.1` 与 `4.3.2` 全部演进，全面对齐 `antd@6.7.5` + `master` 与 `6.8.0` 预览特性）。`4.3.x` 完整落地了 Ant Design v6 性能层（**默认开启原生 CSS Variables** 与**零运行时静态样式提取**），新增 **6 个顶级组件** 与 **6 个高频子组件**，在 **61 个组件**上统一了**函数式语义化 DOM（`classNames`/`styles`）**，接入全部 **72 项 `ConfigProvider` 组件默认配置**，同步 **74 套国际化语言包**，将 **Component Design Tokens 扩展至 681 项运行时 Token（覆盖 72 个组件，与 `antd@6.7.5` 零缺失；781 项带中英文说明组件 Token 覆盖 66 个组件 + 222 项全局 Token）**，并全面完成向下兼容的 v6 API 升级。
 
 > 如果你是从 `3.x` 升级，请先阅读 [从 V3 到 V4 升级指南](/docs/vue/migration-v4-cn)。
 >
-> **4.3.1 补丁更新要点**（零破坏性变更，推荐所有 `4.3.0` 用户直接升级）：全量补齐 681 项运行时组件 Token（与 `antd@6.7.2` 零缺失）与 222 项全局 Token、781 项组件 Token 中英文元数据；`TimePicker` / `TimeRangePicker` 补齐 `ConfigProvider` 与函数式语义化支持；修复 `Anchor`、`Tabs` 溢出菜单与 `Table` `scrollIntoView` 滚动影响外层页面的问题；修复 `Steps` / `Badge` / `Pagination` / `Table` / `Timeline` 视觉居中与布局细节；文档站完成全站视觉打磨，补齐 13 个复合子组件交互式 Semantic DOM 舞台、20 个新增示例、244 个示例 v6 现代化与全量 75 组件标准化 API 文档。完整记录详见 [更新日志](/docs/vue/changelog-cn)。
+> **4.3.2 补丁更新要点**（零破坏性变更，推荐所有 `4.3.x` 用户直接升级）：全面同步 `antd@6.7.3`–`6.7.5`、`master`（`af3842d`）及 `6.8.0` 预览特性（`Table` 树形 `expandable.showExpandAll`、`ConfigProvider` 10 组件全局 `destroyOnHidden` 与 `pagination.align`、`ColorPicker` 键盘方向键调色与清除按钮无障碍标签、`Breadcrumb` 导航地标 `<nav aria-label>` 与 `aria-current="page"`、`Select`/`Cascader`/`TreeSelect` 语义化 `clear` 槽位与 `screenXXXL: 1920`）；治理 `Table`、`Transfer`、`Row`/`Avatar`/`Pagination` 断点按需订阅、`Checkbox.Group`、`List`、暗黑主题色板复用与 `Spin` 等多项 O(N²) 性能瓶颈；同步 `Upload`（6 项修复）、`Form`、输入/选择类组件、浮层/反馈/展示组件与 `ConfigProvider` 的全量缺陷修复、透传 `Image` 原生 `loading`/`referrerpolicy`/`fetchpriority` 属性，并完成 74 套语言包同步。
+>
+> **此前在 `4.3.1` 中**：全量补齐 681 项运行时组件 Token 与 222 项全局 Token、781 项组件 Token 中英文元数据；`TimePicker` / `TimeRangePicker` 补齐 `ConfigProvider` 与函数式语义化支持；修复 `Anchor`、`Tabs` 溢出菜单与 `Table` `scrollIntoView` 滚动影响外层页面的问题；修复 `Steps` / `Badge` / `Pagination` / `Table` / `Timeline` 视觉居中与布局细节；文档站完成全站视觉打磨、13 个复合子组件交互式 Semantic DOM 舞台、20 个新增示例、244 个示例现代化与 150 份标准化 API 文档。完整记录详见 [更新日志](/docs/vue/changelog-cn)。
 
 ## 兼容性保障
 
@@ -26,17 +28,17 @@
 
 ### 升级命令
 
-使用你偏好的包管理器将 `@hiltonkohler21/ant-design-vue` 升级至最新 `4.3.1`：
+使用你偏好的包管理器将 `@hiltonkohler21/ant-design-vue` 升级至最新 `4.3.2`：
 
 ```bash
 # npm
-npm install @hiltonkohler21/ant-design-vue@4.3.1
+npm install @hiltonkohler21/ant-design-vue@4.3.2
 
 # yarn
-yarn add @hiltonkohler21/ant-design-vue@4.3.1
+yarn add @hiltonkohler21/ant-design-vue@4.3.2
 
 # pnpm
-pnpm add @hiltonkohler21/ant-design-vue@4.3.1
+pnpm add @hiltonkohler21/ant-design-vue@4.3.2
 ```
 
 如项目中使用了图标库，建议同步更新 `@ant-design/icons-vue` 至最新 7.x 版本：
@@ -483,7 +485,7 @@ const holderRender = (children: any) => h(ConfigProvider, { prefixCls: 'ant' }, 
 
 ### 681 项组件 Design Token 与 222 项全局 Token
 
-`4.3.x` 将运行时组件 Design Token 从 `112` 项大幅扩展至 **681 项**（覆盖 **72 个组件**，与 `antd@6.7.2` 零缺失；`token-meta.json` 共收录 **222 项全局 Token** 与 **66 个组件、781 项**带完整中英文注释的组件 Token，且 `ComponentTokenMap` 全部补齐强类型定义）。各组件文档页的 `#design-tokens` 表格现已支持中英文说明、实时搜索过滤、一键复制 Token 名称与 `@since` 版本标签：
+`4.3.x` 将运行时组件 Design Token 从 `112` 项大幅扩展至 **681 项**（覆盖 **72 个组件**，与 `antd@6.7.5` 零缺失；`token-meta.json` 共收录 **222 项全局 Token**（含 `screenXXXL: 1920`）与 **66 个组件、781 项**带完整中英文注释的组件 Token，且 `ComponentTokenMap` 全部补齐强类型定义）。各组件文档页的 `#design-tokens` 表格现已支持中英文说明、实时搜索过滤、一键复制 Token 名称与 `@since` 版本标签：
 
 ```vue
 <template>

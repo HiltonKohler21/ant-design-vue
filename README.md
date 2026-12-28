@@ -10,20 +10,20 @@
 
 <div align="center">
 
-An enterprise-class Vue 3 UI component library aligned with Ant Design `6.7.2`.
+An enterprise-class Vue 3 UI component library aligned with Ant Design `6.7.5` (+ `6.8.0` preview features).
 
-[![CI](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml/badge.svg)](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml) [![npm package](https://img.shields.io/npm/v/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) [![npm downloads](https://img.shields.io/npm/dm/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) ![Vue 3](https://img.shields.io/badge/Vue-3.x-42b883.svg?style=flat-square) ![antd 6.7.2 aligned](https://img.shields.io/badge/antd-6.7.2%20aligned-1677ff.svg?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![CI](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml/badge.svg)](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml) [![npm package](https://img.shields.io/npm/v/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) [![npm downloads](https://img.shields.io/npm/dm/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) ![Vue 3](https://img.shields.io/badge/Vue-3.x-42b883.svg?style=flat-square) ![antd 6.7.5 aligned](https://img.shields.io/badge/antd-6.7.5%20aligned-1677ff.svg?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
 
 English | [简体中文](./README-zh_CN.md)
 
 </div>
 
-## Highlights (`4.3.1`)
+## Highlights (`4.3.2`)
 
-- **75 Enterprise Vue 3 Components + 6 New Subcomponents**: Full component suite built for Vue 3 Composition API & TypeScript, including `Masonry`, `BorderBeam`, `Listy` (virtualized & grouped list), `Splitter`, `ColorPicker` (solid & gradient), `BackTop`, and subcomponents `Alert.ErrorBoundary`, `Tag.CheckableTagGroup`, `Cascader.Panel`, `Statistic.Timer`, `Space.Addon`, and `Tooltip.UniqueProvider`.
-- **Default Native CSS Variables & Zero-Runtime Option**: Native `--ant-*` CSS custom properties enabled by default in `4.3.x` (component styles generated once across themes, cutting 3-theme CSS size by 50.5%), plus optional `theme.zeroRuntime` with `npm run static-style-extract`.
-- **Complete Design Token Parity with `antd@6.7.2`**: **681 runtime Component Design Tokens** across **72 components** (0 missing vs `antd@6.7.2`), **222 global tokens** (0 missing vs `antd@6.7.2`), and **781 documented component tokens** across **66 components** with searchable bilingual `#design-tokens` tables.
-- **Functional Semantic DOM & Global Defaults**: Static and functional `classNames` / `styles` (`({ props }) => ({ ... })`) across **61 components** with interactive `#semantic-dom` previewers (plus **13 compound subcomponent stages**) and **72 `ConfigProvider` per-component defaults**.
+- **75 Enterprise Vue 3 Components + 6 New Subcomponents**: Full component suite built for Vue 3 Composition API & TypeScript, including `Masonry`, `BorderBeam`, `Listy` (virtualized & grouped list), `Splitter`, `ColorPicker` (solid, gradient & keyboard-accessible), `BackTop`, and subcomponents `Alert.ErrorBoundary`, `Tag.CheckableTagGroup`, `Cascader.Panel`, `Statistic.Timer`, `Space.Addon`, and `Tooltip.UniqueProvider`.
+- **Default Native CSS Variables & Zero-Runtime Option**: Native `--ant-*` CSS custom properties enabled by default in `4.3.x` (component styles generated once across themes, cutting 3-theme CSS size by 50.5%), plus optional `theme.zeroRuntime` with `npm run static-style-extract` and `antd@6.7.5` O(N) runtime performance optimizations (`Table`, `Transfer`, `Row`/`Avatar`, `Checkbox.Group`, `List`, dark theme presets).
+- **Complete Design Token Parity with `antd@6.7.5`**: **681 runtime Component Design Tokens** across **72 components** (0 missing vs `antd@6.7.5`), **222 global tokens** (including `screenXXXL: 1920`), and **781 documented component tokens** across **66 components** with searchable bilingual `#design-tokens` tables.
+- **Functional Semantic DOM & Global Defaults**: Static and functional `classNames` / `styles` (`({ props }) => ({ ... })`, with deep nested merging) across **61 components** with interactive `#semantic-dom` previewers (plus **13 compound subcomponent stages**) and **72 `ConfigProvider` per-component defaults** (including global `destroyOnHidden` across 10 components and `pagination.align`).
 - **74 Locale Packs & Accessibility**: Ready-to-use internationalization across **74 locales**, `Vue - Official` (Volar) global types, and automatic `prefers-reduced-motion` support.
 - **AI & Agent Ready**: First-class LLM and agent support with [`llms.txt`](https://hiltonkohler21.github.io/ant-design-vue/llms.txt), [`llms-small.txt`](https://hiltonkohler21.github.io/ant-design-vue/llms-small.txt), [`DESIGN.md`](https://hiltonkohler21.github.io/ant-design-vue/design.md), [For AI Agents](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/for-agents), and [MCP Server](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/mcp) documentation.
 
@@ -68,7 +68,7 @@ Register globally in `src/main.ts` (or use tree-shakeable ES module imports / `u
 
   const date = ref<Dayjs>();
   const { message } = App.useApp();
-  const notify = () => message.success('Welcome to Ant Design Vue 4.3.1!');
+  const notify = () => message.success('Welcome to Ant Design Vue 4.3.2!');
 </script>
 ```
 

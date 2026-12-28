@@ -52,11 +52,11 @@
 **我们推荐使用包管理器进行开发**，不仅可在 Vite 等现代构建工具中轻松调试，也可享受 ES Module Tree Shaking 与完整 TypeScript 生态。
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.1
+npm install @hiltonkohler21/ant-design-vue@4.3.2
 # 或
-yarn add @hiltonkohler21/ant-design-vue@4.3.1
+yarn add @hiltonkohler21/ant-design-vue@4.3.2
 # 或
-pnpm add @hiltonkohler21/ant-design-vue@4.3.1
+pnpm add @hiltonkohler21/ant-design-vue@4.3.2
 ```
 
 如需在 Vite 项目中快速集成与自动按需引入，请参阅 [在 Vite 中使用](/docs/vue/use-with-vite-cn)。

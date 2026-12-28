@@ -32,7 +32,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TabsProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | defaultActiveKey | Initial active TabPane's key, if `activeKey` is not set | string \| number | first panel's key | 4.3.0 | × |
 | ~~destroyInactiveTabPane~~ | Whether destroy inactive TabPane when change tab (deprecated, please use `destroyOnHidden`) | boolean | false |  | × |
-| destroyOnHidden | Whether destroy inactive TabPane when change tab | boolean | false | 4.3.0 | × |
+| destroyOnHidden | Whether destroy inactive TabPane when change tab | boolean | false | 4.3.0 | 4.3.2 |
 | hideAdd | Hide plus icon or not. Only works while `type="editable-card"` | boolean | `false` |  | × |
 | indicator | Customize indicator size and alignment | `{ size?: number \| ((origin: number) => number); align?: 'start' \| 'center' \| 'end' }` | - | 4.3.0 | 4.3.0 |
 | ~~indicatorSize~~ | Customize indicator size (deprecated, please use `indicator.size`) | `number \| ((origin: number) => number) \| 'small' \| 'large'` | - | 4.3.0 | 4.3.0 |

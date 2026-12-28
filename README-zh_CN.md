@@ -10,20 +10,20 @@
 
 <div align="center">
 
-基于 Ant Design 设计体系与 Vue 3 的企业级 UI 组件库（全面对齐 `antd@6.7.2`）。
+基于 Ant Design 设计体系与 Vue 3 的企业级 UI 组件库（全面对齐 `antd@6.7.5` 及 `6.8.0` 预览特性）。
 
-[![CI](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml/badge.svg)](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml) [![npm package](https://img.shields.io/npm/v/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) [![npm downloads](https://img.shields.io/npm/dm/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) ![Vue 3](https://img.shields.io/badge/Vue-3.x-42b883.svg?style=flat-square) ![antd 6.7.2 aligned](https://img.shields.io/badge/antd-6.7.2%20aligned-1677ff.svg?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![CI](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml/badge.svg)](https://github.com/HiltonKohler21/ant-design-vue/actions/workflows/test.yml) [![npm package](https://img.shields.io/npm/v/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) [![npm downloads](https://img.shields.io/npm/dm/@hiltonkohler21/ant-design-vue.svg?style=flat-square)](https://www.npmjs.org/package/@hiltonkohler21/ant-design-vue) ![Vue 3](https://img.shields.io/badge/Vue-3.x-42b883.svg?style=flat-square) ![antd 6.7.5 aligned](https://img.shields.io/badge/antd-6.7.5%20aligned-1677ff.svg?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
 
 [English](./README.md) | 简体中文
 
 </div>
 
-## 核心特性（`4.3.1`）
+## 核心特性（`4.3.2`）
 
-- **75 个企业级 Vue 3 组件 + 6 个高频子组件**：基于 Vue 3 组合式 API 与 TypeScript 构建，包含 `Masonry` 瀑布流、`BorderBeam` 边框流光、`Listy` 高性能虚拟分组列表、`Splitter` 分隔面板、`ColorPicker` 颜色选择器、`BackTop` 以及 `Alert.ErrorBoundary`、`Tag.CheckableTagGroup`、`Cascader.Panel`、`Statistic.Timer`、`Space.Addon`、`Tooltip.UniqueProvider`。
-- **默认原生 CSS Variables 与零运行时选项**：`4.3.x` 默认开启 `--ant-*` CSS 变量模式（跨主题样式仅生成一份，3 主题 CSS 体积降低 50.5%），并支持可选 `theme.zeroRuntime` 与 `npm run static-style-extract` 静态样式提取。
-- **完整对齐 `antd@6.7.2` 的 Design Token 体系**：内置 **681 项运行时组件 Design Token**（覆盖 **72 个组件**，与 `antd@6.7.2` 零缺失）、**222 项全局 Token**（与 `antd@6.7.2` 零缺失）及 **781 项带完整中英文说明的组件 Token**（覆盖 **66 个组件**），支持文档页实时检索与一键复制。
-- **函数式语义化 DOM 与全局默认配置**：全库 **61 个组件**支持静态与函数式 `classNames` / `styles`（`({ props }) => ({ ... })`），配备交互式 `#semantic-dom` 可视化预览器（含 **13 个复合子组件交互舞台**）与全量 **72 项 `ConfigProvider` 组件级默认配置**。
+- **75 个企业级 Vue 3 组件 + 6 个高频子组件**：基于 Vue 3 组合式 API 与 TypeScript 构建，包含 `Masonry` 瀑布流、`BorderBeam` 边框流光、`Listy` 高性能虚拟分组列表、`Splitter` 分隔面板、`ColorPicker` 颜色选择器（纯色/渐变与键盘无障碍调色）、`BackTop` 以及 `Alert.ErrorBoundary`、`Tag.CheckableTagGroup`、`Cascader.Panel`、`Statistic.Timer`、`Space.Addon`、`Tooltip.UniqueProvider`。
+- **默认原生 CSS Variables、零运行时与 O(N) 性能优化**：`4.3.x` 默认开启 `--ant-*` CSS 变量模式（跨主题样式仅生成一份，3 主题 CSS 体积降低 50.5%），支持可选 `theme.zeroRuntime` 与 `npm run static-style-extract` 静态样式提取，并同步 `antd@6.7.5` 在 `Table`、`Transfer`、`Row`/`Avatar`、`Checkbox.Group`、`List` 与暗黑主题上的多项 O(N) 性能优化。
+- **完整对齐 `antd@6.7.5` 的 Design Token 体系**：内置 **681 项运行时组件 Design Token**（覆盖 **72 个组件**，与 `antd@6.7.5` 零缺失）、**222 项全局 Token**（含 `screenXXXL: 1920`）及 **781 项带完整中英文说明的组件 Token**（覆盖 **66 个组件**），支持文档页实时检索与一键复制。
+- **函数式语义化 DOM 与全局默认配置**：全库 **61 个组件**支持静态与函数式 `classNames` / `styles`（`({ props }) => ({ ... })`，支持深层嵌套合并），配备交互式 `#semantic-dom` 可视化预览器（含 **13 个复合子组件交互舞台**）与全量 **72 项 `ConfigProvider` 组件级默认配置**（含 10 组件全局 `destroyOnHidden` 与 `pagination.align`）。
 - **74 套国际化语言包与无障碍支持**：开箱支持 **74 套语言包**、完整 `Vue - Official`（Volar）全局类型声明以及 `prefers-reduced-motion` 系统动效偏好适配。
 - **面向 AI 与 Agent 的完整资产**：原生提供 [`llms.txt`](https://hiltonkohler21.github.io/ant-design-vue/llms.txt)、[`llms-small.txt`](https://hiltonkohler21.github.io/ant-design-vue/llms-small.txt)、[`DESIGN.md`](https://hiltonkohler21.github.io/ant-design-vue/design.md)、[面向 AI Agent 指南](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/for-agents-cn) 与 [MCP Server](https://hiltonkohler21.github.io/ant-design-vue/docs/vue/mcp-cn) 文档。
 
@@ -68,7 +68,7 @@ pnpm add @hiltonkohler21/ant-design-vue @ant-design/icons-vue
 
   const date = ref<Dayjs>();
   const { message } = App.useApp();
-  const notify = () => message.success('欢迎使用 Ant Design Vue 4.3.1！');
+  const notify = () => message.success('欢迎使用 Ant Design Vue 4.3.2！');
 </script>
 ```
 

@@ -72,7 +72,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Nt8xR7afyr0AAA
 | value(v-model) | 指定选中项 | string\[] \| number\[] | - |  | × |
 | variant | 形态变体 | `'outlined'` \| `'borderless'` \| `'filled'` \| `'underlined'` | `'outlined'` | 4.3.0 | 4.3.0 |
 
-> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `prefix` \| `suffix` \| `popup.root`。
+> 语义化结构 [SemanticDOM](#semantic-dom) 支持：`root` \| `prefix` \| `suffix` \| `clear`（`4.3.2`）\| `popup.root`。
 
 ### showSearch
 

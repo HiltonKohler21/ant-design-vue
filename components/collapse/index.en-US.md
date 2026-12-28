@@ -29,7 +29,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | collapsible | Specify whether the panels of children be collapsible or the trigger area of collapsible | `header` \| `icon` \| `disabled` | - | 4.0 | × |
 | defaultActiveKey | Key of the initial active panel | string\[] \| string <br> number\[] \| number | - |  | × |
 | ~~destroyInactivePanel~~ | Destroy Inactive Panel (deprecated, please use `destroyOnHidden` instead) | boolean | `false` |  | × |
-| destroyOnHidden | Destroy inactive panel when collapsed | boolean | `false` | 4.3.0 | × |
+| destroyOnHidden | Destroy inactive panel when collapsed | boolean | `false` | 4.3.0 | 4.3.2 |
 | expandIcon | Allow to customize collapse icon | Function(props):VNode \| v-slot:expandIcon="props" | - |  | 4.3.0 |
 | expandIconPlacement | Set expand icon placement | `start` \| `end` | `start` | 4.3.0 | × |
 | ~~expandIconPosition~~ | Set expand icon position, please use `expandIconPlacement` instead | `start` \| `end` \| `left` \| `right` | - | 4.0 | × |

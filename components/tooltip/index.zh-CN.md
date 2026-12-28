@@ -36,7 +36,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*bCbPTJ7LQngAAA
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TooltipProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | color | 背景颜色 | string | - |  | × |
 | defaultOpen | 默认是否显隐 | boolean | false | 4.3.0 | × |
-| destroyOnHidden | 隐藏后是否销毁 tooltip | boolean | false | 4.3.0 | × |
+| destroyOnHidden | 隐藏后是否销毁 tooltip | boolean | false | 4.3.0 | 4.3.2 |
 | destroyTooltipOnHide | 隐藏后是否销毁 tooltip（已废弃，请使用 `destroyOnHidden`） | boolean | false |  | × |
 | getPopupContainer | 浮层渲染父节点，默认渲染到 body 上 | (triggerNode: HTMLElement) => HTMLElement | () => document.body |  | × |
 | mouseEnterDelay | 鼠标移入后延时多少才显示 Tooltip，单位：秒 | number | 0.1 |  | 4.3.0 |

@@ -164,13 +164,13 @@ const {
 | carousel | [Carousel](/components/carousel-cn/#api) | `className`, `style` | 4.3.0 |
 | cascader | [Cascader](/components/cascader-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear`, `expandIcon`, `suffixIcon` | 4.3.0 |
 | checkbox | [Checkbox](/components/checkbox-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
-| collapse | [Collapse](/components/collapse-cn/#api) | `className`, `style`, `classNames`, `styles`, `expandIcon` | 4.3.0 |
-| colorPicker | [ColorPicker](/components/color-picker-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow` | 4.3.0 |
+| collapse | [Collapse](/components/collapse-cn/#api) | `className`, `style`, `classNames`, `styles`, `expandIcon`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
+| colorPicker | [ColorPicker](/components/color-picker-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | datePicker | [DatePicker](/components/date-picker-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear`, `clearIcon`, `suffixIcon` | 4.3.0 |
 | descriptions | [Descriptions](/components/descriptions-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | divider | [Divider](/components/divider-cn/#api) | `className`, `style`, `variant` | 4.3.0 |
-| drawer | [Drawer](/components/drawer-cn/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable` | 4.3.0 |
-| dropdown | [Dropdown](/components/dropdown-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
+| drawer | [Drawer](/components/drawer-cn/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
+| dropdown | [Dropdown](/components/dropdown-cn/#api) | `className`, `style`, `classNames`, `styles`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | empty | [Empty](/components/empty-cn/#api) | `className`, `style`, `classNames`, `styles`, `image` | 4.3.0 |
 | flex | [Flex](/components/flex-cn/#api) | `className`, `style`, `vertical` | 4.3.0 |
 | floatButton | [FloatButton](/components/float-button-cn/#api) | `className`, `style`, `classNames`, `styles`, `backTopIcon` | 4.3.0 |
@@ -188,12 +188,12 @@ const {
 | mentions | [Mentions](/components/mentions-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear` | 4.3.0 |
 | menu | [Menu](/components/menu-cn/#api) | `className`, `style`, `classNames`, `styles`, `expandIcon` | 4.3.0 |
 | message | [Message](/components/message-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
-| modal | [Modal](/components/modal-cn/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable`, `centered`, `okButtonProps`, `cancelButtonProps` | 4.3.0 |
+| modal | [Modal](/components/modal-cn/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable`, `centered`, `okButtonProps`, `cancelButtonProps`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | notification | [Notification](/components/notification-cn/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon` | 4.3.0 |
 | otp | [Input.OTP](/components/input-cn/#inputotp) | `className`, `style`, `classNames`, `styles`, `variant` | 4.3.0 |
-| pagination | [Pagination](/components/pagination-cn/#api) | `className`, `style`, `classNames`, `styles`, `showSizeChanger`, `totalBoundaryShowSizeChanger` | 4.3.0 |
-| popconfirm | [Popconfirm](/components/popconfirm-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay` | 4.3.0 |
-| popover | [Popover](/components/popover-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay` | 4.3.0 |
+| pagination | [Pagination](/components/pagination-cn/#api) | `className`, `style`, `classNames`, `styles`, `align`, `showSizeChanger`, `totalBoundaryShowSizeChanger` | 4.3.0, `align`: 4.3.2 |
+| popconfirm | [Popconfirm](/components/popconfirm-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
+| popover | [Popover](/components/popover-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | progress | [Progress](/components/progress-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | qrcode | [QRCode](/components/qrcode-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | radio | [Radio](/components/radio-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
@@ -207,17 +207,17 @@ const {
 | slider | [Slider](/components/slider-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | space | [Space](/components/space-cn/#api) | `className`, `style`, `classNames`, `styles`, `size` | 3.0 |
 | spin | [Spin](/components/spin-cn/#api) | `className`, `style`, `classNames`, `styles`, `indicator` | 4.3.0 |
-| splitter | [Splitter](/components/splitter-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
+| splitter | [Splitter](/components/splitter-cn/#api) | `className`, `style`, `classNames`, `styles`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | statistic | [Statistic](/components/statistic-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | steps | [Steps](/components/steps-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant` | 4.3.0 |
 | switch | [Switch](/components/switch-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | table | [Table](/components/table-cn/#api) | `className`, `style`, `classNames`, `styles`, `expandable`, `rowKey`, `scroll` | 4.3.0 |
-| tabs | [Tabs](/components/tabs-cn/#api) | `className`, `style`, `classNames`, `styles`, `indicator`, `indicatorSize`, `moreIcon`, `addIcon`, `removeIcon` | 4.3.0 |
+| tabs | [Tabs](/components/tabs-cn/#api) | `className`, `style`, `classNames`, `styles`, `indicator`, `indicatorSize`, `moreIcon`, `addIcon`, `removeIcon`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | tag | [Tag](/components/tag-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `closeIcon`, `closable` | 4.3.0 |
 | textArea | [Input.TextArea](/components/input-cn/#textarea) | `className`, `style`, `classNames`, `styles`, `autocomplete`, `allowClear`, `variant` | 4.3.0 |
 | timePicker | [TimePicker](/components/time-picker-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear`, `clearIcon`, `suffixIcon` | 4.3.0 |
 | timeline | [Timeline](/components/timeline-cn/#api) | `className`, `style`, `classNames`, `styles`, `variant` | 4.3.0 |
-| tooltip | [Tooltip](/components/tooltip-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay` | 4.3.0 |
+| tooltip | [Tooltip](/components/tooltip-cn/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | tour | [Tour](/components/tour-cn/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon` | 4.3.0 |
 | transfer | [Transfer](/components/transfer-cn/#api) | `className`, `style`, `classNames`, `styles`, `selectionsIcon` | 4.3.0 |
 | tree | [Tree](/components/tree-cn/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |

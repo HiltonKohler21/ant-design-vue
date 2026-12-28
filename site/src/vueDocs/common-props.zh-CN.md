@@ -1,6 +1,6 @@
 # 通用属性
 
-`@hiltonkohler21/ant-design-vue@4.3.1` 在组件库层面统一了一组跨组件通用的属性与样式定制协议，涵盖根容器类名、覆盖 **61 个组件**的静态与函数式**语义化 DOM（`classNames` / `styles`）**、视觉形态变体 `variant`、弹层统一销毁策略以及 **72 项 `ConfigProvider` 组件级默认配置**。
+`@hiltonkohler21/ant-design-vue@4.3.2` 在组件库层面统一了一组跨组件通用的属性与样式定制协议，涵盖根容器类名、覆盖 **61 个组件**的静态与函数式**语义化 DOM（`classNames` / `styles`）**、视觉形态变体 `variant`、弹层统一销毁策略（支持 10 个组件通过 `ConfigProvider` 全局默认配置）以及 **72 项 `ConfigProvider` 组件级默认配置**。
 
 > 以下通用属性适用于绝大多数组件；个别无 DOM 容器或特殊结构的组件请以对应组件 API 文档与交互式 `#semantic-dom` 预览器为准。
 
@@ -14,7 +14,7 @@
 | `classNames` | 语义化内部结构类名映射（支持静态对象或函数），用于精细定制组件各部位类名 | `Record<SemanticName, string> \| ((info: { props }) => Record<SemanticName, string>)` | - | `4.2.7` / `4.3.0` |
 | `styles` | 语义化内部结构内联样式映射（支持静态对象或函数），替代 `bodyStyle` / `headStyle` 等旧属性 | `Record<SemanticName, CSSProperties> \| ((info: { props }) => Record<SemanticName, CSSProperties>)` | - | `4.2.7` / `4.3.0` |
 | `variant` | 组件形态变体，替代旧版布尔值 `bordered` 或 `dashed` | 见下方 [形态变体 `variant`](#形态变体-variant) | `outlined` | `4.2.7` / `4.3.0` |
-| `destroyOnHidden` | 隐藏或关闭时销毁内部子节点，替代 `destroyOnClose` / `destroyInactiveTabPane` 等旧属性 | `boolean` | `false` | `4.2.7` |
+| `destroyOnHidden` | 隐藏或关闭时销毁内部子节点，替代 `destroyOnClose` / `destroyInactiveTabPane` 等旧属性（自 `4.3.2` 起支持 10 个组件通过 `ConfigProvider` 全局配置） | `boolean` | `false` | `4.2.7` / `4.3.2` |
 | `prefixCls` | 自定义组件样式前缀（通常通过 `ConfigProvider` 统一配置） | `string` | `ant-<component>` | - |
 
 ## `rootClassName` 与 `class` 的区别

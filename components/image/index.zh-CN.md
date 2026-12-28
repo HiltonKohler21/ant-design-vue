@@ -99,4 +99,4 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LVQ3R5JjjJEAAA
 | onOpenChange | 预览显示状态改变时的回调 | `(open: boolean, info: { current: number }) => void` | - | 4.3.0 |
 | ~~onVisibleChange~~ | 预览显示状态改变时的回调，请使用 `onOpenChange` 替代 | `(visible: boolean, prevVisible: boolean, current?: number) => void` | - | 2.0.0 |
 
-其他属性见 [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)
+其他原生 [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes) 属性（如 `loading`、`decoding`、`referrerpolicy` / `referrerPolicy`、`fetchpriority` / `fetchPriority` 等，`4.3.2` 起完整透传）将直接透传至底层 `<img>` 元素。

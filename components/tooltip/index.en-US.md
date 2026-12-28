@@ -35,7 +35,7 @@ The following APIs are shared by Tooltip, Popconfirm, Popover.
 | classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: TooltipProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | color | The background color | string | - |  | × |
 | defaultOpen | Whether the floating tooltip card is open by default | boolean | `false` | 4.3.0 | × |
-| destroyOnHidden | Whether to destroy tooltip on hide | boolean | false | 4.3.0 | × |
+| destroyOnHidden | Whether to destroy tooltip on hide | boolean | false | 4.3.0 | 4.3.2 |
 | destroyTooltipOnHide | Whether to destroy tooltip on hide (deprecated, please use `destroyOnHidden`) | boolean | false |  | × |
 | getPopupContainer | The DOM container of the tip, the default behavior is to create a `div` element in `body`. | (triggerNode: HTMLElement) => HTMLElement | () => document.body |  | × |
 | mouseEnterDelay | Delay in seconds, before tooltip is shown on mouse enter | number | 0.1 |  | 4.3.0 |

@@ -24,7 +24,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider/#api) |
 | --- | --- | --- | --- | --- | --- |
-| align | Alignment of pagination | `start` \| `center` \| `end` | - | 4.3.0 | × |
+| align | Alignment of pagination | `start` \| `center` \| `end` | - | 4.3.0 | 4.3.2 |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: PaginationProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | components | Customize internal components | { sizeChanger?: Component } | - | 4.3.0 | × |
 | current(v-model) | current page number | number | - |  | × |

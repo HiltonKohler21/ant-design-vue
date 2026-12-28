@@ -29,7 +29,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | closeIcon | Custom close icon. Close button will be hidden when setting to `null` or `false` | VNode \| slot | &lt;CloseOutlined /> |  | 4.3.0 |
 | confirmLoading | Whether to apply loading visual effect for OK button or not | boolean | false |  | × |
 | ~~destroyOnClose~~ | Whether to unmount child components on close. Please use `destroyOnHidden` instead | boolean | false |  | × |
-| destroyOnHidden | Whether to unmount child components when hidden | boolean | false | 4.3.0 | × |
+| destroyOnHidden | Whether to unmount child components when hidden | boolean | false | 4.3.0 | 4.3.2 |
 | focusable | Configuration for focus management in the Modal | `{ trap?: boolean; focusTriggerAfterClose?: boolean }` | - | 4.3.0 | 4.3.0 |
 | ~~focusTriggerAfterClose~~ | Whether need to focus trigger element after dialog is closed. Please use `focusable.focusTriggerAfterClose` instead | boolean | true |  | × |
 | footer | Footer content, set as `:footer="null"` when you don't need default buttons | string \| VNode \| slot \| (originNode: VueNode, extra: { OkBtn, CancelBtn }) => VueNode | (OK and Cancel buttons) | renderFunction: 4.3.0 | × |

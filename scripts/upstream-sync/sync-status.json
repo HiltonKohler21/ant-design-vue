@@ -1,10 +1,19 @@
 {
   "$schema": "./sync-status.schema.json",
   "baseline": {
-    "antd": "6.7.2",
-    "antdMasterCommit": "fdff100719297c25e079e4d0995918155663f348",
-    "antNote": "全面对齐 antd 6.7.2 及 master 分支截至 2026-11-25 的公开 API、缺陷修复、国际化语言包与文档，同时保持 ant-design-vue 4.x 100% 向下兼容",
-    "localVersion": "4.3.1",
+    "antd": "6.7.5",
+    "antdMasterCommit": "af3842dcaf35975e96ecfb72d2666e4c523b5ff1",
+    "antdFeatureVersion": "6.8.0",
+    "antdFeatureItems": [
+      "Table tree showExpandAll (#60283)",
+      "ConfigProvider global destroyOnHidden across 10 components (#59950-#59959)",
+      "ConfigProvider pagination.align (#60236)",
+      "ColorPicker localized clear button aria-label (#59206)",
+      "ColorPicker accessible keyboard arrow-key adjustment (#59897)",
+      "Breadcrumb localized nav landmark & aria-current=page (#59910)"
+    ],
+    "antNote": "全面对齐 antd 6.7.5、master 分支（af3842d）及 feature 6.8.0 核心特性（Table 树形 showExpandAll #60283、ConfigProvider destroyOnHidden #59950-#59959 与 pagination.align #60236、ColorPicker 清除无障碍标签 #59206 与键盘调色 #59897、Breadcrumb 导航地标与 aria-current #59910）的公开 API、性能优化、缺陷修复与 74 套国际化语言包，同时保持 ant-design-vue 4.x 100% 向下兼容",
+    "localVersion": "4.3.2",
     "startedAt": "2026-11-19",
     "strategy": "保持 4.x API 向下兼容，持续追平 antd 6.x 公开 API、性能层、缺陷修复与国际化"
   },
@@ -157,7 +166,7 @@
     }
   ],
   "knownGaps": {
-    "note": "全面追平 antd@6.7.2 + master（fdff100）：大缺口 0、小缺口 0、完全对齐 74/74；全部 72 项 ConfigProvider 组件级默认配置与 61 个组件语义化 DOM 预览器已落地，74 套国际化语言包已同步",
+    "note": "全面追平 antd@6.7.5 + master（af3842d）+ feature 6.8.0 特性项：大缺口 0、小缺口 0、完全对齐 74/74；全部 72 项 ConfigProvider 组件级默认配置（含 10 组件 destroyOnHidden 与 pagination.align）与 61 个组件语义化 DOM 预览器已落地，74 套国际化语言包已同步（含 global.clear、Input.otpCell、ColorPicker.clear、Breadcrumb.label 与多语种翻译修复）",
     "vs_5_29_3": {
       "missingComponents": 0,
       "bigGap": 0,
@@ -170,11 +179,17 @@
       "gap": 0,
       "ok": 74
     },
+    "vs_6_7_5": {
+      "missingComponents": 0,
+      "bigGap": 0,
+      "gap": 0,
+      "ok": 74
+    },
     "remainingBreakdown": "无真实 API 缺口；白名单条目均为 React 专有字段或内部实现细节（如 _skipSemantic、measureDeps、rootPrefixCls、PureList items 等）",
     "whitelistedCount": 45
   },
   "progress": {
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-29",
     "commits": [
       "P1-4 rootClassName 第二批 Input/Mentions/Tabs/Tooltip",
       "P1-3 完成（18 组件 classNames/styles）",
@@ -198,7 +213,9 @@
       "C 阶段：P1-4b 第一批（calc 化 + _realToken）",
       "C 阶段：P1-4b 完成（非法 CSS 归零）",
       "C 阶段：P1-4c zeroRuntime + 静态样式提取",
-      "C 阶段：P1-5 视觉一致性抽检（差异 0）"
+      "C 阶段：P1-5 视觉一致性抽检（差异 0）",
+      "upstream-sync 6.7.5 + master (af3842d): ConfigProvider zeroRuntime 嵌套继承 (#60040)、useMergeSemantic 深层语义合并与 schema 支持 (#59223)、暗色主题复用 presetDarkPalettes (#59979)、screenXXXL=1920 (#60092)、74 套语言包同步与多语种翻译修复",
+      "upstream-sync 6.7.5 + master + feature 6.8.0: Table 树形 showExpandAll (#60283)、ConfigProvider destroyOnHidden (#59950-#59959) 与 pagination.align (#60236)、ColorPicker clear aria-label (#59206) 与键盘调色 (#59897)、Breadcrumb 地标与 aria-current (#59910) 及全量缺陷修复与性能优化"
     ],
     "notes": "大缺口组件从 15 降到 4（config-provider/auto-complete/segmented/slider）；Table 等组件上游无 classNames/styles，已从 P1-3 目标中剔除",
     "nextUp": "可选：antd 6.x 语义化 DOM / API 改名跟踪；ColorPicker 渐变拖拽细化（Masonry/BorderBeam/Listy 已补齐，见 §3.5）",

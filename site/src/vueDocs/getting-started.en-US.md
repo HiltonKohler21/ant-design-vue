@@ -23,7 +23,7 @@ For full Vite configuration, automatic on-demand imports, and dev optimization t
 ## 2. Install Dependencies
 
 ```bash
-npm install @hiltonkohler21/ant-design-vue@4.3.1 @ant-design/icons-vue
+npm install @hiltonkohler21/ant-design-vue@4.3.2 @ant-design/icons-vue
 ```
 
 > `4.x` uses CSS-in-JS with native CSS Variables (enabled by default in 4.3.0). Do **not** import `antd.css`, and `babel-plugin-import` is no longer needed.
@@ -63,7 +63,7 @@ import { App } from '@hiltonkohler21/ant-design-vue';
 
 const date = ref<Dayjs>();
 const { message } = App.useApp();
-const notify = () => message.success('Welcome to Ant Design Vue 4.3.1!');
+const notify = () => message.success('Welcome to Ant Design Vue 4.3.2!');
 </script>
 ```
 

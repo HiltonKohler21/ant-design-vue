@@ -98,4 +98,4 @@ Extends [PreviewType](#previewtype) with additional group preview properties:
 | onOpenChange | Callback when preview open state changes | `(open: boolean, info: { current: number }) => void` | - | 4.3.0 |
 | ~~onVisibleChange~~ | Callback when `visible` changes, please use `onOpenChange` instead | `(visible: boolean, prevVisible: boolean, current?: number) => void` | - | 2.0.0 |
 
-Other attributes [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)
+Other native [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes) attributes (such as `loading`, `decoding`, `referrerpolicy` / `referrerPolicy`, and `fetchpriority` / `fetchPriority`, fully forwarded since `4.3.2`) are forwarded directly to the underlying `<img>` element.

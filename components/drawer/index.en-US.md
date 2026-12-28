@@ -34,7 +34,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | closeIcon | Custom close icon | VueNode \| slot | `<CloseOutlined />` | 3.0.0 | 4.3.0 |
 | ~~contentWrapperStyle~~ | Style of the drawer wrapper of content part (deprecated, use `styles.wrapper` instead) | CSSProperties | - | 3.0.0 | × |
 | ~~destroyOnClose~~ | Whether to unmount child components on closing drawer or not (deprecated, use `destroyOnHidden` instead) | boolean | `false` |  | × |
-| destroyOnHidden | Whether to unmount child components when closing drawer | boolean | `false` | 4.3.0 | × |
+| destroyOnHidden | Whether to unmount child components when closing drawer | boolean | `false` | 4.3.0 | 4.3.2 |
 | drawerRender | Custom drawer panel render | `(node: VueNode) => VueNode` | - | 4.3.0 | × |
 | ~~drawerStyle~~ | Style of the Drawer popup layer (deprecated, use `styles.section` instead) | CSSProperties | - |  | × |
 | extra | Extra actions area at corner | VueNode \| slot | - | 3.0.0 | × |

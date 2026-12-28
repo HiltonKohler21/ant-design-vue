@@ -24,7 +24,7 @@ Common props ref: [Common props](/docs/vue/common-props)
 | classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: SplitterProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | collapsible | `motion` to enable collapse animation, `icon` to customize collapse icons | `{ motion?: boolean; icon?: { start?: VueNode; end?: VueNode } }` | - | 4.3.0 | × |
 | ~~collapsibleIcon~~ | (Deprecated, use `collapsible.icon`) Customize collapsible icons | `{ start?: VueNode; end?: VueNode }` | - | 4.3.0 | × |
-| destroyOnHidden | Destroy panel content when collapsed (size is 0). Applies to all panels, can be overridden per panel | boolean | false | 4.3.0 | × |
+| destroyOnHidden | Destroy panel content when collapsed (size is 0). Applies to all panels, can be overridden per panel | boolean | false | 4.3.0 | 4.3.2 |
 | draggerClassName | Customize dragger class name | `string \| { default?: string; active?: string }` | - | 4.3.0 | × |
 | draggerIcon | Customize dragger icon, pass `null` to hide default icon | `VueNode` | - | 4.3.0 | × |
 | draggerStyle | Customize dragger style | `CSSProperties \| { default?: CSSProperties; active?: CSSProperties }` | - | 4.3.0 | × |

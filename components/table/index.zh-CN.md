@@ -110,7 +110,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Sv8XQ50NB40AAA
 | rowKey | 表格行 key 的取值，可以是字符串或一个函数 | string\|Function(record):string | 'key' |  | 4.3.0 |
 | rowSelection | 列表项是否可选择，[配置项](#rowselection) | object | null |  | × |
 | scroll | 表格是否可滚动，也可以指定滚动区域的宽、高，[配置项](#scroll) | object | - |  | 4.3.0 |
-| showExpandAll | 是否显示当前页可展开行的全部展开控件，仅在使用 `expandedRowRender` 时可用 | boolean | false | 4.3.0 | × |
+| showExpandAll | 是否显示当前页可展开行的全部展开控件，同时支持 `expandedRowRender` 与树形数据（`children`） | boolean | false | 4.3.0, 树形数据: 4.3.2 | × |
 | showExpandColumn | 设置是否展示行展开列 | boolean | true | 3.0 | × |
 | showHeader | 是否显示表头 | boolean | true |  | × |
 | showSorterTooltip | 表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性 | boolean \| [Tooltip props](/components/tooltip-cn/#api) & `{ target?: 'full-header' \| 'sorter-icon' }` | true | 3.0, target: 4.3.0 | × |
@@ -256,7 +256,7 @@ type Breakpoint = 'xxxl' | 'xxl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs';
 | fixed | 控制展开图标是否固定，可选 `true` `'start'` `'end'` `'left'` `'right'` | boolean \| string | false |  |
 | indentSize | 展示树形数据时，每层缩进的宽度，以 px 为单位 | number | 15 |  |
 | rowExpandable | 设置是否允许行展开（`dataSource` 若存在 `children` 字段将不生效） | (record) => boolean | - |  |
-| showExpandAll | 是否显示当前页可展开行的全部展开控件，仅在使用 `expandedRowRender` 时可用 | boolean | false | 4.3.0 |
+| showExpandAll | 是否显示当前页可展开行的全部展开控件，同时支持 `expandedRowRender` 与树形数据（`children`） | boolean | false | 4.3.0, 树形数据: 4.3.2 |
 | showExpandColumn | 是否显示展开图标列 | boolean | true |  |
 | onExpand | 点击展开图标时触发 | Function(expanded, record) | - |  |
 | onExpandAll | 点击全部展开图标时触发 | (expanded: boolean) => void | - | 4.3.0 |

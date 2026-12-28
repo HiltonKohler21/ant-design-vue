@@ -163,13 +163,13 @@ The following properties set default options, `className`, `style`, or semantic 
 | carousel | [Carousel](/components/carousel/#api) | `className`, `style` | 4.3.0 |
 | cascader | [Cascader](/components/cascader/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear`, `expandIcon`, `suffixIcon` | 4.3.0 |
 | checkbox | [Checkbox](/components/checkbox/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
-| collapse | [Collapse](/components/collapse/#api) | `className`, `style`, `classNames`, `styles`, `expandIcon` | 4.3.0 |
-| colorPicker | [ColorPicker](/components/color-picker/#api) | `className`, `style`, `classNames`, `styles`, `arrow` | 4.3.0 |
+| collapse | [Collapse](/components/collapse/#api) | `className`, `style`, `classNames`, `styles`, `expandIcon`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
+| colorPicker | [ColorPicker](/components/color-picker/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | datePicker | [DatePicker](/components/date-picker/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear`, `clearIcon`, `suffixIcon` | 4.3.0 |
 | descriptions | [Descriptions](/components/descriptions/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | divider | [Divider](/components/divider/#api) | `className`, `style`, `variant` | 4.3.0 |
-| drawer | [Drawer](/components/drawer/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable` | 4.3.0 |
-| dropdown | [Dropdown](/components/dropdown/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
+| drawer | [Drawer](/components/drawer/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
+| dropdown | [Dropdown](/components/dropdown/#api) | `className`, `style`, `classNames`, `styles`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | empty | [Empty](/components/empty/#api) | `className`, `style`, `classNames`, `styles`, `image` | 4.3.0 |
 | flex | [Flex](/components/flex/#api) | `className`, `style`, `vertical` | 4.3.0 |
 | floatButton | [FloatButton](/components/float-button/#api) | `className`, `style`, `classNames`, `styles`, `backTopIcon` | 4.3.0 |
@@ -187,12 +187,12 @@ The following properties set default options, `className`, `style`, or semantic 
 | mentions | [Mentions](/components/mentions/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear` | 4.3.0 |
 | menu | [Menu](/components/menu/#api) | `className`, `style`, `classNames`, `styles`, `expandIcon` | 4.3.0 |
 | message | [Message](/components/message/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
-| modal | [Modal](/components/modal/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable`, `centered`, `okButtonProps`, `cancelButtonProps` | 4.3.0 |
+| modal | [Modal](/components/modal/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon`, `closable`, `centered`, `okButtonProps`, `cancelButtonProps`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | notification | [Notification](/components/notification/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon` | 4.3.0 |
 | otp | [Input.OTP](/components/input/#inputotp) | `className`, `style`, `classNames`, `styles`, `variant` | 4.3.0 |
-| pagination | [Pagination](/components/pagination/#api) | `className`, `style`, `classNames`, `styles`, `showSizeChanger`, `totalBoundaryShowSizeChanger` | 4.3.0 |
-| popconfirm | [Popconfirm](/components/popconfirm/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay` | 4.3.0 |
-| popover | [Popover](/components/popover/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay` | 4.3.0 |
+| pagination | [Pagination](/components/pagination/#api) | `className`, `style`, `classNames`, `styles`, `align`, `showSizeChanger`, `totalBoundaryShowSizeChanger` | 4.3.0, `align`: 4.3.2 |
+| popconfirm | [Popconfirm](/components/popconfirm/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
+| popover | [Popover](/components/popover/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | progress | [Progress](/components/progress/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | qrcode | [QRCode](/components/qrcode/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | radio | [Radio](/components/radio/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
@@ -206,17 +206,17 @@ The following properties set default options, `className`, `style`, or semantic 
 | slider | [Slider](/components/slider/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | space | [Space](/components/space/#api) | `className`, `style`, `classNames`, `styles`, `size` | 3.0 |
 | spin | [Spin](/components/spin/#api) | `className`, `style`, `classNames`, `styles`, `indicator` | 4.3.0 |
-| splitter | [Splitter](/components/splitter/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
+| splitter | [Splitter](/components/splitter/#api) | `className`, `style`, `classNames`, `styles`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | statistic | [Statistic](/components/statistic/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | steps | [Steps](/components/steps/#api) | `className`, `style`, `classNames`, `styles`, `variant` | 4.3.0 |
 | switch | [Switch](/components/switch/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |
 | table | [Table](/components/table/#api) | `className`, `style`, `classNames`, `styles`, `expandable`, `rowKey`, `scroll` | 4.3.0 |
-| tabs | [Tabs](/components/tabs/#api) | `className`, `style`, `classNames`, `styles`, `indicator`, `indicatorSize`, `moreIcon`, `addIcon`, `removeIcon` | 4.3.0 |
+| tabs | [Tabs](/components/tabs/#api) | `className`, `style`, `classNames`, `styles`, `indicator`, `indicatorSize`, `moreIcon`, `addIcon`, `removeIcon`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | tag | [Tag](/components/tag/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `closeIcon`, `closable` | 4.3.0 |
 | textArea | [Input.TextArea](/components/input/#textarea) | `className`, `style`, `classNames`, `styles`, `autocomplete`, `allowClear`, `variant` | 4.3.0 |
 | timePicker | [TimePicker](/components/time-picker/#api) | `className`, `style`, `classNames`, `styles`, `variant`, `allowClear`, `clearIcon`, `suffixIcon` | 4.3.0 |
 | timeline | [Timeline](/components/timeline/#api) | `className`, `style`, `classNames`, `styles`, `variant` | 4.3.0 |
-| tooltip | [Tooltip](/components/tooltip/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay` | 4.3.0 |
+| tooltip | [Tooltip](/components/tooltip/#api) | `className`, `style`, `classNames`, `styles`, `arrow`, `trigger`, `mouseEnterDelay`, `mouseLeaveDelay`, `destroyOnHidden` | 4.3.0, `destroyOnHidden`: 4.3.2 |
 | tour | [Tour](/components/tour/#api) | `className`, `style`, `classNames`, `styles`, `closeIcon` | 4.3.0 |
 | transfer | [Transfer](/components/transfer/#api) | `className`, `style`, `classNames`, `styles`, `selectionsIcon` | 4.3.0 |
 | tree | [Tree](/components/tree/#api) | `className`, `style`, `classNames`, `styles` | 4.3.0 |

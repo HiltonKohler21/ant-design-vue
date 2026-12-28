@@ -28,7 +28,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*EHL-QYJofZsAAA
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props: ColorPickerProps }) => Record<[SemanticDOM](#semantic-dom), string> | - | 4.3.0 | 4.3.0 |
 | defaultFormat | 默认颜色格式 | `'hex' \| 'rgb' \| 'hsb'` | `'hex'` | 4.3.0 | × |
 | defaultValue | 默认颜色值 | [ColorType](#colortype) | `#1677ff` | 4.3.0 | × |
-| destroyOnHidden | 关闭后是否销毁弹窗 | boolean | false | 4.3.0 | × |
+| destroyOnHidden | 关闭后是否销毁弹窗 | boolean | false | 4.3.0 | 4.3.2 |
 | ~~destroyTooltipOnHide~~ | 关闭后是否销毁弹窗，请使用 `destroyOnHidden` 替代 | boolean | false | 4.3.0 | × |
 | disabled | 是否禁用 | boolean | false | 4.3.0 | × |
 | disabledAlpha | 是否禁用透明度选择 | boolean | false | 4.3.0 | × |

@@ -1,6 +1,6 @@
 # Ant Design Vue (Compact Index for AI Agents)
 
-> Ant Design Vue 4.3.1 is the enterprise Vue 3 UI library (75 components + 6 new subcomponents) with Composition API, `<script setup>`, TypeScript, CSS-in-JS, native CSS Variables enabled by default, optional `zeroRuntime`, 681 runtime Component Design Tokens across 72 components (781 documented across 66 components + 222 global tokens), 72 `ConfigProvider` configs, and functional Semantic DOM (`classNames`/`styles`) across 61 components.
+> Ant Design Vue 4.3.2 is the enterprise Vue 3 UI library (75 components + 6 new subcomponents, aligned with `antd@6.7.5` + `6.8.0` preview) with Composition API, `<script setup>`, TypeScript, CSS-in-JS, native CSS Variables enabled by default, optional `zeroRuntime`, 681 runtime Component Design Tokens across 72 components (781 documented across 66 components + 222 global tokens), 72 `ConfigProvider` configs (incl. global `destroyOnHidden` & `pagination.align`), and functional Semantic DOM (`classNames`/`styles`) across 61 components.
 
 ## Essential AI Coding Rules
 1. **Script Setup**: Always `<script setup lang="ts">`.
