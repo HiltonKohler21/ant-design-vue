@@ -51,18 +51,21 @@ function collectFilterStates<RecordType>(
         });
       } else {
         // Uncontrolled
+        let filteredValues =
+          init && column.defaultFilteredValue ? column.defaultFilteredValue : undefined;
+        if (!hasFilterDropdown && filteredValues) {
+          filteredValues = filteredValues.map(String);
+        }
         filterStates.push({
           column,
           key: getColumnKey(column, columnPos),
-          filteredKeys: (init && column.defaultFilteredValue
-            ? column.defaultFilteredValue!
-            : undefined) as FilterKey,
+          filteredKeys: filteredValues as FilterKey,
           forceFiltered: column.filtered,
         });
       }
     }
     if ('children' in column) {
-      filterStates = [...filterStates, ...collectFilterStates(column.children, init, columnPos)];
+      filterStates.push(...collectFilterStates(column.children, init, columnPos));
     }
   });
 
@@ -142,13 +145,16 @@ function injectFilter<RecordType>(
 }
 
 export function flattenKeys(filters?: ColumnFilterItem[]) {
-  let keys: FilterValue = [];
-  (filters || []).forEach(({ value, children }) => {
-    keys.push(value);
-    if (children) {
-      keys = [...keys, ...flattenKeys(children)];
-    }
-  });
+  const keys: FilterValue = [];
+  const walk = (list?: ColumnFilterItem[]) => {
+    (list || []).forEach(({ value, children }) => {
+      keys.push(value);
+      if (children) {
+        walk(children);
+      }
+    });
+  };
+  walk(filters);
   return keys;
 }
 
@@ -163,7 +169,8 @@ function generateFilterInfo<RecordType>(filterStates: FilterState<RecordType>[])
       currentFilters[key] = filteredKeys || null;
     } else if (Array.isArray(filteredKeys)) {
       const keys = flattenKeys(filters);
-      currentFilters[key] = keys.filter(originKey => filteredKeys.includes(String(originKey)));
+      const filteredKeySet = new Set(filteredKeys.map(String));
+      currentFilters[key] = keys.filter(originKey => filteredKeySet.has(String(originKey)));
     } else {
       currentFilters[key] = null;
     }
@@ -182,14 +189,19 @@ export function getFilterData<RecordType>(
       filteredKeys,
     } = filterState;
     if (onFilter && filteredKeys && filteredKeys.length) {
-      return currentData.filter(record =>
-        filteredKeys.some(key => {
-          const keys = flattenKeys(filters);
-          const keyIndex = keys.findIndex(k => String(k) === String(key));
-          const realKey = keyIndex !== -1 ? keys[keyIndex] : key;
-          return onFilter(realKey, record);
-        }),
-      );
+      const keys = flattenKeys(filters);
+      const keyMap = new Map<string, FilterValue[number]>();
+      keys.forEach(k => {
+        const strKey = String(k);
+        if (!keyMap.has(strKey)) {
+          keyMap.set(strKey, k);
+        }
+      });
+      const realKeys = filteredKeys.map(key => {
+        const strKey = String(key);
+        return keyMap.has(strKey) ? keyMap.get(strKey)! : key;
+      });
+      return currentData.filter(record => realKeys.some(realKey => onFilter(realKey, record)));
     }
     return currentData;
   }, data);

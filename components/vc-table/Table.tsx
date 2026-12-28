@@ -35,6 +35,10 @@ import useSticky from './hooks/useSticky';
 import FixedHolder from './FixedHolder';
 import type { CSSProperties, ShallowRef } from 'vue';
 import {
+  Comment,
+  Fragment,
+  Text,
+  isVNode,
   markRaw,
   onUpdated,
   computed,
@@ -142,6 +146,29 @@ function isBodyColumnEqual(
     if (!BODY_IGNORED_COLUMN_KEYS.has(nextKeys[i])) nextChecked += 1;
   }
   return prevChecked === nextChecked;
+}
+
+function hasSummaryContent(node: any): boolean {
+  if (node === undefined || node === null || typeof node === 'boolean') {
+    return false;
+  }
+  if (Array.isArray(node)) {
+    return node.some(item => hasSummaryContent(item));
+  }
+  if (isVNode(node)) {
+    if (node.type === Comment) {
+      return false;
+    }
+    if (node.type === Fragment) {
+      return hasSummaryContent(node.children);
+    }
+    if (node.type === Text) {
+      return typeof node.children === 'string'
+        ? node.children.trim() !== ''
+        : node.children != null;
+    }
+  }
+  return true;
 }
 
 export const INTERNAL_HOOKS = 'rc-table-internal-hook';
@@ -880,6 +907,7 @@ export default defineComponent({
       const TableComponent = getComponent(['table'], 'table');
       const customizeScrollBody = getComponent(['body']) as unknown as CustomizeScrollBody<any>;
       const summaryNode = slots.summary?.({ pageData: mergedData.value });
+      const hasSummary = hasSummaryContent(summaryNode);
 
       let groupTableNode = () => null;
 
@@ -945,7 +973,7 @@ export default defineComponent({
               >
                 {bodyColGroup()}
                 {bodyTable()}
-                {!fixFooter.value && summaryNode && (
+                {!fixFooter.value && hasSummary && (
                   <Footer stickyOffsets={stickyOffsets.value} flattenColumns={flattenColumns.value}>
                     {summaryNode}
                   </Footer>
@@ -1036,7 +1064,7 @@ export default defineComponent({
               {bodyColGroup()}
               {showHeader !== false && <Header {...headerProps} {...columnContext.value} />}
               {bodyTable()}
-              {summaryNode && (
+              {hasSummary && (
                 <Footer stickyOffsets={stickyOffsets.value} flattenColumns={flattenColumns.value}>
                   {summaryNode}
                 </Footer>

@@ -61,6 +61,7 @@ function renderFilterItems({
   searchValue: string;
   filterSearch: FilterSearchType;
 }) {
+  const filteredKeySet = new Set(filteredKeys.map(String));
   return filters.map((filter, index) => {
     const key = String(filter.value);
 
@@ -87,7 +88,7 @@ function renderFilterItems({
 
     const item = (
       <MenuItem key={filter.value !== undefined ? key : index}>
-        <Component checked={filteredKeys.includes(key)} />
+        <Component checked={filteredKeySet.has(key)} />
         <span>{filter.text}</span>
       </MenuItem>
     );
@@ -222,7 +223,7 @@ export default defineComponent<FilterDropdownProps<any>>({
 
     const onCheck = (keys: Key[], { node, checked }: { node: EventDataNode; checked: boolean }) => {
       if (!props.filterMultiple) {
-        onSelectKeys({ selectedKeys: checked && node.key ? [node.key] : [] });
+        onSelectKeys({ selectedKeys: checked && node.key !== undefined ? [node.key] : [] });
       } else {
         onSelectKeys({ selectedKeys: keys as Key[] });
       }
@@ -231,13 +232,19 @@ export default defineComponent<FilterDropdownProps<any>>({
     watch(
       propFilteredKeys,
       () => {
-        if (!visible.value) {
+        if (!mergedVisible.value) {
           return;
         }
         onSelectKeys({ selectedKeys: propFilteredKeys.value || [] });
       },
       { immediate: true },
     );
+
+    watch(mergedVisible, isOpen => {
+      if (isOpen && propFilteredKeys.value !== undefined) {
+        onSelectKeys({ selectedKeys: propFilteredKeys.value || [] });
+      }
+    });
 
     // const expandKeys = shallowRef(filterFlattenKeys.value.slice());
     // const onExpandChange = keys => (expandKeys.value = keys);
@@ -335,7 +342,7 @@ export default defineComponent<FilterDropdownProps<any>>({
 
     const onCheckAll = (e: CheckboxChangeEvent) => {
       if (e.target.checked) {
-        const allFilterKeys = filterFlattenKeys.value;
+        const allFilterKeys = filterFlattenKeys.value.map(key => String(key));
         filteredKeys.value = allFilterKeys;
       } else {
         filteredKeys.value = [];
@@ -373,6 +380,7 @@ export default defineComponent<FilterDropdownProps<any>>({
     );
     const getFilterComponent = () => {
       const selectedKeys = filteredKeys.value;
+      const stringSelectedKeys = selectedKeys.map(String);
       const {
         column,
         locale,
@@ -432,8 +440,8 @@ export default defineComponent<FilterDropdownProps<any>>({
                 checkStrictly={!filterMultiple}
                 class={`${dropdownPrefixCls}-menu`}
                 onCheck={onCheck}
-                checkedKeys={selectedKeys}
-                selectedKeys={selectedKeys}
+                checkedKeys={stringSelectedKeys}
+                selectedKeys={stringSelectedKeys}
                 showIcon={false}
                 treeData={treeData.value}
                 autoExpandParent
@@ -471,7 +479,7 @@ export default defineComponent<FilterDropdownProps<any>>({
             onClick={onMenuClick}
             onSelect={onSelectKeys}
             onDeselect={onSelectKeys}
-            selectedKeys={selectedKeys}
+            selectedKeys={stringSelectedKeys}
             getPopupContainer={getPopupContainer}
             openKeys={openKeys.value}
             onOpenChange={onOpenChange}
@@ -495,7 +503,7 @@ export default defineComponent<FilterDropdownProps<any>>({
       if (props.column.filterResetToDefaultFilteredValue) {
         return isEqual(
           (props.column.defaultFilteredValue || []).map(key => String(key)),
-          selectedKeys,
+          selectedKeys.map(String),
           true,
         );
       }

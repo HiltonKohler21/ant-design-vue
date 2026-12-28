@@ -70,6 +70,17 @@ export default defineComponent({
       registeredValues.value = valuseMap;
     });
 
+    const mergedValueSet = computed(() => new Set(mergedValue.value));
+    const optionIndexMap = computed(() => {
+      const map = new Map();
+      options.value.forEach((opt, index) => {
+        if (!map.has(opt.value)) {
+          map.set(opt.value, index);
+        }
+      });
+      return map;
+    });
+
     const toggleOption = (option: CheckboxOptionType) => {
       const optionIndex = mergedValue.value.indexOf(option.value);
       const value = [...mergedValue.value];
@@ -81,11 +92,12 @@ export default defineComponent({
       if (props.value === undefined) {
         mergedValue.value = value;
       }
+      const indexMap = optionIndexMap.value;
       const val = value
         .filter(val => registeredValues.value.has(val))
         .sort((a, b) => {
-          const indexA = options.value.findIndex(opt => opt.value === a);
-          const indexB = options.value.findIndex(opt => opt.value === b);
+          const indexA = indexMap.get(a) ?? -1;
+          const indexB = indexMap.get(b) ?? -1;
           return indexA - indexB;
         });
       emit('update:value', val);
@@ -131,6 +143,7 @@ export default defineComponent({
       registerValue,
       toggleOption,
       mergedValue,
+      mergedValueSet,
       name: computed(() => props.name),
       disabled: computed(() => props.disabled),
       classNames: itemSemanticClassNames,
@@ -144,14 +157,15 @@ export default defineComponent({
       const [mergedClassNames, mergedStyles] = mergedSemantic.value;
       let children = null;
       if (options.value && options.value.length > 0) {
+        const valueSet = mergedValueSet.value;
         children = options.value.map(option => (
           <Checkbox
             prefixCls={prefixCls.value}
-            key={option.value.toString()}
+            key={`${typeof option.value}-${String(option.value)}`}
             disabled={'disabled' in option ? option.disabled : props.disabled}
             indeterminate={option.indeterminate}
             value={option.value}
-            checked={mergedValue.value.indexOf(option.value) !== -1}
+            checked={valueSet.has(option.value)}
             onChange={option.onChange}
             class={classNames(`${groupPrefixCls.value}-item`, option.className)}
             style={option.style}

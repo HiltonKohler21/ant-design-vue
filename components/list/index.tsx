@@ -203,19 +203,14 @@ const List = defineComponent({
     });
 
     const splitDataSource = computed(() => {
-      let dd = [...props.dataSource];
       if (props.pagination) {
-        if (
-          props.dataSource.length >
-          (paginationProps.value.current - 1) * paginationProps.value.pageSize
-        ) {
-          dd = [...props.dataSource].splice(
-            (paginationProps.value.current - 1) * paginationProps.value.pageSize,
-            paginationProps.value.pageSize,
-          );
+        const { current, pageSize } = paginationProps.value;
+        const start = Math.max(0, (current - 1) * pageSize);
+        if (props.dataSource.length > start) {
+          return props.dataSource.slice(start, start + pageSize);
         }
       }
-      return dd;
+      return props.dataSource;
     });
 
     const screens = useBreakpoint();

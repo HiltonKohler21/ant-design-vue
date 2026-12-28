@@ -38,6 +38,12 @@ export const SELECTION_ALL = 'SELECT_ALL' as const;
 export const SELECTION_INVERT = 'SELECT_INVERT' as const;
 export const SELECTION_NONE = 'SELECT_NONE' as const;
 const EMPTY_LIST: Key[] = [];
+const EMPTY_DATA: any[] = [];
+const EMPTY_CHECKBOX_PROPS_MAP = new Map<Key, Partial<CheckboxProps>>();
+
+function hasKeyEntity(entities: Record<Key, any> | null | undefined, key: Key): boolean {
+  return Boolean(entities && Object.prototype.hasOwnProperty.call(entities, key));
+}
 interface UseSelectionConfig<RecordType> {
   prefixCls: Ref<string>;
   pageData: Ref<RecordType[]>;
@@ -56,16 +62,16 @@ export type INTERNAL_SELECTION_ITEM =
   | typeof SELECTION_INVERT
   | typeof SELECTION_NONE;
 
-function flattenData<RecordType>(childrenColumnName: string, data: RecordType[]): RecordType[] {
-  let list: RecordType[] = [];
+function flattenData<RecordType>(
+  childrenColumnName: string,
+  data: RecordType[],
+  list: RecordType[] = [],
+): RecordType[] {
   (data || []).forEach(record => {
     list.push(record);
 
     if (record && typeof record === 'object' && childrenColumnName in record) {
-      list = [
-        ...list,
-        ...flattenData<RecordType>(childrenColumnName, (record as any)[childrenColumnName]),
-      ];
+      flattenData<RecordType>(childrenColumnName, (record as any)[childrenColumnName], list);
     }
   });
 
@@ -99,14 +105,16 @@ export default function useSelection<RecordType>(
     if (mergedRowSelection.value.preserveSelectedRowKeys) {
       const newCache = new Map<Key, RecordType>();
       // Keep key if mark as preserveSelectedRowKeys
-      keys.forEach(key => {
+      (keys || []).forEach(key => {
         let record = configRef.getRecordByKey(key);
 
         if (!record && preserveRecordsRef.value.has(key)) {
           record = preserveRecordsRef.value.get(key)!;
         }
 
-        newCache.set(key, record);
+        if (record !== undefined) {
+          newCache.set(key, record);
+        }
       });
       // Refresh to new cache
       preserveRecordsRef.value = newCache;
@@ -128,11 +136,16 @@ export default function useSelection<RecordType>(
 
   // Get flatten data
   const flattedData = computed(() =>
-    flattenData(configRef.childrenColumnName.value, configRef.pageData.value),
+    rowSelectionRef.value
+      ? flattenData(configRef.childrenColumnName.value, configRef.pageData.value)
+      : (EMPTY_DATA as RecordType[]),
   );
 
   // Get all checkbox props
   const checkboxPropsMap = computed(() => {
+    if (!rowSelectionRef.value) {
+      return EMPTY_CHECKBOX_PROPS_MAP;
+    }
     const map = new Map<Key, Partial<CheckboxProps>>();
     const getRowKey = configRef.getRowKey.value;
     const getCheckboxProps = mergedRowSelection.value.getCheckboxProps;
@@ -162,10 +175,37 @@ export default function useSelection<RecordType>(
     if (mergedRowSelection.value.checkStrictly) {
       return [mergedSelectedKeys.value || [], []];
     }
+    const rawKeys = mergedSelectedKeys.value || [];
+    const entities = keyEntities.value;
+    if (mergedRowSelection.value.preserveSelectedRowKeys) {
+      const preservedKeys: Key[] = [];
+      const existKeys: Key[] = [];
+      rawKeys.forEach(key => {
+        if (hasKeyEntity(entities, key)) {
+          existKeys.push(key);
+        } else {
+          preservedKeys.push(key);
+        }
+      });
+      const { checkedKeys, halfCheckedKeys } = conductCheck(
+        existKeys,
+        true,
+        entities,
+        maxLevel.value,
+        levelEntities.value,
+        isCheckboxDisabled as any,
+      );
+      if (preservedKeys.length) {
+        const mergedSet = new Set(preservedKeys);
+        (checkedKeys || []).forEach(key => mergedSet.add(key));
+        return [Array.from(mergedSet), halfCheckedKeys];
+      }
+      return [checkedKeys || [], halfCheckedKeys];
+    }
     const { checkedKeys, halfCheckedKeys } = conductCheck(
-      mergedSelectedKeys.value,
+      rawKeys,
       true,
-      keyEntities.value,
+      entities,
       maxLevel.value,
       levelEntities.value,
       isCheckboxDisabled as any,
@@ -207,7 +247,9 @@ export default function useSelection<RecordType>(
     const { getRecordByKey } = configRef;
     if (preserveSelectedRowKeys) {
       availableKeys = keys;
-      records = keys.map(key => preserveRecordsRef.value.get(key)!);
+      records = keys
+        .map(key => preserveRecordsRef.value.get(key))
+        .filter((record): record is RecordType => record !== undefined);
     } else {
       // Filter key which not exist in the `dataSource`
       availableKeys = [];
@@ -401,8 +443,10 @@ export default function useSelection<RecordType>(
               const rangeKeys = recordKeys.slice(startIndex, endIndex + 1);
               const changedKeys: Key[] = [];
               const nextKeySet = new Set(derivedSelectedKeySet.value);
+              const isAllRangeSelected = rangeKeys.every(recordKey => nextKeySet.has(recordKey));
+              const nextSelected = !isAllRangeSelected;
 
-              if (currentChecked) {
+              if (!nextSelected) {
                 rangeKeys.forEach(recordKey => {
                   if (nextKeySet.has(recordKey)) {
                     changedKeys.push(recordKey);
@@ -420,7 +464,7 @@ export default function useSelection<RecordType>(
 
               const keys = Array.from(nextKeySet);
               onSelectMultiple?.(
-                !currentChecked,
+                nextSelected,
                 keys.map(recordKey => getRecordByKey(recordKey)),
                 changedKeys.map(recordKey => getRecordByKey(recordKey)),
               );
@@ -435,11 +479,24 @@ export default function useSelection<RecordType>(
                   : arrAdd(originCheckedKeys, key);
                 triggerSingleSelection(key, !currentChecked, checkedKeys, nativeEvent);
               } else {
+                const entities = keyEntities.value;
+                const preserveKeys = mergedRowSelection.value.preserveSelectedRowKeys;
+                const preservedKeys: Key[] = [];
+                const existOriginKeys: Key[] = [];
+                if (preserveKeys) {
+                  originCheckedKeys.forEach(k => {
+                    if (hasKeyEntity(entities, k)) {
+                      existOriginKeys.push(k);
+                    } else {
+                      preservedKeys.push(k);
+                    }
+                  });
+                }
                 // Always fill first
                 const result = conductCheck(
-                  [...originCheckedKeys, key],
+                  [...(preserveKeys ? existOriginKeys : originCheckedKeys), key],
                   true,
-                  keyEntities.value,
+                  entities,
                   maxLevel.value,
                   levelEntities.value,
                   isCheckboxDisabled as any,
@@ -454,11 +511,17 @@ export default function useSelection<RecordType>(
                   nextCheckedKeys = conductCheck(
                     Array.from(tempKeySet),
                     { checked: false, halfCheckedKeys },
-                    keyEntities.value,
+                    entities,
                     maxLevel.value,
                     levelEntities.value,
                     isCheckboxDisabled as any,
                   ).checkedKeys;
+                }
+
+                if (preservedKeys.length) {
+                  const nextKeySet = new Set(preservedKeys);
+                  nextCheckedKeys.forEach(k => nextKeySet.add(k));
+                  nextCheckedKeys = Array.from(nextKeySet);
                 }
 
                 triggerSingleSelection(key, !currentChecked, nextCheckedKeys, nativeEvent);
@@ -508,7 +571,7 @@ export default function useSelection<RecordType>(
     // Record key only need check with enabled
     const recordKeys = flattedData.value
       .map(getRowKey.value)
-      .filter(key => !checkboxPropsMap.value.get(key)!.disabled);
+      .filter(key => !checkboxPropsMap.value.get(key)?.disabled);
     const checkedCurrentAll = recordKeys.every(key => keySet.has(key));
     const checkedCurrentSome = recordKeys.some(key => keySet.has(key));
 
@@ -574,19 +637,23 @@ export default function useSelection<RecordType>(
         );
       }
 
-      const allDisabledData = flattedData.value
-        .map((record, index) => {
-          const key = getRowKey.value(record, index);
-          const checkboxProps = checkboxPropsMap.value.get(key) || {};
-          return { checked: keySet.has(key), ...checkboxProps };
-        })
-        .filter(({ disabled }) => disabled);
+      let allDisabled = false;
+      let allDisabledAndChecked = false;
+      let allDisabledSomeChecked = false;
+      if (flattedDataLength.value > 0 && recordKeys.length === 0) {
+        const allDisabledData = flattedData.value
+          .map((record, index) => {
+            const key = getRowKey.value(record, index);
+            const checkboxProps = checkboxPropsMap.value.get(key) || {};
+            return { checked: keySet.has(key), ...checkboxProps };
+          })
+          .filter(({ disabled }) => disabled);
 
-      const allDisabled =
-        !!allDisabledData.length && allDisabledData.length === flattedDataLength.value;
-
-      const allDisabledAndChecked = allDisabled && allDisabledData.every(({ checked }) => checked);
-      const allDisabledSomeChecked = allDisabled && allDisabledData.some(({ checked }) => checked);
+        allDisabled =
+          !!allDisabledData.length && allDisabledData.length === flattedDataLength.value;
+        allDisabledAndChecked = allDisabled && allDisabledData.every(({ checked }) => checked);
+        allDisabledSomeChecked = allDisabled && allDisabledData.some(({ checked }) => checked);
+      }
 
       const titleCheckboxProps = mergedRowSelection.value.getTitleCheckboxProps?.() || {};
       title = !hideSelectAll && (

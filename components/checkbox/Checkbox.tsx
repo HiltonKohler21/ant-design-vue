@@ -176,7 +176,9 @@ export default defineComponent({
           checkboxGroup.toggleOption({ label: children, value: props.value });
         };
         checkboxProps.name = checkboxGroup.name.value;
-        mergedChecked = checkboxGroup.mergedValue.value.includes(props.value);
+        mergedChecked = checkboxGroup.mergedValueSet
+          ? checkboxGroup.mergedValueSet.value.has(props.value)
+          : checkboxGroup.mergedValue.value.includes(props.value);
         checkboxProps.checked = mergedChecked;
         checkboxProps.disabled = mergedDisabled.value || contextDisabled.value;
         checkboxProps.indeterminate = indeterminate;

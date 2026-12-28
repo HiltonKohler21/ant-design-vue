@@ -213,10 +213,18 @@ const Transfer = defineComponent({
     watch(
       () => props.selectedKeys,
       () => {
-        sourceSelectedKeys.value =
-          props.selectedKeys?.filter(key => props.targetKeys.indexOf(key) === -1) || [];
-        targetSelectedKeys.value =
-          props.selectedKeys?.filter(key => props.targetKeys.indexOf(key) > -1) || [];
+        const targetKeySet = new Set(props.targetKeys || []);
+        const nextSource: string[] = [];
+        const nextTarget: string[] = [];
+        props.selectedKeys?.forEach(key => {
+          if (targetKeySet.has(key)) {
+            nextTarget.push(key);
+          } else {
+            nextSource.push(key);
+          }
+        });
+        sourceSelectedKeys.value = nextSource;
+        targetSelectedKeys.value = nextTarget;
       },
       { immediate: true },
     );
@@ -340,7 +348,8 @@ const Transfer = defineComponent({
     };
     const onRightItemRemove = (targetedKeys: string[]) => {
       const { targetKeys = [] } = props;
-      const newTargetKeys = targetKeys.filter(key => !targetedKeys.includes(key));
+      const targetedKeySet = new Set(targetedKeys);
+      const newTargetKeys = targetKeys.filter(key => !targetedKeySet.has(key));
       emit('update:targetKeys', newTargetKeys);
       emit('change', newTargetKeys, 'left', [...targetedKeys]);
     };
@@ -417,6 +426,7 @@ const Transfer = defineComponent({
       const mergedPropsForSemantic: TransferProps = {
         ...props,
         actions: mergedActions,
+        status: mergedStatus.value as InputStatus,
       };
 
       const [mergedClassNames, mergedStyles] = mergeSemantic<
@@ -519,7 +529,7 @@ const Transfer = defineComponent({
             renderList={children}
             onScroll={handleLeftScroll}
             disabled={disabled}
-            direction={direction.value === 'rtl' ? 'right' : 'left'}
+            direction="left"
             showSelectAll={showSelectAll}
             selectAllLabel={selectAllLabels[0] || slots.leftSelectAllLabel}
             selectionsIcon={mergedSelectionsIcon}
@@ -561,7 +571,7 @@ const Transfer = defineComponent({
             renderList={children}
             onScroll={handleRightScroll}
             disabled={disabled}
-            direction={direction.value === 'rtl' ? 'left' : 'right'}
+            direction="right"
             showSelectAll={showSelectAll}
             selectAllLabel={selectAllLabels[1] || slots.rightSelectAllLabel}
             selectionsIcon={mergedSelectionsIcon}

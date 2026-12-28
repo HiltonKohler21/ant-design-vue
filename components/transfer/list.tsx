@@ -120,7 +120,12 @@ export default defineComponent({
         const { renderedText } = renderedItem;
 
         // Filter skip
-        if (filterValue.value && filterValue.value.trim() && !matchFilter(renderedText, item)) {
+        if (
+          props.showSearch &&
+          filterValue.value &&
+          filterValue.value.trim() &&
+          !matchFilter(renderedText, item)
+        ) {
           return null;
         }
 
@@ -147,10 +152,13 @@ export default defineComponent({
       return getEnabledItemKeys(filteredItems.value);
     });
 
-    const getNewSelectKeys = (keys, unCheckedKeys) => {
-      return Array.from(new Set([...keys, ...props.checkedKeys])).filter(
-        key => unCheckedKeys.indexOf(key) === -1,
-      );
+    const getNewSelectKeys = (keys: string[], unCheckedKeys: string[]) => {
+      const unCheckedKeySet = new Set(unCheckedKeys);
+      const nextKeySet = new Set([...keys, ...props.checkedKeys]);
+      unCheckedKeySet.forEach(key => {
+        nextKeySet.delete(key);
+      });
+      return Array.from(nextKeySet);
     };
 
     const getCheckBox = ({ disabled, prefixCls }: { disabled?: boolean; prefixCls?: string }) => {
@@ -169,6 +177,7 @@ export default defineComponent({
               getNewSelectKeys(!checkedAll ? keys : [], checkedAll ? props.checkedKeys : []),
             );
           }}
+          skipGroup
         />
       );
 

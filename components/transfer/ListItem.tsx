@@ -111,6 +111,7 @@ export default defineComponent({
                   style={semanticStyles?.itemIcon}
                   checked={checked}
                   disabled={disabled || item.disabled}
+                  skipGroup
                 />
                 {labelNode}
               </li>

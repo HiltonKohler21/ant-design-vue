@@ -194,7 +194,7 @@ export default defineComponent({
           if (typeof option === 'string' || typeof option === 'number') {
             return (
               <Radio
-                key={option}
+                key={`radio-group-value-options-${typeof option}-${option}`}
                 prefixCls={prefixCls.value}
                 disabled={props.disabled}
                 value={option}
@@ -217,7 +217,7 @@ export default defineComponent({
           } = option as RadioGroupChildOption;
           return (
             <Radio
-              key={`radio-group-value-options-${value}`}
+              key={`radio-group-value-options-${typeof value}-${String(value)}`}
               prefixCls={prefixCls.value}
               disabled={disabled || props.disabled}
               value={value}

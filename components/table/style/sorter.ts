@@ -33,6 +33,11 @@ const genSorterStyle: GenerateStyle<TableToken, CSSObject> = token => {
         `]: {
           background: token.tableFixedHeaderSortActiveBg,
         },
+
+        [`${componentCls}-row-expand-icon`]: {
+          position: 'relative',
+          zIndex: 2,
+        },
       },
 
       [`${componentCls}-thead th${componentCls}-column-sort`]: {

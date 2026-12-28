@@ -54,10 +54,10 @@ const ListBody = defineComponent({
   emits: ['itemSelect', 'itemRemove', 'scroll'],
   setup(props, { emit, expose }) {
     const current = ref(1);
+    const selectedKeySet = computed(() => new Set(props.selectedKeys));
 
     const handleItemSelect = (item: TransferItem) => {
-      const { selectedKeys } = props;
-      const checked = selectedKeys.indexOf(item.key) >= 0;
+      const checked = selectedKeySet.value.has(item.key);
       emit('itemSelect', item.key, !checked);
     };
 
@@ -109,7 +109,6 @@ const ListBody = defineComponent({
       const {
         prefixCls,
         filteredRenderItems,
-        selectedKeys,
         disabled: globalDisabled,
         showRemove,
         classNames: semanticClassNames,
@@ -135,9 +134,10 @@ const ListBody = defineComponent({
         );
       }
 
+      const checkedSet = selectedKeySet.value;
       const itemsList = items.value.map(({ renderedEl, renderedText, item }: any) => {
         const { disabled } = item;
-        const checked = selectedKeys.indexOf(item.key) >= 0;
+        const checked = checkedSet.has(item.key);
 
         return (
           <ListItem

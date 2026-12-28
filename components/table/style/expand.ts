@@ -81,6 +81,10 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = token => {
           background: 'currentcolor',
           transition: `transform ${motionDurationSlow} ease-out`,
           content: '""',
+
+          '@media (forced-colors: active)': {
+            background: 'ButtonText',
+          },
         },
 
         '&::before': {
@@ -124,6 +128,12 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = token => {
         marginTop: expandIconMarginTop,
         marginInlineEnd: paddingXS,
       },
+
+      [`${componentCls}-thead > tr > th:not(${componentCls}-row-expand-icon-cell) ${componentCls}-row-expand-icon`]:
+        {
+          marginTop: expandIconMarginTop,
+          marginInlineEnd: paddingXS,
+        },
 
       [`tr${componentCls}-expanded-row`]: {
         '&, &:hover': {

@@ -114,14 +114,28 @@ const CheckableTagGroup = defineComponent({
       });
     });
 
+    const normalizedValue = computed<CheckableTagValue | CheckableTagValue[] | null>(() => {
+      const val = mergedValue.value;
+      if (props.multiple) {
+        if (Array.isArray(val)) {
+          return val;
+        }
+        return val !== null && val !== undefined ? [val] : [];
+      }
+      if (Array.isArray(val)) {
+        return val.length > 0 ? val[0] : null;
+      }
+      return val ?? null;
+    });
+
     const handleChange = (checked: boolean, option: CheckableTagOption<CheckableTagValue>) => {
       let newValue: CheckableTagValue | CheckableTagValue[] | null = null;
       if (props.multiple) {
-        const valueList = Array.isArray(mergedValue.value)
-          ? (mergedValue.value as CheckableTagValue[])
-          : [];
+        const valueList = normalizedValue.value as CheckableTagValue[];
         newValue = checked
-          ? [...valueList, option.value]
+          ? valueList.includes(option.value)
+            ? valueList
+            : [...valueList, option.value]
           : valueList.filter(item => item !== option.value);
       } else {
         newValue = checked ? option.value : null;
@@ -169,8 +183,8 @@ const CheckableTagGroup = defineComponent({
         >
           {parsedOptions.value.map(option => {
             const isChecked = props.multiple
-              ? (Array.isArray(mergedValue.value) ? mergedValue.value : []).includes(option.value)
-              : mergedValue.value === option.value;
+              ? (normalizedValue.value as CheckableTagValue[]).includes(option.value)
+              : normalizedValue.value === option.value;
             return (
               <CheckableTag
                 key={option.value}

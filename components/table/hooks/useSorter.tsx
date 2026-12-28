@@ -209,7 +209,9 @@ function injectSorter<RecordType>(
           );
         },
         customHeaderCell: col => {
-          const cell = (column.customHeaderCell && column.customHeaderCell(col)) || {};
+          const cell = {
+            ...((column.customHeaderCell && column.customHeaderCell(col)) || {}),
+          };
           const originOnClick = cell.onClick;
           const originOKeyDown = cell.onKeydown;
           cell.onClick = (event: MouseEvent) => {
@@ -225,7 +227,10 @@ function injectSorter<RecordType>(
             }
           };
           cell.onKeydown = (event: KeyboardEvent) => {
-            if (event.keyCode === KeyCode.ENTER) {
+            if (
+              (event.keyCode === KeyCode.ENTER || event.key === 'Enter') &&
+              event.target === event.currentTarget
+            ) {
               triggerSorter({
                 column,
                 key: columnKey,

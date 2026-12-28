@@ -5,7 +5,7 @@ export function getColumnKey<RecordType>(column: ColumnType<RecordType>, default
   if ('key' in column && column.key !== undefined && column.key !== null) {
     return column.key;
   }
-  if (column.dataIndex) {
+  if (column.dataIndex || column.dataIndex === 0) {
     return (Array.isArray(column.dataIndex) ? column.dataIndex.join('.') : column.dataIndex) as Key;
   }
 

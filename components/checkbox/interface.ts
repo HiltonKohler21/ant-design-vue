@@ -130,6 +130,7 @@ export type CheckboxGroupContext = {
   name: Ref<string>;
   disabled: Ref<boolean>;
   mergedValue: Ref<CheckboxValueType[]>;
+  mergedValueSet?: Ref<Set<CheckboxValueType>>;
   classNames?: Ref<CheckboxSemanticClassNames | undefined>;
   styles?: Ref<CheckboxSemanticStyles | undefined>;
 };

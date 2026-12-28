@@ -765,16 +765,6 @@ const InternalTable = defineComponent({
       return raw;
     });
 
-    const mergedShowExpandAll = computed(() =>
-      Boolean(
-        (props.showExpandAll ?? props.expandable?.showExpandAll) && mergedExpandedRowRender.value,
-      ),
-    );
-
-    const mergedExpandColumnTitle = computed(
-      () => props.expandColumnTitle ?? props.expandable?.columnTitle,
-    );
-
     const expandType = computed<ExpandType>(() => {
       if (rawData.value.some(item => (item as any)?.[childrenColumnName.value])) {
         return 'nest';
@@ -786,6 +776,17 @@ const InternalTable = defineComponent({
 
       return null;
     });
+
+    const mergedShowExpandAll = computed(() =>
+      Boolean(
+        (props.showExpandAll ?? props.expandable?.showExpandAll) &&
+          (expandType.value === 'row' || expandType.value === 'nest'),
+      ),
+    );
+
+    const mergedExpandColumnTitle = computed(
+      () => props.expandColumnTitle ?? props.expandable?.columnTitle,
+    );
 
     const internalRefs = reactive({
       body: null as HTMLElement | null,
@@ -995,6 +996,30 @@ const InternalTable = defineComponent({
     );
 
     // ===================== ExpandAll Management =====================
+    const collectExpandableKeys = (data: readonly DefaultRecordType[]): Key[] => {
+      if (expandType.value === 'nest' && !mergedExpandedRowRender.value) {
+        const keys: Key[] = [];
+        const childrenName = childrenColumnName.value;
+        const rowExpandable = mergedRowExpandable.value;
+        const traverse = (list?: readonly DefaultRecordType[]) => {
+          (list || []).forEach((record, idx) => {
+            const children = (record as any)?.[childrenName];
+            if (Array.isArray(children) && children.length > 0) {
+              if (!rowExpandable || rowExpandable(record)) {
+                keys.push(getRowKey.value(record, idx));
+                traverse(children);
+              }
+            }
+          });
+        };
+        traverse(data);
+        return keys;
+      }
+      return data
+        .filter(record => !mergedRowExpandable.value || mergedRowExpandable.value(record))
+        .map((record, idx) => getRowKey.value(record, idx));
+    };
+
     const innerExpandedKeys = ref<Key[]>([]);
     let innerExpandedInitialized = false;
     const ensureInnerExpandedInit = () => {
@@ -1003,9 +1028,7 @@ const InternalTable = defineComponent({
       if (mergedDefaultExpandedRowKeys.value) {
         innerExpandedKeys.value = [...mergedDefaultExpandedRowKeys.value];
       } else if (mergedDefaultExpandAllRows.value) {
-        innerExpandedKeys.value = rawData.value
-          .filter(record => !mergedRowExpandable.value || mergedRowExpandable.value(record))
-          .map((record, idx) => getRowKey.value(record, idx));
+        innerExpandedKeys.value = collectExpandableKeys(rawData.value);
       }
     };
 
@@ -1034,9 +1057,7 @@ const InternalTable = defineComponent({
     };
 
     const renderExpandAllIcon = () => {
-      const expandablePageKeys = pageData.value
-        .filter(record => !mergedRowExpandable.value || mergedRowExpandable.value(record))
-        .map((record, idx) => getRowKey.value(record, idx));
+      const expandablePageKeys = collectExpandableKeys(pageData.value);
       const keySet = new Set(currentExpandedKeys.value);
       const hasExpandable = expandablePageKeys.length > 0;
       const allExpanded = hasExpandable && expandablePageKeys.every(k => keySet.has(k));
@@ -1353,13 +1374,53 @@ const InternalTable = defineComponent({
       return typeof rawIndent === 'number' ? rawIndent : 15;
     });
 
+    const injectTreeExpandAll = (columns: ColumnsType<any>): ColumnsType<any> => {
+      if (
+        !mergedShowExpandAll.value ||
+        expandType.value !== 'nest' ||
+        mergedExpandedRowRender.value
+      ) {
+        return columns;
+      }
+      const targetIndex = expandIconColumnIndex.value ?? 0;
+      if (targetIndex < 0) {
+        return columns;
+      }
+      let leafIndex = 0;
+      const walk = (cols: ColumnsType<any>): ColumnsType<any> =>
+        cols.map(col => {
+          if ('children' in col && Array.isArray(col.children) && col.children.length > 0) {
+            return {
+              ...col,
+              children: walk(col.children),
+            };
+          }
+          const currentIndex = leafIndex;
+          leafIndex += 1;
+          if (currentIndex !== targetIndex) {
+            return col;
+          }
+          const origTitle = col.title;
+          return {
+            ...col,
+            title: (renderProps: any) => (
+              <>
+                {renderExpandAllIcon()}
+                {typeof origTitle === 'function' ? origTitle(renderProps) : origTitle}
+              </>
+            ),
+          };
+        });
+      return walk(columns);
+    };
+
     const transformColumns = (innerColumns: ColumnsType<any>): ColumnsType<any> => {
       const res = transformTitleColumns(
         transformSelectionColumns(
           transformFilterColumns(transformSorterColumns(transformBasicColumns(innerColumns))),
         ),
       );
-      return filterHiddenColumns(res);
+      return injectTreeExpandAll(filterHiddenColumns(res));
     };
 
     // ==================== Scoped Semantic DOM Sync ====================
