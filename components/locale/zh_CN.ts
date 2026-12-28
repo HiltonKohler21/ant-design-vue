@@ -103,6 +103,9 @@ const localeValues: Locale = {
     prevSlide: '上一张幻灯片',
     nextSlide: '下一张幻灯片',
   },
+  Breadcrumb: {
+    label: '面包屑导航',
+  },
   Form: {
     optional: '（可选）',
     defaultValidateMessages: {
@@ -163,6 +166,7 @@ const localeValues: Locale = {
     transparent: '无色',
     singleColor: '单色',
     gradientColor: '渐变色',
+    clear: '清除颜色',
   },
   Input: {
     otpCell: '第 ${index} 位，共 ${total} 位',

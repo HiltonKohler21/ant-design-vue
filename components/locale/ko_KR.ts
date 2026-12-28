@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: '이전 슬라이드',
     nextSlide: '다음 슬라이드',
   },
+  Breadcrumb: {
+    label: '이동 경로',
+  },
   Form: {
     optional: '(선택사항)',
     defaultValidateMessages: {

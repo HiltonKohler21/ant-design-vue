@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'अघिल्लो स्लाइड',
     nextSlide: 'अर्को स्लाइड',
   },
+  Breadcrumb: {
+    label: 'नेभिगेसन मार्ग',
+  },
   Form: {
     optional: '（ऐच्छिक）',
     defaultValidateMessages: {

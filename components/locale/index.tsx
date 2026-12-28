@@ -35,7 +35,15 @@ export interface Locale {
   Select?: Record<string, any>;
   Upload?: UploadLocale;
   Empty?: TransferLocaleForEmpty;
-  global?: Record<string, any>;
+  global?: {
+    placeholder?: string;
+    close?: string;
+    sortable?: string;
+    show?: string;
+    hide?: string;
+    clear?: string;
+    [key: string]: any;
+  };
   PageHeader?: { back: string };
   Icon?: Record<string, any>;
   Text?: {
@@ -53,6 +61,9 @@ export interface Locale {
     prevSlide?: string;
     nextSlide?: string;
   };
+  Breadcrumb?: {
+    label?: string;
+  };
   Tour?: TourLocale;
   QRCode?: {
     expired?: string;
@@ -64,6 +75,7 @@ export interface Locale {
     transparent?: string;
     singleColor?: string;
     gradientColor?: string;
+    clear?: string;
   };
   Input?: {
     otpCell?: string;

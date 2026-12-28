@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'Öňki slayd',
     nextSlide: 'Indiki slayd',
   },
+  Breadcrumb: {
+    label: 'Nawigasiýa ýoly',
+  },
   Form: {
     optional: '(islege bagly)',
     defaultValidateMessages: {

@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Visa',
     hide: 'Dölj',
     sortable: 'sorterbar',
+    clear: 'Rensa',
   },
   Table: {
     filterTitle: 'Filtermeny',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Föregående bild',
     nextSlide: 'Nästa bild',
   },
+  Breadcrumb: {
+    label: 'Brödsmulor',
+  },
   Form: {
     optional: '(valfritt)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Enfärgad',
     gradientColor: 'Gradient färg',
+  },
+  Input: {
+    otpCell: 'Tecken ${index} av ${total}',
   },
   PageHeader: {
     back: 'Tillbaka',

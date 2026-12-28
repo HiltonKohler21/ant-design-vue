@@ -103,6 +103,9 @@ const localeValues: Locale = {
     prevSlide: 'முந்தைய ஸ்லைடு',
     nextSlide: 'அடுத்த ஸ்லைடு',
   },
+  Breadcrumb: {
+    label: 'வழிசெலுத்தல் பாதை',
+  },
   Form: {
     optional: '(optional)',
     defaultValidateMessages: {

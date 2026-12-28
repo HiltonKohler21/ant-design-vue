@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'ស្លាយមុន',
     nextSlide: 'ស្លាយបន្ទាប់',
   },
+  Breadcrumb: {
+    label: 'ផ្លូវរុករក',
+  },
   Form: {
     optional: '(ស្រេចចិត្ត)',
     defaultValidateMessages: {

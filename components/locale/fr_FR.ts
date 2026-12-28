@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Diapositive précédente',
     nextSlide: 'Diapositive suivante',
   },
+  Breadcrumb: {
+    label: "Fil d'Ariane",
+  },
   Form: {
     optional: '(optionnel)',
     defaultValidateMessages: {

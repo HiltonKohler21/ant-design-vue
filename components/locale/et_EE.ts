@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'Eelmine slaid',
     nextSlide: 'Järgmine slaid',
   },
+  Breadcrumb: {
+    label: 'Navigeerimisrada',
+  },
   Form: {
     optional: '(valikuline)',
     defaultValidateMessages: {

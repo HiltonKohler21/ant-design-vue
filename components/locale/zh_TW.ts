@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: '上一張投影片',
     nextSlide: '下一張投影片',
   },
+  Breadcrumb: {
+    label: '麵包屑導覽',
+  },
   Form: {
     optional: '（選填）',
     defaultValidateMessages: {
@@ -162,6 +165,10 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '單色',
     gradientColor: '漸層色',
+    clear: '清除顏色',
+  },
+  Input: {
+    otpCell: '第 ${index} 位，共 ${total} 位',
   },
   PageHeader: {
     back: '返回',

@@ -149,6 +149,9 @@ const localeValues: Locale = {
     prevSlide: 'Նախորդ սլայդը',
     nextSlide: 'Հաջորդ սլայդը',
   },
+  Breadcrumb: {
+    label: 'Նավիգացիոն ուղի',
+  },
   Form: {
     optional: '(ոչ պարտադիր)',
     defaultValidateMessages: {

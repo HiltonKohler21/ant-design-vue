@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Previous slide',
     nextSlide: 'Next slide',
   },
+  Breadcrumb: {
+    label: 'Breadcrumb',
+  },
   Form: {
     optional: '(optional)',
     defaultValidateMessages: {
@@ -162,6 +165,7 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Single',
     gradientColor: 'Gradient',
+    clear: 'Clear color',
   },
   Input: {
     otpCell: 'Character ${index} of ${total}',

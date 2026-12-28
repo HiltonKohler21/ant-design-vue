@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Zobraziť',
     hide: 'Skryť',
     sortable: 'zoradiť',
+    clear: 'Vymazať',
   },
   Table: {
     filterTitle: 'Filter',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Predchádzajúca snímka',
     nextSlide: 'Ďalšia snímka',
   },
+  Breadcrumb: {
+    label: 'Omrvinková navigácia',
+  },
   Form: {
     optional: '(nepovinné)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Transparentné',
     singleColor: 'Jednofarebné',
     gradientColor: 'Farba prechodu',
+  },
+  Input: {
+    otpCell: 'Znak ${index} z ${total}',
   },
   PageHeader: {
     back: 'Späť',

@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Göstər',
     hide: 'Gizlət',
     sortable: 'çeşidlənən',
+    clear: 'Təmizlə',
   },
   Table: {
     filterTitle: 'Filter menyu',
@@ -27,12 +28,12 @@ const localeValues: Locale = {
     filterReset: 'Sıfırla',
     emptyText: 'Məlumat yoxdur',
     selectAll: 'Cari səhifəni seç',
-    selectInvert: 'Mövcud səhifənin elementlərinin sırasını tərs çevir',
+    selectInvert: 'Cari səhifədə seçimi tərsinə çevir',
     filterEmptyText: 'Filter yoxdur',
     filterCheckall: 'Bütün maddələri seç',
     filterCheckAll: 'Bütün maddələri seç',
     filterSearchPlaceholder: 'Filterlərdə axtar',
-    selectNone: 'Bütün məlumatı sil',
+    selectNone: 'Bütün seçimləri ləğv et',
     selectionAll: 'Bütün məlumatı seç',
     selectRow: 'Sətri seç',
     selectedRow: 'Sətir seçildi',
@@ -68,15 +69,15 @@ const localeValues: Locale = {
     titles: ['', ''],
     notFoundContent: 'Tapılmadı',
     searchPlaceholder: 'Burada axtar',
-    itemUnit: 'item',
-    itemsUnit: 'items',
+    itemUnit: 'element',
+    itemsUnit: 'element',
     remove: 'Sil',
     selectCurrent: 'Cari səhifəni seç',
-    removeCurrent: 'Cari səhifəni sil',
+    removeCurrent: 'Cari səhifədəki elementləri sil',
     selectAll: 'Bütün məlumatı seç',
-    deselectAll: 'Bütün seçmə nişanlarını sil',
-    removeAll: 'Bütün məlumatı sil',
-    selectInvert: 'Mövcud səhifənin elementlərinin sırasını tərs çevir',
+    deselectAll: 'Bütün seçimləri ləğv et',
+    removeAll: 'Bütün elementləri sil',
+    selectInvert: 'Cari səhifədə seçimi tərsinə çevir',
   },
   Upload: {
     uploading: 'Yüklənir...',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
   Carousel: {
     prevSlide: 'Əvvəlki slayd',
     nextSlide: 'Növbəti slayd',
+  },
+  Breadcrumb: {
+    label: 'Naviqasiya yolu',
   },
   Form: {
     optional: '（Seçimli）',
@@ -162,6 +166,9 @@ const localeValues: Locale = {
     transparent: 'Şəffaf',
     singleColor: 'Tək rəng',
     gradientColor: 'Gradient rəng',
+  },
+  Input: {
+    otpCell: 'Simvol ${index} / ${total}',
   },
 };
 

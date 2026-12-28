@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'ယခင် ဆလိုက်',
     nextSlide: 'နောက် ဆလိုက်',
   },
+  Breadcrumb: {
+    label: 'လမ်းညွှန်လမ်းကြောင်း',
+  },
   Form: {
     optional: '(ချန်လှပ်ထားနိုင်သည်)',
     defaultValidateMessages: {

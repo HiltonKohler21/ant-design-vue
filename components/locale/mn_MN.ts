@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'Өмнөх слайд',
     nextSlide: 'Дараагийн слайд',
   },
+  Breadcrumb: {
+    label: 'Навигацийн зам',
+  },
   Form: {
     optional: '(сонголттой)',
     defaultValidateMessages: {

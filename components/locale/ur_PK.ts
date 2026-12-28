@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'پچھلی سلائیڈ',
     nextSlide: 'اگلی سلائیڈ',
   },
+  Breadcrumb: {
+    label: 'نیویگیشن راستہ',
+  },
   Form: {
     optional: '(اختیاری)',
     defaultValidateMessages: {

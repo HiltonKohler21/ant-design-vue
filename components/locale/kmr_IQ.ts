@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'Slayda berê',
     nextSlide: 'Slayda pêş',
   },
+  Breadcrumb: {
+    label: 'Rêya navîgasyonê',
+  },
   Form: {
     optional: '(dilxwaz)',
     defaultValidateMessages: {

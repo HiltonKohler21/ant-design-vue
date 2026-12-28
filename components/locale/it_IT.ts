@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Diapositiva precedente',
     nextSlide: 'Diapositiva successiva',
   },
+  Breadcrumb: {
+    label: 'Percorso di navigazione',
+  },
   Form: {
     optional: '(opzionale)',
     defaultValidateMessages: {

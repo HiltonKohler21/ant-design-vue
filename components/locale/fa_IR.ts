@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'نمایش',
     hide: 'مخفی کردن',
     sortable: 'قابل مرتب سازی',
+    clear: 'پاک کردن',
   },
   Table: {
     filterTitle: 'منوی فیلتر',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'اسلاید قبلی',
     nextSlide: 'اسلاید بعدی',
   },
+  Breadcrumb: {
+    label: 'مسیر پیمایش',
+  },
   Form: {
     optional: '(اختیاری)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'تک‌رنگ',
     gradientColor: 'گرادینت',
+  },
+  Input: {
+    otpCell: 'کاراکتر ${index} از ${total}',
   },
   PageHeader: {
     back: 'برگشت',

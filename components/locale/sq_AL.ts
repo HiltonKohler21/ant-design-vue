@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Shfaq',
     hide: 'Fshih',
     sortable: 'i renditshëm',
+    clear: 'Pastro',
   },
   Table: {
     filterTitle: 'Menuja e filtrimit',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Slajdi i mëparshëm',
     nextSlide: 'Slajdi tjetër',
   },
+  Breadcrumb: {
+    label: 'Rruga e navigimit',
+  },
   Form: {
     optional: '(opsionale)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Një ngjyrë',
     gradientColor: 'Ngjyrë gradient',
+  },
+  Input: {
+    otpCell: 'Karakteri ${index} nga ${total}',
   },
 };
 

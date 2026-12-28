@@ -18,6 +18,7 @@ import type { MapToken, OverrideToken } from '../theme/interface';
 import type { VueNode } from '../_util/type';
 import { objectType } from '../_util/type';
 import type { ShowWaveEffect, WaveConfig } from '../_util/wave/interface';
+import { mergeClassNames, mergeStyles } from '../_util/hooks/useMergeSemantic';
 
 export type { ShowWaveEffect, WaveConfig };
 
@@ -127,9 +128,11 @@ export type CascaderConfig = SemanticComponentStyleConfig & {
 export type CheckboxConfig = SemanticComponentStyleConfig;
 export type CollapseConfig = SemanticComponentStyleConfig & {
   expandIcon?: (panelProps: any) => any;
+  destroyOnHidden?: boolean;
 };
 export type ColorPickerConfig = SemanticComponentStyleConfig & {
   arrow?: boolean | { pointAtCenter?: boolean };
+  destroyOnHidden?: boolean;
 };
 export type DatePickerConfig = SemanticComponentStyleConfig & {
   variant?: Variant;
@@ -147,8 +150,11 @@ export type DrawerConfig = SemanticComponentStyleConfig & {
   closable?: boolean | Record<string, any>;
   mask?: any;
   focusable?: any;
+  destroyOnHidden?: boolean;
 };
-export type DropdownConfig = SemanticComponentStyleConfig;
+export type DropdownConfig = SemanticComponentStyleConfig & {
+  destroyOnHidden?: boolean;
+};
 export type FloatButtonConfig = SemanticComponentStyleConfig & { backTopIcon?: any };
 export type FloatButtonGroupConfig = SemanticComponentStyleConfig & { closeIcon?: any };
 export type FormConfig = SemanticComponentStyleConfig & {
@@ -200,6 +206,7 @@ export type ModalConfig = SemanticComponentStyleConfig & {
   cancelButtonProps?: Record<string, any>;
   mask?: any;
   focusable?: any;
+  destroyOnHidden?: boolean;
   infoIcon?: any;
   successIcon?: any;
   errorIcon?: any;
@@ -207,6 +214,7 @@ export type ModalConfig = SemanticComponentStyleConfig & {
 };
 export type OTPConfig = SemanticComponentStyleConfig & { variant?: Variant };
 export type PaginationConfig = SemanticComponentStyleConfig & {
+  align?: 'start' | 'center' | 'end';
   showSizeChanger?: boolean;
   totalBoundaryShowSizeChanger?: number;
 };
@@ -215,12 +223,14 @@ export type PopconfirmConfig = SemanticComponentStyleConfig & {
   trigger?: any;
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
+  destroyOnHidden?: boolean;
 };
 export type PopoverConfig = SemanticComponentStyleConfig & {
   arrow?: boolean | { pointAtCenter?: boolean };
   trigger?: any;
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
+  destroyOnHidden?: boolean;
 };
 export type ProgressConfig = SemanticComponentStyleConfig;
 export type QRcodeConfig = SemanticComponentStyleConfig;
@@ -249,7 +259,9 @@ export type SkeletonConfig = SemanticComponentStyleConfig;
 export type SliderConfig = SemanticComponentStyleConfig;
 export type SpaceConfig = SemanticComponentStyleConfig & { size?: SizeType | number };
 export type SpinConfig = SemanticComponentStyleConfig & { indicator?: any };
-export type SplitterConfig = SemanticComponentStyleConfig;
+export type SplitterConfig = SemanticComponentStyleConfig & {
+  destroyOnHidden?: boolean;
+};
 export type StatisticConfig = SemanticComponentStyleConfig;
 export type StepsConfig = SemanticComponentStyleConfig & { variant?: 'filled' | 'outlined' };
 export type TabsConfig = SemanticComponentStyleConfig & {
@@ -259,6 +271,7 @@ export type TabsConfig = SemanticComponentStyleConfig & {
   moreIcon?: any;
   addIcon?: any;
   removeIcon?: any;
+  destroyOnHidden?: boolean;
 };
 export type TagConfig = SemanticComponentStyleConfig & {
   variant?: 'filled' | 'solid' | 'outlined';
@@ -285,6 +298,7 @@ export type TooltipConfig = SemanticComponentStyleConfig & {
   mouseEnterDelay?: number;
   mouseLeaveDelay?: number;
   unique?: boolean;
+  destroyOnHidden?: boolean;
 };
 export type TourConfig = SemanticComponentStyleConfig & { closeIcon?: any };
 export type TransferConfig = SemanticComponentStyleConfig & { selectionsIcon?: any };
@@ -692,21 +706,7 @@ export function mergeSemanticClassNames<T extends Record<string, any>>(
   propClassNames?: T,
 ): T {
   if (!ctxClassNames && !propClassNames) return EMPTY_CONFIG_OBJECT as T;
-  const merged: Record<string, any> = { ...ctxClassNames };
-  if (propClassNames) {
-    Object.keys(propClassNames).forEach(key => {
-      const ctxVal = merged[key];
-      const propVal = propClassNames[key];
-      if (ctxVal && propVal && typeof ctxVal === 'object' && typeof propVal === 'object') {
-        merged[key] = mergeSemanticClassNames(ctxVal, propVal);
-      } else if (ctxVal && propVal) {
-        merged[key] = `${ctxVal} ${propVal}`;
-      } else if (propVal !== undefined) {
-        merged[key] = propVal;
-      }
-    });
-  }
-  return merged as T;
+  return mergeClassNames<T>(ctxClassNames, propClassNames);
 }
 
 export function mergeSemanticStyles<T extends Record<string, any>>(
@@ -714,19 +714,7 @@ export function mergeSemanticStyles<T extends Record<string, any>>(
   propStyles?: T,
 ): T {
   if (!ctxStyles && !propStyles) return EMPTY_CONFIG_OBJECT as T;
-  const merged: Record<string, any> = { ...ctxStyles };
-  if (propStyles) {
-    Object.keys(propStyles).forEach(key => {
-      const ctxVal = merged[key];
-      const propVal = propStyles[key];
-      if (ctxVal && propVal && typeof ctxVal === 'object' && typeof propVal === 'object') {
-        merged[key] = { ...ctxVal, ...propVal };
-      } else if (propVal !== undefined) {
-        merged[key] = propVal;
-      }
-    });
-  }
-  return merged as T;
+  return mergeStyles<T>(ctxStyles, propStyles);
 }
 
 export type ComponentConfigResult<T extends keyof ConfigComponentProps> = {

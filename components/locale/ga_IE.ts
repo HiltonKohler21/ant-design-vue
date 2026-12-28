@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'An sleamhnán roimhe seo',
     nextSlide: 'An chéad sleamhnán eile',
   },
+  Breadcrumb: {
+    label: 'Conair nascleanúna',
+  },
   Form: {
     optional: '(roghnach)',
     defaultValidateMessages: {

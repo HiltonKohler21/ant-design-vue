@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Показати',
     hide: 'Приховати',
     sortable: 'сортувальний',
+    clear: 'Очистити',
   },
   Table: {
     filterTitle: 'Фільтрувати',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Попередній слайд',
     nextSlide: 'Наступний слайд',
   },
+  Breadcrumb: {
+    label: 'Навігаційний ланцюжок',
+  },
   Form: {
     optional: '(опціонально)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Прозорий',
     singleColor: 'Одноколірний',
     gradientColor: 'Градієнтний колір',
+  },
+  Input: {
+    otpCell: 'Символ ${index} з ${total}',
   },
 };
 

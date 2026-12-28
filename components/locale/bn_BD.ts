@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'দেখান',
     hide: 'লুকান',
     sortable: 'বাছাইযোগ্য',
+    clear: 'পরিষ্কার করুন',
   },
   Table: {
     filterTitle: 'ফিল্টার মেনু',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'পূর্ববর্তী স্লাইড',
     nextSlide: 'পরবর্তী স্লাইড',
   },
+  Breadcrumb: {
+    label: 'নেভিগেশন পথ',
+  },
   Form: {
     optional: '(ঐচ্ছিক)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'স্বচ্ছ',
     singleColor: 'একক রঙ',
     gradientColor: 'গ্রেডিয়েন্ট রঙ',
+  },
+  Input: {
+    otpCell: '${total}টি অক্ষরের মধ্যে ${index} নম্বর অক্ষর',
   },
   PageHeader: {
     back: 'পেছনে',

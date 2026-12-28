@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Mostrar',
     hide: 'Ocultar',
     sortable: 'ordenable',
+    clear: 'Borrar',
   },
   Table: {
     filterTitle: 'Filtrar menú',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Diapositiva anterior',
     nextSlide: 'Diapositiva siguiente',
   },
+  Breadcrumb: {
+    label: 'Ruta de navegación',
+  },
   Form: {
     optional: '(opcional)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'color único',
     gradientColor: 'Color degradado',
+  },
+  Input: {
+    otpCell: 'Carácter ${index} de ${total}',
   },
   PageHeader: {
     back: 'Volver',

@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'Fyrri skyggna',
     nextSlide: 'Næsta skyggna',
   },
+  Breadcrumb: {
+    label: 'Brauðmolaslóð',
+  },
   Form: {
     optional: '（Valfrjálst）',
     defaultValidateMessages: {

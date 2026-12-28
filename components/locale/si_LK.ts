@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'කලින් ස්ලයිඩ්',
     nextSlide: 'ඊළඟ ස්ලයිඩ්',
   },
+  Breadcrumb: {
+    label: 'සංචාලන මාර්ගය',
+  },
   Form: {
     optional: '(විකල්පයකි)',
     defaultValidateMessages: {

@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'മുൻപത്തെ സ്ലൈഡ്',
     nextSlide: 'അടുത്ത സ്ലൈഡ്',
   },
+  Breadcrumb: {
+    label: 'നാവിഗേഷൻ പാത',
+  },
   Form: {
     optional: '(optional)',
     defaultValidateMessages: {

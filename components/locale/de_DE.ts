@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Vorherige Folie',
     nextSlide: 'Nächste Folie',
   },
+  Breadcrumb: {
+    label: 'Brotkrümelnavigation',
+  },
   Form: {
     optional: '(optional)',
     defaultValidateMessages: {

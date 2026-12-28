@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'წინა სლაიდი',
     nextSlide: 'შემდეგი სლაიდი',
   },
+  Breadcrumb: {
+    label: 'ნავიგაციის ბილიკი',
+  },
   Form: {
     optional: '(არასავალდებულო)',
     defaultValidateMessages: {

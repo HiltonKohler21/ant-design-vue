@@ -20,6 +20,7 @@ const localeValues: Locale = {
     hide: 'Skjul',
     placeholder: 'Vælg venligst',
     sortable: 'sorterbar',
+    clear: 'Ryd',
   },
   Table: {
     filterTitle: 'Filtermenu',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Forrige slide',
     nextSlide: 'Næste slide',
   },
+  Breadcrumb: {
+    label: 'Brødkrummesti',
+  },
   Form: {
     optional: '(valgfrit)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Gennemsigtig',
     singleColor: 'Enkelt farve',
     gradientColor: 'Gradient farve',
+  },
+  Input: {
+    otpCell: 'Tegn ${index} af ${total}',
   },
 };
 

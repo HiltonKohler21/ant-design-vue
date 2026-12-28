@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'הצג',
     hide: 'הסתר',
     sortable: 'ניתן למיין',
+    clear: 'נקה',
   },
   Table: {
     filterTitle: 'תפריט סינון',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'השקופית הקודמת',
     nextSlide: 'השקופית הבאה',
   },
+  Breadcrumb: {
+    label: 'נתיב ניווט',
+  },
   Form: {
     optional: '(אופציונלי)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'שקוף',
     singleColor: 'צבע יחיד',
     gradientColor: 'צבע שיפוע',
+  },
+  Input: {
+    otpCell: 'תו ${index} מתוך ${total}',
   },
   PageHeader: {
     back: 'חזרה',

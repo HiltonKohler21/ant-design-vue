@@ -20,6 +20,7 @@ const localeValues: Locale = {
     sortable: 'sorterbar',
     show: 'Vis',
     hide: 'Skjul',
+    clear: 'Tøm',
   },
   Table: {
     filterTitle: 'Filtermeny',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Forrige lysbilde',
     nextSlide: 'Neste lysbilde',
   },
+  Breadcrumb: {
+    label: 'Brødsmulesti',
+  },
   Form: {
     optional: '(valgfritt)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Gjennomsiktig',
     singleColor: 'Ensfarget',
     gradientColor: 'Gradient',
+  },
+  Input: {
+    otpCell: 'Tegn ${index} av ${total}',
   },
   PageHeader: {
     back: 'Tilbake',

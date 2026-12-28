@@ -106,6 +106,9 @@ const localeValues: Locale = {
     prevSlide: 'Oldingi slayd',
     nextSlide: 'Keyingi slayd',
   },
+  Breadcrumb: {
+    label: 'Navigatsiya yoʻli',
+  },
   Form: {
     optional: '(shart emas)',
     defaultValidateMessages: {

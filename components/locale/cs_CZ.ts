@@ -102,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Předchozí snímek',
     nextSlide: 'Další snímek',
   },
+  Breadcrumb: {
+    label: 'Drobečková navigace',
+  },
   Form: {
     optional: '(nepovinné)',
     defaultValidateMessages: {

@@ -149,14 +149,14 @@ const ConfigProvider = defineComponent({
     const shouldWrapSSR = computed(() => iconPrefixCls.value !== parentContext.iconPrefixCls.value);
     const csp = computed(() => props.csp || parentContext.csp?.value);
 
-    // 图标样式在 DesignTokenContext provide 之前生成，需显式传入 zeroRuntime
-    const zeroRuntime = computed(() => (props.theme as any)?.zeroRuntime ?? false);
-    const wrapSSR = useStyle(iconPrefixCls, zeroRuntime);
-
     const mergedTheme = useTheme(
       computed(() => props.theme),
       computed(() => parentContext.theme?.value),
     );
+
+    // 图标样式在 DesignTokenContext provide 之前生成，需显式传入从 mergedTheme 继承的 zeroRuntime
+    const zeroRuntime = computed(() => mergedTheme.value?.zeroRuntime ?? false);
+    const wrapSSR = useStyle(iconPrefixCls, zeroRuntime);
     const renderEmptyComponent = (name?: string) => {
       const renderEmpty = (props.renderEmpty ||
         slots.renderEmpty ||

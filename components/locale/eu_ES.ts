@@ -101,6 +101,9 @@ const localeValues: Locale = {
     prevSlide: 'Aurreko diapositiba',
     nextSlide: 'Hurrengo diapositiba',
   },
+  Breadcrumb: {
+    label: 'Nabigazio-bidea',
+  },
   Form: {
     optional: '(aukerakoa)',
     defaultValidateMessages: {

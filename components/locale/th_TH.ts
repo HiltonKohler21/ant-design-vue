@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'แสดง',
     hide: 'ซ่อน',
     sortable: 'จัดเรียงได้',
+    clear: 'ล้าง',
   },
   Table: {
     filterTitle: 'ตัวกรอง',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'สไลด์ก่อนหน้า',
     nextSlide: 'สไลด์ถัดไป',
   },
+  Breadcrumb: {
+    label: 'เส้นทางนำทาง',
+  },
   Form: {
     optional: '(ไม่จำเป็น)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'โปร่งใส',
     singleColor: 'สีเดียว',
     gradientColor: 'สีไล่ระดับ',
+  },
+  Input: {
+    otpCell: 'อักขระที่ ${index} จาก ${total}',
   },
   PageHeader: {
     back: 'ย้อนกลับ',

@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'Rodyti',
     hide: 'Slėpti',
     sortable: 'rūšiuojami',
+    clear: 'Valyti',
   },
   Table: {
     filterTitle: 'Filtras',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Ankstesnė skaidrė',
     nextSlide: 'Kita skaidrė',
   },
+  Breadcrumb: {
+    label: 'Naršymo kelias',
+  },
   Form: {
     optional: '(neprivaloma)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Permatomas',
     singleColor: 'Vieno spalvos',
     gradientColor: 'Gradientas',
+  },
+  Input: {
+    otpCell: 'Simbolis ${index} iš ${total}',
   },
   PageHeader: {
     back: 'Atgal',

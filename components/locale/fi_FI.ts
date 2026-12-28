@@ -20,6 +20,7 @@ const localeValues: Locale = {
     hide: 'Piilota',
     placeholder: 'Ole hyvä ja valitse',
     sortable: 'lajiteltava',
+    clear: 'Tyhjennä',
   },
   Table: {
     filterTitle: 'Suodatus valikko',
@@ -101,6 +102,9 @@ const localeValues: Locale = {
     prevSlide: 'Edellinen dia',
     nextSlide: 'Seuraava dia',
   },
+  Breadcrumb: {
+    label: 'Murupolku',
+  },
   Form: {
     optional: '(valinnainen)',
     defaultValidateMessages: {
@@ -161,6 +165,9 @@ const localeValues: Locale = {
     transparent: 'Läpinäkyvä',
     singleColor: 'Yksivärinen',
     gradientColor: 'Gradienttiväri',
+  },
+  Input: {
+    otpCell: 'Merkki ${index} / ${total}',
   },
 };
 
