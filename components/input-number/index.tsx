@@ -40,6 +40,7 @@ import {
 import useStyle from './style';
 import { NoCompactStyle, useCompactItemContext } from '../space/Compact';
 import { useInjectDisabled } from '../config-provider/DisabledContext';
+import { useProviderSize } from '../config-provider/SizeContext';
 
 export type InputNumberSemanticName =
   | 'root'
@@ -182,6 +183,7 @@ const InputNumber = defineComponent({
     const [wrapSSR, hashId] = useStyle(prefixCls);
 
     const mergedSize = computed(() => compactSize.value || size.value);
+    useProviderSize(mergedSize);
     const mergedMode = computed<InputNumberMode>(() => props.mode || 'input');
 
     const mergedAllowClear = computed(() =>

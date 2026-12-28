@@ -291,6 +291,7 @@ export default defineComponent({
             [`${customClass}`]: customClass && !showCount.value,
             [`${prefixCls.value}-sm`]: size.value === 'small',
             [`${prefixCls.value}-lg`]: size.value === 'large',
+            [`${prefixCls.value}-rtl`]: direction.value === 'rtl',
           },
           !hasOuterWrapper && textAreaConfig.value?.className,
           !hasOuterWrapper && props.rootClassName,

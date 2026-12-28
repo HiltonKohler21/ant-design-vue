@@ -3,6 +3,7 @@ import type { CSSProperties, ExtractPropTypes, PropType } from 'vue';
 import classNames from '../_util/classNames';
 import { mergeClassNames, mergeStyles, resolveSemantic } from '../_util/hooks/useMergeSemantic';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
+import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
 import { someType, withInstall } from '../_util/type';
 import Popover from '../popover';
 import { getStatusClassNames, getMergedStatus } from '../_util/statusUtils';
@@ -132,6 +133,13 @@ const ColorPicker = defineComponent({
       getPopupContainer: contextGetPopupContainer,
     } = useConfigInject('color-picker', props);
     const colorPickerConfig = computed(() => (configProvider as any).colorPicker?.value);
+    const [contextLocale] = useLocaleReceiver('ColorPicker');
+    const clearAriaLabel = computed(
+      () =>
+        contextLocale.value?.clear ||
+        configProvider.locale?.value?.ColorPicker?.clear ||
+        'Clear color',
+    );
     const [wrapSSR, hashId] = useStyle(prefixCls);
     const isZhLocale = computed(() =>
       configProvider.locale?.value?.locale?.toLowerCase().startsWith('zh'),
@@ -141,6 +149,13 @@ const ColorPicker = defineComponent({
     const mergedStatus = computed(() => getMergedStatus(formItemInputContext.status, props.status));
     const mergedSize = computed(() => props.size ?? size.value);
     const mergedArrow = computed(() => props.arrow ?? colorPickerConfig.value?.arrow ?? true);
+    const mergedDestroyOnHidden = computed(
+      () =>
+        props.destroyOnHidden ??
+        props.destroyTooltipOnHide ??
+        colorPickerConfig.value?.destroyOnHidden ??
+        false,
+    );
 
     // 内部颜色状态（受控/非受控）
     const innerValue = ref<any>(props.value ?? props.defaultValue);
@@ -258,6 +273,7 @@ const ColorPicker = defineComponent({
         size: mergedSize.value,
         status: mergedStatus.value as any,
         arrow: mergedArrow.value,
+        destroyOnHidden: mergedDestroyOnHidden.value,
       };
       const info = { props: mergedProps };
       const mergedCN = mergeClassNames<Record<string, any>>(
@@ -327,6 +343,8 @@ const ColorPicker = defineComponent({
           )}
           {allowClear && !isCleared && (
             <span
+              role="button"
+              aria-label={clearAriaLabel.value}
               class={`${prefixCls.value}-trigger-clear`}
               onClick={e => {
                 e.stopPropagation();
@@ -371,8 +389,6 @@ const ColorPicker = defineComponent({
             }
           : undefined;
 
-      const mergedDestroyOnHidden = props.destroyOnHidden ?? props.destroyTooltipOnHide;
-
       return wrapSSR(
         <div
           class={classNames(
@@ -398,7 +414,8 @@ const ColorPicker = defineComponent({
             arrow={mergedArrow.value}
             getPopupContainer={props.getPopupContainer ?? contextGetPopupContainer?.value}
             autoAdjustOverflow={props.autoAdjustOverflow}
-            destroyTooltipOnHide={mergedDestroyOnHidden}
+            destroyOnHidden={mergedDestroyOnHidden.value}
+            destroyTooltipOnHide={mergedDestroyOnHidden.value}
             overlayClassName={mergedPopupCls}
             classNames={popoverClassNames}
             styles={popoverStyles}

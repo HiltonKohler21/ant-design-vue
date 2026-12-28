@@ -329,8 +329,15 @@ const OptionList = defineComponent({
 
                 const mergedLabel = getLabel(item);
 
+                const hasMenuItemSelectedIcon =
+                  menuItemSelectedIcon !== undefined &&
+                  menuItemSelectedIcon !== null &&
+                  menuItemSelectedIcon !== false &&
+                  menuItemSelectedIcon !== '';
                 const iconVisible =
-                  !menuItemSelectedIcon || typeof menuItemSelectedIcon === 'function' || selected;
+                  !hasMenuItemSelectedIcon ||
+                  typeof menuItemSelectedIcon === 'function' ||
+                  selected;
 
                 // https://github.com/ant-design/ant-design/issues/34145
                 const content =

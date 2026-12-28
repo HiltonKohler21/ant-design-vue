@@ -86,15 +86,19 @@ export default defineComponent({
       composedRef.value = false;
       emit('compositionend', e);
     };
-    const { configProvider, prefixCls, getPrefixCls, direction, size } = useConfigInject(
-      'input-search',
-      props,
-    );
+    const {
+      configProvider,
+      prefixCls,
+      getPrefixCls,
+      direction,
+      size,
+      disabled: mergedDisabled,
+    } = useConfigInject('input-search', props);
     const searchConfig = computed(() => (configProvider as any).inputSearch?.value);
     const inputPrefixCls = computed(() => getPrefixCls('input', props.inputPrefixCls));
     return () => {
       const {
-        disabled,
+        disabled: _propDisabled,
         loading,
         addonAfter = slots.addonAfter?.(),
         suffix = slots.suffix?.(),
@@ -102,6 +106,7 @@ export default defineComponent({
         styles: propStyles,
         ...restProps
       } = props;
+      const disabled = mergedDisabled.value;
       let { enterButton = slots.enterButton?.() ?? false } = props;
       enterButton = enterButton || enterButton === '';
       const customSearchIcon =
@@ -124,6 +129,7 @@ export default defineComponent({
           ...props,
           enterButton,
           size: size.value,
+          disabled,
           variant: props.variant ?? searchConfig.value?.variant,
         },
       };

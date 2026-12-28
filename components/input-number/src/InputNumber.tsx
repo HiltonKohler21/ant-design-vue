@@ -360,8 +360,13 @@ export default defineComponent({
 
     // ============================= Step =============================
     const onInternalStep = (up: boolean) => {
-      // Ignore step since out of range
-      if ((up && upDisabled.value) || (!up && downDisabled.value)) {
+      // Ignore step when disabled, readonly, or out of range
+      if (
+        props.disabled ||
+        props.readonly ||
+        (up && upDisabled.value) ||
+        (!up && downDisabled.value)
+      ) {
         return;
       }
 
@@ -634,8 +639,8 @@ export default defineComponent({
           {!isSpinner && controls && (
             <StepHandler
               prefixCls={prefixCls}
-              upDisabled={upDisabled.value}
-              downDisabled={downDisabled.value}
+              upDisabled={isUpDisabled}
+              downDisabled={isDownDisabled}
               onStep={onInternalStep}
               classNames={semanticClassNames}
               styles={semanticStyles}

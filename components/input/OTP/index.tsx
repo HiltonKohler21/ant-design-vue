@@ -75,7 +75,7 @@ const OTP = defineComponent({
   inheritAttrs: false,
   props: otpProps(),
   setup(props, { attrs, emit, expose }) {
-    const { configProvider, prefixCls, direction } = useConfigInject('otp', props);
+    const { configProvider, prefixCls, direction, size, disabled } = useConfigInject('otp', props);
     const otpConfig = computed(() => (configProvider as any).otp?.value);
     const [mergedVariant] = useVariant(
       'otp',
@@ -182,7 +182,7 @@ const OTP = defineComponent({
       const currentVariant = mergedVariant.value;
       const inputSharedProps = {
         variant: currentVariant,
-        disabled: props.disabled,
+        disabled: disabled.value,
         status: mergedStatus.value,
         mask: props.mask,
         type: props.type,
@@ -193,6 +193,8 @@ const OTP = defineComponent({
       const semanticInfo = {
         props: {
           ...props,
+          size: size.value,
+          disabled: disabled.value,
           variant: currentVariant,
           status: mergedStatus.value,
         },
@@ -222,8 +224,8 @@ const OTP = defineComponent({
             props.rootClassName,
             mergedClassNames.root,
             {
-              [`${prefixCls.value}-sm`]: props.size === 'small',
-              [`${prefixCls.value}-lg`]: props.size === 'large',
+              [`${prefixCls.value}-sm`]: size.value === 'small',
+              [`${prefixCls.value}-lg`]: size.value === 'large',
               [`${prefixCls.value}-rtl`]: direction.value === 'rtl',
             },
             hashId.value,
@@ -246,7 +248,7 @@ const OTP = defineComponent({
                     refs.value[index] = el;
                   }}
                   index={index}
-                  size={props.size}
+                  size={size.value}
                   htmlSize={1}
                   class={classNames(`${prefixCls.value}-input`, mergedClassNames.input)}
                   style={mergedStyles.input}

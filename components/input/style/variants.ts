@@ -137,13 +137,19 @@ export const genBorderlessStyle = (token: InputToken): CSSObject => {
   const { componentCls } = token;
   return {
     backgroundColor: 'transparent',
-    border: 'none',
+    borderColor: 'transparent',
+    '&:hover': {
+      borderColor: 'transparent',
+    },
     ...genFocusSelector(token, {
       outline: 'none',
       boxShadow: 'none',
+      borderColor: 'transparent',
     }),
     [`&${componentCls}-disabled, &[disabled]`]: {
       color: token.colorTextDisabled,
+      backgroundColor: 'transparent',
+      borderColor: 'transparent',
       cursor: 'not-allowed',
     },
     [`&${componentCls}-status-error`]: {

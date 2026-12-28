@@ -291,6 +291,39 @@ const Form = defineComponent({
         field.clearValidate();
       });
     };
+    const getFirstErrorFieldName = (
+      errorFields: ValidateErrorEntity['errorFields'],
+    ): InternalNamePath => {
+      if (errorFields.length <= 1 || typeof document === 'undefined') {
+        return errorFields[0].name;
+      }
+
+      const disconnectedBit = typeof Node !== 'undefined' ? Node.DOCUMENT_POSITION_DISCONNECTED : 1;
+      const precedingBit = typeof Node !== 'undefined' ? Node.DOCUMENT_POSITION_PRECEDING : 2;
+
+      let firstName: InternalNamePath | null = null;
+      let firstNode: HTMLElement | null = null;
+
+      for (const field of errorFields) {
+        const node = getFieldInstance(field.name);
+        if (!node) {
+          continue;
+        }
+        if (!firstNode) {
+          firstNode = node;
+          firstName = field.name;
+        } else if (typeof firstNode.compareDocumentPosition === 'function') {
+          const position = firstNode.compareDocumentPosition(node);
+          // eslint-disable-next-line no-bitwise
+          if (!(position & disconnectedBit) && Boolean(position & precedingBit)) {
+            firstNode = node;
+            firstName = field.name;
+          }
+        }
+      }
+
+      return firstName ?? errorFields[0].name;
+    };
     const handleFinishFailed = (errorInfo: ValidateErrorEntity) => {
       const mergedScrollToFirstError =
         props.scrollToFirstError !== undefined
@@ -302,7 +335,7 @@ const Form = defineComponent({
         if (typeof mergedScrollToFirstError === 'object') {
           scrollToFieldOptions = mergedScrollToFirstError;
         }
-        scrollToField(errorInfo.errorFields[0].name, scrollToFieldOptions);
+        scrollToField(getFirstErrorFieldName(errorInfo.errorFields), scrollToFieldOptions);
       }
     };
     const validate = (...args: any[]) => {

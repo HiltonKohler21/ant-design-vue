@@ -35,10 +35,19 @@ export default defineComponent({
     iconRender: Function,
   },
   setup(props, { slots, attrs, expose, emit }) {
+    const {
+      configProvider,
+      prefixCls,
+      getPrefixCls,
+      size: mergedSize,
+    } = useConfigInject('input-password', props);
+    const contextDisabled = useInjectDisabled();
+    const mergedDisabled = computed(() => props.disabled ?? contextDisabled.value);
+    const passwordConfig = computed(() => (configProvider as any).inputPassword?.value);
+    const inputPrefixCls = computed(() => getPrefixCls('input', props.inputPrefixCls));
     const visible = shallowRef(false);
     const onVisibleChange = () => {
-      const { disabled } = props;
-      if (disabled) {
+      if (mergedDisabled.value) {
         return;
       }
       visible.value = !visible.value;
@@ -87,14 +96,9 @@ export default defineComponent({
       };
       return cloneElement(isValidElement(icon) ? icon : <span>{icon}</span>, iconProps);
     };
-    const { configProvider, prefixCls, getPrefixCls } = useConfigInject('input-password', props);
-    const contextDisabled = useInjectDisabled();
-    const mergedDisabled = computed(() => props.disabled ?? contextDisabled.value);
-    const passwordConfig = computed(() => (configProvider as any).inputPassword?.value);
-    const inputPrefixCls = computed(() => getPrefixCls('input', props.inputPrefixCls));
     const renderPassword = () => {
       const {
-        size,
+        size: _propSize,
         visibilityToggle,
         classNames: propClassNames,
         styles: propStyles,
@@ -107,12 +111,13 @@ export default defineComponent({
         passwordConfig.value?.className,
         attrs.class,
         {
-          [`${prefixCls.value}-${size}`]: !!size,
+          [`${prefixCls.value}-${mergedSize.value}`]: !!mergedSize.value,
         },
       );
       const semanticInfo = {
         props: {
           ...props,
+          size: mergedSize.value,
           disabled: mergedDisabled.value,
           variant: props.variant ?? passwordConfig.value?.variant,
         },
@@ -143,8 +148,8 @@ export default defineComponent({
         suffix: suffixIcon,
       } as InputProps;
 
-      if (size) {
-        omittedProps.size = size;
+      if (mergedSize.value) {
+        omittedProps.size = mergedSize.value;
       }
 
       return <Input ref={inputRef} {...omittedProps} v-slots={slots} />;

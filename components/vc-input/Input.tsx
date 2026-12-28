@@ -47,7 +47,7 @@ export default defineComponent({
     };
 
     const blur = () => {
-      inputRef.value.input?.blur();
+      inputRef.value?.input?.blur();
     };
 
     const setSelectionRange = (
@@ -55,17 +55,17 @@ export default defineComponent({
       end: number,
       direction?: 'forward' | 'backward' | 'none',
     ) => {
-      inputRef.value.input?.setSelectionRange(start, end, direction);
+      inputRef.value?.input?.setSelectionRange(start, end, direction);
     };
 
     const select = () => {
-      inputRef.value.input?.select();
+      inputRef.value?.input?.select();
     };
 
     expose({
       focus,
       blur,
-      input: computed(() => (inputRef.value.input as any)?.input),
+      input: computed(() => inputRef.value?.input),
       stateValue,
       setSelectionRange,
       select,

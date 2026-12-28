@@ -14,6 +14,7 @@ const gradientColorBarProps = () => ({
   value: { type: Object as PropType<AggregationColor>, required: true },
   /** 当前激活的渐变点 index */
   activeIndex: { type: Number, default: 0 },
+  disabled: { type: Boolean, default: false },
   onChange: Function as PropType<(color: AggregationColor) => void>,
   onChangeComplete: Function as PropType<(color: AggregationColor) => void>,
   onActive: Function as PropType<(index: number) => void>,
@@ -53,6 +54,7 @@ export default defineComponent({
     };
 
     const handleMouseDown = (e: MouseEvent, index: number) => {
+      if (props.disabled) return;
       e.stopPropagation();
       draggingIndex.value = index;
       lastDraggedColor = null;
@@ -98,6 +100,7 @@ export default defineComponent({
 
     // 点击空白处添加渐变点
     const handleBarClick = (e: MouseEvent) => {
+      if (props.disabled) return;
       if (
         e.target !== barRef.value &&
         !(e.target as HTMLElement).classList.contains(`${props.prefixCls}-gradient-slider-bg`)
@@ -116,20 +119,63 @@ export default defineComponent({
       props.onActive?.(nextIndex >= 0 ? nextIndex : nextColors.length - 1);
     };
 
-    // 键盘删除渐变点
+    // 键盘调整/删除渐变点
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (props.disabled) return;
       if ((e.key === 'Delete' || e.key === 'Backspace') && colors.value.length > 2) {
+        e.preventDefault();
         const index = props.activeIndex;
         const nextColors = colors.value.filter((_, i) => i !== index);
         const nextAgg = new AggregationColor(nextColors);
         props.onChange?.(nextAgg);
         props.onChangeComplete?.(nextAgg);
         props.onActive?.(Math.min(index, nextColors.length - 1));
+        return;
+      }
+      const curIndex = props.activeIndex;
+      const currentStop = colors.value[curIndex];
+      if (!currentStop) return;
+      const step = e.shiftKey ? 10 : 1;
+      let nextPercent = currentStop.percent;
+      switch (e.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          nextPercent = currentStop.percent - step;
+          break;
+        case 'ArrowRight':
+        case 'ArrowUp':
+          nextPercent = currentStop.percent + step;
+          break;
+        case 'Home':
+          nextPercent = 0;
+          break;
+        case 'End':
+          nextPercent = 100;
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      nextPercent = Math.round(Math.min(100, Math.max(0, nextPercent)));
+      if (nextPercent === currentStop.percent) return;
+      const updatedStop: GradientColorPoint = { ...currentStop, percent: nextPercent };
+      const mapped = colors.value.map((c, i) => (i === curIndex ? updatedStop : c));
+      const nextColors = sortColors(mapped);
+      const nextIndex = nextColors.indexOf(updatedStop);
+      const nextAgg = new AggregationColor(nextColors);
+      props.onChange?.(nextAgg);
+      props.onChangeComplete?.(nextAgg);
+      if (nextIndex !== -1 && nextIndex !== curIndex) {
+        props.onActive?.(nextIndex);
       }
     };
 
     return () => (
-      <div class={`${props.prefixCls}-gradient-slider`} tabindex={0} onKeydown={handleKeyDown}>
+      <div
+        class={`${props.prefixCls}-gradient-slider`}
+        tabindex={props.disabled ? -1 : 0}
+        onKeydown={handleKeyDown}
+      >
         <div
           ref={barRef}
           class={`${props.prefixCls}-gradient-slider-bg`}

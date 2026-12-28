@@ -1,5 +1,5 @@
 import { cloneVNode, isVNode } from 'vue';
-import type { VNode, FunctionalComponent, PropType } from 'vue';
+import type { CSSProperties, VNode, FunctionalComponent, PropType } from 'vue';
 import type { MouseEventHandler } from '../_util/EventInterface';
 import type { VueNode } from '../_util/type';
 import PropTypes from '../_util/vue-types';
@@ -7,6 +7,7 @@ import type { RenderNode } from './BaseSelect';
 
 export interface TransBtnProps {
   class: string;
+  style?: CSSProperties;
   customizeIcon: RenderNode;
   customizeIconProps?: any;
   onMousedown?: (payload: MouseEvent) => void;
@@ -18,7 +19,14 @@ export interface TransBtnType extends FunctionalComponent<TransBtnProps> {
 }
 
 const TransBtn: TransBtnType = (props, { slots }) => {
-  const { class: className, customizeIcon, customizeIconProps, onMousedown, onClick } = props;
+  const {
+    class: className,
+    style,
+    customizeIcon,
+    customizeIconProps,
+    onMousedown,
+    onClick,
+  } = props;
   let icon: VueNode;
 
   if (typeof customizeIcon === 'function') {
@@ -39,6 +47,7 @@ const TransBtn: TransBtnType = (props, { slots }) => {
       style={{
         userSelect: 'none',
         WebkitUserSelect: 'none',
+        ...style,
       }}
       unselectable="on"
       onClick={onClick}
@@ -59,6 +68,7 @@ TransBtn.inheritAttrs = false;
 TransBtn.displayName = 'TransBtn';
 TransBtn.props = {
   class: String,
+  style: Object as PropType<CSSProperties>,
   customizeIcon: PropTypes.any,
   customizeIconProps: PropTypes.any,
   onMousedown: Function as PropType<MouseEventHandler>,

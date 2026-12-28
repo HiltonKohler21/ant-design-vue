@@ -6,6 +6,7 @@ export interface SelectSemanticClassNames {
   root?: string;
   prefix?: string;
   suffix?: string;
+  clear?: string;
   popup?: {
     root?: string;
   };
@@ -15,6 +16,7 @@ export interface SelectSemanticStyles {
   root?: CSSProperties;
   prefix?: CSSProperties;
   suffix?: CSSProperties;
+  clear?: CSSProperties;
   popup?: {
     root?: CSSProperties;
   };

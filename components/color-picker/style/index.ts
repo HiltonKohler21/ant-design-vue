@@ -242,6 +242,10 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
         overflow: 'hidden',
         cursor: 'crosshair',
         userSelect: 'none',
+        '&:focus-visible': {
+          outline: `${unit(token.lineWidthFocus)} solid ${token.colorPrimaryBorder}`,
+          outlineOffset: 1,
+        },
 
         [`${panelCls}-sat-fill`]: {
           position: 'absolute',
@@ -277,6 +281,10 @@ const genColorPickerStyle: GenerateStyle<ColorPickerToken, any> = token => {
         borderRadius: token.calc(token.colorPickerSliderHeight).div(2).equal(),
         cursor: 'pointer',
         userSelect: 'none',
+        '&:focus-visible': {
+          outline: `${unit(token.lineWidthFocus)} solid ${token.colorPrimaryBorder}`,
+          outlineOffset: 1,
+        },
       },
 
       [`${panelCls}-alpha`]: {

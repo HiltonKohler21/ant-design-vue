@@ -204,6 +204,8 @@ export const baseSelectPropsWithoutPrivate = () => {
     inputIcon: PropTypes.any,
     /** Clear all icon */
     clearIcon: PropTypes.any,
+    clearClassName: String,
+    clearStyle: { type: Object as PropType<CSSProperties> },
     /** Selector remove icon */
     removeIcon: PropTypes.any,
 
@@ -326,7 +328,14 @@ export default defineComponent({
     );
 
     // Not trigger `open` in `combobox` when `notFoundContent` is empty
-    const emptyListContent = computed(() => !props.notFoundContent && props.emptyOptions);
+    const emptyListContent = computed(
+      () =>
+        (props.notFoundContent === undefined ||
+          props.notFoundContent === null ||
+          props.notFoundContent === false ||
+          props.notFoundContent === '') &&
+        props.emptyOptions,
+    );
 
     watchEffect(() => {
       mergedOpen.value = innerOpen.value;
@@ -519,6 +528,7 @@ export default defineComponent({
     /** Record real focus status */
     const focusRef = shallowRef(false);
     const onContainerFocus: FocusEventHandler = (...args) => {
+      blurRef.value = false;
       setMockFocused(true);
 
       if (!props.disabled) {
@@ -602,6 +612,7 @@ export default defineComponent({
           }
 
           cancelSetMockFocused();
+          blurRef.value = false;
 
           if (!mobile.value && !popupElement.contains(document.activeElement)) {
             selectorRef.value?.focus();
@@ -667,6 +678,8 @@ export default defineComponent({
         // Icons
         allowClear,
         clearIcon,
+        clearClassName,
+        clearStyle,
         showArrow,
         inputIcon,
 
@@ -781,7 +794,8 @@ export default defineComponent({
       if (!disabled && allowClear && (displayValues.length || mergedSearchValue.value)) {
         clearNode = (
           <TransBtn
-            class={`${prefixCls}-clear`}
+            class={classNames(`${prefixCls}-clear`, clearClassName)}
+            style={clearStyle}
             onMousedown={onClearMouseDown}
             customizeIcon={clearIcon}
           >

@@ -198,11 +198,15 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token: InputNumbe
             '&-lg': {
               [`${componentCls}-group-addon`]: {
                 borderRadius: borderRadiusLG,
+                fontSize: token.inputFontSizeLG ?? fontSizeLG,
+                padding: `0 ${unit(inputPaddingHorizontalLG)}`,
               },
             },
             '&-sm': {
               [`${componentCls}-group-addon`]: {
                 borderRadius: borderRadiusSM,
+                fontSize: token.inputFontSizeSM ?? token.fontSize,
+                padding: `0 ${unit(inputPaddingHorizontalSM)}`,
               },
             },
 
@@ -523,20 +527,10 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token: InputNumbe
     // Border-less (keep consistent height with Input & Select across sm/middle/lg)
     {
       [`${componentCls}-borderless`]: {
-        backgroundColor: 'transparent',
-        border: 'none',
-        boxShadow: 'none',
-
-        [`input${componentCls}-input`]: {
-          height: controlHeight,
-        },
-
-        [`&${componentCls}-lg input${componentCls}-input`]: {
-          height: controlHeightLG,
-        },
-
-        [`&${componentCls}-sm input${componentCls}-input`]: {
-          height: controlHeightSM,
+        '&, &:hover, &:focus, &:focus-within, &-focused, &-disabled, &[disabled]': {
+          backgroundColor: 'transparent',
+          borderColor: 'transparent',
+          boxShadow: 'none',
         },
 
         [`${componentCls}-handler-down`]: {
@@ -706,10 +700,11 @@ const genAffixWrapperStyles: GenerateStyle<InputNumberToken> = (token: InputNumb
         borderRadius: borderRadiusSM,
       },
 
-      [`&:not(${componentCls}-affix-wrapper-disabled):hover`]: {
-        ...genHoverStyle(token),
-        zIndex: 1,
-      },
+      [`&:not(${componentCls}-affix-wrapper-disabled):not(${componentCls}-affix-wrapper-borderless):hover`]:
+        {
+          ...genHoverStyle(token),
+          zIndex: 1,
+        },
 
       '&-focused, &:focus': {
         zIndex: 1,

@@ -92,7 +92,9 @@ export default defineComponent({
       } else {
         nextColor = nextSingle;
       }
-      lastDraggedColor = nextColor;
+      if (dragging.value !== null) {
+        lastDraggedColor = nextColor;
+      }
       props.onChange?.(nextColor);
       if (complete) {
         props.onChangeComplete?.(nextColor);
@@ -142,6 +144,45 @@ export default defineComponent({
       svUpdate(e);
       bindWindow();
     };
+    const onSvKeyDown = (e: KeyboardEvent) => {
+      if (props.disabled) return;
+      const step = e.shiftKey ? 0.1 : 0.01;
+      const { h, s, b, a } = hsv.value;
+      let nextS = s;
+      let nextB = b;
+      switch (e.key) {
+        case 'ArrowLeft':
+          nextS = s - step;
+          break;
+        case 'ArrowRight':
+          nextS = s + step;
+          break;
+        case 'ArrowUp':
+          nextB = b + step;
+          break;
+        case 'ArrowDown':
+          nextB = b - step;
+          break;
+        case 'PageUp':
+          nextB = b + 0.1;
+          break;
+        case 'PageDown':
+          nextB = b - 0.1;
+          break;
+        case 'Home':
+          nextS = 0;
+          break;
+        case 'End':
+          nextS = 1;
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      nextS = Math.round(Math.min(1, Math.max(0, nextS)) * 100) / 100;
+      nextB = Math.round(Math.min(1, Math.max(0, nextB)) * 100) / 100;
+      emitSingleColor(new AggregationColor({ h, s: nextS, b: nextB, a: a ?? 1 }), true);
+    };
 
     /* ====================== 色相滑块 ====================== */
     const hueRef = ref<HTMLElement>();
@@ -157,6 +198,39 @@ export default defineComponent({
       dragging.value = 'hue';
       hueUpdate(e);
       bindWindow();
+    };
+    const onHueKeyDown = (e: KeyboardEvent) => {
+      if (props.disabled) return;
+      const step = e.shiftKey ? 10 : 1;
+      const { h, s, b, a } = hsv.value;
+      let nextH = h;
+      switch (e.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          nextH = h - step;
+          break;
+        case 'ArrowRight':
+        case 'ArrowUp':
+          nextH = h + step;
+          break;
+        case 'PageUp':
+          nextH = h + 10;
+          break;
+        case 'PageDown':
+          nextH = h - 10;
+          break;
+        case 'Home':
+          nextH = 0;
+          break;
+        case 'End':
+          nextH = 360;
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      nextH = Math.round(Math.min(360, Math.max(0, nextH)));
+      emitSingleColor(new AggregationColor({ h: nextH, s, b, a: a ?? 1 }), true);
     };
 
     /* ====================== Alpha 滑块 ====================== */
@@ -174,6 +248,40 @@ export default defineComponent({
       dragging.value = 'alpha';
       alphaUpdate(e);
       bindWindow();
+    };
+    const onAlphaKeyDown = (e: KeyboardEvent) => {
+      if (props.disabled) return;
+      const step = e.shiftKey ? 0.1 : 0.01;
+      const { h, s, b, a } = hsv.value;
+      const currentA = a ?? 1;
+      let nextA = currentA;
+      switch (e.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          nextA = currentA - step;
+          break;
+        case 'ArrowRight':
+        case 'ArrowUp':
+          nextA = currentA + step;
+          break;
+        case 'PageUp':
+          nextA = currentA + 0.1;
+          break;
+        case 'PageDown':
+          nextA = currentA - 0.1;
+          break;
+        case 'Home':
+          nextA = 0;
+          break;
+        case 'End':
+          nextA = 1;
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      nextA = Math.round(Math.min(1, Math.max(0, nextA)) * 100) / 100;
+      emitSingleColor(new AggregationColor({ h, s, b, a: nextA }), true);
     };
 
     const onWindowMove = (e: MouseEvent) => {
@@ -277,6 +385,7 @@ export default defineComponent({
             <GradientColorBar
               prefixCls={panelPrefixCls.value}
               value={color}
+              disabled={props.disabled}
               activeIndex={safeActiveIndex.value}
               onChange={c => props.onChange?.(c)}
               onChangeComplete={c => props.onChangeComplete?.(c)}
@@ -286,7 +395,20 @@ export default defineComponent({
             />
           )}
           {/* SV 色板 */}
-          <div class={`${panelPrefixCls.value}-sat`} ref={svRef} onMousedown={svDown}>
+          <div
+            class={`${panelPrefixCls.value}-sat`}
+            ref={svRef}
+            role="slider"
+            tabindex={props.disabled ? -1 : 0}
+            aria-label="Color"
+            aria-roledescription="2D slider"
+            aria-valuetext={`Saturation ${Math.round(s * 100)}%, Brightness ${Math.round(
+              b * 100,
+            )}%`}
+            aria-disabled={props.disabled}
+            onMousedown={svDown}
+            onKeydown={onSvKeyDown}
+          >
             <div class={`${panelPrefixCls.value}-sat-fill`} style={{ background: svBg.value }} />
             <div
               class={`${panelPrefixCls.value}-sat-thumb`}
@@ -295,7 +417,19 @@ export default defineComponent({
           </div>
           <div class={`${panelPrefixCls.value}-sliders`}>
             {/* 色相 */}
-            <div class={`${panelPrefixCls.value}-hue`} ref={hueRef} onMousedown={hueDown}>
+            <div
+              class={`${panelPrefixCls.value}-hue`}
+              ref={hueRef}
+              role="slider"
+              tabindex={props.disabled ? -1 : 0}
+              aria-label="Hue"
+              aria-valuemin={0}
+              aria-valuemax={360}
+              aria-valuenow={Math.round(h)}
+              aria-disabled={props.disabled}
+              onMousedown={hueDown}
+              onKeydown={onHueKeyDown}
+            >
               <div class={`${panelPrefixCls.value}-hue-fill`} style={{ background: hueBg }} />
               <div
                 class={`${panelPrefixCls.value}-hue-thumb`}
@@ -304,7 +438,19 @@ export default defineComponent({
             </div>
             {/* Alpha */}
             {!disabledAlpha && (
-              <div class={`${panelPrefixCls.value}-alpha`} ref={alphaRef} onMousedown={alphaDown}>
+              <div
+                class={`${panelPrefixCls.value}-alpha`}
+                ref={alphaRef}
+                role="slider"
+                tabindex={props.disabled ? -1 : 0}
+                aria-label="Alpha"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round((a ?? 1) * 100)}
+                aria-disabled={props.disabled}
+                onMousedown={alphaDown}
+                onKeydown={onAlphaKeyDown}
+              >
                 <div
                   class={`${panelPrefixCls.value}-alpha-fill`}
                   style={{

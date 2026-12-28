@@ -57,6 +57,11 @@ export { CascaderPanel };
 
 export type { BaseOptionType, DefaultOptionType, ShowSearchType };
 
+export type CascaderSemanticClassNames = SelectSemanticClassNames;
+export type CascaderSemanticStyles = SelectSemanticStyles;
+export type CascaderClassNamesType<P = Record<string, any>> = SelectClassNamesType<P>;
+export type CascaderStylesType<P = Record<string, any>> = SelectStylesType<P>;
+
 export type FieldNamesType = FieldNames;
 
 export type FilledFieldNamesType = Required<FieldNamesType>;
@@ -137,12 +142,12 @@ export function cascaderProps<DataNodeType extends CascaderOptionType = Cascader
     rootClassName: String,
     /** 语义化 classNames（支持对象与函数式） */
     classNames: {
-      type: [Object, Function] as PropType<SelectClassNamesType>,
+      type: [Object, Function] as PropType<CascaderClassNamesType>,
       default: undefined,
     },
     /** 语义化 styles（支持对象与函数式） */
     styles: {
-      type: [Object, Function] as PropType<SelectStylesType>,
+      type: [Object, Function] as PropType<CascaderStylesType>,
       default: undefined,
     },
     placement: { type: String as PropType<SelectCommonPlacement> },
@@ -338,7 +343,8 @@ const Cascader = defineComponent({
       const currentClassNames = mergedClassNames.value;
       const currentStyles = mergedStyles.value;
       // =================== No Found ====================
-      const mergedNotFoundContent = notFoundContent || renderEmpty('Cascader');
+      const mergedNotFoundContent =
+        notFoundContent === 0 ? 0 : notFoundContent || renderEmpty('Cascader');
 
       // ===================== Icon ======================
       let mergedExpandIcon = expandIcon ?? cascaderConfig.value?.expandIcon;
@@ -459,6 +465,8 @@ const Cascader = defineComponent({
             inputIcon={suffixIcon}
             removeIcon={removeIcon}
             clearIcon={clearIcon}
+            clearClassName={currentClassNames.clear}
+            clearStyle={currentStyles.clear}
             loadingIcon={loadingIcon}
             checkable={!!multiple}
             dropdownClassName={mergedDropdownClassName.value}

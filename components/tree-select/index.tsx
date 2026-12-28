@@ -224,7 +224,7 @@ const TreeSelect = defineComponent({
     const choiceTransitionName = computed(() =>
       getTransitionName(rootPrefixCls.value, '', props.choiceTransitionName),
     );
-    const treePrefixCls = computed(() => getPrefixCls('select-tree', props.prefixCls));
+    const treePrefixCls = computed(() => `${prefixCls.value}-tree`);
 
     // ====================== Variant =======================
     const [mergedVariant, enableVariantCls] = useVariant(
@@ -578,6 +578,8 @@ const TreeSelect = defineComponent({
             multiple={multiple}
             removeIcon={removeIcon}
             clearIcon={clearIcon}
+            clearClassName={currentClassNames.clear}
+            clearStyle={currentStyles.clear}
             switcherIcon={(nodeProps: SwitcherIconProps) =>
               renderSwitcherIcon(
                 treePrefixCls.value,

@@ -1,5 +1,5 @@
 import type { App, VNode, ExtractPropTypes, CSSProperties, PropType } from 'vue';
-import { defineComponent, ref } from 'vue';
+import { computed, defineComponent, ref } from 'vue';
 import Select, { selectProps } from '../select';
 import genPurePanel from '../select/utils/purePanel';
 import type {
@@ -22,6 +22,10 @@ import omit from '../_util/omit';
 import useConfigInject, { useComponentConfig } from '../config-provider/hooks/useConfigInject';
 import classNames from '../_util/classNames';
 import type { InputStatus } from '../_util/statusUtils';
+import { getMergedStatus } from '../_util/statusUtils';
+import { FormItemInputContext } from '../form/FormItemContext';
+import useVariant from '../form/hooks/useVariant';
+import { useCompactItemContext } from '../space/Compact';
 
 import type { CustomSlotsType } from '../_util/type';
 import { someType } from '../_util/type';
@@ -127,7 +131,22 @@ const AutoComplete = defineComponent({
       focus,
       blur,
     });
-    const { prefixCls, dropdownMatchSelectWidth } = useConfigInject('select', props);
+    const {
+      prefixCls,
+      direction,
+      dropdownMatchSelectWidth,
+      size: contextSize,
+      disabled: mergedDisabled,
+    } = useConfigInject('select', props);
+    const { compactSize } = useCompactItemContext(prefixCls, direction);
+    const mergedSize = computed(() => compactSize.value || contextSize.value);
+    const formItemInputContext = FormItemInputContext.useInject();
+    const mergedStatus = computed(() => getMergedStatus(formItemInputContext.status, props.status));
+    const [mergedVariant] = useVariant(
+      'autoComplete',
+      computed(() => props.variant),
+      computed(() => props.bordered),
+    );
     const {
       componentConfig: autoCompleteConfig,
       className: contextClassName,
@@ -136,12 +155,12 @@ const AutoComplete = defineComponent({
       styles: contextStyles,
     } = useComponentConfig('autoComplete');
     return () => {
-      const { size, dataSource, notFoundContent = slots.notFoundContent?.() } = props;
+      const { dataSource, notFoundContent = slots.notFoundContent?.() } = props;
       let optionChildren: VNode[];
       const { class: className, style } = attrs;
       const cls = classNames(contextClassName.value, className as any, {
-        [`${prefixCls.value}-lg`]: size === 'large',
-        [`${prefixCls.value}-sm`]: size === 'small',
+        [`${prefixCls.value}-lg`]: mergedSize.value === 'large',
+        [`${prefixCls.value}-sm`]: mergedSize.value === 'small',
         [`${prefixCls.value}-show-search`]: true,
         [`${prefixCls.value}-auto-complete`]: true,
       });
@@ -179,14 +198,14 @@ const AutoComplete = defineComponent({
       }
 
       const mergedAllowClear = props.allowClear ?? autoCompleteConfig.value.allowClear;
-      const mergedVariant =
-        props.variant ??
-        (props.bordered === false ? 'borderless' : autoCompleteConfig.value.variant);
       const semanticInfo = {
         props: {
           ...props,
           allowClear: mergedAllowClear,
-          variant: mergedVariant,
+          variant: mergedVariant.value,
+          size: mergedSize.value,
+          disabled: mergedDisabled.value,
+          status: mergedStatus.value,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<SelectSemanticClassNames>(
@@ -227,7 +246,7 @@ const AutoComplete = defineComponent({
           ...props,
           ...(attrs as any),
           allowClear: mergedAllowClear,
-          variant: mergedVariant,
+          variant: mergedVariant.value,
           dropdownMatchSelectWidth: dropdownMatchSelectWidth.value,
           classNames: Object.keys(mergedClassNames).length ? mergedClassNames : undefined,
           styles: Object.keys(mergedStyles).length ? mergedStyles : undefined,

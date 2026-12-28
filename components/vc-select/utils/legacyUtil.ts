@@ -48,7 +48,7 @@ export function convertChildrenToData<OptionType extends BaseOptionType = Defaul
         return convertNodeToOption(node);
       }
       const child = children && children.default ? children.default() : undefined;
-      const label = props?.label || children.label?.() || key;
+      const label = props?.label ?? children?.label?.() ?? key;
       return {
         key: `__RC_SELECT_GRP__${key === null ? index : String(key)}__`,
         ...props,

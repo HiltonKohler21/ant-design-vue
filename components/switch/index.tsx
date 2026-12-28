@@ -158,6 +158,9 @@ const Switch = defineComponent({
       if (mergedDisabled.value) {
         return;
       }
+      if ((check === props.checkedValue) === checkedStatus.value) {
+        return;
+      }
       if (props.checked === undefined) {
         checked.value = check;
       }

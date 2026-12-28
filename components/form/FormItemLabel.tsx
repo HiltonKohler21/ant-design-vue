@@ -85,7 +85,10 @@ const FormItemLabel: FunctionalComponent<FormItemLabelProps> = (props, { slots, 
       tooltipNode = slots.tooltip({ class: `${prefixCls}-item-tooltip` });
     } else {
       const isObjTooltip =
-        typeof rawTooltip === 'object' && rawTooltip !== null && !isVNode(rawTooltip);
+        typeof rawTooltip === 'object' &&
+        rawTooltip !== null &&
+        !isVNode(rawTooltip) &&
+        !Array.isArray(rawTooltip);
       const tooltipObj: FormTooltipProps = isObjTooltip
         ? { ...contextTooltip?.value, ...(rawTooltip as FormTooltipProps) }
         : { ...contextTooltip?.value, title: rawTooltip };

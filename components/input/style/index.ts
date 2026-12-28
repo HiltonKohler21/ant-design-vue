@@ -300,7 +300,7 @@ export const genBasicInputStyle = (token: InputToken): CSSObject => ({
   '&-borderless': {
     '&, &:hover, &:focus, &-focused, &-disabled, &[disabled]': {
       backgroundColor: 'transparent',
-      border: 'none',
+      borderColor: 'transparent',
       boxShadow: 'none',
     },
   },
@@ -763,13 +763,14 @@ const genAffixStyle: GenerateStyle<InputToken> = (token: InputToken) => {
       ...genBasicInputStyle(token),
       display: 'inline-flex',
 
-      [`&:not(${componentCls}-affix-wrapper-disabled):hover`]: {
-        ...genHoverStyle(token),
-        zIndex: 1,
-        [`${componentCls}-search-with-button &`]: {
-          zIndex: 0,
+      [`&:not(${componentCls}-affix-wrapper-disabled):not(${componentCls}-affix-wrapper-borderless):hover`]:
+        {
+          ...genHoverStyle(token),
+          zIndex: 1,
+          [`${componentCls}-search-with-button &`]: {
+            zIndex: 0,
+          },
         },
-      },
 
       '&-focused, &:focus': {
         zIndex: 1,

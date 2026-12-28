@@ -29,7 +29,7 @@ import cloneDeep from 'lodash-es/cloneDeep';
 import PropTypes from '../_util/vue-types';
 import Row from '../grid/Row';
 import type { ColProps } from '../grid/Col';
-import { filterEmpty } from '../_util/props-util';
+import { filterEmpty, flattenChildren } from '../_util/props-util';
 import { validateRules as validateRulesUtil } from './utils/validateUtil';
 import { getNamePath, getValue } from './utils/valueUtil';
 import { toArray } from './utils/typeUtil';
@@ -120,6 +120,20 @@ function getPropByPath(obj: any, namePathList: any, strict?: boolean) {
     v: tempObj ? tempObj[keyArr[i]] : undefined,
   };
 }
+function getChildExplicitId(nodes: any): string | undefined {
+  const validChildren = flattenChildren(nodes);
+  if (validChildren.length === 1) {
+    const child = validChildren[0];
+    if (isVNode(child)) {
+      const childId = child.props?.id;
+      if (childId !== undefined && childId !== null && childId !== '') {
+        return String(childId);
+      }
+    }
+  }
+  return undefined;
+}
+
 export const formItemProps = () => ({
   htmlFor: String,
   prefixCls: String,
@@ -145,7 +159,7 @@ export const formItemProps = () => ({
   messageVariables: { type: Object as PropType<Record<string, string>> },
   hidden: Boolean,
   noStyle: Boolean,
-  tooltip: someType<FormItemTooltipType>([String, Object, Function]),
+  tooltip: someType<FormItemTooltipType>([String, Object, Function, Array]),
 });
 
 export type FormItemProps = Partial<ExtractPropTypes<ReturnType<typeof formItemProps>>>;
@@ -197,7 +211,8 @@ export default defineComponent({
       return getNamePath(val);
     });
 
-    const fieldId = computed(() => {
+    const childExplicitIdRef = shallowRef<string | undefined>();
+    const generatedFieldId = computed(() => {
       if (!namePath.value.length) {
         return undefined;
       } else {
@@ -206,6 +221,7 @@ export default defineComponent({
         return formName ? `${formName}_${mergedId}` : `${defaultItemNamePrefixCls}_${mergedId}`;
       }
     });
+    const fieldId = computed(() => childExplicitIdRef.value ?? generatedFieldId.value);
     const getNewFieldValue = () => {
       const model = formContext.model.value;
       if (!model || !hasFieldName(fieldName.value)) {
@@ -402,15 +418,17 @@ export default defineComponent({
         validateDisabled.value = false;
       });
     };
+    let currentHtmlFor: string | undefined;
     const htmlFor = computed(() => {
-      return props.htmlFor === undefined ? fieldId.value : props.htmlFor;
+      return props.htmlFor === undefined ? generatedFieldId.value : props.htmlFor;
     });
     const onLabelClick = () => {
-      const id = htmlFor.value;
+      const id = currentHtmlFor !== undefined ? currentHtmlFor : htmlFor.value;
       if (!id || !inputRef.value) {
         return;
       }
-      const control = inputRef.value.$el.querySelector(`[id="${id}"]`);
+      const escapedId = String(id).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const control = inputRef.value.$el.querySelector(`[id="${escapedId}"]`);
       if (control && control.focus) {
         control.focus();
       }
@@ -424,7 +442,7 @@ export default defineComponent({
 
     useProvideFormItemContext(
       {
-        id: fieldId,
+        id: generatedFieldId,
         onFieldBlur: () => {
           if (props.autoLink) {
             onFieldBlur();
@@ -612,11 +630,22 @@ export default defineComponent({
       }
     };
     return () => {
-      if (props.noStyle) return slots.default?.();
+      const defaultChildren = slots.default?.();
+      const explicitChildId = getChildExplicitId(defaultChildren);
+      if (childExplicitIdRef.value !== explicitChildId) {
+        childExplicitIdRef.value = explicitChildId;
+      }
+      if (props.noStyle) return defaultChildren;
+      const resolvedHtmlFor =
+        props.htmlFor !== undefined ? props.htmlFor : explicitChildId ?? generatedFieldId.value;
+      currentHtmlFor = resolvedHtmlFor;
       const help = props.help ?? (slots.help ? filterEmpty(slots.help()) : null);
       const hasExplicitHelp = help !== undefined && help !== null;
       const helpHasContent =
-        hasExplicitHelp && help !== '' && (!Array.isArray(help) || help.length > 0);
+        hasExplicitHelp &&
+        help !== '' &&
+        help !== false &&
+        (!Array.isArray(help) || help.length > 0);
       const withHelp = !!(
         helpHasContent ||
         (!hasExplicitHelp && (debounceErrors.value.length || debounceWarnings.value.length))
@@ -643,7 +672,7 @@ export default defineComponent({
                   {/* Label */}
                   <FormItemLabel
                     {...props}
-                    htmlFor={htmlFor.value}
+                    htmlFor={resolvedHtmlFor}
                     required={isRequired.value}
                     requiredMark={formContext.requiredMark.value}
                     prefixCls={prefixCls.value}
@@ -665,7 +694,7 @@ export default defineComponent({
                     ref={inputRef}
                     help={help}
                     extra={props.extra ?? slots.extra?.()}
-                    v-slots={{ default: slots.default }}
+                    v-slots={{ default: slots.default ? () => defaultChildren : undefined }}
                     onErrorVisibleChanged={onErrorVisibleChanged}
                   ></FormItemInput>
                 </>

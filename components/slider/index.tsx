@@ -491,9 +491,11 @@ const Slider = defineComponent({
       const mergedGetPopupContainer =
         tooltip?.getPopupContainer ?? getTooltipPopupContainer ?? getPopupContainer?.value;
       const mergedAutoAdjustOverflow = tooltip?.autoAdjustOverflow ?? autoAdjustOverflow;
+      const formattedTitle = mergedFormatter ? mergedFormatter(value) : '';
       const isTipFormatter = mergedFormatter ? visibles.value[index] || dragging : false;
       const open =
         mergedFormatter !== null &&
+        formattedTitle !== null &&
         (mergedTooltipOpen || (mergedTooltipOpen === undefined && isTipFormatter));
 
       const rawRest = restProps as Record<string, any>;
@@ -505,7 +507,7 @@ const Slider = defineComponent({
       const handleNode = (
         <SliderTooltip
           prefixCls={tooltipPrefixCls}
-          title={mergedFormatter ? mergedFormatter(value) : ''}
+          title={formattedTitle}
           open={open}
           placement={tooltipPlacement.value}
           transitionName={`${rootPrefixCls.value}-zoom-down`}
@@ -534,7 +536,9 @@ const Slider = defineComponent({
               ? ({
                   onTouchstart: (e: TouchEvent) => {
                     e.stopPropagation();
-                    e.preventDefault();
+                    if (e.cancelable !== false) {
+                      e.preventDefault();
+                    }
                   },
                 } as any)
               : {})}

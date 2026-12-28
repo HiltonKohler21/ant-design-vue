@@ -180,19 +180,27 @@ export default defineComponent({
       },
     });
     // ===================== Remove Password value =====================
-    const removePasswordTimeoutRef = ref<any[]>([]);
+    const removePasswordTimeoutRef = ref<ReturnType<typeof setTimeout>[]>([]);
+    const clearPasswordTimeouts = () => {
+      removePasswordTimeoutRef.value.forEach(item => clearTimeout(item));
+      removePasswordTimeoutRef.value = [];
+    };
     const removePasswordTimeout = () => {
-      removePasswordTimeoutRef.value.push(
-        setTimeout(() => {
-          if (
-            inputRef.value?.input &&
-            inputRef.value?.input.getAttribute('type') === 'password' &&
-            inputRef.value?.input.hasAttribute('value')
-          ) {
-            inputRef.value?.input.removeAttribute('value');
-          }
-        }),
-      );
+      clearPasswordTimeouts();
+      const timer = setTimeout(() => {
+        removePasswordTimeoutRef.value = removePasswordTimeoutRef.value.filter(
+          item => item !== timer,
+        );
+        const inputEl = inputRef.value?.input;
+        if (
+          inputEl &&
+          inputEl.getAttribute('type') === 'password' &&
+          inputEl.hasAttribute('value')
+        ) {
+          inputEl.removeAttribute('value');
+        }
+      });
+      removePasswordTimeoutRef.value.push(timer);
     };
     onMounted(() => {
       removePasswordTimeout();
@@ -202,10 +210,10 @@ export default defineComponent({
       syncWrappedInputStyle();
     });
     onBeforeUpdate(() => {
-      removePasswordTimeoutRef.value.forEach(item => clearTimeout(item));
+      clearPasswordTimeouts();
     });
     onBeforeUnmount(() => {
-      removePasswordTimeoutRef.value.forEach(item => clearTimeout(item));
+      clearPasswordTimeouts();
     });
 
     const handleBlur = (e: FocusEvent) => {

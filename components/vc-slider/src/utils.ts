@@ -79,7 +79,9 @@ export function ensureValuePrecision(val: number, props: any) {
 
 export function pauseEvent(e: Event) {
   e.stopPropagation();
-  e.preventDefault();
+  if (e.cancelable !== false) {
+    e.preventDefault();
+  }
 }
 
 export function calculateNextValue(func, value, props) {
