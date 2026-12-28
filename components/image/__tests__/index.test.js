@@ -320,4 +320,26 @@ describe('Image', () => {
     expect(css).toContain('--ant-image-progress-animation-duration:2s');
     wrapper.unmount();
   });
+
+  it('forwards native img attributes like loading, decoding, referrerpolicy, fetchpriority', () => {
+    const wrapper = mount({
+      render() {
+        return (
+          <Image
+            src="https://example.com/lazy.png"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            fetchpriority="low"
+          />
+        );
+      },
+    });
+    const img = wrapper.find('.ant-image-img');
+    expect(img.attributes('loading')).toBe('lazy');
+    expect(img.attributes('decoding')).toBe('async');
+    expect(img.attributes('referrerpolicy')).toBe('no-referrer');
+    expect(img.attributes('fetchpriority')).toBe('low');
+    wrapper.unmount();
+  });
 });
