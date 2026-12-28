@@ -1,4 +1,4 @@
-import type { ExtractPropTypes, PropType } from 'vue';
+import type { CSSProperties, ExtractPropTypes, PropType } from 'vue';
 import { defineComponent } from 'vue';
 
 export const skeletonTitleProps = () => ({
@@ -6,7 +6,13 @@ export const skeletonTitleProps = () => ({
   width: { type: [Number, String] as PropType<string | number> },
 });
 
-export type SkeletonTitleProps = Partial<ExtractPropTypes<ReturnType<typeof skeletonTitleProps>>>;
+export type SkeletonTitleProps = Partial<
+  ExtractPropTypes<ReturnType<typeof skeletonTitleProps>>
+> & {
+  class?: any;
+  className?: string;
+  style?: CSSProperties | CSSProperties[];
+};
 
 const SkeletonTitle = defineComponent({
   compatConfig: { MODE: 3 },

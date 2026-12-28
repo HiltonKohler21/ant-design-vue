@@ -62,11 +62,20 @@ const panelRender = defineComponent({
       const nextButtonProps = props.nextButtonProps as TourBtnProps;
       const actionsRender = props.actionsRender;
 
-      const isClosable = closable !== false && closeIcon !== false && closeIcon !== null;
-      const resolvedCloseIcon =
-        (typeof closable === 'object' && closable?.closeIcon) ||
-        (closeIcon !== true && closeIcon !== undefined ? closeIcon : undefined) ||
-        tourConfig.value.closeIcon;
+      const closableObj = typeof closable === 'object' && closable !== null ? closable : undefined;
+      const effectiveCloseIcon =
+        closableObj?.closeIcon !== undefined
+          ? closableObj.closeIcon
+          : closeIcon !== undefined
+          ? closeIcon
+          : tourConfig.value.closeIcon;
+      const isClosable =
+        closable !== false && effectiveCloseIcon !== false && effectiveCloseIcon !== null;
+      const hasCustomCloseIcon =
+        effectiveCloseIcon !== undefined &&
+        effectiveCloseIcon !== true &&
+        effectiveCloseIcon !== false &&
+        effectiveCloseIcon !== null;
 
       let headerNode: VueNode;
       if (title) {
@@ -195,7 +204,11 @@ const panelRender = defineComponent({
                       style={semanticStyles.close}
                       onClick={onClose}
                     >
-                      {resolvedCloseIcon || <CloseOutlined class={`${prefixCls}-close-icon`} />}
+                      {hasCustomCloseIcon ? (
+                        effectiveCloseIcon
+                      ) : (
+                        <CloseOutlined class={`${prefixCls}-close-icon`} />
+                      )}
                     </button>
                   )}
                   {coverNode}

@@ -11,6 +11,7 @@ export function file2Obj(file: FileType): InternalUploadFile {
     uid: file.uid,
     percent: 0,
     originFileObj: file,
+    ...(file.webkitRelativePath ? { webkitRelativePath: file.webkitRelativePath } : {}),
   };
 }
 
@@ -81,44 +82,123 @@ export function previewImage(file: File | Blob): Promise<string> {
       return;
     }
 
+    if (file.type.startsWith('image/gif')) {
+      const reader = new FileReader();
+      let settled = false;
+      const done = (result: string) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        resolve(result);
+      };
+      reader.addEventListener('load', () => {
+        if (reader.result && typeof reader.result === 'string') {
+          done(reader.result);
+        } else {
+          done('');
+        }
+      });
+      reader.addEventListener('error', () => {
+        done('');
+      });
+      reader.addEventListener('abort', () => {
+        done('');
+      });
+      try {
+        reader.readAsDataURL(file);
+      } catch {
+        done('');
+      }
+      return;
+    }
+
     const canvas = document.createElement('canvas');
     canvas.width = MEASURE_SIZE;
     canvas.height = MEASURE_SIZE;
     canvas.style.cssText = `position: fixed; left: 0; top: 0; width: ${MEASURE_SIZE}px; height: ${MEASURE_SIZE}px; z-index: 9999; display: none;`;
     document.body.appendChild(canvas);
+
+    let objectUrl = '';
+    let settled = false;
+
+    const cleanup = () => {
+      if (canvas.parentNode) {
+        canvas.parentNode.removeChild(canvas);
+      }
+      if (objectUrl && typeof window.URL?.revokeObjectURL === 'function') {
+        window.URL.revokeObjectURL(objectUrl);
+        objectUrl = '';
+      }
+    };
+
+    const done = (result: string) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      cleanup();
+      resolve(result);
+    };
+
     const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      done('');
+      return;
+    }
+
     const img = new Image();
     img.onload = () => {
-      const { width, height } = img;
+      try {
+        const { width, height } = img;
 
-      let drawWidth = MEASURE_SIZE;
-      let drawHeight = MEASURE_SIZE;
-      let offsetX = 0;
-      let offsetY = 0;
+        let drawWidth = MEASURE_SIZE;
+        let drawHeight = MEASURE_SIZE;
+        let offsetX = 0;
+        let offsetY = 0;
 
-      if (width > height) {
-        drawHeight = height * (MEASURE_SIZE / width);
-        offsetY = -(drawHeight - drawWidth) / 2;
-      } else {
-        drawWidth = width * (MEASURE_SIZE / height);
-        offsetX = -(drawWidth - drawHeight) / 2;
+        if (width > height) {
+          drawHeight = height * (MEASURE_SIZE / width);
+          offsetY = -(drawHeight - drawWidth) / 2;
+        } else if (height > 0) {
+          drawWidth = width * (MEASURE_SIZE / height);
+          offsetX = -(drawWidth - drawHeight) / 2;
+        }
+
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        const dataURL = canvas.toDataURL();
+        done(dataURL);
+      } catch {
+        done('');
       }
-
-      ctx!.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-      const dataURL = canvas.toDataURL();
-      document.body.removeChild(canvas);
-
-      resolve(dataURL);
+    };
+    img.onerror = () => {
+      done('');
     };
     img.crossOrigin = 'anonymous';
     if (file.type.startsWith('image/svg+xml')) {
       const reader = new FileReader();
       reader.addEventListener('load', () => {
-        if (reader.result) img.src = reader.result as string;
+        if (reader.result && typeof reader.result === 'string') {
+          img.src = reader.result;
+        } else {
+          done('');
+        }
       });
-      reader.readAsDataURL(file);
+      reader.addEventListener('error', () => {
+        done('');
+      });
+      reader.addEventListener('abort', () => {
+        done('');
+      });
+      try {
+        reader.readAsDataURL(file);
+      } catch {
+        done('');
+      }
     } else {
-      img.src = window.URL.createObjectURL(file);
+      objectUrl = window.URL.createObjectURL(file);
+      img.src = objectUrl;
     }
   });
 }

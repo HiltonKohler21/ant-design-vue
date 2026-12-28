@@ -923,7 +923,7 @@ export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
   const activeBarBorderWidth = lineWidth;
   const itemMarginInline = marginXXS;
 
-  const colorTextDark = new TinyColor(colorTextLightSolid).setAlpha(0.65).toRgbString();
+  const colorTextDark = new TinyColor(token.colorTextLightSolid).setAlpha(0.65).toRgbString();
 
   return {
     dropdownWidth: 160,
@@ -996,7 +996,7 @@ export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
     groupTitleFontSize: fontSize,
 
     // Disabled
-    darkItemDisabledColor: new TinyColor(colorTextLightSolid).setAlpha(0.25).toRgbString(),
+    darkItemDisabledColor: new TinyColor(token.colorTextLightSolid).setAlpha(0.25).toRgbString(),
 
     // Dark
     darkItemColor: colorTextDark,

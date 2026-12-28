@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'vue';
-import type { Key } from '../../_util/type';
+import type { Key, VueNode } from '../../_util/type';
 import type { MenuItemProps } from './MenuItem';
 
 // ========================= Options =========================
@@ -89,7 +89,7 @@ export interface RenderIconInfo {
   disabled?: boolean;
 }
 
-export type RenderIconType = (props: RenderIconInfo) => any;
+export type RenderIconType = VueNode | ((props: RenderIconInfo) => any);
 
 export interface MenuInfo {
   key: Key;

@@ -85,23 +85,28 @@ export default defineComponent({
         return;
       }
       let returnValueOfOnOk: PromiseLike<any>;
-      if (props.emitEvent) {
-        returnValueOfOnOk = actionFn(e);
-        if (props.quitOnNullishReturnValue && !isThenable(returnValueOfOnOk)) {
+      try {
+        if (props.emitEvent) {
+          returnValueOfOnOk = actionFn(e);
+          if (props.quitOnNullishReturnValue && !isThenable(returnValueOfOnOk)) {
+            clickedRef.value = false;
+            onInternalClose(e);
+            return;
+          }
+        } else if (actionFn.length) {
+          returnValueOfOnOk = actionFn(props.close);
+          // https://github.com/ant-design/ant-design/issues/23358
           clickedRef.value = false;
-          onInternalClose(e);
-          return;
+        } else {
+          returnValueOfOnOk = actionFn();
+          if (!returnValueOfOnOk) {
+            onInternalClose();
+            return;
+          }
         }
-      } else if (actionFn.length) {
-        returnValueOfOnOk = actionFn(props.close);
-        // https://github.com/ant-design/ant-design/issues/23358
+      } catch (error) {
         clickedRef.value = false;
-      } else {
-        returnValueOfOnOk = actionFn();
-        if (!returnValueOfOnOk) {
-          onInternalClose();
-          return;
-        }
+        throw error;
       }
       handlePromiseOnOk(returnValueOfOnOk);
     };

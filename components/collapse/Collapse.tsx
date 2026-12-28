@@ -20,6 +20,8 @@ import firstNotUndefined from '../_util/firstNotUndefined';
 import classNames from '../_util/classNames';
 import { mergeClassNames, mergeStyles, useMergeSemantic } from '../_util/hooks/useMergeSemantic';
 import useConfigInject, { useComponentConfig } from '../config-provider/hooks/useConfigInject';
+import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
+import defaultLocale from '../locale/en_US';
 import type { CollapsePanelProps } from './CollapsePanel';
 import collapseMotion from '../_util/collapseMotion';
 import type { CustomSlotsType } from '../_util/type';
@@ -46,7 +48,6 @@ export default defineComponent({
   inheritAttrs: false,
   props: initDefaultProps(collapseProps(), {
     accordion: false,
-    destroyInactivePanel: false,
     bordered: true,
   }),
   slots: Object as CustomSlotsType<{
@@ -73,9 +74,18 @@ export default defineComponent({
       classNames: contextClassNames,
       styles: contextStyles,
     } = useComponentConfig('collapse');
+    const [textLocale] = useLocaleReceiver('Text', defaultLocale.Text);
 
     // style
     const [wrapSSR, hashId] = useStyle(prefixCls);
+
+    const mergedDestroyOnHidden = computed(
+      () =>
+        props.destroyOnHidden ??
+        props.destroyInactivePanel ??
+        collapseConfig.value.destroyOnHidden ??
+        false,
+    );
 
     const iconPosition = computed<ExpandIconPlacement>(() => {
       const raw = props.expandIconPlacement ?? props.expandIconPosition;
@@ -93,6 +103,7 @@ export default defineComponent({
       size: props.size ?? 'middle',
       bordered: props.bordered,
       expandIconPlacement: iconPosition.value,
+      destroyOnHidden: mergedDestroyOnHidden.value,
     }));
 
     const [mergedClassNames, mergedStyles] = useMergeSemantic<
@@ -107,10 +118,22 @@ export default defineComponent({
 
     const renderExpandIcon = (panelProps: CollapsePanelProps) => {
       const { expandIcon = slots.expandIcon ?? collapseConfig.value.expandIcon } = props;
+      const effectiveCollapsible = panelProps.collapsible ?? props.collapsible;
+      const iconIsInteractive =
+        effectiveCollapsible === 'header' || effectiveCollapsible === 'icon';
       const icon = expandIcon ? (
         expandIcon(panelProps)
       ) : (
-        <RightOutlined rotate={panelProps.isActive ? 90 : undefined} />
+        <RightOutlined
+          rotate={panelProps.isActive ? (direction.value === 'rtl' ? -90 : 90) : undefined}
+          {...(iconIsInteractive
+            ? {
+                'aria-label': panelProps.isActive
+                  ? textLocale.value?.collapse ?? defaultLocale.Text?.collapse
+                  : textLocale.value?.expand ?? defaultLocale.Text?.expand,
+              }
+            : { 'aria-hidden': true })}
+        />
       );
       const iconCls = panelProps.classNames?.icon ?? mergedClassNames.value.icon;
       const iconStyle = panelProps.styles?.icon ?? mergedStyles.value.icon;
@@ -119,9 +142,7 @@ export default defineComponent({
         <div
           class={[`${prefixCls.value}-expand-icon`, iconCls, hashId.value]}
           style={iconStyle}
-          onClick={() =>
-            ['header', 'icon'].includes(props.collapsible) && onClickItem(panelProps.panelKey)
-          }
+          onClick={() => iconIsInteractive && onClickItem(panelProps.panelKey)}
         >
           {isValidElement(Array.isArray(expandIcon) ? icon[0] : icon)
             ? cloneElement(
@@ -164,9 +185,8 @@ export default defineComponent({
     const getNewChild = (child, index) => {
       if (isEmptyElement(child)) return;
       const activeKey = stateActiveKey.value;
-      const { accordion, destroyInactivePanel, destroyOnHidden, collapsible, openAnimation } =
-        props;
-      const mergedDestroyInactivePanel = destroyOnHidden ?? destroyInactivePanel;
+      const { accordion, collapsible, openAnimation } = props;
+      const mergedDestroyInactivePanel = mergedDestroyOnHidden.value;
       const animation = openAnimation || collapseMotion(`${rootPrefixCls.value}-motion-collapse`);
 
       // If there is no key provide, use the panel order as default key

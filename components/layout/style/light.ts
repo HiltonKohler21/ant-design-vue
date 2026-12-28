@@ -19,6 +19,11 @@ const genLayoutLightStyle: GenerateStyle<LayoutToken, CSSObject> = token => {
         background: lightTriggerBg,
         border: `1px solid ${bodyBg}`, // Safe to modify to any other color
         borderInlineStart: 0,
+
+        '&-right': {
+          borderInlineStart: `1px solid ${bodyBg}`,
+          borderInlineEnd: 0,
+        },
       },
     },
   };

@@ -194,6 +194,10 @@ const Popconfirm = defineComponent({
       const mergedMouseLeaveDelay =
         props.mouseLeaveDelay ?? popconfirmConfig.value.mouseLeaveDelay ?? 0.1;
       const mergedArrow = props.arrow ?? popconfirmConfig.value.arrow ?? true;
+      const mergedDestroyOnHidden =
+        props.destroyOnHidden ??
+        props.destroyTooltipOnHide ??
+        popconfirmConfig.value.destroyOnHidden;
       const semanticInfo = {
         props: {
           ...props,
@@ -201,6 +205,7 @@ const Popconfirm = defineComponent({
           mouseEnterDelay: mergedMouseEnterDelay,
           mouseLeaveDelay: mergedMouseLeaveDelay,
           arrow: mergedArrow,
+          destroyOnHidden: mergedDestroyOnHidden,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<PopconfirmSemanticClassNames>(
@@ -216,6 +221,7 @@ const Popconfirm = defineComponent({
         mergedMouseEnterDelay,
         mergedMouseLeaveDelay,
         mergedArrow,
+        mergedDestroyOnHidden,
         mergedClassNames,
         mergedStyles,
       };
@@ -263,6 +269,7 @@ const Popconfirm = defineComponent({
         mergedMouseEnterDelay,
         mergedMouseLeaveDelay,
         mergedArrow,
+        mergedDestroyOnHidden,
         mergedClassNames,
         mergedStyles,
       } = resolvedSemantics.value;
@@ -315,6 +322,7 @@ const Popconfirm = defineComponent({
           mouseEnterDelay={mergedMouseEnterDelay}
           mouseLeaveDelay={mergedMouseLeaveDelay}
           arrow={mergedArrow}
+          destroyOnHidden={mergedDestroyOnHidden}
           placement={placement}
           onOpenChange={onOpenChange}
           open={open.value}

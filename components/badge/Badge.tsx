@@ -260,11 +260,13 @@ export default defineComponent({
       // <Badge status="success" />
       if (!children && hasStatus.value) {
         const statusTextColor = mergedStyle.color;
+        const statusTitle = typeof title === 'string' ? title : undefined;
         return wrapSSR(
           <span
             {...attrs}
             class={badgeClassName}
             style={[contextStyle.value, mergedStyles.root, mergedStyle]}
+            title={statusTitle}
           >
             <span
               class={classNames(statusCls.value, mergedClassNames.indicator)}

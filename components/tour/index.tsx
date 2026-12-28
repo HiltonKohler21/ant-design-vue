@@ -365,14 +365,37 @@ const Tour = defineComponent({
         >([mergedClassNames, stepProps.classNames], [mergedStyles, stepProps.styles], {
           props: stepProps,
         });
+        const mergedStepCloseIcon =
+          stepProps.closeIcon !== undefined
+            ? stepProps.closeIcon
+            : stepProps.closable !== undefined && stepProps.closable !== false
+            ? closeIcon === false || closeIcon === null
+              ? tourConfig.value.closeIcon
+              : closeIcon ?? tourConfig.value.closeIcon
+            : closeIcon ?? tourConfig.value.closeIcon;
+        const mergedStepClosable = (() => {
+          if (stepProps.closable !== undefined) {
+            return stepProps.closable;
+          }
+          if (stepProps.closeIcon !== undefined) {
+            if (stepProps.closeIcon === false || stepProps.closeIcon === null) {
+              return false;
+            }
+            if (typeof closable === 'object' && closable !== null) {
+              return { ...closable, closeIcon: stepProps.closeIcon };
+            }
+            return true;
+          }
+          return closable;
+        })();
         return (
           <TourPanel
             {...stepProps}
             type={stepProps.type ?? type}
             actionsRender={stepProps.actionsRender ?? actionsRender}
             indicatorsRender={indicatorsRender}
-            closeIcon={stepProps.closeIcon ?? closeIcon ?? tourConfig.value.closeIcon}
-            closable={stepProps.closable ?? closable}
+            closeIcon={mergedStepCloseIcon}
+            closable={mergedStepClosable}
             classNames={panelClassNames}
             styles={panelStyles}
             current={stepCurrent}

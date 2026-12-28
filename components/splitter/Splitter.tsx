@@ -113,12 +113,17 @@ const Splitter = defineComponent({
     const isRTL = computed(() => direction.value === 'rtl');
     const reverse = computed(() => !isVertical.value && isRTL.value);
 
+    const mergedDestroyOnHidden = computed(
+      () => props.destroyOnHidden ?? splitterConfig.value?.destroyOnHidden ?? false,
+    );
+
     // ====================== Semantic ========================
     const mergedPropsForSemantic = computed<SplitterProps>(() => ({
       ...props,
       orientation: mergedOrientation.value,
       layout: mergedOrientation.value,
       vertical: isVertical.value,
+      destroyOnHidden: mergedDestroyOnHidden.value,
     }));
 
     const [mergedClassNames, mergedStyles] = useMergeSemantic<
@@ -301,7 +306,7 @@ const Splitter = defineComponent({
                   style={mergedPanelStyle}
                   size={panelSizes[idx]}
                   supportMotion={!!(props.collapsible?.motion && movingIndex.value === undefined)}
-                  destroyOnHidden={item.destroyOnHidden ?? props.destroyOnHidden}
+                  destroyOnHidden={item.destroyOnHidden ?? mergedDestroyOnHidden.value}
                   v-slots={{
                     default: () => renderPanelChildren(item.children),
                   }}

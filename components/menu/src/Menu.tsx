@@ -1,4 +1,4 @@
-import type { CustomSlotsType, Key } from '../../_util/type';
+import type { CustomSlotsType, Key, VueNode } from '../../_util/type';
 import { someType } from '../../_util/type';
 import type { CSSProperties, ExtractPropTypes, PropType, VNode } from 'vue';
 import {
@@ -6,6 +6,7 @@ import {
   Teleport,
   computed,
   defineComponent,
+  isVNode,
   ref,
   inject,
   watchEffect,
@@ -201,7 +202,13 @@ export const menuProps = () => ({
     (originNode: any, subMenuItemProps: any, stateProps?: any) => any
   >,
 
-  expandIcon: Function as PropType<(p?: { isOpen: boolean; [key: string]: any }) => any>,
+  expandIcon: someType<((p?: { isOpen: boolean; [key: string]: any }) => any) | VueNode>([
+    Function,
+    Object,
+    String,
+    Number,
+    Boolean,
+  ]),
   onOpenChange: Function as PropType<(keys: Key[]) => void>,
   onSelect: Function as PropType<SelectEventHandler>,
   onDeselect: Function as PropType<SelectEventHandler>,
@@ -531,26 +538,36 @@ export default defineComponent({
       store.value = new Map(store.value);
     };
 
+    const hasValidIcon = (icon: any): boolean =>
+      icon !== undefined && icon !== null && icon !== false && icon !== '';
+
+    const resolveExpandIconSource = () => {
+      if (hasValidIcon(props.expandIcon)) return props.expandIcon;
+      if (slots.expandIcon) return slots.expandIcon;
+      if (hasValidIcon(override?.expandIcon?.value)) return override?.expandIcon?.value;
+      if (hasValidIcon(menuConfig.value.expandIcon)) return menuConfig.value.expandIcon;
+      return undefined;
+    };
+
     const lastVisibleIndex = ref(0);
-    const expandIcon = computed<MenuProps['expandIcon']>(() =>
-      props.expandIcon ||
-      slots.expandIcon ||
-      override?.expandIcon?.value ||
-      menuConfig.value.expandIcon
+    const expandIcon = computed<((p?: { isOpen: boolean; [key: string]: any }) => any) | null>(() =>
+      resolveExpandIconSource() !== undefined
         ? opt => {
-            let icon =
-              props.expandIcon ||
-              slots.expandIcon ||
-              override?.expandIcon?.value ||
-              menuConfig.value.expandIcon;
-            icon = typeof icon === 'function' ? icon(opt) : icon;
-            return cloneElement(
-              icon as unknown as VNode,
-              {
-                class: `${prefixCls.value}-submenu-expand-icon`,
-              },
-              false,
-            );
+            const rawIcon = resolveExpandIconSource();
+            const icon = typeof rawIcon === 'function' ? rawIcon(opt) : rawIcon;
+            if (!hasValidIcon(icon)) {
+              return null;
+            }
+            if (isVNode(icon) || Array.isArray(icon)) {
+              return cloneElement(
+                icon as unknown as VNode,
+                {
+                  class: `${prefixCls.value}-submenu-expand-icon`,
+                },
+                false,
+              );
+            }
+            return icon;
           }
         : null,
     );

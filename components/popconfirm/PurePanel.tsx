@@ -130,15 +130,17 @@ export const Overlay = defineComponent({
         ...okButtonProps,
       };
 
+      const hasIcon = Boolean(iconNode) || iconNode === 0;
+
       return (
         <div class={`${prefixClsConfirm.value}-inner-content`} onClick={onPopupClick}>
           <div
             class={[
               `${prefixClsConfirm.value}-message`,
-              { [`${prefixClsConfirm.value}-message-no-icon`]: !iconNode },
+              { [`${prefixClsConfirm.value}-message-no-icon`]: !hasIcon },
             ]}
           >
-            {iconNode && (
+            {hasIcon && (
               <span
                 class={[`${prefixClsConfirm.value}-message-icon`, overlayClassNames.icon]}
                 style={overlayStyles.icon}

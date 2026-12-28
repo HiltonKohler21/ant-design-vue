@@ -68,9 +68,13 @@ export default defineComponent({
     const timeout = ref();
     // Fallback if transition event not support
     watch(
-      originValue,
+      [originValue, originCount],
       () => {
         clearTimeout(timeout.value);
+        if (state.prevValue === originValue.value || Number.isNaN(originValue.value)) {
+          state.prevCount = originCount.value;
+          return;
+        }
         timeout.value = setTimeout(() => {
           onTransitionEnd();
         }, 1000);

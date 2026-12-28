@@ -103,6 +103,7 @@ export default defineComponent({
       event?: { percent: number },
     ) => {
       let cloneList = [...changedFileList];
+      const exceedMaxCount = !!props.maxCount && cloneList.length > props.maxCount;
 
       // Cut to match count
       if (props.maxCount === 1) {
@@ -121,9 +122,17 @@ export default defineComponent({
       if (event) {
         changeInfo.event = event;
       }
-      props['onUpdate:fileList']?.(changeInfo.fileList);
-      props.onChange?.(changeInfo);
-      formItemContext.onFieldChange();
+
+      if (
+        !exceedMaxCount ||
+        file.status === 'removed' ||
+        // We should ignore event if current file is exceed `maxCount`
+        cloneList.some(f => f.uid === file.uid)
+      ) {
+        props['onUpdate:fileList']?.(changeInfo.fileList);
+        props.onChange?.(changeInfo);
+        formItemContext.onFieldChange();
+      }
     };
 
     const mergedBeforeUpload = async (file: FileType, fileListArgs: FileType[]) => {
@@ -180,7 +189,17 @@ export default defineComponent({
         newFileList = updateFileList(fileObj, newFileList);
       });
 
+      const retainedFileList =
+        props.maxCount === 1
+          ? newFileList.slice(-1)
+          : props.maxCount
+          ? newFileList.slice(0, props.maxCount)
+          : newFileList;
+
       objectFileList.forEach((fileObj, index) => {
+        if (props.maxCount === 1 && !retainedFileList.some(f => f.uid === fileObj.uid)) {
+          return;
+        }
         // Repeat trigger `onChange` event for compatible
         let triggerFileObj: UploadFile = fileObj;
 
@@ -192,14 +211,23 @@ export default defineComponent({
           try {
             clone = new File([originFileObj], originFileObj.name, {
               type: originFileObj.type,
+              lastModified: originFileObj.lastModified,
             }) as any as UploadFile;
           } catch (e) {
             clone = new Blob([originFileObj], {
               type: originFileObj.type,
             }) as any as UploadFile;
             clone.name = originFileObj.name;
-            clone.lastModifiedDate = new Date();
-            clone.lastModified = new Date().getTime();
+            clone.lastModified = originFileObj.lastModified ?? new Date().getTime();
+            clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
+          }
+
+          if (originFileObj.webkitRelativePath) {
+            Object.defineProperty(clone, 'webkitRelativePath', {
+              value: originFileObj.webkitRelativePath,
+              configurable: true,
+              enumerable: true,
+            });
           }
 
           clone.uid = fileObj.uid;
@@ -272,8 +300,8 @@ export default defineComponent({
     const handleRemove = (file: UploadFile) => {
       let currentFile: UploadFile;
       const mergedRemove = props.onRemove || props.remove;
-      Promise.resolve(typeof mergedRemove === 'function' ? mergedRemove(file) : mergedRemove).then(
-        ret => {
+      Promise.resolve(typeof mergedRemove === 'function' ? mergedRemove(file) : mergedRemove)
+        .then(ret => {
           // Prevent removing file
           if (ret === false) {
             return;
@@ -293,8 +321,10 @@ export default defineComponent({
 
             onInternalChange(currentFile, removedFileList);
           }
-        },
-      );
+        })
+        .catch(() => {
+          // Ignore rejected promise from `onRemove` to prevent unhandled rejection
+        });
     };
 
     const onFileDrop = (e: DragEvent) => {

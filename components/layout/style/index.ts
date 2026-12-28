@@ -232,6 +232,7 @@ const genLayoutStyle: GenerateStyle<LayoutToken, CSSObject> = token => {
               position: 'absolute',
               inset: 0,
               background: 'transparent',
+              borderRadius: 'inherit',
               transition: `all ${motionDurationSlow}`,
               content: '""',
             },
@@ -243,6 +244,7 @@ const genLayoutStyle: GenerateStyle<LayoutToken, CSSObject> = token => {
 
             '&-right': {
               insetInlineStart: token.calc(zeroTriggerWidth).mul(-1).equal(),
+              insetInlineEnd: 'auto',
               borderStartStartRadius: borderRadius,
               borderStartEndRadius: 0,
               borderEndEndRadius: 0,

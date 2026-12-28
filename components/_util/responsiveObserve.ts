@@ -17,7 +17,7 @@ const getResponsiveMap = (token: GlobalToken): BreakpointMap => ({
   lg: `(min-width: ${token.screenLG}px)`,
   xl: `(min-width: ${token.screenXL}px)`,
   xxl: `(min-width: ${token.screenXXL}px)`,
-  xxxl: `{min-width: ${token.screenXXXL}px}`,
+  xxxl: `(min-width: ${token.screenXXXL}px)`,
 });
 
 export default function useResponsiveObserver() {
@@ -49,14 +49,16 @@ export default function useResponsiveObserver() {
         return subUid;
       },
       unsubscribe(paramToken: number) {
-        subscribers.delete(paramToken);
-        if (!subscribers.size) this.unregister();
+        if (subscribers.delete(paramToken) && !subscribers.size) {
+          this.unregister();
+        }
       },
       unregister() {
         Object.keys(responsiveMap).forEach((screen: string) => {
           const matchMediaQuery = responsiveMap[screen];
           const handler = this.matchHandlers[matchMediaQuery];
           handler?.mql.removeListener(handler?.listener);
+          delete this.matchHandlers[matchMediaQuery];
         });
         subscribers.clear();
       },

@@ -1,6 +1,5 @@
 import type { CSSProperties, ExtractPropTypes, PropType } from 'vue';
 import { computed, defineComponent, isVNode, onBeforeUnmount, shallowRef, watch } from 'vue';
-import { debounce } from 'throttle-debounce';
 import classNames from '../_util/classNames';
 import { mergeSemantic } from '../_util/hooks/useMergeSemantic';
 import type { SemanticClassNames, SemanticStyles } from '../_util/hooks/useMergeSemantic';
@@ -154,16 +153,22 @@ export default defineComponent({
       computed(() => props.percent),
     );
 
-    let updateSpinning: ReturnType<typeof debounce> | undefined;
+    let delayTimer: ReturnType<typeof setTimeout> | undefined;
+    const cancelDelayTimer = () => {
+      if (delayTimer !== undefined) {
+        clearTimeout(delayTimer);
+        delayTimer = undefined;
+      }
+    };
     watch(
       [() => props.spinning, () => props.delay],
       () => {
-        updateSpinning?.cancel();
+        cancelDelayTimer();
         if (shouldDelay(props.spinning, props.delay)) {
-          updateSpinning = debounce(props.delay!, () => {
-            sSpinning.value = props.spinning!;
-          });
-          updateSpinning();
+          delayTimer = setTimeout(() => {
+            delayTimer = undefined;
+            sSpinning.value = !!props.spinning;
+          }, props.delay);
         } else {
           sSpinning.value = !!props.spinning;
         }
@@ -174,7 +179,7 @@ export default defineComponent({
       },
     );
     onBeforeUnmount(() => {
-      updateSpinning?.cancel();
+      cancelDelayTimer();
     });
 
     const mergedSize = computed<SpinSize>(() => {
@@ -189,6 +194,11 @@ export default defineComponent({
       const { class: cls, style: attrStyle, ...divProps } = omit(attrs, ['rootClassName']);
       const mergedDescription =
         props.description ?? slots.description?.() ?? props.tip ?? slots.tip?.();
+      const hasDescription =
+        mergedDescription !== undefined &&
+        mergedDescription !== null &&
+        mergedDescription !== false &&
+        mergedDescription !== '';
       const children = slots.default?.();
       const hasChildren = !!(children && filterEmpty(children).length);
       const isNested = hasChildren || props.fullscreen;
@@ -230,7 +240,7 @@ export default defineComponent({
             indicator={mergedIndicator}
             percent={mergedPercent.value}
           />
-          {mergedDescription ? (
+          {hasDescription ? (
             <div
               class={classNames(
                 `${prefixCls.value}-description`,
@@ -269,7 +279,7 @@ export default defineComponent({
               [`${prefixCls.value}-sm`]: mergedSize.value === 'small',
               [`${prefixCls.value}-lg`]: mergedSize.value === 'large',
               [`${prefixCls.value}-spinning`]: sSpinning.value,
-              [`${prefixCls.value}-show-text`]: !!mergedDescription,
+              [`${prefixCls.value}-show-text`]: hasDescription,
               [`${prefixCls.value}-rtl`]: direction.value === 'rtl',
               [`${prefixCls.value}-fullscreen`]: props.fullscreen,
               [`${prefixCls.value}-fullscreen-show`]: props.fullscreen && sSpinning.value,

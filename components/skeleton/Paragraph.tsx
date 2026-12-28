@@ -1,4 +1,4 @@
-import type { ExtractPropTypes, PropType } from 'vue';
+import type { CSSProperties, ExtractPropTypes, PropType } from 'vue';
 import { defineComponent } from 'vue';
 
 type widthUnit = number | string;
@@ -10,7 +10,11 @@ export const skeletonParagraphProps = () => ({
 
 export type SkeletonParagraphProps = Partial<
   ExtractPropTypes<ReturnType<typeof skeletonParagraphProps>>
->;
+> & {
+  class?: any;
+  className?: string;
+  style?: CSSProperties | CSSProperties[];
+};
 
 const SkeletonParagraph = defineComponent({
   compatConfig: { MODE: 3 },

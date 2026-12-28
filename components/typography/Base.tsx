@@ -729,7 +729,7 @@ const Base = defineComponent({
           : tooltip !== undefined && tooltip !== true
           ? tooltip
           : state.editStr;
-      const ariaLabel = typeof title === 'string' ? title : state.editStr;
+      const ariaLabel = typeof title === 'string' && title ? title : state.editStr;
 
       if (triggerType.indexOf('icon') === -1) {
         return null;
@@ -792,7 +792,7 @@ const Base = defineComponent({
         title = defaultTitle;
       }
 
-      const ariaLabel = typeof title === 'string' ? title : defaultTitle;
+      const ariaLabel = typeof title === 'string' && title ? title : defaultTitle;
 
       let icon: any;
       if (slots.copyableIcon) {
@@ -944,7 +944,12 @@ const Base = defineComponent({
       if (tooltip === true) {
         return { title: editText ?? childrenNode };
       }
-      if (isVNode(tooltip) || typeof tooltip === 'string' || typeof tooltip === 'number') {
+      if (
+        isVNode(tooltip) ||
+        Array.isArray(tooltip) ||
+        typeof tooltip === 'string' ||
+        typeof tooltip === 'number'
+      ) {
         return { title: tooltip };
       }
       if (isPlainObject(tooltip)) {
@@ -1033,7 +1038,13 @@ const Base = defineComponent({
             const cssLineClamp = mergedEnableEllipsis.value && !!rows && rows > 1 && cssEllipsis;
 
             const tooltipProps = resolveTooltipProps(tooltip, editable.value.text, children);
-            const hasTooltip = Boolean(tooltipProps.title) && mergedEnableEllipsis.value;
+            const hasTooltipTitle =
+              tooltipProps.title !== undefined &&
+              tooltipProps.title !== null &&
+              tooltipProps.title !== false &&
+              tooltipProps.title !== '' &&
+              (!Array.isArray(tooltipProps.title) || tooltipProps.title.length > 0);
+            const hasTooltip = hasTooltipTitle && mergedEnableEllipsis.value;
             const isMergedEllipsis =
               mergedEnableEllipsis.value &&
               (cssEllipsis
@@ -1041,7 +1052,21 @@ const Base = defineComponent({
                 : state.isEllipsis && !expanded.value);
 
             let textNode = children as VNodeTypes;
-            let ariaLabel: string | undefined;
+            const isValidText = (val: any): val is string | number =>
+              typeof val === 'string' || typeof val === 'number';
+            const childrenText =
+              props.content !== undefined
+                ? props.content
+                : normalizedSlot?.plainText !== null
+                ? normalizedSlot?.plainText
+                : undefined;
+            const topAriaLabel =
+              enableEllipsis.value && !cssEllipsis
+                ? [editable.value.text, childrenText, restProps.title, tooltipProps.title].find(
+                    isValidText,
+                  )
+                : undefined;
+            const ariaLabel = topAriaLabel !== undefined ? String(topAriaLabel) : undefined;
 
             // Only use js ellipsis when css ellipsis not support
             if (rows && state.isEllipsis && !expanded.value && !cssEllipsis) {

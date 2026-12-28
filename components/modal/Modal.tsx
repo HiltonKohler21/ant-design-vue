@@ -241,6 +241,9 @@ export default defineComponent({
     );
 
     const mergedCentered = computed(() => props.centered ?? modalConfig.value.centered);
+    const mergedDestroyOnHidden = computed(
+      () => props.destroyOnHidden ?? props.destroyOnClose ?? modalConfig.value.destroyOnHidden,
+    );
 
     const mergedProps = computed<ModalProps>(() => ({
       ...props,
@@ -250,6 +253,7 @@ export default defineComponent({
       maskClosable: maskInfo.value.mergedMaskClosable,
       focusTriggerAfterClose: mergedFocusTriggerAfterClose.value,
       focusable: mergedFocusable.value,
+      destroyOnHidden: mergedDestroyOnHidden.value,
     }));
 
     const [mergedClassNames, mergedStyles] = useMergeSemantic<
@@ -644,7 +648,7 @@ export default defineComponent({
           }}
           focusTriggerAfterClose={mergedFocusTriggerAfterClose.value}
           scrollLock={props.scrollLock}
-          destroyOnClose={destroyOnHidden ?? props.destroyOnClose}
+          destroyOnClose={mergedDestroyOnHidden.value}
           transitionName={getTransitionName(rootPrefixCls.value, 'zoom', props.transitionName)}
           maskTransitionName={getTransitionName(
             rootPrefixCls.value,

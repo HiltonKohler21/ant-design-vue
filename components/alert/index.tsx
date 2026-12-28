@@ -20,6 +20,8 @@ import pickAttrs from '../_util/pickAttrs';
 import type { NodeMouseEventHandler } from '../vc-tree/contextTypes';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
 import { mergeSemanticClassNames, mergeSemanticStyles } from '../config-provider/context';
+import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
+import defaultLocale from '../locale/en_US';
 import ErrorBoundary from './ErrorBoundary';
 import type { AlertErrorBoundaryProps } from './ErrorBoundary';
 import useStyle from './style';
@@ -133,6 +135,7 @@ const Alert = defineComponent({
   props: alertProps(),
   setup(props, { slots, emit, attrs, expose }) {
     const { prefixCls, direction, configProvider } = useConfigInject('alert', props);
+    const [globalLocale] = useLocaleReceiver('global', defaultLocale.global);
     const alertConfig = computed(() => configProvider.alert?.value as any);
     const [wrapSSR, hashId] = useStyle(prefixCls);
     const closing = shallowRef(false);
@@ -236,10 +239,21 @@ const Alert = defineComponent({
       })();
 
       const closeBtnDisabled = closableObj?.disabled ?? ctxClosableObj?.disabled;
-      const mergedAriaProps = pickAttrs(closableObj ?? ctxClosableObj ?? {}, {
+      const pickedAriaProps = pickAttrs(closableObj ?? ctxClosableObj ?? {}, {
         aria: true,
         data: true,
       });
+      const isDefaultCloseIcon =
+        !closeText && (customCloseIcon === undefined || customCloseIcon === true);
+      const mergedAriaProps =
+        isDefaultCloseIcon &&
+        pickedAriaProps['aria-label'] === undefined &&
+        pickedAriaProps['aria-labelledby'] === undefined
+          ? {
+              ...pickedAriaProps,
+              'aria-label': globalLocale.value?.close ?? defaultLocale.global?.close,
+            }
+          : pickedAriaProps;
 
       // banner模式默认有 Icon
       const isShowIcon = banner && props.showIcon === undefined ? true : props.showIcon;

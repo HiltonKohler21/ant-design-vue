@@ -32,6 +32,7 @@ export type SkeletonElementProps = Partial<
   ExtractPropTypes<ReturnType<typeof skeletonElementProps>>
 > & {
   class?: any;
+  className?: string;
   style?: CSSProperties | CSSProperties[];
 };
 

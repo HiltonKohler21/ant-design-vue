@@ -228,12 +228,16 @@ export default defineComponent({
     const selectPrefixCls = computed(() =>
       configProvider.getPrefixCls('select', props.selectPrefixCls),
     );
-    const breakpoint = useBreakpoint();
+    const breakpoint = useBreakpoint(computed(() => !!props.responsive));
     const [locale] = useLocaleReceiver('Pagination', enUS, toRef(props, 'locale'));
     const variant = computed(() => configProvider.variant?.value);
 
     const isSmallRef = computed(
-      () => size.value === 'small' || !!(breakpoint.value?.xs && !size.value && props.responsive),
+      () => size.value === 'small' || !!(breakpoint.value?.xs && !props.size && props.responsive),
+    );
+
+    const mergedAlign = computed<PaginationAlign | undefined>(
+      () => props.align ?? paginationConfig.value.align,
     );
 
     const mergedShowSizeChangerState = computed(() => {
@@ -249,6 +253,7 @@ export default defineComponent({
 
     const mergedProps = computed<PaginationProps>(() => ({
       ...props,
+      align: mergedAlign.value,
       size: size.value as any,
     }));
 
@@ -452,7 +457,7 @@ export default defineComponent({
         buildOptionText = slots.buildOptionText,
         selectComponentClass,
         responsive: _responsive,
-        align,
+        align: _align,
         components,
         classNames: _classNames,
         styles: _styles,
@@ -502,7 +507,7 @@ export default defineComponent({
         ...restAttrs,
         class: classNames(
           {
-            [`${prefixCls.value}-${align}`]: !!align,
+            [`${prefixCls.value}-${mergedAlign.value}`]: !!mergedAlign.value,
             [`${prefixCls.value}-${variant.value}`]:
               !!variant.value && variant.value !== 'outlined',
             [`${prefixCls.value}-mini`]: isSmall,

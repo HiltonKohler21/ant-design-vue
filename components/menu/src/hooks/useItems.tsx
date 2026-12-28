@@ -8,21 +8,20 @@ import SubMenu from '../SubMenu';
 import ItemGroup from '../ItemGroup';
 import MenuDivider from '../Divider';
 import MenuItem from '../MenuItem';
-import type { Key } from '../../../_util/type';
-import type { VNode } from 'vue';
+import type { Key, VueNode } from '../../../_util/type';
 import { ref, shallowRef, watch } from 'vue';
 import type { MenuProps } from '../Menu';
 import type { StoreMenuInfo } from './useMenuContext';
 
 export interface MenuItemType extends VcMenuItemType {
   danger?: boolean;
-  icon?: VNode | ((item: MenuItemType) => VNode);
+  icon?: VueNode | ((item: MenuItemType) => VueNode);
   title?: string;
   extra?: any;
 }
 
 export interface SubMenuType extends Omit<VcSubMenuType, 'children'> {
-  icon?: VNode | ((item: SubMenuType) => VNode);
+  icon?: VueNode | ((item: SubMenuType) => VueNode);
   children: ItemType[];
 }
 

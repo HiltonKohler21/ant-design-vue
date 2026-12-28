@@ -62,13 +62,16 @@ const Avatar = defineComponent({
     const size = computed(() => {
       return props.size === 'default' || props.size === 'medium' ? avatarCtx.size : props.size;
     });
-    const screens = useBreakpoint();
+    const needResponsive = computed(() => typeof size.value === 'object' && size.value !== null);
+    const screens = useBreakpoint(needResponsive);
     const responsiveSize = eagerComputed(() => {
-      if (typeof props.size !== 'object') {
+      if (!needResponsive.value) {
         return undefined;
       }
-      const currentBreakpoint: Breakpoint = responsiveArray.find(screen => screens.value[screen])!;
-      const currentSize = props.size[currentBreakpoint];
+      const currentBreakpoint: Breakpoint = responsiveArray.find(
+        screen => screens.value?.[screen],
+      )!;
+      const currentSize = (size.value as ScreenSizeMap)[currentBreakpoint];
 
       return currentSize;
     });

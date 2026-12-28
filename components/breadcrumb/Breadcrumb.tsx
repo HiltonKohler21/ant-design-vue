@@ -11,6 +11,7 @@ import { useProvideBreadcrumb } from './BreadcrumbContext';
 import type { DropdownProps } from '../dropdown/dropdown';
 import Menu from '../menu';
 import useConfigInject, { useComponentConfig } from '../config-provider/hooks/useConfigInject';
+import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
 import useMergeSemantic, {
   type SemanticClassNames,
   type SemanticClassNamesType,
@@ -59,6 +60,7 @@ export interface BreadcrumbItemType {
   /** @deprecated Please use `menu` instead */
   children?: Omit<BreadcrumbItemType, 'children'>[];
   [key: `data-${string}`]: string;
+  [key: `aria-${string}`]: any;
 }
 
 export interface BreadcrumbSeparatorType {
@@ -145,6 +147,7 @@ export default defineComponent({
   }>,
   setup(props, { slots, attrs }) {
     const { prefixCls, direction } = useConfigInject('breadcrumb', props);
+    const [contextLocale] = useLocaleReceiver('Breadcrumb');
     const {
       componentConfig: breadcrumbConfig,
       className: contextClassName,
@@ -208,13 +211,14 @@ export default defineComponent({
       itemRender = defaultItemRender,
     }: any) => {
       const paths = [];
-      return routes.map((route: Route) => {
+      return routes.map((route: Route, index: number) => {
         const path = getPath(route.path, params);
 
         if (path) {
           paths.push(path);
         }
         const tempPaths = [...paths];
+        const isLastItem = index === routes.length - 1;
         // generated overlay by route.children
         let overlay = null;
         if (route.children && route.children.length) {
@@ -240,7 +244,11 @@ export default defineComponent({
           itemProps.dropdownIcon = dropdownIcon;
         }
         return (
-          <BreadcrumbItem {...itemProps} key={path || route.breadcrumbName}>
+          <BreadcrumbItem
+            {...itemProps}
+            aria-current={isLastItem ? 'page' : undefined}
+            key={path || route.breadcrumbName}
+          >
             {itemRender({ route, params, routes, paths: tempPaths })}
           </BreadcrumbItem>
         );
@@ -261,6 +269,13 @@ export default defineComponent({
       customItemRender?: any;
     }) => {
       const paths: string[] = [];
+      let lastItemIndex = -1;
+      for (let i = items.length - 1; i >= 0; i -= 1) {
+        if (items[i]?.type !== 'separator') {
+          lastItemIndex = i;
+          break;
+        }
+      }
       return items.map((item, index) => {
         const {
           path,
@@ -304,9 +319,9 @@ export default defineComponent({
           href = `#/${paths.join('/')}`;
         }
 
-        const isLastItem = index === items.length - 1;
+        const isLastItem = index === lastItemIndex;
         const itemProps: BreadcrumbItemProps = {
-          separator: isLastItem ? '' : separator,
+          separator: index === items.length - 1 ? '' : separator,
         };
         if (mergedMenu) {
           itemProps.menu = mergedMenu;
@@ -327,6 +342,9 @@ export default defineComponent({
             extraAttrs[attrKey] = (restItem as any)[attrKey];
           }
         });
+        if (isLastItem && !('aria-current' in extraAttrs)) {
+          extraAttrs['aria-current'] = 'page';
+        }
 
         const mergedClass = classNames(itemClass, itemClassName) || undefined;
 
@@ -389,6 +407,18 @@ export default defineComponent({
           itemRender,
         });
       } else if (children.length) {
+        let lastBreadcrumbItemIndex = -1;
+        for (let i = children.length - 1; i >= 0; i -= 1) {
+          const el = children[i];
+          if (
+            typeof el.type === 'object' &&
+            (el.type as any).__ANT_BREADCRUMB_ITEM &&
+            el.children !== null
+          ) {
+            lastBreadcrumbItemIndex = i;
+            break;
+          }
+        }
         crumbs = children.map((element, index) => {
           warning(
             typeof element.type === 'object' &&
@@ -397,6 +427,12 @@ export default defineComponent({
             "Only accepts Breadcrumb.Item and Breadcrumb.Separator as it's children",
           );
           const cloneProps: Record<string, any> = { separator, key: index };
+          if (
+            index === lastBreadcrumbItemIndex &&
+            !(element.props && 'aria-current' in element.props)
+          ) {
+            cloneProps['aria-current'] = 'page';
+          }
           if (
             dropdownIcon !== undefined &&
             element.props?.dropdownIcon === undefined &&
@@ -426,8 +462,17 @@ export default defineComponent({
           ? mergedStyles.value.root
           : undefined;
 
+      const defaultAriaLabel = restAttrs['aria-labelledby']
+        ? undefined
+        : contextLocale.value?.label || 'Breadcrumb';
+
       return wrapSSR(
-        <nav {...restAttrs} class={breadcrumbClassName} style={rootStyle}>
+        <nav
+          aria-label={defaultAriaLabel}
+          {...restAttrs}
+          class={breadcrumbClassName}
+          style={rootStyle}
+        >
           <ol>{crumbs}</ol>
         </nav>,
       );

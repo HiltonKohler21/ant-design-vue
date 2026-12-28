@@ -161,7 +161,7 @@ export default defineComponent({
       const perimeterWithoutGap = perimeter * ((360 - realGapDegree) / 360);
       const rotateDeg = getBaseRotateDeg(realGapDegree, gapPosition);
       const rawPercent = Array.isArray(props.percent) ? props.percent[0] ?? 0 : props.percent ?? 0;
-      const current = Math.round(stepCount * (rawPercent / 100));
+      const current = Math.round((rawPercent * stepCount) / 100);
       const stepPtg = 100 / stepCount;
       const strokeDashoffset = Math.min(
         perimeterWithoutGap * ((100 - stepPtg) / 100) + stepGap,

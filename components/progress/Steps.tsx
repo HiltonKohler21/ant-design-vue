@@ -51,7 +51,7 @@ export default defineComponent({
       typeof props.rounding === 'function' ? props.rounding : Math.round,
     );
     const current = computed(() =>
-      customRounding.value(stepCount.value * ((props.percent || 0) / 100)),
+      customRounding.value(((props.percent || 0) * stepCount.value) / 100),
     );
     const mergedSize = computed(
       () => props.size ?? [props.size === 'small' ? 2 : 14, props.strokeWidth || 8],

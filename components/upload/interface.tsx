@@ -43,6 +43,7 @@ export interface UploadFile<T = any> {
   fileName?: string;
   lastModified?: number;
   lastModifiedDate?: Date;
+  webkitRelativePath?: string;
   url?: string;
   status?: UploadFileStatus;
   percent?: number;

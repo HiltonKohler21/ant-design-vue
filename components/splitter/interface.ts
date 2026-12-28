@@ -86,7 +86,7 @@ export const splitterProps = () => ({
   orientation: { type: String as PropType<SplitterOrientation>, default: undefined },
   vertical: { type: Boolean, default: undefined },
   lazy: { type: Boolean, default: false },
-  destroyOnHidden: { type: Boolean, default: false },
+  destroyOnHidden: { type: Boolean, default: undefined },
   collapsible: {
     type: Object as PropType<SplitterCollapsibleConfig>,
     default: undefined,

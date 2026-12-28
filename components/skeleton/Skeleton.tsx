@@ -69,6 +69,15 @@ function getComponentProps<T>(prop: T | boolean | undefined): T | {} {
   }
   return {};
 }
+
+function mergeStyleProp(a: any, b: any) {
+  if (!a) return b;
+  if (!b) return a;
+  if (typeof a === 'object' && !Array.isArray(a) && typeof b === 'object' && !Array.isArray(b)) {
+    return { ...a, ...b };
+  }
+  return [a, b];
+}
 function getAvatarBasicProps(hasTitle: boolean, hasParagraph: boolean): SkeletonAvatarProps {
   if (hasTitle && !hasParagraph) {
     // Square avatar
@@ -151,10 +160,16 @@ const Skeleton = defineComponent({
         // Avatar
         let avatarNode;
         if (hasAvatar) {
+          const {
+            class: avatarClass,
+            className: avatarClassName,
+            style: avatarStyle,
+            ...restAvatarProps
+          } = getComponentProps(avatar) as any;
           const avatarProps = {
             prefixCls: `${pre}-avatar`,
             ...getAvatarBasicProps(hasTitle, hasParagraph),
-            ...getComponentProps(avatar),
+            ...restAvatarProps,
           };
 
           avatarNode = (
@@ -164,8 +179,10 @@ const Skeleton = defineComponent({
             >
               <Element
                 {...avatarProps}
-                class={mergedClassNames.avatar}
-                style={mergedStyles.avatar}
+                class={
+                  classNames(avatarClass, avatarClassName, mergedClassNames.avatar) || undefined
+                }
+                style={mergeStyleProp(mergedStyles.avatar, avatarStyle)}
               />
             </div>
           );
@@ -176,31 +193,50 @@ const Skeleton = defineComponent({
           // Title
           let $title;
           if (hasTitle) {
+            const {
+              class: titleClass,
+              className: titleClassName,
+              style: titleStyle,
+              ...restTitleProps
+            } = getComponentProps(title) as any;
             const titleProps = {
               prefixCls: `${pre}-title`,
               ...getTitleBasicProps(hasAvatar, hasParagraph),
-              ...getComponentProps(title),
+              ...restTitleProps,
             };
 
             $title = (
-              <Title {...titleProps} class={mergedClassNames.title} style={mergedStyles.title} />
+              <Title
+                {...titleProps}
+                class={classNames(titleClass, titleClassName, mergedClassNames.title) || undefined}
+                style={mergeStyleProp(mergedStyles.title, titleStyle)}
+              />
             );
           }
 
           // Paragraph
           let paragraphNode;
           if (hasParagraph) {
+            const {
+              class: paragraphClass,
+              className: paragraphClassName,
+              style: paragraphStyle,
+              ...restParagraphProps
+            } = getComponentProps(paragraph) as any;
             const paragraphProps = {
               prefixCls: `${pre}-paragraph`,
               ...getParagraphBasicProps(hasAvatar, hasTitle),
-              ...getComponentProps(paragraph),
+              ...restParagraphProps,
             };
 
             paragraphNode = (
               <Paragraph
                 {...paragraphProps}
-                class={mergedClassNames.paragraph}
-                style={mergedStyles.paragraph}
+                class={
+                  classNames(paragraphClass, paragraphClassName, mergedClassNames.paragraph) ||
+                  undefined
+                }
+                style={mergeStyleProp(mergedStyles.paragraph, paragraphStyle)}
               />
             );
           }

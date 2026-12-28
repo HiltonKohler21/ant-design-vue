@@ -33,7 +33,7 @@ const dimensionMaxMap = {
   lg: '991.98px',
   xl: '1199.98px',
   xxl: '1599.98px',
-  xxxl: '1999.98px',
+  xxxl: '1919.98px',
 };
 
 export type CollapseType = 'clickTrigger' | 'responsive';

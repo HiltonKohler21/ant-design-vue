@@ -785,18 +785,6 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
 
       [`${componentCls}-nav`]: {
         [`${componentCls}-tab`]: {
-          margin: {
-            _skip_check_: true,
-            value: tabsHorizontalItemMarginRTL,
-          },
-
-          [`${componentCls}-tab:last-of-type`]: {
-            marginLeft: {
-              _skip_check_: true,
-              value: 0,
-            },
-          },
-
           [iconCls]: {
             marginRight: {
               _skip_check_: true,
@@ -825,6 +813,24 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
         },
       },
 
+      [`&${componentCls}-top, &${componentCls}-bottom`]: {
+        [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
+          [`${componentCls}-tab`]: {
+            margin: {
+              _skip_check_: true,
+              value: tabsHorizontalItemMarginRTL,
+            },
+
+            '&:last-of-type': {
+              marginLeft: {
+                _skip_check_: true,
+                value: 0,
+              },
+            },
+          },
+        },
+      },
+
       [`&${componentCls}-left`]: {
         [`> ${componentCls}-nav`]: {
           order: 1,
@@ -848,6 +854,10 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token: TabsToken) => {
       // ====================== Card ======================
       [`&${componentCls}-card${componentCls}-top, &${componentCls}-card${componentCls}-bottom`]: {
         [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
+          [`${componentCls}-tab`]: {
+            margin: 0,
+          },
+
           [`${componentCls}-tab + ${componentCls}-tab`]: {
             marginRight: {
               _skip_check_: true,
@@ -961,10 +971,7 @@ const genTabsStyle: GenerateStyle<TabsToken> = (token: TabsToken): CSSObject => 
         [`${componentCls}-nav-add`]: {
           minWidth: `${unit(cardHeight)}`,
           minHeight: `${unit(cardHeight)}`,
-          marginLeft: {
-            _skip_check_: true,
-            value: `${unit(cardGutter)}`,
-          },
+          marginInlineStart: `${unit(cardGutter)}`,
           padding: `0 ${unit(token.paddingXS)}`,
           background: 'transparent',
           border: `${unit(token.lineWidth)} ${token.lineType} ${colorSplit}`,

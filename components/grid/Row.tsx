@@ -1,5 +1,5 @@
-import type { ExtractPropTypes, CSSProperties } from 'vue';
-import { defineComponent, ref, onMounted, onBeforeUnmount, computed } from 'vue';
+import type { ExtractPropTypes, CSSProperties, WatchStopHandle } from 'vue';
+import { defineComponent, ref, onMounted, onBeforeUnmount, computed, watch } from 'vue';
 import classNames from '../_util/classNames';
 import type { Breakpoint, ScreenMap } from '../_util/responsiveObserve';
 import useResponsiveObserve, { responsiveArray } from '../_util/responsiveObserve';
@@ -53,8 +53,6 @@ const ARow = defineComponent({
     const { prefixCls, direction } = useConfigInject('row', props);
     const [wrapSSR, hashId] = useRowStyle(prefixCls);
 
-    let token: number;
-
     const responsiveObserve = useResponsiveObserve();
 
     const screens = ref<ScreenMap>({
@@ -77,12 +75,33 @@ const ARow = defineComponent({
       xxxl: false,
     });
 
+    const hasResponsiveGutter = computed(() => {
+      const currentGutter = props.gutter;
+      if (Array.isArray(currentGutter)) {
+        return (
+          (typeof currentGutter[0] === 'object' && currentGutter[0] !== null) ||
+          (typeof currentGutter[1] === 'object' && currentGutter[1] !== null)
+        );
+      }
+      return typeof currentGutter === 'object' && currentGutter !== null;
+    });
+
+    const hasResponsiveAlignOrJustify = computed(
+      () =>
+        (typeof props.align === 'object' && props.align !== null) ||
+        (typeof props.justify === 'object' && props.justify !== null),
+    );
+
+    const needResponsive = computed(
+      () => hasResponsiveGutter.value || hasResponsiveAlignOrJustify.value,
+    );
+
     const mergePropsByScreen = (oriProp: 'align' | 'justify') => {
       return computed(() => {
         if (typeof props[oriProp] === 'string') {
           return props[oriProp];
         }
-        if (typeof props[oriProp] !== 'object') {
+        if (!props[oriProp] || typeof props[oriProp] !== 'object') {
           return '';
         }
 
@@ -104,22 +123,38 @@ const ARow = defineComponent({
 
     const supportFlexGap = useFlexGapSupport();
 
+    let token: number | null = null;
+    let subscribedObserver: ReturnType<typeof useResponsiveObserve>['value'] | null = null;
+    let stopWatch: WatchStopHandle | undefined;
+
+    const unsubscribe = () => {
+      if (token !== null && subscribedObserver) {
+        subscribedObserver.unsubscribe(token);
+        token = null;
+        subscribedObserver = null;
+      }
+    };
+
     onMounted(() => {
-      token = responsiveObserve.value.subscribe(screen => {
-        curScreens.value = screen;
-        const currentGutter = props.gutter || 0;
-        if (
-          (!Array.isArray(currentGutter) && typeof currentGutter === 'object') ||
-          (Array.isArray(currentGutter) &&
-            (typeof currentGutter[0] === 'object' || typeof currentGutter[1] === 'object'))
-        ) {
-          screens.value = screen;
-        }
-      });
+      stopWatch = watch(
+        [needResponsive, responsiveObserve],
+        ([isResponsive, observer]) => {
+          unsubscribe();
+          if (isResponsive) {
+            subscribedObserver = observer;
+            token = observer.subscribe(screen => {
+              curScreens.value = screen;
+              screens.value = screen;
+            });
+          }
+        },
+        { immediate: true },
+      );
     });
 
     onBeforeUnmount(() => {
-      responsiveObserve.value.unsubscribe(token);
+      stopWatch?.();
+      unsubscribe();
     });
 
     const gutter = computed(() => {
@@ -128,11 +163,13 @@ const ARow = defineComponent({
       const normalizedGutter = Array.isArray(gutter) ? gutter : [gutter, undefined];
       normalizedGutter.forEach((g, index) => {
         if (typeof g === 'object') {
-          for (let i = 0; i < responsiveArray.length; i++) {
-            const breakpoint: Breakpoint = responsiveArray[i];
-            if (screens.value[breakpoint] && g[breakpoint] !== undefined) {
-              results[index] = g[breakpoint];
-              break;
+          if (g !== null) {
+            for (let i = 0; i < responsiveArray.length; i++) {
+              const breakpoint: Breakpoint = responsiveArray[i];
+              if (screens.value[breakpoint] && g[breakpoint] !== undefined) {
+                results[index] = g[breakpoint];
+                break;
+              }
             }
           }
         } else {

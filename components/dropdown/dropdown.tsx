@@ -49,12 +49,21 @@ const Dropdown = defineComponent({
       props,
     );
     const {
+      componentConfig: dropdownConfig,
       className: contextClassName,
       style: contextStyle,
       classNames: contextClassNames,
       styles: contextStyles,
     } = useComponentConfig('dropdown');
     const [wrapSSR, hashId] = useStyle(prefixCls);
+
+    const mergedDestroyOnHidden = computed(
+      () =>
+        props.destroyOnHidden ??
+        props.destroyPopupOnHide ??
+        dropdownConfig.value.destroyOnHidden ??
+        false,
+    );
 
     const rcDropdownRef = ref();
     const overlayRootElRef = ref<HTMLElement | null>(null);
@@ -119,6 +128,7 @@ const Dropdown = defineComponent({
         mouseEnterDelay: props.mouseEnterDelay ?? 0.15,
         mouseLeaveDelay: props.mouseLeaveDelay ?? 0.1,
         autoAdjustOverflow: props.autoAdjustOverflow ?? true,
+        destroyOnHidden: mergedDestroyOnHidden.value,
       };
       const [mergedClassNames, mergedStyles] = mergeSemantic<
         DropdownSemanticClassNames,
@@ -428,7 +438,7 @@ const Dropdown = defineComponent({
           trigger: normalizedTriggers,
           onVisibleChange: handleVisibleChange,
           placement: placement.value,
-          destroyPopupOnHide: props.destroyOnHidden ?? props.destroyPopupOnHide,
+          destroyPopupOnHide: mergedDestroyOnHidden.value,
           destroyOnHidden: undefined,
           rootClassName: props.rootClassName,
         },

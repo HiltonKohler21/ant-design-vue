@@ -1,6 +1,7 @@
 import type { VNodeTypes, PropType, VNode, ExtractPropTypes, CSSProperties } from 'vue';
 import { isVNode, defineComponent, computed } from 'vue';
 import Tabs from '../tabs';
+import classNames from '../_util/classNames';
 import PropTypes from '../_util/vue-types';
 import { flattenChildren, isEmptyElement, filterEmptyWithUndefined } from '../_util/props-util';
 import type { SizeType } from '../config-provider';
@@ -190,24 +191,43 @@ const Card = defineComponent({
         </Skeleton>
       );
 
+      const {
+        class: tabPropsClass,
+        className: tabPropsClassName,
+        tabBarExtraContent: tabPropsExtraContent,
+        ...restTabProps
+      } = tabProps || {};
+      const mergedTabBarExtraContent = tabBarExtraContent ?? tabPropsExtraContent;
+      const tabBarExtraSlots: Record<string, any> = {};
+      if (
+        isPlainObject(mergedTabBarExtraContent) &&
+        ('left' in mergedTabBarExtraContent || 'right' in mergedTabBarExtraContent)
+      ) {
+        if (mergedTabBarExtraContent.left !== undefined) {
+          tabBarExtraSlots.leftExtra = () => mergedTabBarExtraContent.left;
+        }
+        if (mergedTabBarExtraContent.right !== undefined) {
+          tabBarExtraSlots.rightExtra = () => mergedTabBarExtraContent.right;
+        }
+      } else if (mergedTabBarExtraContent !== undefined && mergedTabBarExtraContent !== null) {
+        tabBarExtraSlots.rightExtra = () => mergedTabBarExtraContent;
+      }
+
       const hasActiveTabKey = activeTabKey !== undefined;
       const tabsProps = {
-        ...tabProps,
         size: 'large' as SizeType,
+        ...restTabProps,
         [hasActiveTabKey ? 'activeKey' : 'defaultActiveKey']: hasActiveTabKey
           ? activeTabKey
           : defaultActiveTabKey,
         onChange: triggerTabChange,
-        class: `${pre}-head-tabs`,
+        class: classNames(`${pre}-head-tabs`, tabPropsClass, tabPropsClassName),
       };
 
       let head;
       const tabs =
         tabList && tabList.length ? (
-          <Tabs
-            {...tabsProps}
-            v-slots={{ rightExtra: tabBarExtraContent ? () => tabBarExtraContent : null }}
-          >
+          <Tabs {...tabsProps} v-slots={tabBarExtraSlots}>
             {tabList.map(item => {
               const { tab: temp, slots: itemSlots } = item as CardTabListType;
               const name = itemSlots?.tab;

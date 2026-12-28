@@ -1,11 +1,12 @@
 import { flattenChildren, isValidElement } from '../../_util/props-util';
 import PropTypes from '../../_util/vue-types';
 import cx from '../../_util/classNames';
-import type { ExtractPropTypes, PropType } from 'vue';
+import type { ExtractPropTypes, PropType, VNode } from 'vue';
 import {
   computed,
   defineComponent,
   getCurrentInstance,
+  isVNode,
   onBeforeUnmount,
   shallowRef,
   watch,
@@ -185,7 +186,10 @@ export default defineComponent({
       emit('focus', e);
     };
 
-    const renderItemChildren = (icon: any, children: any, extra: any) => {
+    const hasValidIcon = (icon: any): boolean =>
+      icon !== undefined && icon !== null && icon !== false && icon !== '';
+
+    const renderItemChildren = (hasIcon: boolean, children: any, extra: any) => {
       const itemContentClass = firstLevel
         ? semanticClassNames?.value?.itemContent
         : semanticClassNames?.value?.subMenu?.itemContent;
@@ -212,7 +216,7 @@ export default defineComponent({
       );
       // inline-collapsed.md demo 依赖 span 来隐藏文字,有 icon 属性，则内部包裹一个 span
       // ref: https://github.com/ant-design/ant-design/pull/23456
-      if (!icon || (isValidElement(children) && children.type === 'span')) {
+      if (!hasIcon || (isValidElement(children) && children.type === 'span')) {
         if (children && inlineCollapsed.value && firstLevel && typeof children === 'string') {
           return (
             <div class={`${prefixCls.value}-inline-collapsed-noicon`}>{children.charAt(0)}</div>
@@ -275,6 +279,19 @@ export default defineComponent({
         : semanticStyles?.value?.subMenu?.itemIcon;
       const { class: attrClass, style: attrStyle, ...restAttrs } = attrs;
       const resolvedIcon = typeof icon === 'function' ? icon(props.originItemValue) : icon;
+      const hasIcon = hasValidIcon(resolvedIcon);
+      const iconNode = !hasIcon
+        ? null
+        : isVNode(resolvedIcon) || Array.isArray(resolvedIcon)
+        ? cloneElement(
+            resolvedIcon as unknown as VNode,
+            {
+              class: cx(`${prefixCls.value}-item-icon`, itemIconClass),
+              ...(itemIconStyle ? { style: itemIconStyle } : {}),
+            },
+            false,
+          )
+        : resolvedIcon;
 
       let itemNode: any = (
         <Overflow.Item
@@ -292,7 +309,7 @@ export default defineComponent({
             attrClass,
             {
               [`${prefixCls.value}-item-only-child`]:
-                (icon ? childrenLength + 1 : childrenLength) === 1,
+                (hasIcon ? childrenLength + 1 : childrenLength) === 1,
             },
           ]}
           role={props.role || 'menuitem'}
@@ -307,15 +324,8 @@ export default defineComponent({
           onFocus={onInternalFocus}
           title={typeof title === 'string' ? title : undefined}
         >
-          {cloneElement(
-            resolvedIcon,
-            {
-              class: cx(`${prefixCls.value}-item-icon`, itemIconClass),
-              ...(itemIconStyle ? { style: itemIconStyle } : {}),
-            },
-            false,
-          )}
-          {renderItemChildren(icon, children, extra)}
+          {iconNode}
+          {renderItemChildren(hasIcon, children, extra)}
         </Overflow.Item>
       );
 

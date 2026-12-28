@@ -105,6 +105,8 @@ const Popover = defineComponent({
       const mergedMouseLeaveDelay =
         props.mouseLeaveDelay ?? (ctxConfig as any).mouseLeaveDelay ?? 0.1;
       const mergedArrow = props.arrow ?? (ctxConfig as any).arrow ?? true;
+      const mergedDestroyOnHidden =
+        props.destroyOnHidden ?? props.destroyTooltipOnHide ?? (ctxConfig as any).destroyOnHidden;
       const semanticInfo = {
         props: {
           ...props,
@@ -112,6 +114,7 @@ const Popover = defineComponent({
           mouseEnterDelay: mergedMouseEnterDelay,
           mouseLeaveDelay: mergedMouseLeaveDelay,
           arrow: mergedArrow,
+          destroyOnHidden: mergedDestroyOnHidden,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<PopoverSemanticClassNames>(
@@ -127,6 +130,7 @@ const Popover = defineComponent({
         mergedMouseEnterDelay,
         mergedMouseLeaveDelay,
         mergedArrow,
+        mergedDestroyOnHidden,
         mergedClassNames,
         mergedStyles,
       };
@@ -256,6 +260,7 @@ const Popover = defineComponent({
         mergedMouseEnterDelay,
         mergedMouseLeaveDelay,
         mergedArrow,
+        mergedDestroyOnHidden,
         mergedClassNames,
         mergedStyles,
       } = resolvedSemantics.value;
@@ -285,6 +290,7 @@ const Popover = defineComponent({
           mouseEnterDelay={mergedMouseEnterDelay}
           mouseLeaveDelay={mergedMouseLeaveDelay}
           arrow={mergedArrow}
+          destroyOnHidden={mergedDestroyOnHidden}
           prefixCls={prefixCls.value}
           ref={tooltipRef}
           overlayClassName={overlayCls}

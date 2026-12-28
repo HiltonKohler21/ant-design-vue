@@ -26,6 +26,7 @@ import {
 import useBreakpoint from '../_util/hooks/useBreakpoint';
 import classNames from '../_util/classNames';
 import Progress from '../progress';
+import { validProgress } from '../progress/utils';
 import omit from '../_util/omit';
 import Tooltip from '../tooltip';
 import { VcStepProps } from '../vc-steps/Step';
@@ -427,12 +428,13 @@ const Steps = defineComponent({
           props.size === 'small'
             ? Number(realToken.value.controlHeight)
             : Number(realToken.value.controlHeightLG);
+        const clampedPercent = validProgress(mergedPercent.value);
 
         iconNode = (
           <div class={`${prefixCls.value}-progress-icon`}>
             <Progress
               type="circle"
-              percent={mergedPercent.value}
+              percent={clampedPercent}
               size={progressWidth}
               strokeWidth={4}
               format={() => null}

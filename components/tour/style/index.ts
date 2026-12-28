@@ -234,29 +234,29 @@ const genBaseStyle: GenerateStyle<TourToken> = token => {
             },
           },
         },
+
+        // =========== Limit left and right placement radius ==============
+        [[
+          '&-placement-left',
+          '&-placement-leftTop',
+          '&-placement-leftBottom',
+          '&-placement-right',
+          '&-placement-rightTop',
+          '&-placement-rightBottom',
+        ].join(',')]: {
+          [`${componentCls}-inner`]: {
+            borderRadius: Math.min(
+              (token as any)._realToken?.borderRadiusLG ?? Number(tourBorderRadius),
+              MAX_VERTICAL_CONTENT_RADIUS,
+            ),
+          },
+        },
       },
 
       // ============================= mask ===========================
       [`${componentCls}-mask`]: {
         [`${componentCls}-placeholder-animated`]: {
           transition: `all ${motionDurationSlow}`,
-        },
-      },
-
-      // =========== Limit left and right placement radius ==============
-      [[
-        '&-placement-left',
-        '&-placement-leftTop',
-        '&-placement-leftBottom',
-        '&-placement-right',
-        '&-placement-rightTop',
-        '&-placement-rightBottom',
-      ].join(',')]: {
-        [`${componentCls}-inner`]: {
-          borderRadius: Math.min(
-            (token as any)._realToken?.borderRadiusLG ?? Number(tourBorderRadius),
-            MAX_VERTICAL_CONTENT_RADIUS,
-          ),
         },
       },
     },

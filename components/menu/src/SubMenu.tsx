@@ -1,9 +1,10 @@
 import PropTypes from '../../_util/vue-types';
-import type { CSSProperties, PropType, ExtractPropTypes } from 'vue';
+import type { CSSProperties, PropType, ExtractPropTypes, VNode } from 'vue';
 import {
   computed,
   defineComponent,
   getCurrentInstance,
+  isVNode,
   shallowRef,
   watch,
   onBeforeUnmount,
@@ -28,8 +29,8 @@ import Overflow from '../../vc-overflow';
 import devWarning from '../../vc-util/devWarning';
 import isValid from '../../_util/isValid';
 import type { MouseEventHandler } from '../../_util/EventInterface';
-import type { Key, CustomSlotsType } from '../../_util/type';
-import { objectType } from '../../_util/type';
+import type { Key, CustomSlotsType, VueNode } from '../../_util/type';
+import { objectType, someType } from '../../_util/type';
 import type { ItemType, MenuTheme } from './interface';
 
 let indexGuid = 0;
@@ -45,7 +46,13 @@ export const subMenuProps = () => ({
   popupRender: Function as PropType<(node: any, info: { item: any; keys: Key[] }) => any>,
   internalPopupClose: Boolean,
   eventKey: String,
-  expandIcon: Function as PropType<(p?: { isOpen: boolean; [key: string]: any }) => any>,
+  expandIcon: someType<((p?: { isOpen: boolean; [key: string]: any }) => any) | VueNode>([
+    Function,
+    Object,
+    String,
+    Number,
+    Boolean,
+  ]),
   theme: String as PropType<MenuTheme>,
   onMouseenter: Function as PropType<MouseEventHandler>,
   onMouseleave: Function as PropType<MouseEventHandler>,
@@ -234,8 +241,12 @@ export default defineComponent({
         ...(semanticPopupStyle || {}),
       };
     });
+    const hasValidIcon = (icon: any): boolean =>
+      icon !== undefined && icon !== null && icon !== false && icon !== '';
+
     const renderTitle = (title: any, icon: any) => {
-      if (!icon) {
+      const resolvedIcon = typeof icon === 'function' ? icon(props.originItemValue) : icon;
+      if (!hasValidIcon(resolvedIcon)) {
         return inlineCollapsed.value &&
           !parentKeys.value.length &&
           title &&
@@ -254,16 +265,20 @@ export default defineComponent({
       const subMenuIconStyle = firstLevel
         ? semanticStyles?.value?.itemIcon
         : semanticStyles?.value?.subMenu?.itemIcon ?? semanticStyles?.value?.itemIcon;
+      const iconNode =
+        isVNode(resolvedIcon) || Array.isArray(resolvedIcon)
+          ? cloneElement(
+              resolvedIcon as unknown as VNode,
+              {
+                class: classNames(`${prefixCls.value}-item-icon`, subMenuIconClass),
+                ...(subMenuIconStyle ? { style: subMenuIconStyle } : {}),
+              },
+              false,
+            )
+          : resolvedIcon;
       return (
         <>
-          {cloneElement(
-            typeof icon === 'function' ? icon(props.originItemValue) : icon,
-            {
-              class: classNames(`${prefixCls.value}-item-icon`, subMenuIconClass),
-              ...(subMenuIconStyle ? { style: subMenuIconStyle } : {}),
-            },
-            false,
-          )}
+          {iconNode}
           {titleIsSpan ? title : <span class={`${prefixCls.value}-title-content`}>{title}</span>}
         </>
       );
@@ -282,11 +297,31 @@ export default defineComponent({
     const baseTitleNode = () => {
       const subMenuPrefixClsValue = subMenuPrefixCls.value;
       const icon = props.icon ?? slots.icon?.(props);
-      const expandIcon = props.expandIcon || slots.expandIcon || menuExpandIcon.value;
+      const expandIcon = hasValidIcon(props.expandIcon)
+        ? props.expandIcon
+        : slots.expandIcon ?? menuExpandIcon.value;
       const rawTitle = getPropsSlot(slots, props, 'title');
       const title = renderTitle(rawTitle, icon);
       const subTitleSemanticClass = semanticClassNames?.value?.subMenu?.itemTitle;
       const subTitleSemanticStyle = semanticStyles?.value?.subMenu?.itemTitle;
+      const expandIconNode =
+        mode.value !== 'horizontal' && hasValidIcon(expandIcon) ? (
+          typeof expandIcon === 'function' ? (
+            expandIcon({ ...props, isOpen: open.value })
+          ) : isVNode(expandIcon) || Array.isArray(expandIcon) ? (
+            cloneElement(
+              expandIcon as unknown as VNode,
+              {
+                class: `${prefixCls.value}-submenu-expand-icon`,
+              },
+              false,
+            )
+          ) : (
+            expandIcon
+          )
+        ) : (
+          <i class={`${subMenuPrefixClsValue}-arrow`} />
+        );
       return (
         <div
           style={{
@@ -308,11 +343,7 @@ export default defineComponent({
           {title}
 
           {/* Only non-horizontal mode shows the icon */}
-          {mode.value !== 'horizontal' && expandIcon ? (
-            expandIcon({ ...props, isOpen: open.value })
-          ) : (
-            <i class={`${subMenuPrefixClsValue}-arrow`} />
-          )}
+          {expandIconNode}
         </div>
       );
     };

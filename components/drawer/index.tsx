@@ -218,7 +218,6 @@ const Drawer = defineComponent({
     const load = shallowRef(false);
     const visible = shallowRef(false);
     const mergedOpen = computed(() => props.open ?? props.visible);
-    const mergedDestroyOnHidden = computed(() => props.destroyOnHidden ?? props.destroyOnClose);
 
     devWarning(
       props.destroyOnClose === undefined,
@@ -251,6 +250,13 @@ const Drawer = defineComponent({
       props,
     );
     const drawerConfig = computed(() => (configProvider.drawer?.value as any) || {});
+    const mergedDestroyOnHidden = computed(
+      () =>
+        props.destroyOnHidden ??
+        props.destroyOnClose ??
+        drawerConfig.value.destroyOnHidden ??
+        false,
+    );
     const panelRef = usePanelRef();
     const wrapperBodyRef = shallowRef<HTMLElement | null>(null);
     const setWrapperBodyRef = (el: any) => {
@@ -881,6 +887,7 @@ const Drawer = defineComponent({
         mask: mergedMaskConfig.value.enabled,
         maskClosable: mergedMaskConfig.value.closable,
         closable: mergedClosableInfo.value.raw,
+        destroyOnHidden: mergedDestroyOnHidden.value,
         title,
         extra,
         footer,

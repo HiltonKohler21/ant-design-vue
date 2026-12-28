@@ -95,10 +95,11 @@ export default defineComponent({
     const percentNumber = computed(() => {
       const { percent = 0 } = props;
       const successPercent = getSuccessPercent(props);
-      return parseInt(
-        successPercent !== undefined ? successPercent.toString() : percent.toString(),
+      const rawPercent = parseInt(
+        successPercent !== undefined ? (successPercent ?? 0).toString() : (percent ?? 0).toString(),
         10,
       );
+      return validProgress(rawPercent);
     });
 
     const progressStatus = computed(() => {
@@ -261,6 +262,9 @@ export default defineComponent({
       return wrapSSR(
         <div
           role="progressbar"
+          aria-valuenow={percentNumber.value}
+          aria-valuemin={0}
+          aria-valuemax={100}
           {...restAttrs}
           class={[classString.value, contextClassName.value, mergedClassNames.value.root, cls]}
           style={[contextStyle.value, mergedStyles.value.root, style as any]}

@@ -11,8 +11,8 @@ const tabPaneProps = () => ({
   closable: { type: Boolean },
   animated: { type: Boolean },
   active: { type: Boolean },
-  destroyInactiveTabPane: { type: Boolean },
-  destroyOnHidden: { type: Boolean },
+  destroyInactiveTabPane: { type: Boolean, default: undefined },
+  destroyOnHidden: { type: Boolean, default: undefined },
 
   // Pass by TabPaneList
   prefixCls: { type: String },
@@ -37,7 +37,9 @@ export default defineComponent({
   setup(props, { attrs, slots }) {
     const { classNames: semanticClassNames, styles: semanticStyles } = useInjectTabs();
     const visited = ref(props.forceRender);
-    const shouldDestroy = computed(() => props.destroyOnHidden || props.destroyInactiveTabPane);
+    const shouldDestroy = computed(
+      () => props.destroyOnHidden ?? props.destroyInactiveTabPane ?? false,
+    );
     watch(
       [() => props.active, shouldDestroy],
       () => {

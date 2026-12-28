@@ -125,8 +125,11 @@ export default function useDisplaySteps(
     if (!canApplyMaxCount.value) {
       return current.value;
     }
+    if (mappedCurrent.value < 0) {
+      return mappedCurrent.value;
+    }
     const displayCurrent = displaySteps.value.findIndex(
-      step => step.originIndex === mappedCurrent.value,
+      step => step.originIndex >= 0 && step.originIndex === mappedCurrent.value,
     );
     return displayCurrent >= 0 ? displayCurrent : mappedCurrent.value;
   });

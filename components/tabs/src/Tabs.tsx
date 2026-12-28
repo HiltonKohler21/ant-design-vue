@@ -218,6 +218,7 @@ function parseTabList(children: any[]): Tab[] {
           animated,
           active,
           destroyInactiveTabPane,
+          destroyOnHidden,
         } = props;
         return {
           key,
@@ -231,6 +232,7 @@ function parseTabList(children: any[]): Tab[] {
           animated: animated === '' || animated,
           active: active === '' || active,
           destroyInactiveTabPane: destroyInactiveTabPane === '' || destroyInactiveTabPane,
+          destroyOnHidden: destroyOnHidden === '' || destroyOnHidden,
         };
       }
 
@@ -377,10 +379,19 @@ const InternalTabs = defineComponent({
       }
     };
 
+    const mergedDestroyOnHidden = computed(
+      () =>
+        props.destroyOnHidden ??
+        props.destroyInactiveTabPane ??
+        contextTabs.value?.destroyOnHidden ??
+        false,
+    );
+
     const mergedProps = computed<TabsProps>(() => ({
       ...props,
       size: size.value,
       tabPlacement: (props.tabPlacement ?? resolvedTabPosition.value) as TabPlacement,
+      destroyOnHidden: mergedDestroyOnHidden.value,
     }));
 
     const [mergedClassNames, mergedStyles] = useMergeSemantic<
@@ -406,10 +417,6 @@ const InternalTabs = defineComponent({
       classNames: mergedClassNames,
       styles: mergedStyles,
     });
-
-    const mergedDestroyOnHidden = computed(
-      () => props.destroyOnHidden ?? props.destroyInactiveTabPane,
-    );
 
     return () => {
       const {

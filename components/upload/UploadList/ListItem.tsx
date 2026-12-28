@@ -244,7 +244,9 @@ export default defineComponent({
       const onPreviewKeyDown = (e: KeyboardEvent) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          onPreview(file, e as any);
+          if (!e.repeat) {
+            onPreview(file, e as any);
+          }
         }
       };
       const spanProps =

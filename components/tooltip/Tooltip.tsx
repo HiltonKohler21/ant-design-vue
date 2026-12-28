@@ -430,6 +430,11 @@ export default defineComponent({
         props.mouseEnterDelay ?? (ctxConfig as any).mouseEnterDelay ?? 0.1;
       const mergedMouseLeaveDelay =
         props.mouseLeaveDelay ?? (ctxConfig as any).mouseLeaveDelay ?? 0.1;
+      const mergedDestroyOnHidden =
+        props.destroyOnHidden ??
+        props.destroyTooltipOnHide ??
+        (ctxConfig as any).destroyOnHidden ??
+        false;
 
       const mergedPropsForSemantic: TooltipProps = {
         ...props,
@@ -438,6 +443,7 @@ export default defineComponent({
         mouseLeaveDelay: mergedMouseLeaveDelay,
         arrow: mergedArrow.value,
         open: innerOpen.value,
+        destroyOnHidden: mergedDestroyOnHidden,
       };
 
       const [semanticClassNames, semanticStyles] = mergeSemantic<
@@ -635,7 +641,7 @@ export default defineComponent({
         overlayInnerStyle: containerStyle,
         onVisibleChange: handleVisibleChange,
         onPopupAlign,
-        destroyTooltipOnHide: props.destroyOnHidden ?? props.destroyTooltipOnHide,
+        destroyTooltipOnHide: mergedDestroyOnHidden,
         destroyOnHidden: undefined,
         transitionName: getTransitionName(
           rootPrefixCls.value,
