@@ -134,7 +134,13 @@ export default defineComponent<BodyRowProps<unknown>>({
           onClick={onClick}
         >
           {flattenColumns.map((column, colIndex) => {
-            const { customRender, dataIndex, className: columnClassName } = column;
+            const {
+              customRender,
+              dataIndex,
+              className: columnClassName,
+              class: columnClass,
+            } = column;
+            const mergedColumnClassName = classNames(columnClassName, columnClass) || undefined;
 
             const key = keys[colIndex];
             const fixedInfo = bodyFixedInfoList
@@ -166,7 +172,7 @@ export default defineComponent<BodyRowProps<unknown>>({
               <Cell
                 cellType="body"
                 colIndex={colIndex}
-                class={columnClassName}
+                class={mergedColumnClassName}
                 ellipsis={column.ellipsis}
                 align={column.align}
                 component={cellComponent}

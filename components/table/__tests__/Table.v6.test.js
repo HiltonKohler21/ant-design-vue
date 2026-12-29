@@ -296,6 +296,52 @@ describe('Table v6 parity: semantics, column defaults, expandAll, placement, Con
     expect(wrapper.findAll('tr.ant-table-expanded-row[style*="display: none"]')).toHaveLength(2);
   });
 
+  it('applies row-expand-icon-cell and column.class consistently to header and body cells', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { title: 'Name', dataIndex: 'name', class: 'custom-col-cls' },
+          { title: 'Desc', dataIndex: 'desc', className: 'col-cn', class: 'col-c' },
+        ],
+        dataSource: [{ key: '1', name: 'Row 1', desc: 'Desc 1' }],
+        pagination: false,
+        expandable: {
+          showExpandAll: true,
+          expandedRowRender: ({ record }) => <p>{record.desc}</p>,
+        },
+      },
+    });
+    await nextTick();
+
+    const headerCells = wrapper.findAll('thead tr th');
+    const bodyCells = wrapper.findAll('tbody tr.ant-table-row td');
+    expect(headerCells[0].classes()).toContain('ant-table-row-expand-icon-cell');
+    expect(bodyCells[0].classes()).toContain('ant-table-row-expand-icon-cell');
+    expect(headerCells[1].classes()).toContain('custom-col-cls');
+    expect(bodyCells[1].classes()).toContain('custom-col-cls');
+    expect(headerCells[2].classes()).toContain('col-cn');
+    expect(headerCells[2].classes()).toContain('col-c');
+    expect(bodyCells[2].classes()).toContain('col-cn');
+    expect(bodyCells[2].classes()).toContain('col-c');
+    wrapper.unmount();
+
+    const virtualWrapper = mount(Table, {
+      props: {
+        virtual: true,
+        scroll: { y: 200 },
+        columns: [{ title: 'Name', dataIndex: 'name', width: 120, class: 'virtual-col-cls' }],
+        dataSource: [{ key: '1', name: 'Row 1' }],
+        pagination: false,
+      },
+    });
+    await nextTick();
+    expect(virtualWrapper.find('thead tr th').classes()).toContain('virtual-col-cls');
+    expect(virtualWrapper.find('.ant-table-tbody-virtual .ant-table-cell').classes()).toContain(
+      'virtual-col-cls',
+    );
+    virtualWrapper.unmount();
+  });
+
   it('supports pagination.placement, fixed start/end, ConfigProvider rowKey, and nativeElement ref', async () => {
     const tblRef = ref();
     const wrapper = mount({

@@ -1969,6 +1969,7 @@ const InternalTable = defineComponent({
                                 [`${prefixCls.value}-cell-fix-right-last`]: fixedInfo?.lastFixRight,
                               },
                               col.className,
+                              col.class,
                               mergedClassNames.value.body?.cell,
                               customCellClass,
                             )}

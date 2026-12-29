@@ -196,7 +196,7 @@ function useColumns<RecordType>(
         },
         title: () => customRenderSlot(contextSlots.value, 'expandColumnTitle', {}, () => ['']),
         fixed: fixedColumn,
-        class: `${prefixCls.value}-row-expand-icon-cell`,
+        className: `${prefixCls.value}-row-expand-icon-cell`,
         width: expandColumnWidth.value,
         customRender: renderExpandCell,
       };
