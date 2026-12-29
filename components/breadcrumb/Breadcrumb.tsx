@@ -122,6 +122,35 @@ function getItemTitle(item: ItemType, params: Record<string, any>) {
   return rawTitle;
 }
 
+function hasBreadcrumbItemContent(el: any): boolean {
+  if (!el || typeof el.type !== 'object' || !(el.type as any).__ANT_BREADCRUMB_ITEM) {
+    return false;
+  }
+  let rawContent: any;
+  if (el.props && el.props.default !== undefined) {
+    rawContent = el.props.default;
+  } else if (el.children === null || el.children === undefined) {
+    return false;
+  } else if (typeof el.children === 'object' && !Array.isArray(el.children)) {
+    const defaultSlot = (el.children as Record<string, any>).default;
+    if (typeof defaultSlot !== 'function') {
+      return false;
+    }
+    try {
+      rawContent = defaultSlot();
+    } catch {
+      return true;
+    }
+  } else {
+    rawContent = el.children;
+  }
+  if (rawContent === undefined || rawContent === null || rawContent === false) {
+    return false;
+  }
+  const nodes = Array.isArray(rawContent) ? rawContent : [rawContent];
+  return flattenChildren(nodes).some(node => node !== false);
+}
+
 function defaultItemRender(opt: {
   route: Route;
   params: unknown;
@@ -409,12 +438,7 @@ export default defineComponent({
       } else if (children.length) {
         let lastBreadcrumbItemIndex = -1;
         for (let i = children.length - 1; i >= 0; i -= 1) {
-          const el = children[i];
-          if (
-            typeof el.type === 'object' &&
-            (el.type as any).__ANT_BREADCRUMB_ITEM &&
-            el.children !== null
-          ) {
+          if (hasBreadcrumbItemContent(children[i])) {
             lastBreadcrumbItemIndex = i;
             break;
           }

@@ -114,6 +114,9 @@ export interface ModalFuncProps {
   };
   classNames?: ModalClassNamesType<ModalFuncProps>;
   styles?: ModalStylesType<ModalFuncProps>;
+  destroyOnHidden?: boolean;
+  /** @deprecated Please use `destroyOnHidden` instead */
+  destroyOnClose?: boolean;
 
   /** @deprecated please use `appContext` instead */
   parentContext?: any;

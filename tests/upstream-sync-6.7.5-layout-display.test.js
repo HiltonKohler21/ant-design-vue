@@ -868,6 +868,48 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 layout-display regressions'
       });
       expect(wOverride.findAll('.ant-breadcrumb-link')[1].attributes('aria-current')).toBe('step');
       wOverride.unmount();
+
+      // Trailing empty JSX / slot Breadcrumb.Item must not steal aria-current="page" from last visible item
+      const wTrailingEmptyJsx = mount({
+        render() {
+          return (
+            <Breadcrumb>
+              <Breadcrumb.Item>Home</Breadcrumb.Item>
+              <Breadcrumb.Item>Current</Breadcrumb.Item>
+              <Breadcrumb.Item>{undefined}</Breadcrumb.Item>
+              <Breadcrumb.Item>{null}</Breadcrumb.Item>
+              <Breadcrumb.Item>{false}</Breadcrumb.Item>
+              <Breadcrumb.Item />
+            </Breadcrumb>
+          );
+        },
+      });
+      const jsxLinks = wTrailingEmptyJsx.findAll('.ant-breadcrumb-link');
+      expect(jsxLinks).toHaveLength(2);
+      expect(jsxLinks[0].text()).toBe('Home');
+      expect(jsxLinks[0].attributes('aria-current')).toBeUndefined();
+      expect(jsxLinks[1].text()).toBe('Current');
+      expect(jsxLinks[1].attributes('aria-current')).toBe('page');
+      wTrailingEmptyJsx.unmount();
+
+      // h() slot returning undefined and trailing numeric 0 item (0 IS visible!)
+      const wTrailingEmptyFn = mount({
+        render() {
+          return h(Breadcrumb, null, {
+            default: () => [
+              h(Breadcrumb.Item, null, () => 'Home'),
+              h(Breadcrumb.Item, null, () => 0),
+              h(Breadcrumb.Item, null, () => undefined),
+            ],
+          });
+        },
+      });
+      const fnLinks = wTrailingEmptyFn.findAll('.ant-breadcrumb-link');
+      expect(fnLinks).toHaveLength(2);
+      expect(fnLinks[0].attributes('aria-current')).toBeUndefined();
+      expect(fnLinks[1].text()).toBe('0');
+      expect(fnLinks[1].attributes('aria-current')).toBe('page');
+      wTrailingEmptyFn.unmount();
     });
   });
 });

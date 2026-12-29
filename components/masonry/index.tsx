@@ -16,7 +16,7 @@ import useConfigInject, {
 } from '../config-provider/hooks/useConfigInject';
 import useBreakpoint from '../_util/hooks/useBreakpoint';
 import classNames from '../_util/classNames';
-import { withInstall } from '../_util/type';
+import { someType, withInstall } from '../_util/type';
 import useStyle from './style';
 
 export interface MasonryItemType<T = any> {
@@ -67,13 +67,13 @@ export const masonryProps = () => ({
   prefixCls: String,
   rootClassName: String,
   /** 间距 */
-  gutter: { type: [Number, Array, Object] as PropType<MasonryGutter>, default: 16 },
+  gutter: someType<MasonryGutter>([Number, Array, Object], 16),
   /** 数据源 */
   items: { type: Array as PropType<MasonryItemType[]>, default: () => [] },
   /** 自定义渲染 */
   itemRender: { type: Function as PropType<(item: MasonryItemType & { index: number }) => any> },
   /** 列数（支持响应式断点） */
-  columns: { type: [Number, Object] as PropType<MasonryColumns>, default: 2 },
+  columns: someType<MasonryColumns>([Number, Object], 2),
   /** 布局变化回调 */
   onLayoutChange: {
     type: Function as PropType<(info: { key: string | number; column: number }[]) => void>,

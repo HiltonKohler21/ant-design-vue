@@ -305,6 +305,15 @@ const ColorPicker = defineComponent({
         ? color.value.toHsbString()
         : color.value.toHexString();
 
+      const handleClear = (e: Event) => {
+        e.stopPropagation();
+        if (mergedDisabled.value) return;
+        const cleared = new AggregationColor('');
+        setColor(cleared);
+        setColorComplete(cleared);
+        props.onClear?.();
+      };
+
       const triggerNode = slots.default ? (
         slots.default()
       ) : (
@@ -344,14 +353,16 @@ const ColorPicker = defineComponent({
           {allowClear && !isCleared && (
             <span
               role="button"
+              tabindex={mergedDisabled.value ? -1 : 0}
               aria-label={clearAriaLabel.value}
+              aria-disabled={mergedDisabled.value || undefined}
               class={`${prefixCls.value}-trigger-clear`}
-              onClick={e => {
-                e.stopPropagation();
-                const cleared = new AggregationColor('');
-                setColor(cleared);
-                setColorComplete(cleared);
-                props.onClear?.();
+              onClick={handleClear}
+              onKeydown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleClear(e);
+                }
               }}
             >
               ×
@@ -420,6 +431,7 @@ const ColorPicker = defineComponent({
             classNames={popoverClassNames}
             styles={popoverStyles}
             onOpenChange={setOpen}
+            data-color-picker-inject=""
             v-slots={{
               default: () => triggerNode,
               content: () => (

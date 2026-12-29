@@ -262,6 +262,8 @@ export default defineComponent<ConfirmDialogProps>({
     'classNames',
     'styles',
     'locale',
+    'destroyOnHidden',
+    'destroyOnClose',
   ] as any,
   setup(props, { attrs }) {
     if (process.env.NODE_ENV !== 'production') {
@@ -298,6 +300,8 @@ export default defineComponent<ConfirmDialogProps>({
         rootStyle,
         classNames: semanticClassNames,
         styles: semanticStyles,
+        destroyOnHidden,
+        destroyOnClose,
       } = props;
 
       const prefixCls = props.prefixCls || 'ant-modal';
@@ -347,6 +351,8 @@ export default defineComponent<ConfirmDialogProps>({
           modalRender={modalRender}
           focusTriggerAfterClose={focusTriggerAfterClose}
           focusable={focusable}
+          destroyOnHidden={destroyOnHidden}
+          destroyOnClose={destroyOnClose}
           classNames={semanticClassNames as any}
           styles={semanticStyles as any}
         >

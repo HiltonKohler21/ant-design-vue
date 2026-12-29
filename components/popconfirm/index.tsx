@@ -205,7 +205,7 @@ const Popconfirm = defineComponent({
           mouseEnterDelay: mergedMouseEnterDelay,
           mouseLeaveDelay: mergedMouseLeaveDelay,
           arrow: mergedArrow,
-          destroyOnHidden: mergedDestroyOnHidden,
+          destroyOnHidden: mergedDestroyOnHidden ?? false,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<PopconfirmSemanticClassNames>(

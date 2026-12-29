@@ -248,6 +248,7 @@ const OTP = defineComponent({
                     refs.value[index] = el;
                   }}
                   index={index}
+                  total={props.length}
                   size={size.value}
                   htmlSize={1}
                   class={classNames(`${prefixCls.value}-input`, mergedClassNames.input)}

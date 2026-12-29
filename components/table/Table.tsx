@@ -55,6 +55,7 @@ import type { SizeType } from '../config-provider';
 import devWarning from '../vc-util/devWarning';
 import type { CSSProperties } from 'vue';
 import {
+  isVNode,
   getCurrentInstance,
   nextTick,
   reactive,
@@ -78,6 +79,7 @@ import useBreakpoint from '../_util/hooks/useBreakpoint';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
 import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
 import classNames from '../_util/classNames';
+import { filterEmpty } from '../_util/props-util';
 import omit from '../_util/omit';
 import {
   mergeClassNames,
@@ -1374,6 +1376,25 @@ const InternalTable = defineComponent({
       return typeof rawIndent === 'number' ? rawIndent : 15;
     });
 
+    const extractEllipsisHeaderTitle = (node: any): string | undefined => {
+      if (typeof node === 'string' || typeof node === 'number') {
+        return node.toString();
+      }
+      if (Array.isArray(node)) {
+        const first = filterEmpty(node)[0];
+        return first !== undefined ? extractEllipsisHeaderTitle(first) : undefined;
+      }
+      if (isVNode(node)) {
+        if (typeof node.children === 'string' || typeof node.children === 'number') {
+          return node.children.toString();
+        }
+        if (Array.isArray(node.children)) {
+          return extractEllipsisHeaderTitle(node.children);
+        }
+      }
+      return undefined;
+    };
+
     const injectTreeExpandAll = (columns: ColumnsType<any>): ColumnsType<any> => {
       if (
         !mergedShowExpandAll.value ||
@@ -1401,6 +1422,7 @@ const InternalTable = defineComponent({
             return col;
           }
           const origTitle = col.title;
+          const origCustomHeaderCell = col.customHeaderCell;
           return {
             ...col,
             title: (renderProps: any) => (
@@ -1409,6 +1431,21 @@ const InternalTable = defineComponent({
                 {typeof origTitle === 'function' ? origTitle(renderProps) : origTitle}
               </>
             ),
+            customHeaderCell: (column: any) => {
+              const cell = {
+                ...((origCustomHeaderCell && origCustomHeaderCell(column)) || {}),
+              };
+              cell.class = classNames(cell.class, `${prefixCls.value}-cell-with-append`);
+              if (col.ellipsis && cell.title === undefined) {
+                const resolvedOriginTitle =
+                  typeof origTitle === 'function' ? (origTitle as any)() : origTitle;
+                const ellipsisTitle = extractEllipsisHeaderTitle(resolvedOriginTitle);
+                if (ellipsisTitle !== undefined) {
+                  cell.title = ellipsisTitle;
+                }
+              }
+              return cell;
+            },
           };
         });
       return walk(columns);

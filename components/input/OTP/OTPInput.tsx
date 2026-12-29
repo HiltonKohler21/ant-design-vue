@@ -2,6 +2,7 @@ import { computed, defineComponent, ref, type PropType } from 'vue';
 import classNames from '../../_util/classNames';
 import raf from '../../_util/raf';
 import useConfigInject from '../../config-provider/hooks/useConfigInject';
+import { useLocaleReceiver } from '../../locale-provider/LocaleReceiver';
 import omit from '../../_util/omit';
 import Input from '../Input';
 import type { Variant } from '../../config-provider/context';
@@ -9,6 +10,7 @@ import type { SizeType } from '../../config-provider';
 
 const otpInputProps = () => ({
   index: { type: Number, required: true },
+  total: Number,
   value: String,
   mask: { type: [Boolean, String], default: undefined },
   variant: String as PropType<Variant>,
@@ -32,7 +34,18 @@ export default defineComponent({
   props: otpInputProps(),
   setup(props, { expose, attrs }) {
     const { prefixCls } = useConfigInject('otp', props);
+    const [inputLocale] = useLocaleReceiver('Input');
     const inputRef = ref<any>();
+
+    const cellAriaLabel = computed(() => {
+      const template = inputLocale.value?.otpCell;
+      if (template && props.total) {
+        return template
+          .replace(/\$\{index\}/g, String(props.index + 1))
+          .replace(/\$\{total\}/g, String(props.total));
+      }
+      return `OTP Input ${props.index + 1}`;
+    });
 
     expose({
       focus: () => inputRef.value?.focus(),
@@ -81,6 +94,7 @@ export default defineComponent({
         <Input
           {...omit(props, [
             'index',
+            'total',
             'onChange',
             'onActiveChange',
             'mask',
@@ -89,7 +103,7 @@ export default defineComponent({
             'autoComplete',
           ])}
           autocomplete={props.autoComplete}
-          aria-label={`OTP Input ${props.index + 1}`}
+          aria-label={cellAriaLabel.value}
           type={(props.type ?? (props.mask === true ? 'password' : 'text')) as any}
           ref={inputRef}
           value={props.value}

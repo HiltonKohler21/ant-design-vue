@@ -1164,5 +1164,372 @@ describe('Upstream sync 6.7.3-6.7.5 + master + 6.8.0 (form-entry)', () => {
       expect(gradChange.mock.calls[0][0]).toContain('30%');
       gradWrapper.unmount();
     });
+
+    it('#48/#49 supports keyboard Enter/Space on clear button and sets data-color-picker-inject on internal Popover', async () => {
+      const onClear = jest.fn();
+      const onOpenChange = jest.fn();
+      const wrapper = mount(ColorPicker, {
+        props: { allowClear: true, defaultValue: '#ff0000', onClear, onOpenChange },
+      });
+      await nextTick();
+
+      const popover = wrapper.findComponent({ name: 'APopover' });
+      expect(popover.vm.$attrs['data-color-picker-inject']).toBe('');
+
+      const clearBtn = wrapper.find('.ant-color-picker-trigger-clear');
+      expect(clearBtn.attributes('tabindex')).toBe('0');
+      await clearBtn.trigger('keydown', { key: 'Enter' });
+      await nextTick();
+      expect(onClear).toHaveBeenCalledTimes(1);
+      expect(wrapper.find('.ant-color-picker-clear').exists()).toBe(true);
+      wrapper.unmount();
+
+      // ConfigProvider.popover className/style/mouseEnterDelay do not leak into ColorPicker's internal Popover
+      const isoWrapper = mount(
+        {
+          render() {
+            return h(
+              ConfigProvider,
+              {
+                popover: {
+                  className: 'leaked-popover-cls',
+                  style: { borderWidth: '9px' },
+                  mouseEnterDelay: 0.9,
+                },
+              },
+              { default: () => h(ColorPicker, { open: true }) },
+            );
+          },
+        },
+        { attachTo: document.body },
+      );
+      await nextTick();
+      const tooltipComp = isoWrapper.findComponent({ name: 'ATooltip' });
+      expect(tooltipComp.props('overlayClassName')).not.toContain('leaked-popover-cls');
+      expect(tooltipComp.props('mouseEnterDelay')).toBe(0.1);
+      isoWrapper.unmount();
+
+      // Space key also clears
+      const onClearSpace = jest.fn();
+      const spaceWrapper = mount(ColorPicker, {
+        props: { allowClear: true, defaultValue: '#00ff00', onClear: onClearSpace },
+      });
+      await nextTick();
+      await spaceWrapper.find('.ant-color-picker-trigger-clear').trigger('keydown', { key: ' ' });
+      await nextTick();
+      expect(onClearSpace).toHaveBeenCalledTimes(1);
+      expect(spaceWrapper.find('.ant-color-picker-clear').exists()).toBe(true);
+      spaceWrapper.unmount();
+
+      // Disabled does not clear via keyboard
+      const onClearDisabled = jest.fn();
+      const disabledWrapper = mount(ColorPicker, {
+        props: {
+          allowClear: true,
+          disabled: true,
+          defaultValue: '#0000ff',
+          onClear: onClearDisabled,
+        },
+      });
+      await nextTick();
+      const disClearBtn = disabledWrapper.find('.ant-color-picker-trigger-clear');
+      expect(disClearBtn.attributes('tabindex')).toBe('-1');
+      await disClearBtn.trigger('keydown', { key: 'Enter' });
+      expect(onClearDisabled).not.toHaveBeenCalled();
+      disabledWrapper.unmount();
+    });
+  });
+
+  // 19. Follow-up #59442 Form.variant precedence over ConfigProvider in TextArea / Password / Search
+  describe('Form.variant vs ConfigProvider variant precedence (#59442)', () => {
+    it('lets Form.variant win over ConfigProvider input/textArea/inputPassword/inputSearch variant and passes resolved variant to semantic callbacks', async () => {
+      const capturedVariants = {};
+      const wrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            {
+              input: { variant: 'filled' },
+              textArea: { variant: 'filled' },
+              inputPassword: { variant: 'filled' },
+              inputSearch: { variant: 'filled' },
+            },
+            {
+              default: () =>
+                h(
+                  Form,
+                  { variant: 'borderless' },
+                  {
+                    default: () => [
+                      h(Input.TextArea, {
+                        class: 'ta-in-form',
+                        classNames: info => {
+                          capturedVariants.textArea = info.props.variant;
+                          return {};
+                        },
+                      }),
+                      h(Input.Password, {
+                        class: 'pwd-in-form',
+                        classNames: info => {
+                          capturedVariants.password = info.props.variant;
+                          return {};
+                        },
+                      }),
+                      h(Input.Search, {
+                        class: 'search-in-form',
+                        classNames: info => {
+                          capturedVariants.search = info.props.variant;
+                          return {};
+                        },
+                      }),
+                    ],
+                  },
+                ),
+            },
+          );
+        },
+      });
+      await nextTick();
+
+      expect(capturedVariants).toEqual({
+        textArea: 'borderless',
+        password: 'borderless',
+        search: 'borderless',
+      });
+      expect(wrapper.find('textarea.ta-in-form').classes()).toContain('ant-input-borderless');
+      expect(wrapper.find('textarea.ta-in-form').classes()).not.toContain('ant-input-filled');
+      expect(wrapper.find('.pwd-in-form').classes()).toContain(
+        'ant-input-affix-wrapper-borderless',
+      );
+      expect(wrapper.find('.pwd-in-form').classes()).not.toContain(
+        'ant-input-affix-wrapper-filled',
+      );
+      expect(wrapper.find('.search-in-form').classes()).toContain(
+        'ant-input-group-wrapper-borderless',
+      );
+      expect(wrapper.find('.search-in-form').classes()).not.toContain(
+        'ant-input-group-wrapper-filled',
+      );
+      wrapper.unmount();
+
+      // Outside Form, Password/Search/TextArea inherit ConfigProvider component & global variant
+      const globalCaptured = {};
+      const globalWrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            { variant: 'underlined' },
+            {
+              default: () => [
+                h(Input.Password, {
+                  classNames: info => {
+                    globalCaptured.password = info.props.variant;
+                    return {};
+                  },
+                }),
+                h(Input.Search, {
+                  classNames: info => {
+                    globalCaptured.search = info.props.variant;
+                    return {};
+                  },
+                }),
+              ],
+            },
+          );
+        },
+      });
+      await nextTick();
+      expect(globalCaptured).toEqual({ password: 'underlined', search: 'underlined' });
+      globalWrapper.unmount();
+    });
+  });
+
+  // 20. Follow-up #59223 nested semantic style resets & mixed string/object classNames in Select & Input families
+  describe('Select & Input semantic merge delegation (#59223)', () => {
+    it('Select preserves explicit undefined CSS resets and merges mixed string/object popup classNames', async () => {
+      const wrapper = mount(
+        {
+          render() {
+            return h(
+              ConfigProvider,
+              {
+                select: {
+                  classNames: { popup: 'ctx-popup-str' },
+                  styles: {
+                    popup: { root: { color: 'rgb(255, 0, 0)', backgroundColor: 'rgb(0, 0, 255)' } },
+                  },
+                },
+              },
+              {
+                default: () =>
+                  h(Select, {
+                    open: true,
+                    options: [{ value: 'a', label: 'A' }],
+                    classNames: { popup: { root: 'prop-popup-obj' } },
+                    styles: { popup: { root: { color: undefined } } },
+                  }),
+              },
+            );
+          },
+        },
+        { attachTo: document.body },
+      );
+      await nextTick();
+      const dropdown = document.body.querySelector('.ant-select-dropdown');
+      expect(dropdown).not.toBeNull();
+      expect(dropdown.classList.contains('ctx-popup-str')).toBe(true);
+      expect(dropdown.classList.contains('prop-popup-obj')).toBe(true);
+      expect(dropdown.style.backgroundColor).toBe('rgb(0, 0, 255)');
+      expect(dropdown.style.color).toBe('');
+      wrapper.unmount();
+      document.body.innerHTML = '';
+
+      // Reverse mix: object in ConfigProvider, string in component props
+      const revWrapper = mount(
+        {
+          render() {
+            return h(
+              ConfigProvider,
+              {
+                select: {
+                  classNames: { popup: { root: 'ctx-popup-obj' } },
+                },
+              },
+              {
+                default: () =>
+                  h(Select, {
+                    open: true,
+                    options: [{ value: 'a', label: 'A' }],
+                    classNames: { popup: 'prop-popup-str' },
+                  }),
+              },
+            );
+          },
+        },
+        { attachTo: document.body },
+      );
+      await nextTick();
+      const revDropdown = document.body.querySelector('.ant-select-dropdown');
+      expect(revDropdown.classList.contains('ctx-popup-obj')).toBe(true);
+      expect(revDropdown.classList.contains('prop-popup-str')).toBe(true);
+      revWrapper.unmount();
+    });
+
+    it('Input & Input.Search preserve explicit undefined CSS resets and merge mixed string/object button classNames', async () => {
+      const wrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            {
+              input: {
+                styles: { input: { color: 'rgb(255, 0, 0)', fontWeight: 'bold' } },
+              },
+              inputSearch: {
+                classNames: { button: 'ctx-search-btn' },
+              },
+            },
+            {
+              default: () => [
+                h(Input, {
+                  class: 'reset-input',
+                  styles: { input: { color: undefined } },
+                }),
+                h(Input.Search, {
+                  classNames: { button: { root: 'prop-search-btn' } },
+                }),
+              ],
+            },
+          );
+        },
+      });
+      await nextTick();
+      const inputEl = wrapper.find('input.reset-input').element;
+      expect(inputEl.style.fontWeight).toBe('bold');
+      expect(inputEl.style.color).toBe('');
+
+      const btn = wrapper.find('button.ant-input-search-button');
+      expect(btn.classes()).toContain('ctx-search-btn');
+      expect(btn.classes()).toContain('prop-search-btn');
+      wrapper.unmount();
+    });
+  });
+
+  // 21. Follow-up Locale consumption: Input.otpCell & global.clear on Mentions
+  describe('Locale consumption: Input.otpCell & Mentions global.clear', () => {
+    it('Input.OTP formats aria-label from Input.otpCell locale with en/zh/fallback support', async () => {
+      const enWrapper = mount(Input.OTP, { props: { length: 4 } });
+      await nextTick();
+      const enInputs = enWrapper.findAll('input');
+      expect(enInputs[0].attributes('aria-label')).toBe('Character 1 of 4');
+      expect(enInputs[3].attributes('aria-label')).toBe('Character 4 of 4');
+      expect(enInputs[0].attributes('total')).toBeUndefined();
+      enWrapper.unmount();
+
+      const zhWrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            { locale: zhCN },
+            { default: () => h(Input.OTP, { length: 4 }) },
+          );
+        },
+      });
+      await nextTick();
+      const zhInputs = zhWrapper.findAll('input');
+      expect(zhInputs[0].attributes('aria-label')).toBe('第 1 位，共 4 位');
+      expect(zhInputs[2].attributes('aria-label')).toBe('第 3 位，共 4 位');
+      zhWrapper.unmount();
+
+      const fallbackWrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            { locale: { locale: 'xx', Input: { otpCell: '' } } },
+            { default: () => h(Input.OTP, { length: 2 }) },
+          );
+        },
+      });
+      await nextTick();
+      expect(fallbackWrapper.findAll('input')[0].attributes('aria-label')).toBe('OTP Input 1');
+      fallbackWrapper.unmount();
+    });
+
+    it('Mentions clear button uses global.clear locale with explicit allowClear.label override', async () => {
+      const enWrapper = mount(Mentions, { props: { allowClear: true, defaultValue: 'abc' } });
+      await nextTick();
+      expect(enWrapper.find('.ant-mentions-clear-icon').attributes('aria-label')).toBe('Clear');
+      enWrapper.unmount();
+
+      const zhWrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            { locale: zhCN },
+            { default: () => h(Mentions, { allowClear: true, defaultValue: 'abc' }) },
+          );
+        },
+      });
+      await nextTick();
+      expect(zhWrapper.find('.ant-mentions-clear-icon').attributes('aria-label')).toBe('清除');
+      zhWrapper.unmount();
+
+      const customWrapper = mount({
+        render() {
+          return h(
+            ConfigProvider,
+            { locale: zhCN },
+            {
+              default: () =>
+                h(Mentions, { allowClear: { label: 'Reset text' }, defaultValue: 'abc' }),
+            },
+          );
+        },
+      });
+      await nextTick();
+      expect(customWrapper.find('.ant-mentions-clear-icon').attributes('aria-label')).toBe(
+        'Reset text',
+      );
+      customWrapper.unmount();
+    });
   });
 });

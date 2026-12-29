@@ -8,6 +8,7 @@ import genMentionsPurePanel from './PurePanel';
 import { mentionsProps as baseMentionsProps } from '../vc-mentions/src/mentionsProps';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
 import { useComponentConfig } from '../config-provider/hooks/useComponentConfig';
+import { useLocaleReceiver } from '../locale-provider/LocaleReceiver';
 import { useInjectDisabled } from '../config-provider/DisabledContext';
 import { flattenChildren, getOptionProps } from '../_util/props-util';
 import { FormItemInputContext, useInjectFormItemContext } from '../form/FormItemContext';
@@ -221,6 +222,7 @@ const Mentions = defineComponent({
   setup(props, { slots, emit, attrs, expose }) {
     let warnedOption = false;
     const { prefixCls, renderEmpty, direction, size } = useConfigInject('mentions', props);
+    const [globalLocale] = useLocaleReceiver('global');
     const {
       componentConfig: mentionsConfig,
       className: contextClassName,
@@ -400,7 +402,7 @@ const Mentions = defineComponent({
             <span
               role="button"
               tabindex={clearCfg.tabIndex ?? 0}
-              aria-label={clearCfg.label || 'Clear'}
+              aria-label={clearCfg.label || globalLocale.value?.clear || 'Clear'}
               class={classNames(`${prefixCls.value}-clear-icon`, {
                 [`${prefixCls.value}-clear-icon-hidden`]: !showClearBtn,
               })}

@@ -82,7 +82,16 @@ export function previewImage(file: File | Blob): Promise<string> {
       return;
     }
 
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      resolve('');
+      return;
+    }
+
     if (file.type.startsWith('image/gif')) {
+      if (typeof FileReader === 'undefined') {
+        resolve('');
+        return;
+      }
       const reader = new FileReader();
       let settled = false;
       const done = (result: string) => {
@@ -110,6 +119,11 @@ export function previewImage(file: File | Blob): Promise<string> {
       } catch {
         done('');
       }
+      return;
+    }
+
+    if (typeof Image === 'undefined') {
+      resolve('');
       return;
     }
 
@@ -177,6 +191,10 @@ export function previewImage(file: File | Blob): Promise<string> {
     };
     img.crossOrigin = 'anonymous';
     if (file.type.startsWith('image/svg+xml')) {
+      if (typeof FileReader === 'undefined') {
+        done('');
+        return;
+      }
       const reader = new FileReader();
       reader.addEventListener('load', () => {
         if (reader.result && typeof reader.result === 'string') {
@@ -197,8 +215,16 @@ export function previewImage(file: File | Blob): Promise<string> {
         done('');
       }
     } else {
-      objectUrl = window.URL.createObjectURL(file);
-      img.src = objectUrl;
+      try {
+        if (typeof window.URL?.createObjectURL !== 'function') {
+          done('');
+          return;
+        }
+        objectUrl = window.URL.createObjectURL(file);
+        img.src = objectUrl;
+      } catch {
+        done('');
+      }
     }
   });
 }

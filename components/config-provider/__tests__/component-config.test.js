@@ -41,8 +41,8 @@ import Tour from '../../tour';
 import Tree from '../../tree';
 import Typography from '../../typography';
 
-describe('ConfigProvider 组件级默认配置与全局配置（antd@6.7.2 全量对齐）', () => {
-  it('声明全部 72 个组件级配置 props（含新增 13 个）', () => {
+describe('ConfigProvider 组件级默认配置与全局配置（antd@6.7.5 + feature 6.8.0 全量对齐）', () => {
+  it('声明全部 78 个组件级配置 props', () => {
     const wrapper = mount(ConfigProvider, {
       props: {
         button: { variant: 'solid' },

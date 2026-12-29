@@ -70,15 +70,8 @@ export default defineComponent({
 
     // ====================== Variant =======================
     const [mergedVariant, enableVariantCls] = useVariant(
-      'textArea' as any,
-      computed(() => {
-        if (props.variant !== undefined) return props.variant;
-        if (props.bordered === false) return undefined;
-        return (
-          (configProvider as any).textArea?.value?.variant ??
-          (configProvider as any).input?.value?.variant
-        );
-      }),
+      'textArea',
+      computed(() => props.variant),
       computed(() => props.bordered),
     );
     deprecated(props.bordered === undefined, 'bordered', 'variant', 'TextArea');

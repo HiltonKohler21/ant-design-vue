@@ -727,6 +727,120 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 sync: Table, Transfer, List
       expect(headerBtn().classes()).toContain('ant-table-row-expand-icon-collapsed');
       wrapper.unmount();
     });
+
+    it('preserves header title tooltip on ellipsis columns and elevates custom ExpandIcon via cell-with-append', async () => {
+      document.head.innerHTML = '';
+      const onExpandAll = jest.fn();
+      const onChange = jest.fn();
+      const CustomExpandIcon = (props, { attrs }) =>
+        h(
+          'span',
+          {
+            class: 'custom-tree-expand-trigger',
+            onClick: props.onClick || attrs.onClick,
+          },
+          props.expanded ? '-' : '+',
+        );
+      CustomExpandIcon.props = ['prefixCls', 'type', 'expanded', 'expandable', 'record', 'onClick'];
+
+      // 1. Plain ellipsis column (string title)
+      const wrapper = mount(Table, {
+        props: {
+          columns: [
+            { title: 'Very Long Tree Name', dataIndex: 'name', key: 'name', ellipsis: true },
+          ],
+          dataSource: treeData,
+          pagination: false,
+          expandable: { showExpandAll: true },
+        },
+      });
+      await nextTick();
+      const th = wrapper.find('thead th');
+      expect(th.classes()).toContain('ant-table-cell-with-append');
+      expect(th.attributes('title')).toBe('Very Long Tree Name');
+      wrapper.unmount();
+
+      // 2. Ellipsis column with VNode title + explicit customHeaderCell title override respected
+      const vnodeWrapper = mount(Table, {
+        props: {
+          columns: [
+            {
+              title: h('span', 'VNode Tree Header'),
+              dataIndex: 'name',
+              key: 'name',
+              ellipsis: true,
+            },
+          ],
+          dataSource: treeData,
+          pagination: false,
+          expandable: { showExpandAll: true },
+        },
+      });
+      await nextTick();
+      expect(vnodeWrapper.find('thead th').attributes('title')).toBe('VNode Tree Header');
+      vnodeWrapper.unmount();
+
+      const customTitleWrapper = mount(Table, {
+        props: {
+          columns: [
+            {
+              title: 'Original Title',
+              dataIndex: 'name',
+              key: 'name',
+              ellipsis: true,
+              customHeaderCell: () => ({ title: 'Explicit Custom Tooltip' }),
+            },
+          ],
+          dataSource: treeData,
+          pagination: false,
+          expandable: { showExpandAll: true },
+        },
+      });
+      await nextTick();
+      expect(customTitleWrapper.find('thead th').attributes('title')).toBe(
+        'Explicit Custom Tooltip',
+      );
+      customTitleWrapper.unmount();
+
+      // 3. Sortable tree column with custom ExpandIcon (no .ant-table-row-expand-icon class)
+      document.head.innerHTML = '';
+      const sortableWrapper = mount(Table, {
+        props: {
+          columns: [
+            {
+              title: 'Sortable Ellipsis Name',
+              dataIndex: 'name',
+              key: 'name',
+              ellipsis: true,
+              showSorterTooltip: false,
+              sorter: (a, b) => a.name.localeCompare(b.name),
+            },
+          ],
+          dataSource: treeData,
+          pagination: false,
+          onChange,
+          components: { ExpandIcon: CustomExpandIcon },
+          expandable: { showExpandAll: true, onExpandAll },
+        },
+      });
+      await nextTick();
+      const sortTh = sortableWrapper.find('thead th.ant-table-column-has-sorters');
+      expect(sortTh.classes()).toContain('ant-table-cell-with-append');
+      expect(sortTh.attributes('title')).toBe('Sortable Ellipsis Name');
+      const customTrigger = sortTh.find('.custom-tree-expand-trigger');
+      expect(customTrigger.exists()).toBe(true);
+
+      await customTrigger.trigger('click');
+      await nextTick();
+      expect(onExpandAll).toHaveBeenCalledWith(true);
+      expect(onChange).not.toHaveBeenCalled();
+
+      const css = collectCss();
+      expect(css).toMatch(
+        /\.ant-table-column-has-sorters\.ant-table-cell-with-append\s*>\s*:not\(:last-child\)/,
+      );
+      sortableWrapper.unmount();
+    });
   });
 
   // =========================================================================
@@ -1179,6 +1293,32 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 sync: Table, Transfer, List
       await tags()[2].trigger('click');
       await nextTick();
       expect(onChange).toHaveBeenLastCalledWith(null);
+      wrapper.unmount();
+    });
+  });
+
+  // =========================================================================
+  // 19. #60447: Checkbox moves direction: ltr from -inner to -inner:after
+  // =========================================================================
+  describe('Checkbox RTL direction: ltr scoping (#60447)', () => {
+    it('applies direction: ltr on .ant-checkbox-inner:after rather than .ant-checkbox-inner', async () => {
+      document.head.innerHTML = '';
+      const wrapper = mount(ConfigProvider, {
+        props: { direction: 'rtl' },
+        slots: {
+          default: () => h(Checkbox, null, () => 'RTL Check'),
+        },
+      });
+      await nextTick();
+
+      const css = collectCss();
+      const innerRuleMatch = css.match(/\.ant-checkbox-inner\{([^}]*)\}/);
+      expect(innerRuleMatch).not.toBeNull();
+      expect(innerRuleMatch[1]).not.toMatch(/direction\s*:\s*ltr/);
+
+      const afterRuleMatch = css.match(/\.ant-checkbox-inner:after\{([^}]*)\}/);
+      expect(afterRuleMatch).not.toBeNull();
+      expect(afterRuleMatch[1]).toMatch(/direction\s*:\s*ltr/);
       wrapper.unmount();
     });
   });

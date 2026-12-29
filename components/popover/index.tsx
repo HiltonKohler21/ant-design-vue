@@ -91,14 +91,19 @@ const Popover = defineComponent({
       classNames: contextClassNames,
       styles: contextStyles,
     } = useComponentConfig('popover');
-    const injectFromPopconfirm = computed(() => !!(attrs as any)['data-popconfirm-inject']);
+    const isInjectedAttr = (val: unknown) => val !== undefined && val !== false;
+    const injectFromInternal = computed(
+      () =>
+        isInjectedAttr((attrs as any)['data-popconfirm-inject']) ||
+        isInjectedAttr((attrs as any)['data-color-picker-inject']),
+    );
     const [wrapSSR, hashId] = useStyle(prefixCls);
     const rootPrefixCls = computed(() => configProvider.getPrefixCls());
 
     const resolvedSemantics = computed(() => {
-      const ctxConfig = injectFromPopconfirm.value ? {} : popoverConfig.value;
-      const ctxClassNames = injectFromPopconfirm.value ? undefined : contextClassNames.value;
-      const ctxStyles = injectFromPopconfirm.value ? undefined : contextStyles.value;
+      const ctxConfig = injectFromInternal.value ? {} : popoverConfig.value;
+      const ctxClassNames = injectFromInternal.value ? undefined : contextClassNames.value;
+      const ctxStyles = injectFromInternal.value ? undefined : contextStyles.value;
       const mergedTrigger = props.trigger ?? (ctxConfig as any).trigger ?? 'hover';
       const mergedMouseEnterDelay =
         props.mouseEnterDelay ?? (ctxConfig as any).mouseEnterDelay ?? 0.1;
@@ -114,7 +119,7 @@ const Popover = defineComponent({
           mouseEnterDelay: mergedMouseEnterDelay,
           mouseLeaveDelay: mergedMouseLeaveDelay,
           arrow: mergedArrow,
-          destroyOnHidden: mergedDestroyOnHidden,
+          destroyOnHidden: mergedDestroyOnHidden ?? false,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<PopoverSemanticClassNames>(
@@ -253,8 +258,8 @@ const Popover = defineComponent({
       );
     };
     return () => {
-      const ctxCls = injectFromPopconfirm.value ? undefined : contextClassName.value;
-      const ctxStyle = injectFromPopconfirm.value ? undefined : contextStyle.value;
+      const ctxCls = injectFromInternal.value ? undefined : contextClassName.value;
+      const ctxStyle = injectFromInternal.value ? undefined : contextStyle.value;
       const {
         mergedTrigger,
         mergedMouseEnterDelay,

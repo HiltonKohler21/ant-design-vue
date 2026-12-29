@@ -2,7 +2,7 @@ import type { CSSProperties, ExtractPropTypes } from 'vue';
 import { defineComponent } from 'vue';
 import PropTypes from '../_util/vue-types';
 import classNames from '../_util/classNames';
-import { getPropsSlot } from '../_util/props-util';
+import { flattenChildren, getPropsSlot } from '../_util/props-util';
 import type { DropdownProps } from '../dropdown/dropdown';
 import Dropdown from '../dropdown/dropdown';
 import type { MenuProps } from '../menu';
@@ -117,6 +117,13 @@ export default defineComponent({
     return () => {
       const separator = getPropsSlot(slots, props, 'separator') ?? '/';
       const children = getPropsSlot(slots, props);
+      const hasChildren =
+        children !== undefined &&
+        children !== null &&
+        children !== false &&
+        flattenChildren(Array.isArray(children) ? children : [children]).some(
+          node => node !== false,
+        );
       const { class: cls, style, ...restAttrs } = attrs;
       let link: VueNode;
       if (props.href !== undefined) {
@@ -139,7 +146,7 @@ export default defineComponent({
       }
       // wrap to dropDown
       link = renderBreadcrumbNode(link, prefixCls.value);
-      if (children !== undefined && children !== null) {
+      if (hasChildren) {
         const itemClass = classNames(cls as any, semanticClassNames.value.item) || undefined;
         const itemStyle =
           semanticStyles.value.item || style

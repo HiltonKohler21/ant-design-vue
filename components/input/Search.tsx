@@ -14,6 +14,7 @@ import type {
   MouseEventHandler,
 } from '../_util/EventInterface';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
+import useVariant from '../form/hooks/useVariant';
 import omit from '../_util/omit';
 import type { InputFocusOptions } from '../vc-input/utils/commonUtils';
 import inputProps from './inputProps';
@@ -95,6 +96,11 @@ export default defineComponent({
       disabled: mergedDisabled,
     } = useConfigInject('input-search', props);
     const searchConfig = computed(() => (configProvider as any).inputSearch?.value);
+    const [mergedVariant] = useVariant(
+      'inputSearch',
+      computed(() => props.variant),
+      computed(() => props.bordered),
+    );
     const inputPrefixCls = computed(() => getPrefixCls('input', props.inputPrefixCls));
     return () => {
       const {
@@ -130,7 +136,7 @@ export default defineComponent({
           enterButton,
           size: size.value,
           disabled,
-          variant: props.variant ?? searchConfig.value?.variant,
+          variant: mergedVariant.value,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<Record<string, any>>(
@@ -237,9 +243,7 @@ export default defineComponent({
           {...omit(restProps, ['onUpdate:value', 'onSearch', 'enterButton', 'searchIcon'])}
           {...attrs}
           style={mergedStyle as any}
-          variant={
-            props.variant ?? (props.bordered === false ? undefined : searchConfig.value?.variant)
-          }
+          variant={mergedVariant.value}
           classNames={Object.keys(inputClassNames).length ? inputClassNames : undefined}
           styles={Object.keys(inputStyles).length ? inputStyles : undefined}
           onPressEnter={onPressEnter}

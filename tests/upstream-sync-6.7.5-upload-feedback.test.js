@@ -5,6 +5,7 @@ import Upload from '../components/upload';
 import { file2Obj, previewImage } from '../components/upload/utils';
 import ActionButton from '../components/_util/ActionButton';
 import Modal from '../components/modal';
+import ConfirmDialog from '../components/modal/ConfirmDialog';
 import Dialog from '../components/vc-dialog';
 import Drawer from '../components/drawer';
 import VcDrawer from '../components/vc-drawer';
@@ -196,10 +197,10 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 (upload & feedback)', () =>
       window.URL.revokeObjectURL = revokeSpy;
 
       const OrigImage = global.Image;
-      let createdImg;
+      let imageCreatedCount = 0;
       global.Image = class MockImage {
         constructor() {
-          createdImg = this;
+          imageCreatedCount += 1;
         }
         set src(val) {
           this._src = val;
@@ -216,7 +217,7 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 (upload & feedback)', () =>
         const jpg = new File(['bad'], 'corrupt.jpg', { type: 'image/jpeg' });
         const result = await previewImage(jpg);
         expect(result).toBe('');
-        expect(createdImg).toBeDefined();
+        expect(imageCreatedCount).toBe(1);
         expect(createSpy).toHaveBeenCalledWith(jpg);
         expect(revokeSpy).toHaveBeenCalledWith('blob:mock-url');
         expect(document.body.querySelectorAll('canvas')).toHaveLength(0);
@@ -224,6 +225,33 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 (upload & feedback)', () =>
         global.Image = OrigImage;
         window.URL.createObjectURL = origCreateObjectURL;
         window.URL.revokeObjectURL = origRevokeObjectURL;
+      }
+    });
+
+    it('cleans up canvas and resolves empty string when URL.createObjectURL throws or FileReader is unavailable', async () => {
+      const fakeCtx = { drawImage: jest.fn() };
+      jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(fakeCtx);
+      const origCreateObjectURL = window.URL.createObjectURL;
+      const OrigFileReader = global.FileReader;
+
+      try {
+        window.URL.createObjectURL = jest.fn(() => {
+          throw new Error('createObjectURL failed');
+        });
+        const png = new File(['abc'], 'throw.png', { type: 'image/png' });
+        expect(await previewImage(png)).toBe('');
+        expect(document.body.querySelectorAll('canvas')).toHaveLength(0);
+
+        // SSR / missing FileReader guard for GIF and SVG
+        global.FileReader = undefined;
+        const gif = new File(['GIF89a'], 'no-reader.gif', { type: 'image/gif' });
+        expect(await previewImage(gif)).toBe('');
+        const svg = new File(['<svg/>'], 'no-reader.svg', { type: 'image/svg+xml' });
+        expect(await previewImage(svg)).toBe('');
+        expect(document.body.querySelectorAll('canvas')).toHaveLength(0);
+      } finally {
+        window.URL.createObjectURL = origCreateObjectURL;
+        global.FileReader = OrigFileReader;
       }
     });
 
@@ -1066,6 +1094,126 @@ describe('Upstream antd@6.7.3-6.7.5 + master + 6.8.0 (upload & feedback)', () =>
       });
       expect(wPanelOverride.find('.sp-panel-kept').exists()).toBe(true);
       wPanelOverride.unmount();
+    });
+
+    it('isolates ColorPicker internal Popover via data-color-picker-inject="" from ConfigProvider.popover', () => {
+      const wrapper = mount(ConfigProvider, {
+        props: {
+          popover: {
+            className: 'ctx-popover-cls',
+            style: { zIndex: 9999 },
+            mouseEnterDelay: 0.9,
+            destroyOnHidden: true,
+          },
+        },
+        slots: {
+          default: () =>
+            h(
+              Popover,
+              {
+                open: true,
+                content: 'color-panel',
+                'data-color-picker-inject': '',
+              },
+              () => h(Button, null, () => 'pick'),
+            ),
+        },
+      });
+      const vcTooltip = wrapper.findComponent(VcTooltip);
+      expect(vcTooltip.props('destroyTooltipOnHide')).toBe(false);
+      expect(vcTooltip.props('mouseEnterDelay')).toBe(0.1);
+      expect(vcTooltip.props('overlayClassName')).not.toContain('ctx-popover-cls');
+      expect(vcTooltip.props('overlayStyle')?.zIndex).toBeUndefined();
+      wrapper.unmount();
+    });
+
+    it('normalizes semantic info.props.destroyOnHidden to boolean false for Modal, Popover, and Popconfirm', () => {
+      let modalDestroyFlag;
+      const wModal = mount(Modal, {
+        props: {
+          open: true,
+          classNames: ({ props }) => {
+            modalDestroyFlag = props.destroyOnHidden;
+            return { root: 'm-sem' };
+          },
+        },
+        slots: { default: () => 'body' },
+      });
+      expect(modalDestroyFlag).toBe(false);
+      wModal.unmount();
+
+      let popoverDestroyFlag;
+      const wPopover = mount(Popover, {
+        props: {
+          open: true,
+          content: 'pop',
+          classNames: ({ props }) => {
+            popoverDestroyFlag = props.destroyOnHidden;
+            return { root: 'p-sem' };
+          },
+        },
+        slots: { default: () => h(Button, null, () => 'p') },
+      });
+      expect(popoverDestroyFlag).toBe(false);
+      wPopover.unmount();
+
+      let popconfirmDestroyFlag;
+      const wPopconfirm = mount(Popconfirm, {
+        props: {
+          open: true,
+          title: 'sure?',
+          classNames: ({ props }) => {
+            popconfirmDestroyFlag = props.destroyOnHidden;
+            return { root: 'pc-sem' };
+          },
+        },
+        slots: { default: () => h(Button, null, () => 'c') },
+      });
+      expect(popconfirmDestroyFlag).toBe(false);
+      wPopconfirm.unmount();
+    });
+
+    it('ConfirmDialog forwards destroyOnHidden & destroyOnClose to Dialog and respects ConfigProvider.modal', () => {
+      const wCtx = mount(ConfigProvider, {
+        props: { modal: { destroyOnHidden: true } },
+        slots: {
+          default: () =>
+            h(ConfirmDialog, {
+              open: true,
+              rootPrefixCls: 'ant',
+              title: 'Confirm',
+            }),
+        },
+      });
+      expect(wCtx.findComponent(Dialog).props('destroyOnClose')).toBe(true);
+      wCtx.unmount();
+
+      const wOverride = mount(ConfigProvider, {
+        props: { modal: { destroyOnHidden: true } },
+        slots: {
+          default: () =>
+            h(ConfirmDialog, {
+              open: true,
+              rootPrefixCls: 'ant',
+              title: 'Confirm',
+              destroyOnClose: true,
+              destroyOnHidden: false,
+            }),
+        },
+      });
+      expect(wOverride.findComponent(Dialog).props('destroyOnClose')).toBe(false);
+      wOverride.unmount();
+
+      const wExplicit = mount(ConfirmDialog, {
+        props: {
+          open: true,
+          rootPrefixCls: 'ant',
+          title: 'Confirm',
+          destroyOnHidden: true,
+        },
+      });
+      expect(wExplicit.findComponent(Dialog).props('destroyOnClose')).toBe(true);
+      wExplicit.unmount();
     });
   });
 });

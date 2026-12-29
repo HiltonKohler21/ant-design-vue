@@ -5,9 +5,13 @@ declare module 'vue' {
 
     AAlert: typeof import('@hiltonkohler21/ant-design-vue')['Alert'];
 
+    AAlertErrorBoundary: typeof import('@hiltonkohler21/ant-design-vue')['Alert']['ErrorBoundary'];
+
     AAnchor: typeof import('@hiltonkohler21/ant-design-vue')['Anchor'];
 
     AAnchorLink: typeof import('@hiltonkohler21/ant-design-vue')['AnchorLink'];
+
+    AApp: typeof import('@hiltonkohler21/ant-design-vue')['App'];
 
     AAutoComplete: typeof import('@hiltonkohler21/ant-design-vue')['AutoComplete'];
 
@@ -22,6 +26,8 @@ declare module 'vue' {
     ABadge: typeof import('@hiltonkohler21/ant-design-vue')['Badge'];
 
     ABadgeRibbon: typeof import('@hiltonkohler21/ant-design-vue')['BadgeRibbon'];
+
+    ABorderBeam: typeof import('@hiltonkohler21/ant-design-vue')['BorderBeam'];
 
     ABreadcrumb: typeof import('@hiltonkohler21/ant-design-vue')['Breadcrumb'];
 
@@ -47,6 +53,8 @@ declare module 'vue' {
 
     ACheckableTag: typeof import('@hiltonkohler21/ant-design-vue')['CheckableTag'];
 
+    ACheckableTagGroup: typeof import('@hiltonkohler21/ant-design-vue')['Tag']['CheckableTagGroup'];
+
     ACheckbox: typeof import('@hiltonkohler21/ant-design-vue')['Checkbox'];
 
     ACheckboxGroup: typeof import('@hiltonkohler21/ant-design-vue')['CheckboxGroup'];
@@ -56,6 +64,8 @@ declare module 'vue' {
     ACollapse: typeof import('@hiltonkohler21/ant-design-vue')['Collapse'];
 
     ACollapsePanel: typeof import('@hiltonkohler21/ant-design-vue')['CollapsePanel'];
+
+    AColorPicker: typeof import('@hiltonkohler21/ant-design-vue')['ColorPicker'];
 
     AComment: typeof import('@hiltonkohler21/ant-design-vue')['Comment'];
 
@@ -97,6 +107,8 @@ declare module 'vue' {
 
     AInputNumber: typeof import('@hiltonkohler21/ant-design-vue')['InputNumber'];
 
+    AInputOTP: typeof import('@hiltonkohler21/ant-design-vue')['Input']['OTP'];
+
     AInputPassword: typeof import('@hiltonkohler21/ant-design-vue')['InputPassword'];
 
     AInputSearch: typeof import('@hiltonkohler21/ant-design-vue')['InputSearch'];
@@ -117,7 +129,11 @@ declare module 'vue' {
 
     AListItemMeta: typeof import('@hiltonkohler21/ant-design-vue')['ListItemMeta'];
 
+    AListy: typeof import('@hiltonkohler21/ant-design-vue')['Listy'];
+
     ALocaleProvider: typeof import('@hiltonkohler21/ant-design-vue')['LocaleProvider'];
+
+    AMasonry: typeof import('@hiltonkohler21/ant-design-vue')['Masonry'];
 
     AMentions: typeof import('@hiltonkohler21/ant-design-vue')['Mentions'];
 
@@ -179,6 +195,10 @@ declare module 'vue' {
 
     ASkeletonInput: typeof import('@hiltonkohler21/ant-design-vue')['SkeletonInput'];
 
+    ASkeletonNode: typeof import('@hiltonkohler21/ant-design-vue')['Skeleton']['Node'];
+
+    ASkeletonTitle: typeof import('@hiltonkohler21/ant-design-vue')['SkeletonTitle'];
+
     ASlider: typeof import('@hiltonkohler21/ant-design-vue')['Slider'];
 
     ASpace: typeof import('@hiltonkohler21/ant-design-vue')['Space'];
@@ -186,6 +206,10 @@ declare module 'vue' {
     ASpaceCompact: typeof import('@hiltonkohler21/ant-design-vue')['Compact'];
 
     ASpin: typeof import('@hiltonkohler21/ant-design-vue')['Spin'];
+
+    ASplitter: typeof import('@hiltonkohler21/ant-design-vue')['Splitter'];
+
+    ASplitterPanel: typeof import('@hiltonkohler21/ant-design-vue')['Splitter']['Panel'];
 
     AStatistic: typeof import('@hiltonkohler21/ant-design-vue')['Statistic'];
 
@@ -260,6 +284,8 @@ declare module 'vue' {
     ATour: typeof import('@hiltonkohler21/ant-design-vue')['Tour'];
 
     AFloatButton: typeof import('@hiltonkohler21/ant-design-vue')['FloatButton'];
+
+    AFloatButtonBackTop: typeof import('@hiltonkohler21/ant-design-vue')['FloatButtonBackTop'];
 
     AFloatButtonGroup: typeof import('@hiltonkohler21/ant-design-vue')['FloatButtonGroup'];
 

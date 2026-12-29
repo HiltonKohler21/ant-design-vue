@@ -123,8 +123,8 @@ export const drawerProps = () => ({
     type: [Object, Function] as PropType<DrawerStylesType>,
     default: undefined,
   },
-  destroyOnClose: { type: Boolean, default: undefined },
   /** @deprecated Please use `destroyOnHidden` instead */
+  destroyOnClose: { type: Boolean, default: undefined },
   destroyOnHidden: { type: Boolean, default: undefined },
   forceRender: { type: Boolean, default: undefined },
   getContainer: {

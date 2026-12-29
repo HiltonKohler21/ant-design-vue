@@ -13,6 +13,11 @@ const localeValues: Locale = {
   DatePicker,
   TimePicker,
   Calendar,
+  global: {
+    placeholder: 'تکایە هەڵبژێرە',
+    close: 'داخستن',
+    clear: 'پاککردنەوە',
+  },
   Table: {
     filterTitle: 'پێڕستی پاڵاوتن',
     filterConfirm: 'باشە',
@@ -26,6 +31,8 @@ const localeValues: Locale = {
     sortTitle: 'ڕیزکردن',
     expand: 'فراوانکردنی ڕیز',
     collapse: 'کۆکردنەوەی ڕیز',
+    expandAll: 'فراوانکردنی هەموو ڕیزەکان',
+    collapseAll: 'کۆکردنەوەی هەموو ڕیزەکان',
     triggerDesc: 'کرتە بکە بۆ ڕیزکردنی دابەزین',
     triggerAsc: 'کرتە بکە بۆ ڕیزکردنی سەرکەوتن',
     cancelSort: 'کرتە بکە بۆ هەڵوەشاندنەوەی ڕیزکردن',
@@ -54,6 +61,9 @@ const localeValues: Locale = {
   },
   Empty: {
     description: 'هیچ زانیارییەک نییە',
+  },
+  Breadcrumb: {
+    label: 'ڕێچکەی ڕێنیشاندەر',
   },
   Form: {
     defaultValidateMessages: {
@@ -103,6 +113,16 @@ const localeValues: Locale = {
         mismatch: '${label} لەگەڵ شێوازی ${pattern} ناگونجێت',
       },
     },
+  },
+  ColorPicker: {
+    presetEmpty: 'بەتاڵ',
+    transparent: 'ڕوون',
+    singleColor: 'تاک ڕەنگ',
+    gradientColor: 'ڕەنگی تێکەڵاو',
+    clear: 'سڕینەوەی ڕەنگ',
+  },
+  Input: {
+    otpCell: 'نوسەی ${index} لە ${total}',
   },
 };
 

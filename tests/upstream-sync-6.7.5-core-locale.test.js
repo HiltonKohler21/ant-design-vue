@@ -16,7 +16,6 @@ import {
   mergeClassNamesBySchema,
   mergeSemantic,
   mergeStyles,
-  mergeStylesBySchema,
   useMergeSemantic,
 } from '../components/_util/hooks/useMergeSemantic';
 import defaultAlgorithm from '../components/theme/themes/default';
@@ -410,9 +409,10 @@ describe('Upstream antd@6.7.3-6.7.5 + master + feature 6.8.0 (core-config-locale
         expect(loc.Calendar).toBeTruthy();
         expect(loc.Table).toBeTruthy();
         expect(loc.Table.filterConfirm).toBeTruthy();
-        if (file !== 'ckb_IQ.ts') {
-          expect(loc.Breadcrumb?.label).toBeTruthy();
-        }
+        expect(loc.Table.expandAll).toBeTruthy();
+        expect(loc.Table.collapseAll).toBeTruthy();
+        expect(loc.global?.close).toBeTruthy();
+        expect(loc.Breadcrumb?.label).toBeTruthy();
       });
 
       const enUS = loadLocale('en_US');
@@ -519,6 +519,85 @@ describe('Upstream antd@6.7.3-6.7.5 + master + feature 6.8.0 (core-config-locale
       expect(loadLocale('az_AZ').global.clear).toBe('Təmizlə');
       expect(loadLocale('ru_RU').global.placeholder).toBe('Пожалуйста, выберите');
       expect(loadLocale('fi_FI').Input.otpCell).toBe('Merkki ${index} / ${total}');
+    });
+
+    it('includes complete keys in ckb_IQ.ts and matches sync-status.json exact locale key counts', () => {
+      const ckbIQ = loadLocale('ckb_IQ');
+      expect(ckbIQ.global?.close).toBeTruthy();
+      expect(ckbIQ.global?.clear).toBeTruthy();
+      expect(ckbIQ.Input?.otpCell).toMatch(/\$\{index\}/);
+      expect(ckbIQ.Input?.otpCell).toMatch(/\$\{total\}/);
+      expect(ckbIQ.ColorPicker?.clear).toBeTruthy();
+      expect(ckbIQ.Breadcrumb?.label).toBeTruthy();
+      expect(ckbIQ.Table?.expandAll).toBeTruthy();
+      expect(ckbIQ.Table?.collapseAll).toBeTruthy();
+
+      const localeFiles = fs
+        .readdirSync(localeDir)
+        .filter(f => /^[a-z]{2,3}_[A-Z]{2}\.ts$/.test(f))
+        .sort();
+      const counts = {
+        total: localeFiles.length,
+        breadcrumbLabel: 0,
+        globalClose: 0,
+        tableExpandAll: 0,
+        tableCollapseAll: 0,
+        globalClear: 0,
+        inputOtpCell: 0,
+        colorPickerClear: 0,
+      };
+      localeFiles.forEach(file => {
+        const loc = loadLocale(file.replace(/\.ts$/, ''));
+        if (loc.Breadcrumb?.label) counts.breadcrumbLabel += 1;
+        if (loc.global?.close) counts.globalClose += 1;
+        if (loc.Table?.expandAll) counts.tableExpandAll += 1;
+        if (loc.Table?.collapseAll) counts.tableCollapseAll += 1;
+        if (loc.global?.clear) counts.globalClear += 1;
+        if (loc.Input?.otpCell) counts.inputOtpCell += 1;
+        if (loc.ColorPicker?.clear) counts.colorPickerClear += 1;
+      });
+
+      const syncStatus = JSON.parse(
+        fs.readFileSync(
+          path.resolve(__dirname, '../scripts/upstream-sync/sync-status.json'),
+          'utf8',
+        ),
+      );
+      expect(syncStatus.baseline.antd).toBe('6.7.5');
+      expect(syncStatus.baseline.antdMasterCommit).toBe('6f0f1de2c5125fdfde08ece263780bf450676af5');
+      expect(counts).toEqual(syncStatus.knownGaps.localeKeyCoverage);
+      expect(counts).toEqual({
+        total: 74,
+        breadcrumbLabel: 74,
+        globalClose: 74,
+        tableExpandAll: 74,
+        tableCollapseAll: 74,
+        globalClear: 53,
+        inputOtpCell: 53,
+        colorPickerClear: 6,
+      });
+    });
+
+    it('declares all 4.3.0+ global components in typings/global.d.ts', () => {
+      const globalDts = fs.readFileSync(path.resolve(__dirname, '../typings/global.d.ts'), 'utf8');
+      const requiredDeclarations = [
+        'AApp',
+        'ABorderBeam',
+        'AColorPicker',
+        'AListy',
+        'AMasonry',
+        'ASplitter',
+        'ASplitterPanel',
+        'AFloatButtonBackTop',
+        'ASkeletonTitle',
+        'ASkeletonNode',
+        'AAlertErrorBoundary',
+        'ACheckableTagGroup',
+        'AInputOTP',
+      ];
+      requiredDeclarations.forEach(name => {
+        expect(globalDts).toMatch(new RegExp(`\\b${name}:\\s*typeof import\\(`));
+      });
     });
   });
 });

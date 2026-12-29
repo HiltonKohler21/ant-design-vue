@@ -79,7 +79,7 @@ export interface SemanticComponentStyleConfig extends ComponentStyleConfig {
   styles?: Record<string, any>;
 }
 
-/** 各组件 Config 类型（对齐 antd@6.7.2 全量 72 个组件配置） */
+/** 各组件 Config 类型（对齐 antd@6.7.5 + feature 6.8.0 全量 78 个组件配置） */
 export type AffixConfig = ComponentStyleConfig;
 export type AlertConfig = SemanticComponentStyleConfig & {
   variant?: 'outlined' | 'filled';
@@ -496,7 +496,7 @@ export const configProviderProps = () => ({
   theme: objectType<ThemeConfig>(),
   select: objectType<SelectConfig>(),
   wave: objectType<WaveConfig>(),
-  // ====================== 组件级默认配置（对齐 antd@6.7.2 全量 72 个组件配置）======================
+  // ====================== 组件级默认配置（对齐 antd@6.7.5 + feature 6.8.0 全量 78 个组件配置）======================
   affix: objectType<AffixConfig>(),
   alert: objectType<AlertConfig>(),
   anchor: objectType<AnchorConfig>(),

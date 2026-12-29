@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'vue';
 import { cloneVNode } from 'vue';
 import { filterEmpty, isValidElement } from '../../_util/props-util';
+import { mergeClassNames, mergeStyles } from '../../_util/hooks/useMergeSemantic';
 
 export interface SelectSemanticClassNames {
   root?: string;
@@ -36,45 +37,14 @@ export const resolveSemanticValue = <T, P = Record<string, any>>(
   info: { props: P },
 ): T | undefined => (typeof val === 'function' ? (val as (info: { props: P }) => T)(info) : val);
 
-const isPlainObject = (val: unknown): val is Record<string, any> =>
-  !!val && typeof val === 'object' && !Array.isArray(val);
-
 export function mergeSemanticClassNames<T extends Record<string, any>>(
   ...list: (T | undefined)[]
 ): T {
-  const merged: Record<string, any> = {};
-  for (const item of list) {
-    if (!isPlainObject(item)) continue;
-    Object.keys(item).forEach(key => {
-      const prev = merged[key];
-      const next = item[key];
-      if (next === undefined || next === null) return;
-      if (isPlainObject(next)) {
-        merged[key] = mergeSemanticClassNames(isPlainObject(prev) ? prev : undefined, next);
-      } else if (typeof next === 'string' && next) {
-        merged[key] = prev && typeof prev === 'string' ? `${prev} ${next}` : next;
-      }
-    });
-  }
-  return merged as T;
+  return mergeClassNames<T>(...list);
 }
 
 export function mergeSemanticStyles<T extends Record<string, any>>(...list: (T | undefined)[]): T {
-  const merged: Record<string, any> = {};
-  for (const item of list) {
-    if (!isPlainObject(item)) continue;
-    Object.keys(item).forEach(key => {
-      const prev = merged[key];
-      const next = item[key];
-      if (next === undefined || next === null) return;
-      if (isPlainObject(next)) {
-        merged[key] = mergeSemanticStyles(isPlainObject(prev) ? prev : undefined, next);
-      } else {
-        merged[key] = next;
-      }
-    });
-  }
-  return merged as T;
+  return mergeStyles<T>(...list);
 }
 
 export function normalizePrefixNode(node: any): any {

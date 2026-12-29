@@ -30,7 +30,7 @@ function collectFilterStates<RecordType>(
   init: boolean,
   pos?: string,
 ): FilterState<RecordType>[] {
-  let filterStates: FilterState<RecordType>[] = [];
+  const filterStates: FilterState<RecordType>[] = [];
 
   (columns || []).forEach((column, index) => {
     const columnPos = getColumnPos(index, pos);

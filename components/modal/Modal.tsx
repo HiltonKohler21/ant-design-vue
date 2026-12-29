@@ -253,7 +253,7 @@ export default defineComponent({
       maskClosable: maskInfo.value.mergedMaskClosable,
       focusTriggerAfterClose: mergedFocusTriggerAfterClose.value,
       focusable: mergedFocusable.value,
-      destroyOnHidden: mergedDestroyOnHidden.value,
+      destroyOnHidden: mergedDestroyOnHidden.value ?? false,
     }));
 
     const [mergedClassNames, mergedStyles] = useMergeSemantic<

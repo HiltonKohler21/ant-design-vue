@@ -10,6 +10,7 @@ import type { PropType } from 'vue';
 import { computed, defineComponent, shallowRef, watchEffect } from 'vue';
 import useConfigInject from '../config-provider/hooks/useConfigInject';
 import { useInjectDisabled } from '../config-provider/DisabledContext';
+import useVariant from '../form/hooks/useVariant';
 import omit from '../_util/omit';
 import type { InputFocusOptions } from '../vc-input/utils/commonUtils';
 import { mergeSemanticClassNames, mergeSemanticStyles, resolveSemanticValue } from './util';
@@ -44,6 +45,11 @@ export default defineComponent({
     const contextDisabled = useInjectDisabled();
     const mergedDisabled = computed(() => props.disabled ?? contextDisabled.value);
     const passwordConfig = computed(() => (configProvider as any).inputPassword?.value);
+    const [mergedVariant] = useVariant(
+      'inputPassword',
+      computed(() => props.variant),
+      computed(() => props.bordered),
+    );
     const inputPrefixCls = computed(() => getPrefixCls('input', props.inputPrefixCls));
     const visible = shallowRef(false);
     const onVisibleChange = () => {
@@ -119,7 +125,7 @@ export default defineComponent({
           ...props,
           size: mergedSize.value,
           disabled: mergedDisabled.value,
-          variant: props.variant ?? passwordConfig.value?.variant,
+          variant: mergedVariant.value,
         },
       };
       const mergedClassNames = mergeSemanticClassNames<InputSemanticClassNames>(
@@ -140,8 +146,7 @@ export default defineComponent({
         type: visible.value ? 'text' : 'password',
         class: inputClassName,
         style: mergedStyle,
-        variant:
-          props.variant ?? (props.bordered === false ? undefined : passwordConfig.value?.variant),
+        variant: mergedVariant.value,
         classNames: Object.keys(mergedClassNames).length ? mergedClassNames : undefined,
         styles: Object.keys(mergedStyles).length ? mergedStyles : undefined,
         prefixCls: inputPrefixCls.value,
