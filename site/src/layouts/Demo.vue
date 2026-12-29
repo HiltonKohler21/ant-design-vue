@@ -514,7 +514,7 @@ export default defineComponent({
   th {
     min-width: 52px;
     width: 52px;
-    padding-inline-end: 16px;
+    padding-inline-end: 10px;
     color: var(--site-text-color-secondary);
     font-weight: 400;
     white-space: nowrap;
@@ -529,11 +529,12 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  max-width: 100%;
-  margin-inline-start: -6px;
+  margin: 0;
   padding: 2px 6px;
   color: var(--site-text-color);
   font-size: 13px;
+  line-height: 1.6;
+  text-align: start;
   background: transparent;
   border: 0;
   border-radius: 4px;
@@ -552,12 +553,13 @@ export default defineComponent({
   code {
     margin: 0;
     padding: 0;
-    overflow-x: auto;
     color: inherit;
     font-size: 12.5px;
     font-family: var(--code-family);
+    line-height: inherit;
     background: transparent;
     border: 0;
+    border-radius: 0;
     white-space: nowrap;
   }
 }
@@ -578,14 +580,37 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 2px 6px;
   color: var(--site-text-color-secondary);
   font-family: var(--code-family);
   font-size: 12.5px;
   text-decoration: none;
+  border-radius: 4px;
   transition: color 0.2s;
 
   &:hover {
     color: var(--primary-color);
+  }
+}
+
+@media only screen and (max-width: 767.99px) {
+  .component-meta-table {
+    width: 100%;
+  }
+
+  .component-meta-import {
+    align-items: flex-start;
+    max-width: 100%;
+
+    code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .component-meta-copy-icon,
+  .component-meta-copy-ok {
+    margin-top: 4px;
   }
 }
 
